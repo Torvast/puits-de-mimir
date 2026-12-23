@@ -361,7 +361,7 @@ void main(){vec2 p=q*res/(2.*rad);float r=length(p);
   fade=max(fade,(1.-smoothstep(0.,.05,ed))*step(1.2,r));
   col=mix(col,vec3(18.,26.,23.)/255.,fade);
   gl_FragColor=vec4(col,1.);}`;
-const FS_WATER=NOISE+`uniform sampler2D sky,wav;uniform vec4 mseg;uniform float mi;
+const FS_WATER=NOISE+`uniform sampler2D sky,wav;uniform vec4 mseg[3];uniform float mi[3];
 vec3 eye(vec2 p){float r=length(p*vec2(1.,1.04)),a=atan(p.y,p.x);
   float fib=ns(vec2(a*14.,r*9.))*.6+ns(vec2(a*37.,r*5.))*.4;
   vec3 iris=mix(vec3(.10,.34,.36),vec3(.55,.80,.70),smoothstep(.12,.40,r)*fib+.25*fib);
@@ -377,7 +377,7 @@ void main(){vec2 p=q*res/(2.*rad);float r=length(p);float aa=1.5/rad;
   vec2 uv=vec2(p.x,-p.y)*.5+.5;vec4 w=texture2D(wav,uv);vec2 g=(w.rg-.50196)*2.;
   vec2 k=uv+g*.075;k=.5+(k-.5)*min(1.,.4995/max(length(k-.5),.0001));
   vec3 c=texture2D(sky,k).rgb;
-  if(mi>0.){vec2 d=mseg.xy-mseg.zw;float f=clamp(dot(k-mseg.zw,d)/max(dot(d,d),1e-6),0.,1.);float ds=length(k-mseg.zw-d*f);c+=vec3(.86,.94,1.)*mi*f*f*(exp(-ds*ds*3.5e5)+.22*exp(-ds*ds*2.5e4));}
+  for(int i=0;i<3;i++)if(mi[i]>0.){vec4 s=mseg[i];vec2 d=s.xy-s.zw;float f=clamp(dot(k-s.zw,d)/max(dot(d,d),1e-6),0.,1.);float ds=length(k-s.zw-d*f);c+=vec3(.86,.94,1.)*mi[i]*f*f*(exp(-ds*ds*3.5e5)+.22*exp(-ds*ds*2.5e4));}
   float t=smoothstep(.10,.62,w.b)*.86;
   vec3 deep=eye((p+vec2(g.x,-g.y)*.16)*1.12);
   c=mix(c,deep+c*.22,t*smoothstep(1.,.86,r));
@@ -395,7 +395,7 @@ function gl(cv,fs){
   const tex=(unit,name,src,n)=>{G.activeTexture(G.TEXTURE0+unit);if(!T[unit]){T[unit]=G.createTexture();G.bindTexture(G.TEXTURE_2D,T[unit]);for(const [k,v] of [[G.TEXTURE_MIN_FILTER,G.LINEAR],[G.TEXTURE_MAG_FILTER,G.LINEAR],[G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE],[G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE]])G.texParameteri(G.TEXTURE_2D,k,v);G.uniform1i(u(name),unit)}
     n?G.texImage2D(G.TEXTURE_2D,0,G.RGBA,n,n,0,G.RGBA,G.UNSIGNED_BYTE,src):G.texImage2D(G.TEXTURE_2D,0,G.RGBA,G.RGBA,G.UNSIGNED_BYTE,src)};
   const go=()=>{G.viewport(0,0,cv.width,cv.height);G.uniform2f(u('res'),cv.width,cv.height);G.uniform1f(u('rad'),R*cv.width/W);G.uniform4f(u('lum'),...light);G.clearColor(0,0,0,0);G.clear(G.COLOR_BUFFER_BIT);G.drawArrays(G.TRIANGLES,0,3)};
-  const meteor=m=>{G.uniform4f(u('mseg'),m.x,m.y,m.tx,m.ty);G.uniform1f(u('mi'),m.i)};
+  const meteor=l=>{G.uniform4fv(u('mseg'),l.flatMap(m=>[m.x,m.y,m.tx,m.ty]));G.uniform1fv(u('mi'),l.map(m=>m.i))};
   return {tex,go,meteor};
 }
 let gs=gl(stone,FS_STONE), gw=gl(water,FS_WATER);
@@ -433,6 +433,8 @@ let rings=[], trouble=0;
 function plainWater(t){
   const x=flat, k=R*water.width/W; x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,water.width,water.height);x.translate(water.width/2,water.height/2);
   x.save();x.beginPath();x.arc(0,0,k,0,7);x.clip();x.drawImage(sky,-k,-k,2*k,2*k);
+  for(const m of met) if(m.i>0){const X=v=>(v-.5)*2*k,q=x.createLinearGradient(X(m.tx),X(m.ty),X(m.x),X(m.y));q.addColorStop(0,'rgba(220,236,255,0)');q.addColorStop(1,`rgba(230,242,255,${Math.min(1,m.i)})`);
+    x.strokeStyle=q;x.lineWidth=1.4*dpr;x.lineCap='round';x.beginPath();x.moveTo(X(m.tx),X(m.ty));x.lineTo(X(m.x),X(m.y));x.stroke()}
   trouble*=.985;
   if(trouble>.02){x.globalAlpha=Math.min(.85,trouble);x.fillStyle='#08110f';x.fillRect(-k,-k,2*k,2*k);
     x.fillStyle='#66736c';x.beginPath();x.ellipse(0,0,k*.62,k*.40,0,0,7);x.fill();
@@ -457,15 +459,19 @@ function paint(){
 /* ---------- étoiles filantes : [rang du nom dans textes.js, mois, jour du maximum, ascension droite et déclinaison du radiant] ---------- */
 const SHOWERS=[[0,1,3,230,49],[1,4,22,272,34],[2,5,6,338,-1],[3,8,12,48,58],[4,10,21,95,16],[5,11,17,152,22],[6,12,14,112,33],[7,12,22,217,76]];
 function shower(){const d=date(),[y]=civil(d).split('-');return SHOWERS.find(([,m,j])=>Math.abs(d-Date.UTC(y,m-1,j,23))<1.6*864e5)}
-const met={x:0,y:0,tx:0,ty:0,i:0};
-let flight=null, nextMeteor=performance.now()+9000;
+/* trois à la fois au plus : beaucoup de toutes petites, une belle de temps en temps */
+const met=[0,1,2].map(()=>({x:0,y:0,tx:0,ty:0,i:0,f:null}));
+let nextMeteor=performance.now()+2500;
 function meteors(t){
-  if(flight){const f=(t-flight.t)/flight.d; if(f>=1){flight=null;met.i=0;calm=0;return}
-    const a=Math.min(1,f*1.25),b=Math.max(0,f*1.25-.45);met.x=flight.x+flight.dx*a;met.y=flight.y+flight.dy*a;met.tx=flight.x+flight.dx*b;met.ty=flight.y+flight.dy*b;met.i=Math.sin(Math.PI*Math.min(1,f))*1.5;calm=0;return}
-  if(t<nextMeteor) return; const sh=shower(); nextMeteor=t+(sh?9000+Math.random()*16000:35000+Math.random()*60000); if(!night) return;
-  const a=Math.random()*6.283,rr=Math.sqrt(Math.random())*.36,x=.5+rr*Math.cos(a),y=.5+rr*Math.sin(a);let w=Math.random()*6.283;
-  if(sh&&Math.random()<.8){const h=Astro.at(date(),LAT,LON).altaz(sh[3],sh[4]);if(h.alt>0){const p=proj(h.alt,h.az);w=Math.atan2(y-p[1]/SK,x-p[0]/SK)}}
-  const l=.10+Math.random()*.16;flight={x,y,dx:l*Math.cos(w),dy:l*Math.sin(w),t,d:420+Math.random()*420};
+  for(const m of met) if(m.f){const a=m.f,k=(t-a.t)/a.d; calm=0; if(k>=1){m.f=null;m.i=0;continue}
+    const h=Math.min(1,k*1.25),q=Math.max(0,k*1.25-.45);m.x=a.x+a.dx*h;m.y=a.y+a.dy*h;m.tx=a.x+a.dx*q;m.ty=a.y+a.dy*q;m.i=Math.sin(Math.PI*k)*a.i}
+  if(t<nextMeteor) return; const sh=shower(), rnd=Math.random;
+  nextMeteor=t+(sh?2200+rnd()*5000:5000+rnd()*10000); if(rnd()<.14) nextMeteor=t+250+rnd()*500; /* parfois deux d'affilée */
+  const m=met.find(m=>!m.f); if(!night||!m) return;
+  const a=rnd()*6.283,rr=Math.sqrt(rnd())*.38,x=.5+rr*Math.cos(a),y=.5+rr*Math.sin(a);let w=rnd()*6.283;
+  if(sh&&rnd()<.8){const h=Astro.at(date(),LAT,LON).altaz(sh[3],sh[4]);if(h.alt>0){const p=proj(h.alt,h.az);w=Math.atan2(y-p[1]/SK,x-p[0]/SK)}}
+  const big=rnd()<.15, l=big?.2+rnd()*.14:.07+rnd()*.06;
+  m.f={x,y,dx:l*Math.cos(w),dy:l*Math.sin(w),t,d:big?650+rnd()*400:380+rnd()*260,i:big?1.7:1+rnd()*.4};
 }
 
 /* si l'appareil peine, l'eau perd en finesse plutôt qu'en fluidité ; hors de l'écran, elle ne calcule plus rien */
@@ -473,10 +479,10 @@ let fine=1, slow=0, seen=true, nextDrip=performance.now()+1200, prev=0, acc=0, c
 const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)dirty=true}); io.observe(stage);
 function frame(t){
   requestAnimationFrame(frame);
-  const gap=t-prev; acc=Math.min(50,acc+gap); prev=t; if(acc<16||!seen) return;
+  const gap=t-prev; acc=Math.min(50,acc+gap); prev=t; if(acc<16||!seen||!W) return;
   if(gap<200&&energy>.0012){slow=slow*.98+gap*.02;if(slow>25&&fine>.45){fine*=.75;slow=12;water.width=W*dpr*fine;water.height=H*dpr*fine}} /* même vitesse sur un écran à 60, 90 ou 120 Hz */
   if(!still&&t>nextDrip){nextDrip=t+6000+Math.random()*7000;const a=Math.random()*6.28,r=.2+Math.random()*.25;drop(.5+r*Math.cos(a),.5+r*Math.sin(a),.32)}
-  if(!still&&gw) meteors(t);
+  if(!still) meteors(t);
   const wet=energy>.0012; while(acc>=16){acc-=16.6;if(wet)step()} acc=Math.max(0,acc);
   if(wet) calm=0; else calm++;
   if(dirty||calm<200) paint();
@@ -494,7 +500,7 @@ water.addEventListener('click',e=>{
 });
 $('year').addEventListener('submit',e=>{e.preventDefault();$('y').blur();search(+$('y').value);if(sel?.wanted)stage.scrollIntoView({block:'start',behavior:still?'auto':'smooth'})});
 let raf=0;
-function welcome(){const sh=gw&&!still&&shower();say(X.accueil,X.accueilTexte+(sh?X.essaim(X.essaims[sh[0]]):''))}
+function welcome(){const sh=!still&&shower();say(X.accueil,X.accueilTexte+(sh?X.essaim(X.essaims[sh[0]]):''))}
 function moved(){
   drawSky(); if(!sel) return welcome();
   if([...bodies,...placed].some(o=>o.name===sel.name&&o.id===sel.id)) tell(sel); else say(label(sel)||X.cetteEtoile,X.couchee);

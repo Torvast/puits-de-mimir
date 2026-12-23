@@ -19,7 +19,7 @@ Dans les récits nordiques, Odin voulut boire à ce puits, et Mímir, qui le gar
 - Aller à la prochaine éclipse de Lune visible d'ici, par exemple [celle du 31 décembre 2028](https://torvast.github.io/puits-de-mimir/#narbonne-2028-12-31-1752).
 - Troubler l'eau, plusieurs fois, vers le centre.
 - Faire tourner la nuit, changer de date (de 1800 à 2050) ou de lieu : 36 lieux, de Tromsø à Ushuaïa, ou ta position.
-- Attendre une étoile filante. Elles sont plus fréquentes les nuits de Perséides, de Géminides et des autres grands essaims.
+- Guetter les étoiles filantes : beaucoup de toutes petites, une belle de temps en temps, et davantage les nuits de Perséides, de Géminides et des autres grands essaims.
 - L'emporter hors réseau : une fois ouverte, la page fonctionne sans connexion et s'installe sur l'écran d'accueil.
 
 ## Ce qui est exact, ce qui ne l'est pas
