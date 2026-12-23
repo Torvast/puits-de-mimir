@@ -54,7 +54,7 @@ const TEXTES = (() => {
       eau: 'The water of the well, reflecting the sky. Touch it to make ripples and name a star.',
       astres: 'Visible now', annee: 'Give the well a year', anneeVide: 'A birth?', chercher: 'Search',
       anneeAide: 'It will show a star whose light left that year, and is only arriving now.',
-      nuit: 'Turn the night', maintenant: 'Now', lever: 'Look up', leverAide: 'The same sky, at the same moment, seen from the ground (in French)',
+      nuit: 'Turn the night', maintenant: 'Now', lever: 'Look up', leverAide: 'The same sky, at the same moment, seen from the ground',
       ailleurs: 'Another night, another place', date: 'Date', lieu: 'Place', eclipse: 'Go to the next lunar eclipse',
       conte1: 'Odin wanted to drink from this well. Mímir, who guards it, asked for an eye in return, and the eye is still down there. You cannot see it while the water is calm: it only shows the sky. You have to disturb it.',
       conte2: "I was given a free evening and the guardian's name. I wanted to know what the water was reflecting that night.",

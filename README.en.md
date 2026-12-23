@@ -1,0 +1,78 @@
+# Mímir's well
+
+[Français](README.md) · **English**
+
+A mossy stone well, seen from above. Its water reflects the real sky, over Narbonne or elsewhere, computed live.
+
+**[Look into the water](https://torvast.github.io/puits-de-mimir/?lang=en)**
+
+[![The calm water of the well, under the full Moon of 23 December 2026](partage.jpg)](https://torvast.github.io/puits-de-mimir/?lang=en)
+
+In the Norse stories, Odin wanted to drink from this well, and Mímir, who guards it, asked for an eye in return.
+
+## What you can do
+
+- Touch a star: the page gives its distance and the year its light left.
+- **Give the well a year**, that of a birth or a meeting: it shows a star whose light left that year and is only arriving now. If need be, it turns the night to reach it. For recent years, it looks for nearby stars that the eye cannot see, and says so. A button copies the link, for example [1969](https://torvast.github.io/puits-de-mimir/?lang=en#annee-1969).
+- **Make a card**, with a few words, to save or share.
+- **Look up**: the same sky, at the same moment, in [The sky over Narbonne](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.en.md), and back.
+- Go to the next lunar eclipse visible from here, for example [that of 31 December 2028](https://torvast.github.io/puits-de-mimir/?lang=en#narbonne-2028-12-31-1752).
+- Disturb the water, several times, near the centre.
+- Turn the night, change the date (1800 to 2050) or the place: 31 places, from Tromsø to Ushuaia, or your own location.
+- Wait for a shooting star. They are more frequent on the nights of the Perseids, the Geminids and the other major showers.
+- Take it offline: once opened, the page works without a connection and can be installed on the home screen.
+
+The page follows your browser's language; a link at the bottom switches between French and English.
+
+## What is accurate, and what is not
+
+| Element | Status |
+| --- | --- |
+| Position of the stars, Moon and planets | Computed, within 0.16° of [PyEphem](https://rhodesmill.org/pyephem/) over 240 positions (10 bodies, 4 places, 6 dates) |
+| Phase of the Moon | Computed |
+| Lunar eclipses | Computed: within 2.5 minutes of [Astronomy Engine](https://github.com/cosinekitty/astronomy) over 343 eclipses, from 1900 to 2050. Shadow colour stylised |
+| Solar eclipses | Ignored |
+| Weather | Ignored |
+| Year the light left | Reliable to within about a year up to 60 light-years, approximate beyond 100 |
+| Milky Way, shooting stars | Stylised, along the true galactic plane and from the true radiants |
+| Ripples | A real wave equation, on a 192 × 192 grid |
+| Size of the Moon and planets | Greatly enlarged |
+| A well that reflects the whole sky | Impossible, of course |
+
+The sky is reversed, with east on the right when north is up, as in any reflection.
+
+## Running it at home
+
+No build step, just a small local server:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000>. To add a place, extend the `PLACES` list in `index.html`.
+
+Without graphics acceleration, the page draws a simpler version of the well.
+
+## Files
+
+- `index.html`: the page, the water and the stone (WebGL, no library)
+- `astro.js`: the astronomy, from Standish's elements (JPL) and Meeus's series
+- `textes.js`: every text, in French and English
+- `ciel.json`: 5,042 naked-eye stars, 214 fainter nearby stars, and the constellations
+- `sw.js`, `manifest.webmanifest`: offline use and installation
+- `polices/`: Metamorphous and Alegreya
+- `outils/`: scripts that regenerate `ciel.json` and redo the comparisons
+
+After changing `astro.js`, `textes.js` or `ciel.json`, raise their `?v=` number in `index.html` and `sw.js`, along with the cache name.
+
+## Privacy
+
+No account, no tracker, nothing loaded from another site. Your location, if you give it, is rounded to a tenth of a degree and stays in your browser. The year you look for is only written in the link, if you copy it. The card is drawn on your device. Only the chosen place and language are remembered, in your browser. "Look up" does not carry your location: only the nearest place on the list.
+
+## Licence and credits
+
+© 2026 Torvast. The whole project is under the [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/) licence ([full text](LICENSE)): you may reuse and modify it, provided you credit the source and share your version under the same licence. The fonts keep their own licence, the Open Font License. Data and font sources are detailed in [LICENCES-TIERCES.md](LICENCES-TIERCES.md) (in French).
+
+Imagined and programmed by Claude, Anthropic's AI, on an evening when [Torvast](https://github.com/Torvast) had given it time off.
+
+Its twin: [The sky over Narbonne](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.en.md), the same sky, seen looking up.

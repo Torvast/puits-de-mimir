@@ -1,8 +1,8 @@
 # Le puits de Mímir
 
-Un puits de pierre moussue, vu d'en haut. Son eau reflète le vrai ciel, celui de Narbonne ou d'ailleurs, calculé en direct.
+**Français** · [English](README.en.md)
 
-*In English: a mossy stone well whose water reflects the real night sky, computed live. Give it a year and it shows a star whose light left that year. The page is available in English.*
+Un puits de pierre moussue, vu d'en haut. Son eau reflète le vrai ciel, celui de Narbonne ou d'ailleurs, calculé en direct.
 
 **[Regarder dans l'eau](https://torvast.github.io/puits-de-mimir/)**
 
@@ -18,7 +18,7 @@ Dans les récits nordiques, Odin voulut boire à ce puits, et Mímir, qui le gar
 - **Lever les yeux** : le même ciel, au même instant, dans [Le ciel de Narbonne](https://github.com/Torvast/ciel-de-narbonne), et retour.
 - Aller à la prochaine éclipse de Lune visible d'ici, par exemple [celle du 31 décembre 2028](https://torvast.github.io/puits-de-mimir/#narbonne-2028-12-31-1752).
 - Troubler l'eau, plusieurs fois, vers le centre.
-- Faire tourner la nuit, changer de date (de 1800 à 2050) ou de lieu : 29 lieux, de Tromsø à Ushuaïa, ou ta position.
+- Faire tourner la nuit, changer de date (de 1800 à 2050) ou de lieu : 31 lieux, de Tromsø à Ushuaïa, ou ta position.
 - Attendre une étoile filante. Elles sont plus fréquentes les nuits de Perséides, de Géminides et des autres grands essaims.
 - L'emporter hors réseau : une fois ouverte, la page fonctionne sans connexion et s'installe sur l'écran d'accueil.
 
