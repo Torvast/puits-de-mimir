@@ -462,7 +462,8 @@ document.fonts?.load('34px Metamorphous').then(()=>{stones();dirty=true}).catch(
 document.fonts?.load('600 38px Alegreya','Aα').then(()=>drawSky()).catch(()=>{});
 setInterval(()=>{if(!document.hidden)drawSky()},20000);
 drawSky(); requestAnimationFrame(frame);
-fetch('ciel.json').then(r=>r.json()).then(d=>{
+fetch('ciel.json?v=2') /* changer v à chaque nouveau catalogue : les navigateurs gardent l'ancien */
+  .then(r=>r.json()).then(d=>{
   S=d.stars.map(([ra,dec,mag,ci,ly,con,name,des],id)=>({id,ra,dec,mag,ci,ly,con,name,des,cf:d.con[con]||con})); L=d.lines; drawSky();
   const link=/^#annee-(\d{1,4})$/.exec(location.hash);
   if(link){$('y').value=link[1];search(+link[1])} else if(!sel) welcome();
