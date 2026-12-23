@@ -5,7 +5,8 @@ Sources : https://github.com/astronexus/HYG-Database et https://github.com/ofroh
 """
 import csv, json, os, sys
 
-NOMS = {"Betelgeuse": "Bételgeuse", "Vega": "Véga", "Altair": "Altaïr", "Aldebaran": "Aldébaran",
+NOMS = {"Barnard's Star": "Étoile de Barnard", "Luyten's Star": "Étoile de Luyten", "Kapteyn's Star": "Étoile de Kapteyn", "Van Maanen's Star": "Étoile de Van Maanen",
+        "Betelgeuse": "Bételgeuse", "Vega": "Véga", "Altair": "Altaïr", "Aldebaran": "Aldébaran",
         "Regulus": "Régulus", "Polaris": "Étoile Polaire", "Rigil Kentaurus": "Alpha du Centaure"}
 GREC = dict(zip("Alp Bet Gam Del Eps Zet Eta The Iot Kap Lam Mu Nu Xi Omi Pi Rho Sig Tau Ups Phi Chi Psi Ome".split(), "αβγδεζηθικλμνξοπρστυφχψω"))
 
@@ -23,6 +24,7 @@ lire = lambda nom: json.load(open(os.path.join(celestial, nom), encoding="utf-8"
 
 con = {c["id"].rstrip("12"): c["properties"]["fr"] for c in lire("constellations.json")}
 con["Eri"] = "Éridan"
+en = {c["id"].rstrip("12"): c["properties"]["en"] for c in lire("constellations.json")}
 stars = []
 for r in csv.DictReader(open(hyg, encoding="utf-8")):
     if r["id"] == "0" or r["comp_primary"] != r["id"]:
@@ -30,9 +32,20 @@ for r in csv.DictReader(open(hyg, encoding="utf-8")):
     mag, dec, parsecs = float(r["mag"]), float(r["dec"]), float(r["dist"])
     if mag > 6:
         continue  # invisible à l'œil nu
-    al = round(parsecs * 3.26156, 1) if parsecs < 99999 else 0  # 0 : distance inconnue
+    al = round(parsecs * 3.26156, 2) if parsecs < 99999 else 0  # 0 : distance inconnue
     stars.append([round(float(r["ra"]) * 15, 3), round(dec, 3), round(mag, 2), round(float(r["ci"] or .5), 2),
                   al, r["con"], NOMS.get(r["proper"], r["proper"]), designation(r)])
+# étoiles proches, trop faibles pour l'œil : elles donnent une étoile aux années récentes
+near, par_al = [], {}
+faibles = [r for r in csv.DictReader(open(hyg, encoding="utf-8"))
+           if r["id"] != "0" and r["comp_primary"] == r["id"] and float(r["mag"]) > 6 and float(r["dist"]) * 3.26156 < 42
+           and r["gl"] and (r["hip"] or r["proper"])]
+for r in sorted(faibles, key=lambda r: float(r["mag"])):
+    al = float(r["dist"]) * 3.26156
+    par_al[int(al * 2)] = par_al.get(int(al * 2), 0) + 1
+    if par_al[int(al * 2)] <= 8:  # les huit plus brillantes par demi-année-lumière
+        near.append([round(float(r["ra"]) * 15, 3), round(float(r["dec"]), 3), round(float(r["mag"]), 2), round(float(r["ci"] or 1.5), 2),
+                     round(al, 2), r["con"], NOMS.get(r["proper"], r["proper"]), r["gl"].replace("Gl ", "Gliese ")])
 stars.sort(key=lambda s: s[2])
 lines = {}
 for f in lire("constellations.lines.json"):
@@ -40,5 +53,5 @@ for f in lire("constellations.lines.json"):
         [[round(a, 2), round(b, 2)] for a, b in trace] for trace in f["geometry"]["coordinates"])
 
 sortie = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ciel.json")
-json.dump({"stars": stars, "lines": lines, "con": con}, open(sortie, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-print(len(stars), "étoiles")
+json.dump({"stars": stars, "near": near, "lines": lines, "con": con, "en": en}, open(sortie, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+print(len(stars), "étoiles,", len(near), "étoiles proches")

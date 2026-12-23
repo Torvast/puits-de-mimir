@@ -1,5 +1,5 @@
 /* Positions apparentes du Soleil, de la Lune, des planètes et des étoiles.
-   Planètes : éléments képlériens de Standish (JPL, 1800-2050). Lune : termes principaux de Meeus. */
+   Planètes : éléments képlériens de Standish (JPL, 1800-2050). Lune : séries de Meeus. */
 const Astro = (() => {
   const D = Math.PI / 180, s = x => Math.sin(x * D), c = x => Math.cos(x * D), m = x => ((x % 360) + 360) % 360;
   const EL = {
@@ -26,14 +26,46 @@ const Astro = (() => {
     ra: m(Math.atan2(s(lon) * c(EPS) - Math.tan(lat * D) * s(EPS), c(lon)) / D),
     dec: Math.asin(s(lat) * c(EPS) + c(lat) * s(EPS) * s(lon)) / D
   });
-  function moonEcl(T) {
-    const Lp = 218.3164477 + 481267.88123421 * T, d = 297.8501921 + 445267.1114034 * T, M = 357.5291092 + 35999.0502909 * T,
-      Mp = 134.9633964 + 477198.8675055 * T, F = 93.272095 + 483202.0175233 * T;
-    const lon = Lp + 6.288774 * s(Mp) + 1.274027 * s(2 * d - Mp) + 0.658314 * s(2 * d) + 0.213618 * s(2 * Mp) - 0.185116 * s(M) - 0.114332 * s(2 * F)
-      + 0.058793 * s(2 * d - 2 * Mp) + 0.057066 * s(2 * d - M - Mp) + 0.053322 * s(2 * d + Mp) + 0.045758 * s(2 * d - M) - 0.040923 * s(M - Mp) - 0.03472 * s(d) - 0.030383 * s(M + Mp);
-    const lat = 5.128122 * s(F) + 0.280602 * s(Mp + F) + 0.277693 * s(Mp - F) + 0.173237 * s(2 * d - F) + 0.055413 * s(2 * d - Mp + F) + 0.046271 * s(2 * d - Mp - F) + 0.032573 * s(2 * d + F);
-    const dist = 385000.56 - 20905.355 * c(Mp) - 3699.111 * c(2 * d - Mp) - 2955.968 * c(2 * d) - 569.925 * c(2 * Mp);
-    return { lon: m(lon), lat, dist };
+  /* Lune, Meeus chap. 47 : [D, M, M', F, longitude, distance] puis [D, M, M', F, latitude], en millionièmes de degré et en mètres */
+  const ML = [[0, 0, 1, 0, 6288774, -20905355], [2, 0, -1, 0, 1274027, -3699111], [2, 0, 0, 0, 658314, -2955968], [0, 0, 2, 0, 213618, -569925], [0, 1, 0, 0, -185116, 48888],
+    [0, 0, 0, 2, -114332, -3149], [2, 0, -2, 0, 58793, 246158], [2, -1, -1, 0, 57066, -152138], [2, 0, 1, 0, 53322, -170733], [2, -1, 0, 0, 45758, -204586], [0, 1, -1, 0, -40923, -129620],
+    [1, 0, 0, 0, -34720, 108743], [0, 1, 1, 0, -30383, 104755], [2, 0, 0, -2, 15327, 10321], [0, 0, 1, 2, -12528, 0], [0, 0, 1, -2, 10980, 79661], [4, 0, -1, 0, 10675, -34782],
+    [0, 0, 3, 0, 10034, -23210], [4, 0, -2, 0, 8548, -21636], [2, 1, -1, 0, -7888, 24208], [2, 1, 0, 0, -6766, 30824], [1, 0, -1, 0, -5163, -8379], [1, 1, 0, 0, 4987, -16675],
+    [2, -1, 1, 0, 4036, -12831], [2, 0, 2, 0, 3994, -10445], [4, 0, 0, 0, 3861, -11650], [2, 0, -3, 0, 3665, 14403], [0, 1, -2, 0, -2689, -7003], [2, 0, -1, 2, -2602, 0],
+    [2, -1, -2, 0, 2390, 10056], [1, 0, 1, 0, -2348, 6322], [2, -2, 0, 0, 2236, -9884]];
+  const MB = [[0, 0, 0, 1, 5128122], [0, 0, 1, 1, 280602], [0, 0, 1, -1, 277693], [2, 0, 0, -1, 173237], [2, 0, -1, 1, 55413], [2, 0, -1, -1, 46271], [2, 0, 0, 1, 32573], [0, 0, 2, 1, 17198],
+    [2, 0, 1, -1, 9266], [0, 0, 2, -1, 8822], [2, -1, 0, -1, 8216], [2, 0, -2, -1, 4324], [2, 0, 1, 1, 4200], [2, 1, 0, -1, -3359], [2, -1, -1, 1, 2463], [2, -1, 0, 1, 2211], [2, -1, -1, -1, 2065],
+    [0, 1, -1, -1, -1870], [4, 0, -1, -1, 1828], [0, 1, 0, 1, -1794], [0, 0, 0, 3, -1749], [0, 1, -1, 1, -1565], [1, 0, 0, 1, -1491], [0, 1, 1, 1, -1475], [0, 1, 1, -1, -1410], [0, 1, 0, -1, -1344],
+    [1, 0, 0, -1, -1335], [0, 0, 3, 1, 1107], [4, 0, 0, -1, 1021]];
+  const DT = 69 / 86400 / 36525; /* temps terrestre moins temps universel, valeur actuelle */
+  function moonEcl(T0) {
+    const T = T0 + DT, q = T * T, Lp = 218.3164477 + 481267.88123421 * T - 0.0015786 * q, d = 297.8501921 + 445267.1114034 * T - 0.0018819 * q, M = 357.5291092 + 35999.0502909 * T - 0.0001536 * q,
+      Mp = 134.9633964 + 477198.8675055 * T + 0.0087414 * q, F = 93.272095 + 483202.0175233 * T - 0.0036539 * q, e = 1 - 0.002516 * T;
+    let lon = 3958 * s(119.75 + 131.849 * T) + 1962 * s(Lp - F) + 318 * s(53.09 + 479264.29 * T), lat = -2235 * s(Lp) + 382 * s(313.45 + 481266.484 * T), dist = 385000560;
+    for (const [a, b, g, f, l, r] of ML) { const x = a * d + b * M + g * Mp + f * F, k = e ** Math.abs(b); lon += l * k * s(x); dist += r * k * c(x); }
+    for (const [a, b, g, f, l] of MB) lat += l * e ** Math.abs(b) * s(a * d + b * M + g * Mp + f * F);
+    return { lon: m(Lp + lon / 1e6), lat: lat / 1e6, dist: dist / 1000 };
+  }
+  const jde = date => (date.getTime() / 864e5 + 2440587.5 - 2451545) / 36525;
+  const sunLon = T => { const [x, y] = helio(EL.Terre, T + DT); return m(Math.atan2(-y, -x) / D + 1.39697 * T - 0.0057); };
+  /* ombre de la Terre à hauteur de la Lune : rayons en degrés, écart entre les centres, part du diamètre lunaire dans l'ombre */
+  function shadow(date) {
+    const T = jde(date), M = moonEcl(T), lon = m(sunLon(T) + 180), par = Math.asin(6378.14 / M.dist) / D, size = Math.asin(1737.4 / M.dist) / D;
+    const sep = Math.acos(Math.min(1, c(M.lat) * c(M.lon - lon))) / D, umbra = 1.02 * (0.99834 * par + 0.00244 - 0.2666), penumbra = 1.02 * (0.99834 * par + 0.00244 + 0.2666);
+    return { lon, sep, size, umbra, penumbra, mag: (umbra + size - sep) / (2 * size) };
+  }
+  /* prochaine éclipse, partielle ou totale, dont la Lune est levée ici : l'instant où elle y est la plus profonde */
+  function nextEclipse(from, LAT, LON) {
+    let k = Math.floor((from.getTime() / 864e5 + 2440587.5 - 2451550.09766) / 29.530588861) - 1;
+    for (let n = 0; n < 200; n++, k++) {
+      let t = (2451550.09766 + 29.530588861 * (k + 0.5) - 2440587.5) * 864e5;
+      for (let w = 432e5; w > 3e4; w /= 2) { const [a, b, z] = [t - w, t, t + w].map(x => shadow(new Date(x)).sep); if (a < b && a <= z) t -= w; else if (z < b) t += w; }
+      if (t < +from || shadow(new Date(t)).mag < 0.02) continue;
+      let best = null;
+      for (let o = -120; o <= 120; o += 5) { const d = new Date(t + o * 6e4), g = shadow(d).mag; if (g > 0.02 && at(d, LAT, LON).moon.alt > 4 && (!best || g > best.mag + 1e-4)) best = { date: d, mag: g }; }
+      if (best) return { ...best, peak: new Date(t), total: shadow(new Date(t)).mag >= 1 };
+    }
+    return null;
   }
   function at(date, LAT, LON) {
     const jd = date.getTime() / 864e5 + 2440587.5, T = (jd - 2451545) / 36525;
@@ -52,8 +84,10 @@ const Astro = (() => {
     moon.alt -= Math.asin(6378.14 / M.dist) / D * c(moon.alt); /* parallaxe */
     const el = Math.acos(c(M.lat) * c(M.lon - S.lon)) / D;
     moon.lit = (1 - c(el)) / 2; moon.waxing = m(M.lon - S.lon) < 180;
+    const u = shadow(date);
+    if (u.sep < u.penumbra + u.size) { const h = horiz(equ(u.lon, 0)); h.alt -= Math.asin(6378.14 / M.dist) / D * c(h.alt); moon.shadow = { ...u, alt: h.alt, az: h.az }; }
     return { sun, moon, planets, altaz };
   }
-  return { at };
+  return { at, shadow, nextEclipse };
 })();
 if (typeof module !== 'undefined') module.exports = Astro;

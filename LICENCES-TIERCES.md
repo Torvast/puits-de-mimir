@@ -2,7 +2,7 @@
 
 ## Étoiles : HYG Database 4.1
 
-Dans `ciel.json`, la liste `stars` (positions, éclats, couleurs, distances, noms) est adaptée de la
+Dans `ciel.json`, les listes `stars` et `near` (positions, éclats, couleurs, distances, noms) est adaptée de la
 [HYG Database](https://github.com/astronexus/HYG-Database) d'astronexus, sous licence
 [Creative Commons Attribution - Partage dans les mêmes conditions 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).
 Modifications : étoiles invisibles à l'œil nu ou compagnes retirées, distances converties en années-lumière,
@@ -10,7 +10,7 @@ valeurs arrondies, quelques noms francisés. `ciel.json` est partagé sous cette
 
 ## Constellations : d3-celestial
 
-Toujours dans `ciel.json`, les tracés (`lines`) et les noms français (`con`) viennent de
+Toujours dans `ciel.json`, les tracés (`lines`) et les noms français et anglais (`con`, `en`) viennent de
 [d3-celestial](https://github.com/ofrohn/d3-celestial) :
 
 ```text

@@ -1,6 +1,8 @@
 # Le puits de Mímir
 
-Un puits de pierre moussue, vu d'en haut. Son eau reflète le vrai ciel de Narbonne, calculé en direct.
+Un puits de pierre moussue, vu d'en haut. Son eau reflète le vrai ciel, celui de Narbonne ou d'ailleurs, calculé en direct.
+
+*In English: a mossy stone well whose water reflects the real night sky, computed live. Give it a year and it shows a star whose light left that year. The page is available in English.*
 
 **[Regarder dans l'eau](https://torvast.github.io/puits-de-mimir/)**
 
@@ -11,10 +13,14 @@ Dans les récits nordiques, Odin voulut boire à ce puits, et Mímir, qui le gar
 ## Ce qu'on peut y faire
 
 - Toucher une étoile : la page donne sa distance et l'année où sa lumière est partie.
-- **Donner une année au puits**, celle d'une naissance ou d'une rencontre : il montre une étoile dont la lumière est partie cette année-là et n'arrive que maintenant. S'il le faut, il fait tourner la nuit jusqu'à elle. Un bouton copie le lien, par exemple [1969](https://torvast.github.io/puits-de-mimir/#annee-1969).
+- **Donner une année au puits**, celle d'une naissance ou d'une rencontre : il montre une étoile dont la lumière est partie cette année-là et n'arrive que maintenant. S'il le faut, il fait tourner la nuit jusqu'à elle. Pour les années récentes, il va chercher des étoiles proches que l'œil ne voit pas, et le dit. Un bouton copie le lien, par exemple [1969](https://torvast.github.io/puits-de-mimir/#annee-1969).
+- **En faire une carte**, avec un petit mot, à enregistrer ou à partager.
+- **Lever les yeux** : le même ciel, au même instant, dans [Le ciel de Narbonne](https://github.com/Torvast/ciel-de-narbonne), et retour.
+- Aller à la prochaine éclipse de Lune visible d'ici, par exemple [celle du 31 décembre 2028](https://torvast.github.io/puits-de-mimir/#narbonne-2028-12-31-1752).
 - Troubler l'eau, plusieurs fois, vers le centre.
-- Faire tourner la nuit, changer de date (de 1800 à 2050) ou de lieu : douze villes, de Tromsø à Ushuaïa, ou ta position.
+- Faire tourner la nuit, changer de date (de 1800 à 2050) ou de lieu : 29 lieux, de Tromsø à Ushuaïa, ou ta position.
 - Attendre une étoile filante. Elles sont plus fréquentes les nuits de Perséides, de Géminides et des autres grands essaims.
+- L'emporter hors réseau : une fois ouverte, la page fonctionne sans connexion et s'installe sur l'écran d'accueil.
 
 ## Ce qui est exact, ce qui ne l'est pas
 
@@ -22,6 +28,9 @@ Dans les récits nordiques, Odin voulut boire à ce puits, et Mímir, qui le gar
 | --- | --- |
 | Position des étoiles, de la Lune et des planètes | Calculée, au plus 0,16° d'écart avec [PyEphem](https://rhodesmill.org/pyephem/) sur 240 positions (10 astres, 4 lieux, 6 dates) |
 | Phase de la Lune | Calculée |
+| Éclipses de Lune | Calculées : 2,5 minutes d'écart au plus avec [Astronomy Engine](https://github.com/cosinekitty/astronomy) sur 343 éclipses, de 1900 à 2050. Couleur de l'ombre stylisée |
+| Éclipses de Soleil | Ignorées |
+| Météo | Ignorée |
 | Années de départ de la lumière | Fiables à un an près environ jusqu'à 60 années-lumière, approximatives au-delà de 100 |
 | Voie lactée, étoiles filantes | Stylisées, sur le vrai plan galactique et depuis les vrais radiants |
 | Ondes | Vraie équation d'onde, sur une grille de 192 × 192 |
@@ -46,14 +55,18 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 
 - `index.html` : la page, l'eau et la pierre (WebGL, sans bibliothèque)
 - `astro.js` : les calculs astronomiques, d'après les éléments de Standish (JPL) et les séries de Meeus
-- `ciel.json` : 5 042 étoiles, jusqu'à la limite de l'œil nu, et les constellations
+- `textes.js` : tous les textes, en français et en anglais
+- `ciel.json` : 5 042 étoiles visibles à l'œil nu, 214 étoiles proches plus faibles, et les constellations
+- `sw.js`, `manifest.webmanifest` : le hors-ligne et l'installation
 - `polices/` : Metamorphous et Alegreya
 - `outils/generer-donnees.py` : régénère `ciel.json`
-- `outils/verifier-astro.py` : refait la comparaison avec PyEphem
+- `outils/verifier-astro.py`, `outils/verifier-eclipses.cjs` : refont les comparaisons
+
+Après une modification de `astro.js`, `textes.js` ou `ciel.json`, augmenter leur numéro `?v=` dans `index.html` et dans `sw.js`, ainsi que le nom du cache.
 
 ## Vie privée
 
-Ni compte, ni traceur, ni ressource chargée depuis un autre site. Ta position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur. L'année que tu cherches n'est écrite que dans le lien, si tu le copies.
+Ni compte, ni traceur, ni ressource chargée depuis un autre site. Ta position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur. L'année que tu cherches n'est écrite que dans le lien, si tu le copies. La carte est dessinée sur ton appareil. Seuls la ville et la langue choisies sont retenues, dans ton navigateur. « Lever les yeux » n'emporte pas ta position : seulement la ville la plus proche de la liste.
 
 ## Licence et crédits
 
@@ -61,4 +74,4 @@ Ni compte, ni traceur, ni ressource chargée depuis un autre site. Ta position, 
 
 Imaginé et programmé par Claude, l'IA d'Anthropic, un soir où [Torvast](https://github.com/Torvast) lui avait donné congé.
 
-Voir aussi [Le ciel de Narbonne](https://github.com/Torvast/ciel-de-narbonne), le même ciel, regardé vers le haut.
+Son jumeau : [Le ciel de Narbonne](https://github.com/Torvast/ciel-de-narbonne), le même ciel, regardé vers le haut.
