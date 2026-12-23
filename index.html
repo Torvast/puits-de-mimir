@@ -27,8 +27,9 @@
 @font-face{font-family:Alegreya;font-weight:600;font-display:swap;src:url(polices/alegreya-greek-600-normal.woff2);unicode-range:U+370-3FF}
 </style>
 <style>
-/* Une nuit de pleine lune : mousse sombre, pierre froide, eau. Même palette dans les deux thèmes. */
-:root{color-scheme:dark;--bg:#121a17;--ink:#e6ebe3;--soft:#a9b6ab;--moss:#b7cb74;--line:#33423b}
+/* La page suit le Soleil du puits : ces couleurs ne servent qu'au premier affichage, puis le script les calcule. */
+:root{color-scheme:dark;--bg:#121a17;--ink:#e6ebe3;--soft:#a9b6ab;--moss:#b7cb74;--line:#33423b;--field:#1a2521;--on:#16200f}
+:root.jour{color-scheme:light;--bg:#cdd5c0;--ink:#151c11;--soft:#434e39;--moss:#465713;--line:#a3ae94;--field:#dbe1d0;--on:#f7faf0}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Alegreya,Georgia,serif;overflow-x:clip}
 h1{font:400 clamp(30px,7vw,46px)/1.08 Metamorphous,Georgia,serif;margin:0;text-wrap:balance}
@@ -37,6 +38,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--moss);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>{const h=new Date().getHours();if(h>8&&h<17&&!location.hash)document.documentElement.classList.add('jour')}</script>
 </head>
 <body>
 <style>
@@ -60,14 +62,15 @@ main{max-width:620px;margin:0 auto;padding:0 18px 48px}
 #say{min-height:5.6em;text-align:center}
 #say b{display:block;font:400 23px/1.25 Metamorphous,Alegreya,Georgia,serif;margin-bottom:.2em}
 #say span{color:var(--soft)}
+#tonight{display:block;margin:0 auto 18px;padding:0 22px}
 #near{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 20px}
-#near button{min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:22px;background:#1a2521}
+#near button{min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:22px;background:var(--field)}
 #near button[aria-pressed=true]{border-color:var(--moss);color:var(--moss)}
 .time{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-top:1px solid var(--line);padding-top:16px}
 .time label{grid-column:1/-1}
 .time input{width:100%;height:44px;margin:0;accent-color:var(--moss)}
-.go{min-height:44px;padding:0 15px;border:0;border-radius:6px;background:var(--moss);color:#16200f;font-weight:600}
-.go:disabled{background:#24312c;color:var(--soft);cursor:default}
+.go{min-height:44px;padding:0 15px;border:0;border-radius:6px;background:var(--moss);color:var(--on);font-weight:600}
+.go:disabled{background:var(--field);color:var(--soft);cursor:default}
 #year{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;margin:0 0 18px;border-top:1px solid var(--line);padding-top:16px}
 #year label,#year p{grid-column:1/-1;margin:0}
 #year p{color:var(--soft);font-size:16px}
@@ -82,7 +85,7 @@ h2{font:400 24px/1.2 Metamorphous,Georgia,serif;margin:0 0 10px}
 #shot{display:block;width:100%;max-height:56dvh;object-fit:contain;margin:12px 0}
 .acts{display:flex;flex-wrap:wrap;gap:8px}.acts a{display:flex;align-items:center;text-decoration:none}
 dialog p{margin:8px 0 0;font-size:15px;color:var(--soft)}[hidden]{display:none!important}
-.field{width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:#1a2521;color:var(--ink);font:inherit}
+.field{width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink);font:inherit}
 details{border-top:1px solid var(--line);margin-top:14px}
 summary{min-height:48px;display:flex;align-items:center;gap:.5em;cursor:pointer}
 summary::before{content:"+";color:var(--moss);width:.7em}
@@ -93,6 +96,7 @@ details[open] summary::before{content:"\2212"}
 </style>
 <main>
   <div id="say" aria-live="polite"><b>Touche l'eau</b><span>Chaque étoile a une date.</span></div>
+  <button class="go" id="tonight" data-t="cetteNuit" hidden>Voir cette nuit</button>
   <div id="near" role="group" aria-label="Astres visibles" data-al="astres"></div>
   <a class="up" id="up" href="https://torvast.github.io/ciel-de-narbonne/"><b data-t="lever">Lever les yeux</b><span data-t="leverAide">Le même ciel, au même instant, vu depuis le sol</span></a>
   <form id="year" novalidate>
@@ -133,7 +137,7 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=3"></script>
-<script src="textes.js?v=4"></script>
+<script src="textes.js?v=5"></script>
 <script>
 {
 /* identifiant (le même que dans « Le ciel de Narbonne »), nom, « de … », nom anglais, latitude, longitude, fuseau, groupe */
@@ -167,8 +171,25 @@ const BC={Lune:[238,240,230],Vénus:[255,250,225],Jupiter:[255,236,205],Mars:[25
 /* longitude galactique (latitude 0) vers coordonnées J2000 */
 function galactic(l){const D=Math.PI/180,a=(l-32.932)*D,i=62.872*D,y=Math.sin(a)*Math.cos(i);return [282.86+Math.atan2(y,Math.cos(a))/D,Math.asin(Math.sin(a)*Math.sin(i))/D]}
 
+/* ---------- la page suit le Soleil : pierre et mousse claires le jour, chaudes au crépuscule, sombres la nuit ---------- */
+const lumi=c=>c.map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+const contrast=(a,b)=>{const [x,y]=[lumi(a),lumi(b)];return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+/* rapproche une couleur de l'encre jusqu'à ce qu'elle se lise sur le fond */
+const legible=(c,ink,bg,min)=>{let k=0,x=c;while(contrast(x,bg)<min&&k<1)x=mix(c,ink,k+=.05);return x};
+let teinte={bg:[18,26,23]}, sunAlt=0;
+function theme(alt){
+  let d=clamp((alt+7)/12); d=d*d*(3-2*d); const warm=clamp(1-Math.abs(alt+1)/7);
+  const bg=mix(mix([18,26,23],[205,213,192],d),[150,92,66],warm*.42), light=[244,248,238], dark=[14,19,11];
+  const bright=contrast(dark,bg)>=contrast(light,bg), ink=legible(bright?dark:light,bright?[0,0,0]:[255,255,255],bg,4.6);
+  const moss=legible(bright?[82,102,20]:[183,203,116],ink,bg,4.5), field=mix(bg,bright?[255,255,255]:[60,84,75],.2);
+  teinte={bg,ink,soft:legible(mix(ink,bg,.32),ink,bg,4.5),moss,line:mix(bg,ink,.2),field,on:contrast(light,moss)>contrast(dark,moss)?light:dark,day:d};
+  const root=document.documentElement; for(const k of ['bg','ink','soft','moss','line','field','on'])root.style.setProperty('--'+k,`rgb(${teinte[k]})`);
+  root.style.colorScheme=bright?'light':'dark'; document.querySelector('meta[name=theme-color]').content=`rgb(${teinte.bg})`;
+}
+
 function drawSky(){
   const d=date(), A=Astro.at(d,LAT,LON), sun=A.sun, moon=A.moon;
+  sunAlt=sun.alt; theme(sun.alt); $('tonight').hidden=sun.alt<-6;
   const day=clamp((sun.alt+12)/16), dusk=clamp(1-Math.abs(sun.alt+4)/12);
   const ecl=clamp(moon.shadow?.mag||0), ml=clamp(moon.alt/40)*moon.lit*(1-day)*(1-.96*ecl);
   const top=mix(mix([5,10,26],[13,26,52],ml),[92,150,205],day), low=mix(mix([14,26,44],[30,50,78],ml),[176,206,222],day);
@@ -214,7 +235,7 @@ function drawSky(){
   if(moon.alt>-1){
     const [x,y]=mp, r=25, sp=proj(Math.max(sun.alt,-60),sun.az), o=1-day*.45;
     g.save(); g.translate(x,y); g.rotate(Math.atan2(sp[1]-y,sp[0]-x));
-    g.fillStyle=rgb([40,50,66],o); g.beginPath(); g.arc(0,0,r,0,7); g.fill();
+    g.fillStyle=rgb([40,50,66],1-.96*day); g.beginPath(); g.arc(0,0,r,0,7); g.fill();
     g.fillStyle=rgb(BC.Lune,o); g.beginPath(); g.arc(0,0,r,-Math.PI/2,Math.PI/2);
     const k=2*moon.lit-1; g.ellipse(0,0,r*Math.abs(k),r,0,Math.PI/2,-Math.PI/2,k<0); g.fill();
     g.clip(); g.fillStyle='rgba(140,150,156,.42)';
@@ -286,12 +307,13 @@ function search(y){
   const later=list=>{if(list.length)for(let k=1;k<48;k++){const o=offset+(k%2?1:-1)*Math.ceil(k/2)*30;if(Math.abs(o)>720)continue;
     const B=Astro.at(new Date(+date()+(o-offset)*6e4),LAT,LON);if(B.sun.alt>-13)continue;const b=nearest(B,list);if(b)return {...b,turned:o}}};
   /* d'abord une étoile qu'on peut voir, quitte à tourner la nuit ; sinon une plus faible ; sinon la date la plus proche */
-  const best=nearest(here0,of(S))||later(of(S))||nearest(here0,of(NEAR))||later(of(NEAR))||nearest(here0,S.filter(s=>s.ly));
+  const dark=here0.sun.alt<-10, find=l=>dark&&nearest(here0,l)||later(l)||nearest(here0,l);
+  const best=find(of(S))||find(of(NEAR))||nearest(here0,S.filter(s=>s.ly));
   if(!best) return say(...X.rien);
   if(best.turned!==undefined){offset=best.turned;$('t').value=offset;best.turned=true}
   best.wanted=y; [best.x,best.y]=proj(best.alt,best.az); pick(best,true);
 }
-function pick(o,drip){sel=o; tell(o); if(drip) drop(o.x/SK,o.y/SK,1); drawSky()}
+function pick(o,drip){sel=o; if(drip) drop(o.x/SK,o.y/SK,1); drawSky(); tell(sel)}
 
 /* ---------- l'eau : une vraie équation d'onde sur une grille ---------- */
 const N=192, h=new Float32Array(N*N), v=new Float32Array(N*N), tr=new Float32Array(N*N), inside=new Uint8Array(N*N), px=new Uint8Array(N*N*4);
@@ -326,7 +348,7 @@ const NOISE=`precision highp float;varying vec2 q;uniform vec2 res;uniform float
 float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*ns(p);p=p*2.03+7.1;a*=.5;}return s;}`;
-const FS_STONE=NOISE+`uniform sampler2D carve;
+const FS_STONE=NOISE+`uniform sampler2D carve;uniform vec4 page;
 const float PI=3.14159265;
 /* x : hauteur de la pierre, y : identifiant, z : corps (0 dans le joint) */
 vec3 stoneAt(vec2 p){float r=length(p),a=atan(p.x,p.y)/(2.*PI)+.5;float k=r<1.13?0.:1.;
@@ -354,12 +376,12 @@ void main(){vec2 p=q*res/(2.*rad);float r=length(p);
   float m=r<1.29?max(moss(p)*(1.-.5*s.z),1.-s.z):1.;
   float carv=texture2D(carve,p/2.8+.5).r; m*=1.-carv;
   vec3 col=mix(rock,green,m*.9);
-  col*=(.16+1.15*df*lum.w)*vec3(.72,.80,.92); col*=1.-carv*.55;
+  col*=(.16+1.15*df*lum.w)*mix(vec3(.72,.80,.92),vec3(1.85,1.80,1.62),page.a); col*=1.-carv*.55;
   col*=smoothstep(.96,1.05,r)*.75+.25;
   float ed=min(res.x*.5-abs(q.x)*res.x*.5,res.y*.5-abs(q.y)*res.y*.5)/rad;
   float fade=smoothstep(1.24,1.75,r); fade=max(fade,step(1.29,r)*(1.-smoothstep(0.,.12,ed)));
   fade=max(fade,(1.-smoothstep(0.,.05,ed))*step(1.2,r));
-  col=mix(col,vec3(18.,26.,23.)/255.,fade);
+  col=mix(col,page.rgb,fade);
   gl_FragColor=vec4(col,1.);}`;
 const FS_WATER=NOISE+`uniform sampler2D sky,wav;uniform vec4 mseg[3];uniform float mi[3];
 vec3 eye(vec2 p){float r=length(p*vec2(1.,1.04)),a=atan(p.y,p.x);
@@ -394,7 +416,7 @@ function gl(cv,fs){
   const U={},T={},u=n=>U[n]??=G.getUniformLocation(P,n);
   const tex=(unit,name,src,n)=>{G.activeTexture(G.TEXTURE0+unit);if(!T[unit]){T[unit]=G.createTexture();G.bindTexture(G.TEXTURE_2D,T[unit]);for(const [k,v] of [[G.TEXTURE_MIN_FILTER,G.LINEAR],[G.TEXTURE_MAG_FILTER,G.LINEAR],[G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE],[G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE]])G.texParameteri(G.TEXTURE_2D,k,v);G.uniform1i(u(name),unit)}
     n?G.texImage2D(G.TEXTURE_2D,0,G.RGBA,n,n,0,G.RGBA,G.UNSIGNED_BYTE,src):G.texImage2D(G.TEXTURE_2D,0,G.RGBA,G.RGBA,G.UNSIGNED_BYTE,src)};
-  const go=()=>{G.viewport(0,0,cv.width,cv.height);G.uniform2f(u('res'),cv.width,cv.height);G.uniform1f(u('rad'),R*cv.width/W);G.uniform4f(u('lum'),...light);G.clearColor(0,0,0,0);G.clear(G.COLOR_BUFFER_BIT);G.drawArrays(G.TRIANGLES,0,3)};
+  const go=()=>{G.viewport(0,0,cv.width,cv.height);G.uniform2f(u('res'),cv.width,cv.height);G.uniform1f(u('rad'),R*cv.width/W);G.uniform4f(u('lum'),...light);G.uniform4f(u('page'),...teinte.bg.map(v=>v/255),teinte.day||0);G.clearColor(0,0,0,0);G.clear(G.COLOR_BUFFER_BIT);G.drawArrays(G.TRIANGLES,0,3)};
   const meteor=l=>{G.uniform4fv(u('mseg'),l.flatMap(m=>[m.x,m.y,m.tx,m.ty]));G.uniform1fv(u('mi'),l.map(m=>m.i))};
   return {tex,go,meteor};
 }
@@ -420,10 +442,10 @@ function stones(){if(gs){gs.tex(0,'carve',carving());gs.go()}else if(flatStone)p
 /* ---------- sans WebGL : le même puits, dessiné plus simplement ---------- */
 function plainStones(){
   const x=flatStone, k=R*dpr; x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,stone.width,stone.height);x.translate(stone.width/2,stone.height/2);
-  let q=x.createRadialGradient(0,0,k*1.2,0,0,k*1.7);q.addColorStop(0,'#2c3a20');q.addColorStop(1,'#121a17');x.fillStyle=q;x.beginPath();x.arc(0,0,k*1.7,0,7);x.fill();
+  let q=x.createRadialGradient(0,0,k*1.2,0,0,k*1.7);const up=1+.75*(teinte.day||0);q.addColorStop(0,rgb([44,58,32].map(v=>v*up)));q.addColorStop(1,rgb(teinte.bg));x.fillStyle=q;x.beginPath();x.arc(0,0,k*1.7,0,7);x.fill();
   x.fillStyle='#1c2716';x.beginPath();x.arc(0,0,k*1.29,0,7);x.fill();
   for(const [n,a,b,o] of [[16,1.012,1.12,.5],[23,1.14,1.275,.87]]) for(let i=0;i<n;i++){
-    const t=(i+o)/n*2*Math.PI, w=2*Math.PI/n-.035, m=t+w/2, lit=.5+.5*(Math.cos(m)*light[0]-Math.sin(m)*light[1]), v=58+30*lit+((i*37)%11)*2;
+    const t=(i+o)/n*2*Math.PI, w=2*Math.PI/n-.035, m=t+w/2, lit=.5+.5*(Math.cos(m)*light[0]-Math.sin(m)*light[1]), v=(58+30*lit+((i*37)%11)*2)*up;
     x.fillStyle=`rgb(${v},${v*1.08|0},${v*1.12|0})`;x.beginPath();x.arc(0,0,k*a,t,t+w);x.arc(0,0,k*b,t+w,t,true);x.closePath();x.fill();
   }
   x.fillStyle='#10160f';x.font=`${k*.095}px Metamorphous,Georgia,serif`;x.textAlign='center';x.textBaseline='middle';
@@ -453,7 +475,7 @@ let lastLight='';
 function paint(){
   if(gw){if(dirty)gw.tex(0,'sky',sky);pack();gw.tex(1,'wav',px,N);gw.meteor(met);gw.go()}
   else if(flat) plainWater(performance.now());
-  if(dirty){const k=light.map(x=>x.toFixed(1)).join();if(k!==lastLight){lastLight=k;stones()}}
+  if(dirty){const k=light.map(x=>x.toFixed(1)).join()+teinte.bg;if(k!==lastLight){lastLight=k;stones()}}
   dirty=false;
 }
 /* ---------- étoiles filantes : [rang du nom dans textes.js, mois, jour du maximum, ascension droite et déclinaison du radiant] ---------- */
@@ -500,7 +522,7 @@ water.addEventListener('click',e=>{
 });
 $('year').addEventListener('submit',e=>{e.preventDefault();$('y').blur();search(+$('y').value);if(sel?.wanted)stage.scrollIntoView({block:'start',behavior:still?'auto':'smooth'})});
 let raf=0;
-function welcome(){const sh=!still&&shower();say(X.accueil,X.accueilTexte+(sh?X.essaim(X.essaims[sh[0]]):''))}
+function welcome(){if(!night)return say(X.accueil,sunAlt<0?X.accueilSoir:X.accueilJour);const sh=!still&&shower();say(X.accueil,X.accueilTexte+(sh?X.essaim(X.essaims[sh[0]]):''))}
 function moved(){
   drawSky(); if(!sel) return welcome();
   if([...bodies,...placed].some(o=>o.name===sel.name&&o.id===sel.id)) tell(sel); else say(label(sel)||X.cetteEtoile,X.couchee);
@@ -513,6 +535,11 @@ function goTo(when){const m=(when-Date.now())/6e4;days=Math.round(m/1440);offset
 $('t').addEventListener('input',e=>{offset=+e.target.value;cancelAnimationFrame(raf);raf=requestAnimationFrame(moved)});
 $('d').addEventListener('change',e=>{const v=e.target.value,y=+v.slice(0,4);if(v&&(y<1800||y>2050))return;days=v?Math.round((Date.parse(v)-Date.parse(civil(new Date())))/864e5):0;moved()});
 $('now').addEventListener('click',()=>{$('t').value=0;offset=days=0;$('d').value=civil(new Date());moved();$('t').focus()});
+$('tonight').addEventListener('click',()=>{ /* le premier moment de nuit noire dans les vingt-quatre heures, sinon le plus sombre */
+  let best=null; for(let m=0;m<=1440;m+=5){const d=new Date(+date()+m*6e4),a=Astro.at(d,LAT,LON).sun.alt;if(!best||a<best.a)best={d,a};if(a<-16)break}
+  if(best.a>-6) return say(...X.nuitNon);
+  goTo(best.d);moved();$('t').focus({preventScroll:true});stage.scrollIntoView({block:'center',behavior:still?'auto':'smooth'});
+});
 $('ecl').addEventListener('click',()=>{
   const e=Astro.nextEclipse(new Date(Math.max(Date.now(),+date()+216e5)),LAT,LON); if(!e||e.date.getUTCFullYear()>2050) return say(...X.eclipseNon);
   goTo(e.date);drawSky();const moon=bodies.find(b=>b.name==='Lune');if(moon)pick(moon);$('say').children[1].textContent=X.eclipseVue(e.mag>=1)+' '+$('say').children[1].textContent;stage.scrollIntoView({block:'start',behavior:still?'auto':'smooth'});
@@ -550,17 +577,17 @@ $('lang').addEventListener('click',()=>{lang=lang==='fr'?'en':'fr';memory.set('l
 let cardUrl='', cardBlob=null;
 function drawCard(){
   const o=sel, w=1080, hh=1350, c=document.createElement('canvas');c.width=w;c.height=hh;const x=c.getContext('2d'), Rc=345, cy=478, k=Rc/R;
-  x.fillStyle='#121a17';x.fillRect(0,0,w,hh);x.save();x.beginPath();x.rect(0,0,w,cy+Rc*1.42);x.clip();x.drawImage(stone,w/2-W/2*k,cy-H/2*k,W*k,H*k);x.restore();
+  x.fillStyle=rgb(teinte.bg);x.fillRect(0,0,w,hh);x.save();x.beginPath();x.rect(0,0,w,cy+Rc*1.42);x.clip();x.drawImage(stone,w/2-W/2*k,cy-H/2*k,W*k,H*k);x.restore();
   x.save();x.beginPath();x.arc(w/2,cy,Rc,0,7);x.clip();x.drawImage(sky,w/2-Rc,cy-Rc,2*Rc,2*Rc);
   const q=x.createRadialGradient(w/2,cy,Rc*.86,w/2,cy,Rc);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.6)');x.fillStyle=q;x.fillRect(w/2-Rc,cy-Rc,2*Rc,2*Rc);x.restore();
   x.textAlign='center';
   const line=(t,y,size,color,font='Alegreya',max=960)=>{x.fillStyle=color;let z=size;do{x.font=`${z}px ${font},Alegreya,Georgia,serif`;z-=2}while(x.measureText(t).width>max&&z>18);x.fillText(t,w/2,y)};
-  const word=$('word').value.trim(), y0=word?1000:965; if(word) line(word,y0,58,'#b7cb74','Metamorphous');
+  const word=$('word').value.trim(), y0=word?1000:965; if(word) line(word,y0,58,rgb(teinte.moss),'Metamorphous');
   const far=o.ly>=100, a=o.wanted&&left(o.ly)===o.wanted?o.wanted:left(o.ly);
-  line(label(o)||X.sansNom,y0+(word?82:40),word?50:64,'#e6ebe3','Metamorphous');
-  line(X.carteAnnee(a,far,a<1),y0+(word?142:112),42,'#e6ebe3');line(X.carteArrive,y0+(word?192:164),42,'#e6ebe3');
-  line(X.carteDans(cname(o)),y0+(word?240:220),30,'#a9b6ab');
-  line((here.id==='ici'?'':here[lang]+', ')+date().toLocaleDateString(X.locale,{timeZone:ZONE,day:'numeric',month:'long',year:'numeric'}),1280,30,'#a9b6ab');line('torvast.github.io/puits-de-mimir',1320,24,'#7f8f84');
+  line(label(o)||X.sansNom,y0+(word?82:40),word?50:64,rgb(teinte.ink),'Metamorphous');
+  line(X.carteAnnee(a,far,a<1),y0+(word?142:112),42,rgb(teinte.ink));line(X.carteArrive,y0+(word?192:164),42,rgb(teinte.ink));
+  line(X.carteDans(cname(o)),y0+(word?240:220),30,rgb(teinte.soft));
+  line((here.id==='ici'?'':here[lang]+', ')+date().toLocaleDateString(X.locale,{timeZone:ZONE,day:'numeric',month:'long',year:'numeric'}),1280,30,rgb(teinte.soft));line('torvast.github.io/puits-de-mimir',1320,24,rgb(teinte.soft));
   c.toBlob(b=>{if(!b)return;cardBlob=b;URL.revokeObjectURL(cardUrl);cardUrl=URL.createObjectURL(b);$('shot').src=$('save').href=cardUrl;$('shot').alt=`${label(o)}. ${X.carteAnnee(a,far,a<1)} ${X.carteArrive}`;
     let ok=false;try{ok=!!navigator.canShare?.({files:[new File([b],'etoile.png',{type:'image/png'})]})}catch{}$('give').hidden=!ok},'image/png');
 }
@@ -573,12 +600,12 @@ $('card').addEventListener('click',e=>{if(e.target===$('card'))$('card').close()
 /* ---------- hors-ligne : seulement sur le site publié ou en local ---------- */
 if('serviceWorker' in navigator&&/(^localhost|\.github\.io)$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(()=>{});
 {const id=memory.get('lieu'),p=PLACES.find(p=>p.id===id);if(p)settle(p)}
-speak(); $('d').value=civil(new Date()); welcome();
+speak(); $('d').value=civil(new Date());
 const ro=new ResizeObserver(resize); ro.observe(stage);
 document.fonts?.load('34px Metamorphous').then(()=>{stones();dirty=true}).catch(()=>{});
 document.fonts?.load('600 38px Alegreya','Aα').then(()=>drawSky()).catch(()=>{});
-setInterval(()=>{if(!document.hidden)drawSky()},20000);
-drawSky(); requestAnimationFrame(frame);
+setInterval(()=>{if(document.hidden)return;const n=night;drawSky();if(n!==night&&!sel)welcome()},20000);
+drawSky(); welcome(); requestAnimationFrame(frame);
 fetch('ciel.json?v=3') /* changer v à chaque nouveau catalogue : les navigateurs gardent l'ancien */
   .then(r=>r.json()).then(d=>{
   const star=([ra,dec,mag,ci,ly,con,name,des],id)=>({id,ra,dec,mag,ci,ly,con,name,des});

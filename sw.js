@@ -1,6 +1,6 @@
 /* Hors-ligne : le réseau d'abord, pour avoir toujours la dernière version, et la copie gardée s'il manque ou traîne. */
-const CACHE = 'puits-4';
-const FICHIERS = ['./', 'astro.js?v=3', 'textes.js?v=4', 'ciel.json?v=3', 'manifest.webmanifest', 'icone.svg', 'icone-192.png',
+const CACHE = 'puits-5';
+const FICHIERS = ['./', 'astro.js?v=3', 'textes.js?v=5', 'ciel.json?v=3', 'manifest.webmanifest', 'icone.svg', 'icone-192.png',
   ...['metamorphous-latin-400', 'alegreya-latin-400', 'alegreya-latin-600', 'alegreya-greek-400', 'alegreya-greek-600'].map(n => `polices/${n}-normal.woff2`)];
 
 self.addEventListener('install', e => e.waitUntil(

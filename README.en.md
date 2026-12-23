@@ -18,6 +18,7 @@ In the Norse stories, Odin wanted to drink from this well, and Mímir, who guard
 - **Look up**: the same sky, at the same moment, in [The sky over Narbonne](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.en.md), and back.
 - Go to the next lunar eclipse visible from here, for example [that of 31 December 2028](https://torvast.github.io/puits-de-mimir/?lang=en#narbonne-2028-12-31-1752).
 - Disturb the water, several times, near the centre.
+- See the page follow the Sun: light by day, warm at dusk, dark at night. During the day, a button leads to the next night.
 - Turn the night, change the date (1800 to 2050) or the place: 36 places, from Tromsø to Ushuaia, or your own location.
 - Watch for shooting stars: many tiny ones, a fine one now and then, and more of them on the nights of the Perseids, the Geminids and the other major showers.
 - Take it offline: once opened, the page works without a connection and can be installed on the home screen.
