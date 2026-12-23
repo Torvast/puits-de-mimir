@@ -13,7 +13,7 @@ Dans les récits nordiques, Odin voulut boire à ce puits, et Mímir, qui le gar
 - Toucher une étoile : la page donne sa distance et l'année où sa lumière est partie.
 - **Donner une année au puits**, celle d'une naissance ou d'une rencontre : il montre une étoile dont la lumière est partie cette année-là et n'arrive que maintenant. S'il le faut, il fait tourner la nuit jusqu'à elle. Un bouton copie le lien, par exemple [1969](https://torvast.github.io/puits-de-mimir/#annee-1969).
 - Troubler l'eau, plusieurs fois, vers le centre.
-- Faire tourner la nuit, changer de date (de 1800 à 2050) ou de lieu : onze villes, de Tromsø à Ushuaïa, ou ta position.
+- Faire tourner la nuit, changer de date (de 1800 à 2050) ou de lieu : douze villes, de Tromsø à Ushuaïa, ou ta position.
 - Attendre une étoile filante. Elles sont plus fréquentes les nuits de Perséides, de Géminides et des autres grands essaims.
 
 ## Ce qui est exact, ce qui ne l'est pas
