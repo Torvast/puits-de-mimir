@@ -21,6 +21,8 @@ jobs:
           persist-credentials: false
       - name: Relire le dictionnaire et les données
         run: node outils/verifier-prenoms.mjs
+      - name: Vérifier les pièces à imprimer
+        run: node outils/verifier-relief.mjs 40
   navigateurs:
     runs-on: ubuntu-latest
     timeout-minutes: 20

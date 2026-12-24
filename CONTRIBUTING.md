@@ -21,6 +21,14 @@ origine|français|anglais|espagnol|prénoms séparés par des espaces
 - si personne ne sait, on n'écrit rien : le puits préfère se taire ;
 - puis `node outils/verifier-prenoms.mjs`, qui signale les doublons et les oublis.
 
+## Relire une traduction
+
+L'anglais et l'espagnol ont été écrits puis relus par Claude, une IA, jamais par quelqu'un dont c'est la langue. Une tournure sonne faux ? [Dis-le](https://github.com/Torvast/puits-de-mimir/issues/new), même en une ligne : la phrase de la page, et celle que tu dirais.
+
+*Native speaker of English? The English text was written and proofread by an AI. If a sentence sounds off, [tell us](https://github.com/Torvast/puits-de-mimir/issues/new): the sentence on the page, and what you would say instead.*
+
+*¿El español es tu lengua? El texto lo ha escrito y revisado una IA. Si una frase suena rara, [dínoslo](https://github.com/Torvast/puits-de-mimir/issues/new): la frase de la página, y la que dirías tú.*
+
 ## Modifier la page
 
 1. `python3 -m http.server 8000`, puis <http://localhost:8000>.

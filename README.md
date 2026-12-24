@@ -17,6 +17,9 @@ Dans les récits nordiques, Odin voulut boire à ce puits, et Mímir, qui le gar
 - **En faire une carte**, avec un petit mot, à enregistrer ou à partager.
 - **Lever les yeux** : le même ciel, au même instant, dans [Le ciel de Narbonne](https://github.com/Torvast/ciel-de-narbonne), et retour.
 - Aller à la prochaine éclipse de Lune visible d'ici, par exemple [celle du 31 décembre 2028](https://torvast.github.io/puits-de-mimir/#narbonne-2028-12-31-1752).
+- **Aller à la prochaine éclipse de Soleil** visible d'ici, par exemple [celle du 2 août 2027 à Narbonne](https://torvast.github.io/puits-de-mimir/#narbonne-2027-08-01-1100), qui cachera 74 % du Soleil. Début, maximum et fin sont donnés pour ton lieu. À la totalité, la nuit tombe sur le puits et les runes s'allument, comme [à Reims le 11 août 1999](https://torvast.github.io/puits-de-mimir/#reims-1999-08-11-1226). **Dehors, ne regarde jamais le Soleil sans lunettes d'éclipse ISO 12312-2, ni son reflet dans l'eau.**
+- **Imprimer un prénom en 3D** : porte-clés ou plaque en runes, dans un fichier STL calculé par la page, à trancher sans support.
+- **Mettre deux ciels côte à côte** : deux naissances, les faits qui les rapprochent, ce qu'en dit la tradition, et une image à garder.
 - **Lire un prénom** : son sens et son origine, pour 3 397 prénoms (portés par 95 % des enfants nés en France depuis 1900), son écriture en runes, et combien d'enfants l'ont reçu en France. Quand les spécialistes hésitent, le puits le dit ; quand il ne sait pas, il se tait.
 - **Partager en image** l'étoile, la lune ou le ciel affichés, avec le prénom, son sens et les signes si tu les as donnés au puits, chacun avec sa case à décocher : une story (1080 × 1920), un post (1080 × 1350) ou un paysage (1600 × 900), pour Instagram, Facebook ou X.
 - **Retrouver les pleines lunes**, de 1800 à 2050 : lunes rouges, super-lunes, lunes bleues, lune rousse, et quelques-unes restées mémorables. Un appui, et le puits y va.
@@ -38,15 +41,17 @@ La page suit la langue de ton navigateur ; deux boutons, en bas, passent du fran
 | --- | --- |
 | Position des étoiles, de la Lune et des planètes | Calculée, au plus 0,16° d'écart avec [PyEphem](https://rhodesmill.org/pyephem/) sur 240 positions (10 astres, 4 lieux, 6 dates) |
 | Phase de la Lune | Calculée |
-| Éclipses de Lune | Calculées : 2,5 minutes d'écart au plus avec [Astronomy Engine](https://github.com/cosinekitty/astronomy) sur 343 éclipses, de 1900 à 2050. Couleur de l'ombre stylisée |
-| Pleines lunes | Calculées : 3,4 minutes et 30 km d'écart au plus avec la Swiss Ephemeris sur 3 105 pleines lunes. Super-lune selon la définition de Fred Espenak |
-| Signes du zodiaque | Calculés : 0,23° d'écart au plus pour les astres, 0,34° pour l'ascendant, 0,02° pour le milieu du ciel. Maisons par signes entiers. Un astre tout près d'une limite est signalé |
+| Éclipses de Lune | Calculées : 1 minute d'écart au plus avec [Astronomy Engine](https://github.com/cosinekitty/astronomy) sur 343 éclipses, de 1900 à 2050. Couleur de l'ombre stylisée |
+| Pleines lunes | Calculées : 0,7 minute et 8 km d'écart au plus avec la Swiss Ephemeris sur 3 105 pleines lunes. Super-lune selon la définition de Fred Espenak |
+| Signes du zodiaque | Calculés : 0,23° d'écart au plus pour les astres, 0,34° pour l'ascendant, 0,01° pour le milieu du ciel. Maisons par signes entiers. Un astre tout près d'une limite est signalé |
 | Traits de caractère | Tradition astrologique. Aucun test solide ne les a confirmés |
 | Sens des prénoms | Dictionnaire écrit pour le projet, relu en partie avec des sources en ligne. Les origines discutées sont signalées |
 | Naissances par prénom | [Fichier des prénoms de l'Insee](https://www.insee.fr/fr/statistiques/8595130), de 1900 à 2025, effectifs arrondis par l'Insee |
 | Communes de France | Centre arrondi au dixième de degré, rangées par nombre de naissances sur dix ans ([Insee, état civil](https://www.insee.fr/fr/statistiques/1893255)) |
 | Prénoms en runes | Transcription à l'oreille vers les seize runes du futhark récent : une approximation, pas une graphie attestée |
-| Éclipses de Soleil | Ignorées |
+| Éclipses de Soleil | Calculées pour le lieu : 73 secondes d'écart au plus sur le maximum, 111 sur le début ou la fin, 0,7 point sur la part cachée, avec Astronomy Engine sur 353 éclipses vues de 6 lieux, de 1900 à 2050. Tout près du bord d'une bande de totalité, le puits peut se tromper de nature. Couronne et crépuscule stylisés |
+| Prénoms en 3D | Maillage fermé et orienté, vérifié sur 4 730 pièces ; une impression réelle n'a pas encore été faite |
+| Deux ciels | Écart, Lune et étoiles calculés ; le reste est une tradition, et c'est écrit |
 | Météo | Ignorée |
 | Années de départ de la lumière | Fiables à un an près environ jusqu'à 60 années-lumière, approximatives au-delà de 100 |
 | Voie lactée, étoiles filantes | Stylisées, sur le vrai plan galactique et depuis les vrais radiants |
@@ -55,7 +60,7 @@ La page suit la langue de ton navigateur ; deux boutons, en bas, passent du fran
 | Son | Entièrement calculé, comme le ciel : aucun enregistrement. Les bêtes sont imaginées à la manière des vraies |
 | Musique | Originale. Huit runes différentes dans la margelle, huit notes : la mélodie joue *mimiR*, *uþin* et *auka*, avec des variations tirées au hasard. Ce n'est pas une musique viking reconstituée |
 | Runes | Vrai futhark récent, l'alphabet de l'époque viking. Les graphies *mimiR*, *uþin* et *auka* sont plausibles, pas copiées d'une inscription |
-| Taille de la Lune et des planètes | Très agrandie |
+| Taille de la Lune, des planètes et du Soleil éclipsé | Très agrandie |
 | Un puits qui reflète tout le ciel | Impossible, évidemment |
 
 Le ciel y est inversé, est à droite quand le nord est en haut, comme dans tout reflet.
@@ -81,15 +86,17 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `sons.js` : l'ambiance et la musique, calculées avec Web Audio
 - `zodiaque.js` : les symboles des signes et les vraies constellations le long du chemin du Soleil
 - `prenoms.js` : le dictionnaire des prénoms et leur transcription en runes
+- `relief.js`, `earcut.js` : les prénoms en volume, et la bibliothèque qui découpe leurs faces en triangles
 - `communes.txt`, `prenoms-france.txt` : les communes de France, et les naissances par prénom, tenues à jour par les robots
 - `ciel.json` : 5 042 étoiles visibles à l'œil nu, 214 étoiles proches plus faibles, et les constellations
 - `sw.js`, `manifest.webmanifest` : le hors-ligne et l'installation
 - `polices/` : Metamorphous et Alegreya
 - `outils/generer-donnees.py` : régénère `ciel.json`
-- `outils/verifier-astro.py`, `outils/verifier-eclipses.cjs` : refont les comparaisons
+- `outils/verifier-astro.py`, `outils/verifier-eclipses.cjs`, `outils/verifier-eclipses-soleil.cjs` : refont les comparaisons
 - `outils/generer-zodiaque.py`, `outils/verifier-lunes-zodiaque.py` : la table des constellations, et la comparaison à la Swiss Ephemeris
 - `outils/verifier-sons.py` : joue l'ambiance hors ligne et mesure ses niveaux
 - `outils/verifier-prenoms.mjs` : relit le dictionnaire, les traductions et les données
+- `outils/verifier-relief.mjs` : vérifie que les prénoms en 3D donnent des pièces fermées
 - `outils/essais.py` : ouvre la page dans les moteurs de Chrome, Firefox et Safari ; GitHub le relance à chaque modification
 
 ## Les robots
@@ -106,7 +113,7 @@ Aucun robot n'écrit le sens d'un prénom : il faut une source et quelqu'un pour
 
 Pour aider, tout est dans [CONTRIBUTING.md](CONTRIBUTING.md). Il manque un prénom ? [Propose-le](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml). Une ville hors de France ? [Propose-la](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml).
 
-Après une modification de `astro.js`, `textes.js`, `sons.js`, `zodiaque.js`, `prenoms.js`, `ciel.json` ou `pierre/`, augmenter leur numéro `?v=` dans `index.html` et dans `sw.js`, ainsi que le nom du cache.
+Après une modification de `astro.js`, `textes.js`, `sons.js`, `zodiaque.js`, `prenoms.js`, `relief.js`, `ciel.json` ou `pierre/`, augmenter leur numéro `?v=` dans `index.html` et dans `sw.js`, ainsi que le nom du cache.
 
 ## Vie privée
 

@@ -17,7 +17,10 @@ En los relatos nórdicos, Odín quiso beber de este pozo, y Mímir, que lo guard
 - **Hacer una tarjeta**, con unas palabras, para guardarla o compartirla.
 - **Alzar la vista**: el mismo cielo, en el mismo instante, en [El cielo de Narbona](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.es.md), y volver.
 - Ir al próximo eclipse de Luna visible desde aquí, por ejemplo [el del 31 de diciembre de 2028](https://torvast.github.io/puits-de-mimir/?lang=es#narbonne-2028-12-31-1752).
-- **Leer un nombre**: su sentido y su origen, para 3397 nombres (los del 95 % de los niños nacidos en Francia desde 1900), su escritura en runas, y cuántos niños lo han recibido en Francia. Cuando los especialistas dudan, el pozo lo dice; cuando no sabe, calla.
+- **Ir al próximo eclipse de Sol** visible desde aquí, por ejemplo [el del 2 de agosto de 2027 en Narbona](https://torvast.github.io/puits-de-mimir/?lang=es#narbonne-2027-08-01-1100), que ocultará el 74 % del Sol. El principio, el máximo y el final se dan para tu lugar. En la totalidad, cae la noche sobre el pozo y las runas se encienden, como [en Reims el 11 de agosto de 1999](https://torvast.github.io/puits-de-mimir/?lang=es#reims-1999-08-11-1226). **Fuera, nunca mires al Sol sin gafas de eclipse ISO 12312-2, ni su reflejo en el agua.**
+- **Imprimir un nombre en 3D**: llavero o placa en runas, en un archivo STL calculado por la página, listo para laminar sin soportes.
+- **Poner dos cielos lado a lado**: dos nacimientos, los hechos que los acercan, lo que dice la tradición, y una imagen para guardar.
+- **Leer un nombre**: su significado y su origen, para 3397 nombres (los del 95 % de los niños nacidos en Francia desde 1900), su escritura en runas, y cuántos niños lo han recibido en Francia. Cuando los especialistas dudan, el pozo lo dice; cuando no sabe, calla.
 - **Compartir como imagen** la estrella, la luna o el cielo que se ve, con el nombre, su sentido y los signos si se los has dado al pozo, cada uno con su casilla: una historia (1080 × 1920), una publicación (1080 × 1350) o un formato horizontal (1600 × 900), para Instagram, Facebook o X.
 - **Encontrar las lunas llenas**, de 1800 a 2050: lunas rojas, superlunas, lunas azules y algunas memorables. Un toque, y el pozo va hasta allí.
 - **Abrir el zodiaco**: la rueda, los signos, los astros, el ascendente, el descendente, el medio cielo y las casas, para el momento presente o para un nacimiento (día, mes, hora y lugar), junto a las constelaciones reales. El zodiaco se dibuja en el agua, y ese cielo se comparte con un enlace o una tarjeta. La astrología se cuenta aquí como una tradición, no como una ciencia.
@@ -38,13 +41,15 @@ La página sigue el idioma de tu navegador; dos botones, al final, permiten pasa
 | --- | --- |
 | Posición de las estrellas, la Luna y los planetas | Calculada, a 0,16° como máximo de [PyEphem](https://rhodesmill.org/pyephem/) en 240 posiciones (10 astros, 4 lugares, 6 fechas) |
 | Fase de la Luna | Calculada |
-| Eclipses de Luna | Calculados: 2,5 minutos de diferencia como máximo con [Astronomy Engine](https://github.com/cosinekitty/astronomy) en 343 eclipses, de 1900 a 2050. Color de la sombra estilizado |
-| Lunas llenas | Calculadas: 3,4 minutos y 30 km de diferencia como máximo con la Swiss Ephemeris en 3105 lunas llenas. Superlunas según la definición de Fred Espenak |
-| Signos del zodiaco | Calculados: 0,23° de diferencia como máximo para los astros, 0,34° para el ascendente, 0,02° para el medio cielo. Casas por signos enteros. Se avisa cuando un astro está muy cerca de un límite |
+| Eclipses de Luna | Calculados: 1 minuto de diferencia como máximo con [Astronomy Engine](https://github.com/cosinekitty/astronomy) en 343 eclipses, de 1900 a 2050. Color de la sombra estilizado |
+| Lunas llenas | Calculadas: 0,7 minutos y 8 km de diferencia como máximo con la Swiss Ephemeris en 3105 lunas llenas. Superlunas según la definición de Fred Espenak |
+| Signos del zodiaco | Calculados: 0,23° de diferencia como máximo para los astros, 0,34° para el ascendente, 0,01° para el medio cielo. Casas por signos enteros. Se avisa cuando un astro está muy cerca de un límite |
 | Rasgos de carácter | Tradición astrológica. Ninguna prueba sólida los ha confirmado |
 | Sentido de los nombres | Diccionario escrito para este proyecto, contrastado en parte con fuentes en línea. Se señalan los orígenes discutidos |
 | Nombres en runas | Transcripción de oído a las dieciséis runas del futhark joven: una aproximación, no una grafía atestiguada |
-| Eclipses de Sol | No se tienen en cuenta |
+| Eclipses de Sol | Calculados para el lugar: 73 segundos de diferencia como máximo en el momento central, 111 en el principio o el final y 0,7 puntos en la parte oculta, frente a Astronomy Engine en 353 eclipses vistos desde 6 lugares, de 1900 a 2050. Muy cerca del borde de una franja de totalidad, el pozo puede equivocarse de tipo. Corona y crepúsculo estilizados |
+| Nombres en 3D | Malla cerrada y orientada, comprobada en 4730 piezas; todavía no se ha hecho ninguna impresión real |
+| Dos cielos | La diferencia, la Luna y las estrellas se calculan; el resto es una tradición, y así se dice |
 | Tiempo meteorológico | No se tiene en cuenta |
 | Año en que partió la luz | Fiable con un margen de un año, más o menos, hasta 60 años luz; aproximado más allá de 100 |
 | Vía Láctea, estrellas fugaces | Estilizadas, sobre el verdadero plano galáctico y desde los verdaderos radiantes |

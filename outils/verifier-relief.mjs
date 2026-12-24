@@ -1,0 +1,24 @@
+/* Vérifie que les pièces en runes sont imprimables, pour des centaines de prénoms du dictionnaire : maillage fermé, bien orienté, sans triangle plat, cotes tenues.
+   Usage : node outils/verifier-relief.mjs [un prénom sur combien, 12 par défaut] */
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+globalThis.window = globalThis;
+const ici = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+for (const f of ['earcut.js', 'prenoms.js']) vm.runInThisContext(ici(f));
+const Relief = vm.runInThisContext(ici('relief.js') + ';Relief');
+const noms = [...new Set(ici('prenoms-france.txt').split('\n').map(l => l.split(' ')[0]).filter(Boolean))], un = +process.argv[2] || 12;
+let n = 0, defauts = 0; const vus = new Set();
+for (const nom of [...noms.filter((_, i) => i % un === 0), 'io', 'marie-antoinette-de-lorraine', ...'futhrkniastbml']) {
+  const l = Prenoms.runes(nom), cle = l.join(); if (!l.length || vus.has(cle)) continue; vus.add(cle);
+  for (const forme of Object.keys(Relief.FORMES)) {
+    const P = Relief.piece(l, forme), A = new Map(), id = p => p.map(x => Math.fround(x)).join(); let plats = 0, volume = 0;
+    for (const t of P.tri) {
+      const k = t.map(id); if (new Set(k).size < 3) plats++;
+      for (let i = 0; i < 3; i++) { const e = k[i] + '|' + k[(i + 1) % 3]; A.set(e, (A.get(e) || 0) + 1); }
+      const [a, b, c] = t; volume += (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6;
+    }
+    let ouvert = 0; for (const [e, k] of A) { const [a, b] = e.split('|'); if (k !== 1 || A.get(b + '|' + a) !== 1) ouvert++; }
+    n++; if (ouvert || plats || !(volume > 0) || P.long > Relief.FORMES[forme].max + .01 || P.trait < 1.19) { defauts++; console.log('DÉFAUT', nom, forme, { ouvert, plats, volume: volume.toFixed(0), long: P.long.toFixed(1), trait: P.trait.toFixed(2) }); }
+  }
+}
+console.log(`${n} pièces, ${defauts} en défaut`); process.exit(defauts ? 1 : 0);

@@ -17,6 +17,9 @@ In the Norse stories, Odin wanted to drink from this well, and Mímir, who guard
 - **Make a card**, with a few words, to save or share.
 - **Look up**: the same sky, at the same moment, in [The sky over Narbonne](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.en.md), and back.
 - Go to the next lunar eclipse visible from here, for example [that of 31 December 2028](https://torvast.github.io/puits-de-mimir/?lang=en#narbonne-2028-12-31-1752).
+- **Go to the next solar eclipse** visible from here, for example [that of 2 August 2027 in Narbonne](https://torvast.github.io/puits-de-mimir/?lang=en#narbonne-2027-08-01-1100), which will hide 74% of the Sun. Beginning, maximum and end are given for your place. At totality, night falls on the well and the runes light up, as [in Reims on 11 August 1999](https://torvast.github.io/puits-de-mimir/?lang=en#reims-1999-08-11-1226). **Outside, never look at the Sun without ISO 12312-2 eclipse glasses, nor at its reflection in water.**
+- **Print a name in 3D**: a key ring or a plaque in runes, as an STL file computed by the page, ready to slice without supports.
+- **Put two skies side by side**: two births, the facts they share, what tradition says of them, and an image to keep.
 - **Read a first name**: its meaning and origin, for 3,397 names (borne by 95% of the children born in France since 1900), its spelling in runes, and how many children received it in France. When scholars disagree, the well says so; when it does not know, it stays silent.
 - **Share as an image** the star, moon or sky on display, with the name, its meaning and the signs if you gave them to the well, each with its own checkbox: a story (1080 × 1920), a post (1080 × 1350) or a landscape (1600 × 900), for Instagram, Facebook or X.
 - **Find the full moons**, from 1800 to 2050: red moons, supermoons, blue moons, and a few memorable ones. One touch and the well goes there.
@@ -38,13 +41,15 @@ The page follows your browser's language; two buttons at the bottom switch betwe
 | --- | --- |
 | Position of the stars, Moon and planets | Computed, within 0.16° of [PyEphem](https://rhodesmill.org/pyephem/) over 240 positions (10 bodies, 4 places, 6 dates) |
 | Phase of the Moon | Computed |
-| Lunar eclipses | Computed: within 2.5 minutes of [Astronomy Engine](https://github.com/cosinekitty/astronomy) over 343 eclipses, from 1900 to 2050. Shadow colour stylised |
-| Full moons | Computed: within 3.4 minutes and 30 km of the Swiss Ephemeris over 3,105 full moons. Supermoons follow Fred Espenak's definition |
-| Zodiac signs | Computed: within 0.23° for the planets, 0.34° for the ascendant, 0.02° for the midheaven. Whole-sign houses. A body close to a boundary is flagged |
+| Lunar eclipses | Computed: within 1 minute of [Astronomy Engine](https://github.com/cosinekitty/astronomy) over 343 eclipses, from 1900 to 2050. Shadow colour stylised |
+| Full moons | Computed: within 0.7 minutes and 8 km of the Swiss Ephemeris over 3,105 full moons. Supermoons follow Fred Espenak's definition |
+| Zodiac signs | Computed: within 0.23° for the planets, 0.34° for the ascendant, 0.01° for the midheaven. Whole-sign houses. A body close to a boundary is flagged |
 | Character traits | Astrological tradition. No solid test has confirmed them |
 | Meaning of names | A dictionary written for this project, partly checked against online sources. Debated origins are flagged |
 | Names in runes | Transcribed by ear into the sixteen runes of the Younger Futhark: an approximation, not an attested spelling |
-| Solar eclipses | Ignored |
+| Solar eclipses | Computed for the place: within 73 seconds for the maximum, 111 for the beginning or end, and 0.7 points for the hidden share, compared with Astronomy Engine over 353 eclipses seen from 6 places, from 1900 to 2050. Very close to the edge of a path of totality, the well may get the type wrong. Corona and twilight stylised |
+| Names in 3D | Closed, consistently oriented mesh, checked on 4,730 parts; no real print has been made yet |
+| Two skies | The gap, the Moon and the stars are computed; the rest is a tradition, and says so |
 | Weather | Ignored |
 | Year the light left | Reliable to within about a year up to 60 light-years, approximate beyond 100 |
 | Milky Way, shooting stars | Stylised, along the true galactic plane and from the true radiants |
@@ -79,13 +84,14 @@ Without graphics acceleration, the page draws a simpler version of the well.
 - `sons.js`: the ambience and music, computed with Web Audio
 - `zodiaque.js`: the symbols of the signs and the real constellations along the Sun's path
 - `prenoms.js`: the dictionary of first names and their spelling in runes
+- `relief.js`, `earcut.js`: names as solid objects, and the library that cuts their faces into triangles
 - `communes.txt`, `prenoms-france.txt`: the towns of France, and births per first name, kept up to date by the robots
 - `ciel.json`: 5,042 naked-eye stars, 214 fainter nearby stars, and the constellations
 - `sw.js`, `manifest.webmanifest`: offline use and installation
 - `polices/`: Metamorphous and Alegreya
 - `outils/`: scripts that regenerate `ciel.json`, redo the comparisons, measure the sound and open the page in the Chrome, Firefox and Safari engines
 
-After changing `astro.js`, `textes.js`, `sons.js`, `zodiaque.js`, `prenoms.js`, `ciel.json` or `pierre/`, raise their `?v=` number in `index.html` and `sw.js`, along with the cache name.
+After changing `astro.js`, `textes.js`, `sons.js`, `zodiaque.js`, `prenoms.js`, `relief.js`, `ciel.json` or `pierre/`, raise their `?v=` number in `index.html` and `sw.js`, along with the cache name.
 
 ## The robots
 
