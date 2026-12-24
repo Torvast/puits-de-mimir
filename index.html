@@ -631,8 +631,8 @@ function drawSky(){
   const today=!offset&&!days, sameYear=civil(d).slice(0,4)===civil(new Date()).slice(0,4);
   const clock=d.toLocaleTimeString(X.locale,{timeZone:ZONE,hour:'2-digit',minute:'2-digit'}).replace(':',lang==='fr'?'\u00a0h\u00a0':':');
   $('when').textContent=today?(here.id==='ici'?X.cielIci:X.cielDe(here))+clock:`${here.id==='ici'?X.ici:here[lang]}, ${d.toLocaleDateString(X.locale,{timeZone:ZONE,weekday:sameYear?'long':undefined,day:'numeric',month:'long',year:sameYear?undefined:'numeric'}).replace(/^((?:[a-z]+ )?)1 (?=[a-zéû])/,lang==='fr'?'$1\u0031er ':'$&')}, ${clock}`;
-  /* « Lever les yeux » : même nuit, même minute, dans l'autre projet */
-  $('up').href='https://torvast.github.io/ciel-de-narbonne/'+(asked?'?lang='+lang:'')+'#'+nearestPlace().id+'-'+civil(new Date(d-432e5))+'-'+wall(d).slice(11).replace(':','');
+  /* « Lever les yeux » : même nuit, même minute, dans l'autre projet, qui connaît les mêmes lieux et les mêmes communes. « Ma position » n'est jamais écrite : le lien part du lieu voisin */
+  $('up').href='https://torvast.github.io/ciel-de-narbonne/'+(asked?'?lang='+lang:'')+'#'+(here.id==='ici'?nearestPlace():here).id+'-'+civil(new Date(d-432e5))+'-'+wall(d).slice(11).replace(':','');
   $('now').disabled=today;
   chips(); moonHint(); $('yhelp').textContent=typo(X.anneeAide(here.id==='ici'?X.ici:here[lang])); dirty=true; ambiance(d);
 }
@@ -1230,14 +1230,18 @@ $('place').addEventListener('change',e=>{const v=e.target.value,p=known(v);if(p)
 $('zp').addEventListener('change',e=>{if(e.target.value!=='autre')return;const old=birth?.place||(here.id==='ici'?nearestPlace():here);e.target.value=old.id;openPlace(p=>{fillPlaces($('zp'),p);$('zp').value=p.id},false)});
 $('plc').addEventListener('click',e=>{if(e.target===$('plc'))$('plc').close()});
 $('plc').addEventListener('close',()=>{turn++});
-/* liens : #annee-1969, ou #ville-AAAA-MM-JJ-HHMM comme dans « Le ciel de Narbonne » (une heure avant midi est celle du lendemain matin) */
+/* liens : #annee-1969, ou #ville-AAAA-MM-JJ-HHMM comme dans « Le ciel de Narbonne » (une heure avant midi est celle du lendemain matin).
+   Une commune y est nommée par son code Insee : #c11106-AAAA-MM-JJ-HHMM */
 function follow(){
-  const far=/-(c(\d[\dAB]\d{3}))$/.exec(location.hash); /* une commune : il faut d'abord son nom et sa place */
-  if(far&&!known(far[1])){loadCommunes().then(()=>{const c=communes.find(c=>c.c===far[2]);if(c){placeOf(c);EXTRA.has(far[1])&&follow()}}).catch(()=>{});return true}
+  const hash=location.hash, far=/^#c(\d[\dAB]\d{3})-\d/.exec(hash)||/-c(\d[\dAB]\d{3})$/.exec(hash); /* une commune : il faut d'abord son nom et sa place */
+  if(far&&!known('c'+far[1])){const start=here;loadCommunes().then(()=>{
+    const c=communes.find(c=>c.c===far[1]);if(location.hash!==hash||here!==start)return;
+    if(c){EXTRA.set('c'+c.c,placeOf(c));follow()}else if(!sel)welcome(); /* Narbonne et d'autres sont déjà dans la liste : le code mène alors au même lieu */
+  }).catch(()=>{const [a,...b]=X.communesNon.split('. ');say(a,b.join('. '))});return true}
   const n=/^#ciel-(\d{4}-\d\d-\d\d)(?:-(\d\d)(\d\d))?-(c\w{5}|[a-z-]+)$/.exec(location.hash), np=n&&known(n[4]), [ny,nm,nd]=n?n[1].split('-').map(Number):[];
   if(np&&ny>=1800&&ny<=2050&&real(ny,nm,nd)&&(!n[2]||+n[2]<24&&+n[3]<60)){birth=newBirth(n[1],n[2]?n[2]+':'+n[3]:'',np);zod=true;goBirth();openZodiac();return true}
   const y=/^#annee-(\d{1,4})$/.exec(location.hash); if(y){$('y').value=y[1];search(+y[1]);return true}
-  const m=/^#([a-z-]+)-(\d{4}-\d\d-\d\d)-(\d\d)(\d\d)$/.exec(location.hash), p=m&&PLACES.find(p=>p.id===m[1]);
+  const m=/^#(c\d[\dAB]\d{3}|[a-z-]+)-(\d{4}-\d\d-\d\d)-(\d\d)(\d\d)$/.exec(location.hash), p=m&&known(m[1]);
   if(!p||isNaN(Date.parse(m[2]))||m[2]<'1800'||m[2]>'2051') return false;
   settle(p);fillPlaces($('place'),here);const w=unwall(m[2],+m[3]<12?+m[3]+24:+m[3],+m[4]);if(Math.abs(w-Date.now())<9e4){days=offset=0}else goTo(new Date(+w+2e3));moved();
   const moon=bodies.find(b=>b.eclipse||b.shadow?.mag>.01);if(moon)pick(moon);return true;
@@ -1521,7 +1525,9 @@ $('card').addEventListener('click',e=>{if(e.target===$('card'))$('card').close()
 /* ---------- hors-ligne : seulement sur le site publié ou en local ---------- */
 if('serviceWorker' in navigator&&/(^localhost|\.github\.io)$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(()=>{});
 { const v=memory.get('lieu')||'',p=known(v),[id,n,la,lo,tz]=v.split('|');
-  if(p)settle(p);else if(/^c\d[\dAB]\d{3}$/.test(id)&&n&&!isNaN(la)&&!isNaN(lo)&&[...Object.values(FAR),'Europe/Paris'].includes(tz)){const q={id,fr:n,en:n,es:n,de:ofName(n),la:+la,lo:+lo,tz};EXTRA.set(id,q);settle(q)}
+  if(p)settle(p);else if(/^c\d[\dAB]\d{3}$/.test(id)&&n&&!isNaN(la)&&!isNaN(lo)&&[...Object.values(FAR),'Europe/Paris'].includes(tz)){const q={id,fr:n,en:n,es:n,de:ofName(n),la:+la,lo:+lo,tz};EXTRA.set(id,q);settle(q);
+    /* outre-mer, des centres ont été corrigés le 24 décembre 2026 : un lieu retenu avant se remet à sa place */
+    if(/^c9(75|77|78|8)/.test(id))loadCommunes().then(()=>{const c=communes.find(c=>'c'+c.c===id);if(c&&(c.la!==q.la||c.lo!==q.lo)){q.la=c.la;q.lo=c.lo;if(here===q)useSpot(q)}}).catch(()=>{})}
   /* « ma position » : seulement si l'autorisation tient toujours, sans jamais redemander */
   else if(v==='ici'&&!location.hash){const start=here;navigator.permissions?.query({name:'geolocation'}).then(s=>{if(s.state==='granted')locate(p=>{if(here===start)useSpot(p)},()=>{})}).catch(()=>{})} }
 speak(); $('d').value=civil(new Date());

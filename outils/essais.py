@@ -199,6 +199,25 @@ with sync_playwright() as p:
     q.wait_for_selector('#zlist', state='visible', timeout=30000)
     verifie('lien vers une commune lointaine', 'Bora-Bora' in q.inner_text('#sign') and '23' in q.inner_text('#sign') and q.input_value('#place') == 'c98714', q.inner_text('#sign'))
     c.close()
+    # une commune nommée par son code Insee, comme dans le ciel : le puits y va, et « Lever les yeux » la renvoie
+    c, q = ouvre('?lang=fr#c11106-2026-12-26-2200')
+    q.wait_for_function("document.querySelector('#place').value==='c11106'", timeout=30000)
+    verifie('lien de commune', all(x in q.inner_text('#when') for x in ('Coursan', '26 décembre', '22')) and q.get_attribute('#up', 'href').endswith('ciel-de-narbonne/?lang=fr#c11106-2026-12-26-2200'), q.inner_text('#when') + q.get_attribute('#up', 'href'))
+    q.evaluate("location.hash='#c11262-2026-12-27-0130'")  # Narbonne est aussi l'un des 161 lieux
+    q.wait_for_function("document.querySelector('#place').value==='narbonne'", timeout=30000)
+    verifie('commune déjà dans la liste, après minuit', '28 décembre' in q.inner_text('#when') and q.get_attribute('#up', 'href').endswith('#narbonne-2026-12-27-0130'), q.inner_text('#when') + q.get_attribute('#up', 'href'))
+    q.evaluate("location.hash='#c98719-2026-12-26-2200'")  # les Gambier ont leur propre heure
+    q.wait_for_function("document.querySelector('#place').value==='c98719'", timeout=30000)
+    verifie('commune du bout du monde', '22' in q.inner_text('#when') and q.get_attribute('#up', 'href').endswith('#c98719-2026-12-26-2200'), q.inner_text('#when'))
+    q.evaluate("location.hash='#c99999-2026-12-26-2200'")
+    q.wait_for_timeout(500)
+    verifie('commune inconnue', q.input_value('#place') == 'c98719' and q.inner_text('#say').strip() != '')
+    # un lieu retenu avant la correction des centres d'outre-mer se remet à sa place
+    q.evaluate("localStorage['puits-lieu']='c98728|Maupiti|-16.8|-153.9|Pacific/Tahiti'")
+    q.goto(ADRESSE + '?lang=fr')
+    q.wait_for_function("localStorage['puits-lieu']==='c98728|Maupiti|-16.4|-152.3|Pacific/Tahiti'", timeout=30000)
+    verifie('Maupiti à sa place', q.input_value('#place') == 'c98728' and 'Maupiti' in q.inner_text('#when'), q.inner_text('#when'))
+    c.close()
     # l'éclipse de Soleil : la prochaine à Narbonne, puis la nuit en plein midi à Reims
     c, q = ouvre('?lang=fr#narbonne-2027-03-01-2300')
     q.evaluate("document.querySelector('#sol').closest('details').open=true")
