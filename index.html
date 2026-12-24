@@ -1211,7 +1211,10 @@ function drawCard(){
   const turn=++cardAsked;clearTimeout(typing);
   const {w,h:hh,cx,cy:cy0,Rc:Rc0,tx,max,a:top0,b:low,f}=SHAPES[cardShape], c=document.createElement('canvas');c.width=w;c.height=hh;const x=c.getContext('2d'), W0=cardWords();
   /* le texte s'empile et se centre dans la place qui lui revient ; s'il en manque, le puits rapetisse un peu */
-  const word=$('word').value.trim(), stack=[word&&[word,54,'moss','Metamorphous'],[W0.title,word?54:64,'ink','Metamorphous'],W0.runes?.length&&[W0.runes,60,'moss'],...W0.lines].filter(Boolean);
+  const word=$('word').value.trim(), stack=[word&&[word,54,'moss','Metamorphous'],[W0.title,word?54:64,'ink','Metamorphous'],W0.runes?.length&&[W0.runes,60,'moss'],
+    /* une phrase trop longue se coupe en deux, au mot le plus proche du milieu, plutôt que de rapetisser */
+    ...W0.lines.flatMap(l=>{const [t,z,...r]=l;x.font=`${z}px ${r[1]||'Alegreya'},Alegreya,Georgia,serif`;if(x.measureText(t).width<=max||!t.includes(' '))return [l];
+      let m=-1;for(let i=t.indexOf(' ');i>0;i=t.indexOf(' ',i+1))if(m<0||Math.abs(i-t.length/2)<Math.abs(m-t.length/2))m=i;return [[t.slice(0,m),z,...r],[t.slice(m+1),z,...r]]})].filter(Boolean);
   const tall=([,z])=>z*1.32, need=stack.reduce((n,l)=>n+tall(l),0), cut=cardShape==='wide'?0:clamp(need-(low-top0),0,Rc0*.85), Rc=Rc0-cut/2.83, cy=cy0-cut/2, top=top0-cut, k=Rc/R, S=Rc*1.415;
   x.fillStyle=rgb(teinte.bg);x.fillRect(0,0,w,hh);x.save();x.beginPath();x.rect(cx-S,cy-S,2*S,2*S);x.clip();x.drawImage(stone,cx-W/2*k,cy-H/2*k,W*k,H*k);x.restore();
   x.save();x.beginPath();x.arc(cx,cy,Rc,0,7);x.clip();x.drawImage(sky,cx-Rc,cy-Rc,2*Rc,2*Rc);
