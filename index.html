@@ -137,7 +137,7 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=3"></script>
-<script src="textes.js?v=5"></script>
+<script src="textes.js?v=6"></script>
 <script>
 {
 /* identifiant (le même que dans « Le ciel de Narbonne »), nom, « de … », nom anglais, latitude, longitude, fuseau, groupe */
@@ -191,7 +191,7 @@ function drawSky(){
   const d=date(), A=Astro.at(d,LAT,LON), sun=A.sun, moon=A.moon;
   sunAlt=sun.alt; theme(sun.alt); $('tonight').hidden=sun.alt<-6;
   const day=clamp((sun.alt+12)/16), dusk=clamp(1-Math.abs(sun.alt+4)/12);
-  const ecl=clamp(moon.shadow?.mag||0), ml=clamp(moon.alt/40)*moon.lit*(1-day)*(1-.96*ecl);
+  const ecl=copper=clamp(moon.alt>0&&moon.shadow?.mag||0), ml=clamp(moon.alt/40)*moon.lit*(1-day)*(1-.96*ecl);
   const top=mix(mix([5,10,26],[13,26,52],ml),[92,150,205],day), low=mix(mix([14,26,44],[30,50,78],ml),[176,206,222],day);
   let q=g.createRadialGradient(C,C,0,C,C,C); q.addColorStop(0,rgb(top)); q.addColorStop(.7,rgb(mix(top,low,.4))); q.addColorStop(1,rgb(low));
   g.globalCompositeOperation='source-over'; g.fillStyle=q; g.fillRect(0,0,SK,SK);
@@ -318,6 +318,7 @@ function pick(o,drip){sel=o; if(drip) drop(o.x/SK,o.y/SK,1); drawSky(); tell(sel
 /* ---------- l'eau : une vraie équation d'onde sur une grille ---------- */
 const N=192, h=new Float32Array(N*N), v=new Float32Array(N*N), tr=new Float32Array(N*N), inside=new Uint8Array(N*N), px=new Uint8Array(N*N*4);
 for(let j=0;j<N;j++)for(let i=0;i<N;i++) inside[j*N+i]=Math.hypot(i-N/2+.5,j-N/2+.5)<N/2-1.5?1:0;
+for(let i=0;i<px.length;i+=4){px[i]=px[i+1]=128;px[i+3]=255} /* le pourtour de la grille ne bouge jamais */
 let energy=0;
 function drop(x,y,k){
   if(flat){rings.push({x,y,k,t:performance.now()});if(!still||k>1)trouble=Math.min(1.3,trouble+k*.42*Math.max(0,1-Math.hypot(x-.5,y-.5)*1.6));calm=0;return}
@@ -348,42 +349,36 @@ const NOISE=`precision highp float;varying vec2 q;uniform vec2 res;uniform float
 float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*ns(p);p=p*2.03+7.1;a*=.5;}return s;}`;
-const FS_STONE=NOISE+`uniform sampler2D carve;uniform vec4 page;
-const float PI=3.14159265;
-/* x : hauteur de la pierre, y : identifiant, z : corps (0 dans le joint) */
-vec3 stoneAt(vec2 p){float r=length(p),a=atan(p.x,p.y)/(2.*PI)+.5;float k=r<1.13?0.:1.;
-  float n=k<.5?16.:23.;float u=a*n+k*.37+.5;float id=mod(floor(u),n);u=fract(u);
-  float w=(k<.5?r-1.:r-1.13)/(k<.5?.13:.15);
-  float ex=min(u,1.-u)*2.*PI*r/n,ey=min(w,1.-w)*(k<.5?.13:.15);
-  float wob=(fb(p*9.)-.5)*.02;float e=min(ex,ey)+wob;
-  float body=smoothstep(0.004,.045,e);
-  float ht=body*.055+(fb(p*22.+id)-.5)*.034*body+(hs(vec2(id,k))-.5)*.012;
-  return vec3(ht,id+k*50.,body);}
-float moss(vec2 p){return smoothstep(.5,.72,fb(p*3.1+3.));}
-float H(vec2 p){float r=length(p);
-  float gr=(fb(p*26.)*.05+fb(p*7.)*.05)-.05;
-  if(r>1.29)return gr;
-  vec3 s=stoneAt(p);float c=texture2D(carve,p/2.8+.5).r;
-  return max(s.x-c*.022,gr*.5-.01);}
+/* la pierre est sculptée d'avance (outils/sculpter-pierre.py) : ici, on ne fait que l'éclairer, avec le vrai Soleil ou la vraie Lune */
+const RIM=1.135, SPAN=1.8;
+const FS_STONE=`precision highp float;varying vec2 q;uniform vec2 res;uniform float rad,ready;uniform vec4 lum,page;uniform sampler2D carve,relief,couleur;
+float cut(vec2 p){return texture2D(carve,p/2.9+.5).r;}
 void main(){vec2 p=q*res/(2.*rad);float r=length(p);
-  if(r<.97){gl_FragColor=vec4(.01,.02,.03,1.);return;}
-  float e=.0045;float c0=H(p);vec3 n=normalize(vec3(-(H(p+vec2(e,0.))-c0)/e,-(H(p+vec2(0.,e))-c0)/e,1.));
-  vec3 l=normalize(lum.xyz);float df=max(dot(n,l),0.);
-  vec3 s=r<1.29?stoneAt(p):vec3(0.);
-  float tone=.75+.5*hs(vec2(s.y,9.));
-  vec3 rock=mix(vec3(.30,.34,.36),vec3(.40,.41,.38),hs(vec2(s.y,2.)))*tone*(.7+.6*fb(p*34.));
-  vec3 green=mix(vec3(.12,.17,.09),vec3(.36,.43,.17),fb(p*40.));
-  float m=r<1.29?max(moss(p)*(1.-.5*s.z),1.-s.z):1.;
-  float carv=texture2D(carve,p/2.8+.5).r; m*=1.-carv;
-  vec3 col=mix(rock,green,m*.9);
-  col*=(.16+1.15*df*lum.w)*mix(vec3(.72,.80,.92),vec3(1.85,1.80,1.62),page.a); col*=1.-carv*.55;
-  col*=smoothstep(.96,1.05,r)*.75+.25;
+  if(r<.985){gl_FragColor=vec4(.01,.02,.03,1.);return;}
+  vec2 uv=vec2(p.x,-p.y)/${(SPAN*2).toFixed(2)}+.5;
   float ed=min(res.x*.5-abs(q.x)*res.x*.5,res.y*.5-abs(q.y)*res.y*.5)/rad;
-  float fade=smoothstep(1.24,1.75,r); fade=max(fade,step(1.29,r)*(1.-smoothstep(0.,.12,ed)));
-  fade=max(fade,(1.-smoothstep(0.,.05,ed))*step(1.2,r));
-  col=mix(col,page.rgb,fade);
-  gl_FragColor=vec4(col,1.);}`;
-const FS_WATER=NOISE+`uniform sampler2D sky,wav;uniform vec4 mseg[3];uniform float mi[3];
+  float fade=max(smoothstep(1.46,1.77,r),step(1.40,r)*(1.-smoothstep(0.,.13,ed)));
+  if(fade>=1.||ready<.5){vec3 g=mix(vec3(.16,.18,.16),vec3(.5,.52,.46),page.a);gl_FragColor=vec4(mix(g*step(r,1.4)+page.rgb*step(1.4,r),page.rgb,fade),1.);return;}
+  vec3 m=texture2D(relief,uv).rgb;vec2 n=(m.rg*2.-1.)*1.1;float ao=m.b;
+  vec3 alb=texture2D(couleur,uv).rgb;alb*=alb;alb=mix(alb,vec3(.92,1.,1.06)*dot(alb,vec3(.3,.55,.15)),.58*(1.-page.a)); /* la nuit, l'œil perd les couleurs */
+  float c=cut(p),e=.0035;
+  if(r>1.15&&r<1.4){n+=vec2(cut(p+vec2(e,0.))-cut(p-vec2(e,0.)),cut(p+vec2(0.,e))-cut(p-vec2(0.,e)))*.55;alb*=1.-.66*c;ao*=1.-.35*c;}
+  vec3 l=normalize(lum.xyz);vec2 h=l.xy/max(length(l.xy),1e-3);float tn=l.z/max(length(l.xy),1e-3),sh=1.,wet=0.;
+  vec3 N;
+  if(r<${RIM}){ /* la paroi : la lumière n'y descend que du côté opposé, jusqu'à l'ombre du rebord */
+    float t=(${RIM}-r)/${(RIM-1).toFixed(3)},prof=clamp(t/(1.75-.75*t),0.,1.);vec2 u=p/r;
+    N=normalize(vec3(-u+n*.9,.30));float lit=max(0.,-2.*${RIM}*dot(u,h))*tn;
+    sh=smoothstep(-.07,.07,lit-prof*.95-.03);wet=smoothstep(.45,1.,prof);}
+  else{N=normalize(vec3(n,sqrt(max(.04,1.-dot(n,n)))));
+    if(r>1.36){float L=min(.10/tn,.30);for(int i=1;i<5;i++){float k=L*float(i)/4.,a=length(p+h*k);sh-=.24*step(1.16,a)*(1.-smoothstep(1.37,1.395,a))*step(k*tn,.088)*smoothstep(1.37,1.41,r);}}}
+  float d=max(dot(N,l),0.)*sh,moonlit=clamp((lum.w-.55)/.45,0.,1.),day=page.a;
+  vec3 sun=vec3(2.35,2.10,1.72),moon=mix(vec3(.10,.12,.17),vec3(.52,.68,.98),moonlit);
+  vec3 sky=mix(mix(vec3(.05,.065,.09),vec3(.12,.16,.23),moonlit),vec3(.52,.64,.80),day);
+  vec3 col=alb*(sky*ao+mix(moon,sun,day)*d*(.45+.55*ao));
+  float sp=pow(max(dot(reflect(-l,N),vec3(0.,0.,1.)),0.),14.)*sh;col+=mix(moon,sun,day)*sp*(.018+.10*wet);
+  col=sqrt(clamp(col,0.,1.));
+  gl_FragColor=vec4(mix(col,page.rgb,fade),1.);}`;
+const FS_WATER=NOISE+`uniform sampler2D sky,wav;uniform vec4 mseg[3];uniform float mi[3];uniform sampler2D rune;uniform vec3 ru[13];uniform vec4 glow;
 vec3 eye(vec2 p){float r=length(p*vec2(1.,1.04)),a=atan(p.y,p.x);
   float fib=ns(vec2(a*14.,r*9.))*.6+ns(vec2(a*37.,r*5.))*.4;
   vec3 iris=mix(vec3(.10,.34,.36),vec3(.55,.80,.70),smoothstep(.12,.40,r)*fib+.25*fib);
@@ -395,7 +390,11 @@ vec3 eye(vec2 p){float r=length(p*vec2(1.,1.04)),a=atan(p.y,p.x);
   c=mix(c,vec3(.015,.035,.04),smoothstep(-.05,.05,lid));
   return c*1.05;}
 void main(){vec2 p=q*res/(2.*rad);float r=length(p);float aa=1.5/rad;
-  if(r>1.+aa){gl_FragColor=vec4(0.);return;}
+  if(r>1.+aa){ /* les runes : lumière ajoutée à la pierre, donc sans opacité */
+    if(glow.a<=0.||r<1.12||r>1.42){gl_FragColor=vec4(0.);return;}
+    float k=0.;for(int i=0;i<13;i++)k=max(k,ru[i].z*step(distance(p,ru[i].xy),.135));
+    vec2 g=texture2D(rune,p/2.9+.5).rg;vec3 c=glow.rgb*(g.r*.95+g.g*.75)*k+vec3(.9)*g.r*k*k*.45;
+    gl_FragColor=vec4(min(c,1.),0.);return;}
   vec2 uv=vec2(p.x,-p.y)*.5+.5;vec4 w=texture2D(wav,uv);vec2 g=(w.rg-.50196)*2.;
   vec2 k=uv+g*.075;k=.5+(k-.5)*min(1.,.4995/max(length(k-.5),.0001));
   vec3 c=texture2D(sky,k).rgb;
@@ -418,7 +417,9 @@ function gl(cv,fs){
     n?G.texImage2D(G.TEXTURE_2D,0,G.RGBA,n,n,0,G.RGBA,G.UNSIGNED_BYTE,src):G.texImage2D(G.TEXTURE_2D,0,G.RGBA,G.RGBA,G.UNSIGNED_BYTE,src)};
   const go=()=>{G.viewport(0,0,cv.width,cv.height);G.uniform2f(u('res'),cv.width,cv.height);G.uniform1f(u('rad'),R*cv.width/W);G.uniform4f(u('lum'),...light);G.uniform4f(u('page'),...teinte.bg.map(v=>v/255),teinte.day||0);G.clearColor(0,0,0,0);G.clear(G.COLOR_BUFFER_BIT);G.drawArrays(G.TRIANGLES,0,3)};
   const meteor=l=>{G.uniform4fv(u('mseg'),l.flatMap(m=>[m.x,m.y,m.tx,m.ty]));G.uniform1fv(u('mi'),l.map(m=>m.i))};
-  return {tex,go,meteor};
+  const runes=(l,c)=>{G.uniform3fv(u('ru'),l);G.uniform4f(u('glow'),...c)};
+  const set=(n,x)=>G.uniform1f(u(n),x);
+  return {tex,go,meteor,runes,set,seen:false};
 }
 let gs=gl(stone,FS_STONE), gw=gl(water,FS_WATER);
 const flat=gw?null:water.getContext('2d'), flatStone=gs?null:stone.getContext('2d');
@@ -426,30 +427,84 @@ const flat=gw?null:water.getContext('2d'), flatStone=gs?null:stone.getContext('2
 for(const c of [stone,water]){c.addEventListener('webglcontextlost',e=>e.preventDefault());
   c.addEventListener('webglcontextrestored',()=>{if(c===stone)gs=gl(stone,FS_STONE);else gw=gl(water,FS_WATER);lastLight='';dirty=true;calm=0;stones()})}
 
-/* gravures : les quatre vents et le nom du gardien, en futhark récent (ᛘᛁᛘᛁᛦ), tracé à la main */
+/* gravures : les quatre vents, qui changent avec la langue */
+const ring=(x,k)=>(deg,r,f)=>{x.save();x.rotate(-deg*Math.PI/180);x.translate(0,r*k);f();x.restore()};
+function plate(n=1024){const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.translate(n/2,n/2);x.lineCap='round';return [c,x,n/2.9]}
 function carving(){
-  const c=document.createElement('canvas'), n=1024; c.width=c.height=n; const x=c.getContext('2d'), k=n/2.8;
-  x.fillStyle='#000';x.fillRect(0,0,n,n);x.translate(n/2,n/2);x.strokeStyle=x.fillStyle='#fff';x.lineCap='round';
-  const at=(deg,r,f)=>{x.save();x.rotate(-deg*Math.PI/180);x.translate(0,r*k);f();x.restore()};
-  for(const [t,d] of [['N',0],['E',90],['S',180],[X.ouest,270]]) at(d,1.063,()=>{x.scale(1,-1);x.rotate(-d*Math.PI/180);x.font='34px Metamorphous,Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,0,2)});
-  x.lineWidth=4.2;
-  const rune={i:[[0,-1,0,1]],m:[[0,-1,0,1],[0,.05,-.55,.85],[0,.05,.55,.85]],R:[[0,-1,0,1],[0,-.05,-.55,-.85],[0,-.05,.55,-.85]]};
-  [...'mimiR'].forEach((ch,i)=>at(-(31+(4-i)*7),1.205,()=>{x.beginPath();for(const [a,b,c2,d] of rune[ch]){x.moveTo(a*17,b*17);x.lineTo(c2*17,d*17)}x.stroke()}));
+  const [c,x,k]=plate(), at=ring(x,k); x.fillStyle='#000';x.fillRect(-512,-512,1024,1024);x.fillStyle='#fff';
+  for(const [t,d] of [['N',0],['E',90],['S',180],[X.ouest,270]]) at(d,1.268,()=>{x.scale(1,-1);x.rotate(-d*Math.PI/180);x.font='50px Metamorphous,Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,0,3)});
   return c;
 }
-function stones(){if(gs){gs.tex(0,'carve',carving());gs.go()}else if(flatStone)plainStones()}
+/* runes du futhark récent : trois mots, mimiR (Mímir), uþin (Odin), auka (auga, « œil »). Tracés et angles : ceux de outils/sculpter-pierre.py */
+const TRACES={m:[[0,-1,0,1],[0,0,-.6,.9],[0,0,.6,.9]],i:[[0,-1,0,1]],R:[[0,-1,0,1],[0,0,-.6,-.9],[0,0,.6,-.9]],u:[[-.42,-1,-.42,1],[-.42,1,.42,.4],[.42,.4,.42,-1]],th:[[-.32,-1,-.32,1],[-.32,.55,.38,.1],[.38,.1,-.32,-.35]],n:[[0,-1,0,1],[-.45,.4,.45,-.1]],a:[[0,-1,0,1],[-.45,-.1,.45,.4]],k:[[-.2,-1,-.2,1],[-.2,-.05,.45,.85]]};
+const RUNES=[['m',286.49,0],['i',301.57,0],['m',313.92,0],['i',327.92,0],['R',344.08,0],['u',18.41,1],['th',40.11,1],['i',59.36,1],['n',74.46,1],['a',105.91,2],['u',123.84,2],['k',142.85,2],['a',161.73,2]]
+  .map(([l,deg,word])=>({l,deg,word,x:Math.sin(deg*Math.PI/180),y:Math.cos(deg*Math.PI/180),heat:0,call:0}));
+const RUNE_R=1.262, RUNE_H=.074;
+function strokes(x,k,o){x.beginPath();for(const [a,b,c,d] of TRACES[o.l]){x.moveTo(a*RUNE_H*.72*k,b*RUNE_H*k);x.lineTo(c*RUNE_H*.72*k,d*RUNE_H*k)}x.stroke()}
+/* masque pour WebGL : rouge = trait, vert = halo */
+function runeMask(){
+  const [c,x,k]=plate(), at=ring(x,k); x.fillStyle='#000';x.fillRect(-512,-512,1024,1024);
+  for(const o of RUNES) at(o.deg,RUNE_R,()=>{x.strokeStyle=x.shadowColor='#0f0';x.shadowBlur=30;x.lineWidth=6;strokes(x,k,o);x.shadowBlur=12;strokes(x,k,o);x.shadowBlur=0;x.globalCompositeOperation='lighter';x.strokeStyle='#f00';x.lineWidth=5;strokes(x,k,o);x.globalCompositeOperation='source-over'});
+  return c;
+}
+/* même chose en couleur, pour la carte et pour les appareils sans WebGL ; ici le nord est en haut */
+let runePic=null, runePicTint='';
+function paintRunes(x,k,power){
+  const tint=runeTint().map(v=>Math.round(v*255)).join();
+  if(tint!==runePicTint){runePicTint=tint;const [c,z,s]=plate();z.scale(1,-1);const at=ring(z,s);
+    for(const o of RUNES) at(o.deg,RUNE_R,()=>{z.strokeStyle=z.shadowColor=`rgb(${tint})`;z.shadowBlur=26;z.lineWidth=5;strokes(z,s,o);z.shadowBlur=10;strokes(z,s,o);z.shadowBlur=0;z.strokeStyle='rgba(255,255,255,.6)';z.lineWidth=2.4;strokes(z,s,o)});runePic=c}
+  const s=1024/2.9, b=.13; x.save(); x.globalCompositeOperation='lighter';
+  RUNES.forEach((o,i)=>{const a=clamp(power(o,i)); if(a<.01) return; x.globalAlpha=a; const u=o.x*RUNE_R, v=-o.y*RUNE_R; x.drawImage(runePic,512+(u-b)*s,512+(v-b)*s,2*b*s,2*b*s,(u-b)*k,(v-b)*k,2*b*k,2*b*k)});
+  x.restore();
+}
+/* la couleur de l'œil au fond du puits ; cuivre pendant une éclipse */
+let copper=0; const runeTint=()=>[[.36,.98],[.92,.36],[.78,.14]].map(([a,b])=>a+(b-a)*copper);
+const runeNight=()=>clamp((-2-sunAlt)/6);
+/* chaque rune respire à peine, puis s'embrase quand une onde atteint la paroi à ses pieds */
+function warmRunes(t){
+  const dark=runeNight();
+  RUNES.forEach((o,i)=>{
+    let e=0; if(!flat) for(const r of [.90,.94,.97]) e=Math.max(e,Math.abs(h[(((.5-.5*r*o.y)*N)|0)*N+(((.5+.5*r*o.x)*N)|0)]));
+    else for(const w of rings){const d=Math.hypot(w.x*2-1-o.x*.96,1-w.y*2-o.y*.96), f=(t-w.t)/3200*1.5; if(Math.abs(d-f)<.07) e=Math.max(e,.075*Math.min(1,w.k)*(1.2-f*.6))}
+    o.heat=Math.max(o.heat*.978,clamp((e-.006)*17));
+    const f=o.call?(t-o.call)/1000:-1, called=f<0?0:Math.min(1,f*5)*Math.exp(-Math.max(0,f-.5)/.9); if(f>6)o.call=0;
+    o.power=dark*Math.min(1.25,(still?.24:.17+.07*Math.sin(t/1700-i*.55))+Math.max(o.heat,called));
+  });
+  return dark;
+}
+let stoneReady=false;
+const pics=['relief','couleur'].map(n=>{const i=new Image();i.src=`pierre/${n}.webp?v=1`;return i});
+Promise.all(pics.map(i=>i.decode())).then(()=>{stoneReady=true;stones();dirty=true;calm=0}).catch(()=>{});
+function stones(){
+  if(!gs){if(flatStone)plainStones();return}
+  gs.tex(0,'carve',carving()); if(stoneReady&&!gs.seen){gs.tex(1,'relief',pics[0]);gs.tex(2,'couleur',pics[1]);gs.seen=true} gs.set('ready',gs.seen?1:0); gs.go();
+}
 
-/* ---------- sans WebGL : le même puits, dessiné plus simplement ---------- */
+/* ---------- sans WebGL : la même pierre, éclairée par le processeur en plus petit ---------- */
+const PS=640; let plain=null;
 function plainStones(){
   const x=flatStone, k=R*dpr; x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,stone.width,stone.height);x.translate(stone.width/2,stone.height/2);
-  let q=x.createRadialGradient(0,0,k*1.2,0,0,k*1.7);const up=1+.75*(teinte.day||0);q.addColorStop(0,rgb([44,58,32].map(v=>v*up)));q.addColorStop(1,rgb(teinte.bg));x.fillStyle=q;x.beginPath();x.arc(0,0,k*1.7,0,7);x.fill();
-  x.fillStyle='#1c2716';x.beginPath();x.arc(0,0,k*1.29,0,7);x.fill();
-  for(const [n,a,b,o] of [[16,1.012,1.12,.5],[23,1.14,1.275,.87]]) for(let i=0;i<n;i++){
-    const t=(i+o)/n*2*Math.PI, w=2*Math.PI/n-.035, m=t+w/2, lit=.5+.5*(Math.cos(m)*light[0]-Math.sin(m)*light[1]), v=(58+30*lit+((i*37)%11)*2)*up;
-    x.fillStyle=`rgb(${v},${v*1.08|0},${v*1.12|0})`;x.beginPath();x.arc(0,0,k*a,t,t+w);x.arc(0,0,k*b,t+w,t,true);x.closePath();x.fill();
+  if(!stoneReady){x.fillStyle=rgb(mix(teinte.bg,[110,112,104],.4));x.beginPath();x.arc(0,0,k*1.4,0,7);x.fill();return}
+  if(!plain){const read=i=>{const c=document.createElement('canvas');c.width=c.height=PS;const y=c.getContext('2d',{willReadFrequently:true});y.drawImage(i,0,0,PS,PS);return y.getImageData(0,0,PS,PS).data};
+    const c=document.createElement('canvas');c.width=c.height=PS;plain={rel:read(pics[0]),col:read(pics[1]),c,y:c.getContext('2d')};plain.out=plain.y.createImageData(PS,PS)}
+  const {rel,col,out}=plain, o=out.data, D=teinte.day||0, ml=clamp((light[3]-.55)/.45), lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+  const n0=Math.hypot(...light.slice(0,3)), [lx,ly,lz]=light.map(v=>v/n0), lh=Math.max(.001,Math.hypot(lx,ly)), tn=lz/lh;
+  const beam=lerp(lerp([.10,.12,.17],[.52,.68,.98],ml),[2.35,2.10,1.72],D), amb=lerp(lerp([.05,.065,.09],[.12,.16,.23],ml),[.52,.64,.80],D);
+  for(let j=0,p=0;j<PS;j++)for(let i=0;i<PS;i++,p+=4){
+    const X0=((i+.5)/PS-.5)*2*SPAN, Y0=(.5-(j+.5)/PS)*2*SPAN, r=Math.hypot(X0,Y0); if(r<.98||r>1.77){o[p+3]=0;continue}
+    let nx=(rel[p]/127.5-1)*1.1, ny=(rel[p+1]/127.5-1)*1.1, nz=Math.sqrt(Math.max(.04,1-nx*nx-ny*ny)), ao=rel[p+2]/255, sh=1;
+    if(r<RIM){const t=(RIM-r)/(RIM-1), prof=clamp(t/(1.75-.75*t)), ux=X0/r, uy=Y0/r; nx=nx*.9-ux; ny=ny*.9-uy; nz=.3; const m=Math.hypot(nx,ny,nz); nx/=m;ny/=m;nz/=m;
+      sh=clamp((Math.max(0,-2*RIM*(ux*lx+uy*ly)/lh)*tn-prof*.95+.04)/.14)}
+    const d=Math.max(0,nx*lx+ny*ly+nz*lz)*sh*(.45+.55*ao);
+    const q=[0,1,2].map(c=>(col[p+c]/255)**2), g=(q[0]*.3+q[1]*.55+q[2]*.15)*.58*(1-D);
+    for(let c=0;c<3;c++){const a=q[c]*(1-.58*(1-D))+g*[.92,1,1.06][c];o[p+c]=255*Math.sqrt(Math.min(1,a*(amb[c]*ao+beam[c]*d)))}
+    o[p+3]=255*(1-clamp((r-1.46)/.31));
   }
-  x.fillStyle='#10160f';x.font=`${k*.095}px Metamorphous,Georgia,serif`;x.textAlign='center';x.textBaseline='middle';
-  for(const [t,a,b] of [['N',0,-1],['E',1,0],['S',0,1],[X.ouest,-1,0]]) x.fillText(t,a*k*1.066,b*k*1.066);
+  plain.y.putImageData(out,0,0); x.imageSmoothingQuality='high'; x.drawImage(plain.c,-SPAN*k,-SPAN*k,2*SPAN*k,2*SPAN*k);
+  const w=stone.width/2, hh=stone.height/2, f=k*.13, bg=teinte.bg;
+  for(const [x0,y0,x1,y1] of [[0,-hh,0,f-hh],[0,hh,0,hh-f],[-w,0,f-w,0],[w,0,w-f,0]]){const q=x.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,rgb(bg));q.addColorStop(1,rgb(bg,0));x.save();x.beginPath();x.rect(-w,-hh,2*w,2*hh);x.moveTo(k*1.41,0);x.arc(0,0,k*1.41,0,2*Math.PI);x.clip('evenodd');x.fillStyle=q;x.fillRect(-w,-hh,2*w,2*hh);x.restore()}
+  x.fillStyle='rgba(14,16,12,.72)';x.font=`${k*.135}px Metamorphous,Georgia,serif`;x.textAlign='center';x.textBaseline='middle';
+  for(const [t,a,b] of [['N',0,-1],['E',1,0],['S',0,1],[X.ouest,-1,0]]) x.fillText(t,a*k*1.268,b*k*1.268);
 }
 let rings=[], trouble=0;
 function plainWater(t){
@@ -466,14 +521,15 @@ function plainWater(t){
   for(const r of rings) for(let i=0;i<3;i++){const a=(t-r.t)/3200-i*.05;if(a<=0)continue;x.strokeStyle=`rgba(190,212,245,${(1-a)*.5*Math.min(1,r.k)/(i+1)})`;x.lineWidth=2*dpr*(1-a*.5);x.beginPath();x.arc((r.x-.5)*2*k,(r.y-.5)*2*k,a*k*1.5,0,7);x.stroke()}
   const q=x.createRadialGradient(0,0,k*.86,0,0,k);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.6)');x.fillStyle=q;x.fillRect(-k,-k,2*k,2*k);
   x.restore();
+  if(runeNight()>0) paintRunes(x,k,o=>o.power||0);
 }
 function resize(){
-  W=stage.clientWidth;H=stage.clientHeight;dpr=Math.min(devicePixelRatio||1,2.5);R=Math.min(W,H)/2/1.31;
+  W=stage.clientWidth;H=stage.clientHeight;dpr=Math.min(devicePixelRatio||1,2.5);R=Math.min(W,H)/2/1.415;
   stone.width=W*dpr;stone.height=H*dpr;water.width=W*dpr*fine;water.height=H*dpr*fine;stones();dirty=true;
 }
 let lastLight='';
 function paint(){
-  if(gw){if(dirty)gw.tex(0,'sky',sky);pack();gw.tex(1,'wav',px,N);gw.meteor(met);gw.go()}
+  if(gw){if(dirty)gw.tex(0,'sky',sky);pack();gw.tex(1,'wav',px,N);gw.meteor(met);if(!gw.seen){gw.tex(2,'rune',runeMask());gw.seen=true}gw.runes(RUNES.flatMap(o=>[o.x*RUNE_R,o.y*RUNE_R,o.power||0]),[...runeTint(),runeNight()]);gw.go()}
   else if(flat) plainWater(performance.now());
   if(dirty){const k=light.map(x=>x.toFixed(1)).join()+teinte.bg;if(k!==lastLight){lastLight=k;stones()}}
   dirty=false;
@@ -507,16 +563,23 @@ function frame(t){
   if(!still) meteors(t);
   const wet=energy>.0012; while(acc>=16){acc-=16.6;if(wet)step()} acc=Math.max(0,acc);
   if(wet) calm=0; else calm++;
+  if(warmRunes(t)>0&&!still||RUNES.some(o=>o.heat>.02||o.call)) calm=0;
   if(dirty||calm<200) paint();
 }
 const spot=e=>{const b=water.getBoundingClientRect(),x=(e.clientX-b.left-W/2)/R,y=(e.clientY-b.top-H/2)/R;return Math.hypot(x,y)>1?null:[(x+1)/2,(y+1)/2]};
+function touchRune(e){
+  const b=water.getBoundingClientRect(),x=(e.clientX-b.left-W/2)/R,y=-(e.clientY-b.top-H/2)/R; let best=null,bd=.17;
+  for(const o of RUNES){const d=Math.hypot(o.x*RUNE_R-x,o.y*RUNE_R-y);if(d<bd){bd=d;best=o}} if(!best) return;
+  const t=performance.now(); RUNES.filter(o=>o.word===best.word).forEach((o,i)=>o.call=t+i*(still?0:170)); calm=0;
+  sel=null; drawSky(); const [a,c]=X.runes[best.word]; say(a,c+(runeNight()>0?'':' '+X.runesJour));
+}
 let trail=null;
 water.addEventListener('pointerdown',e=>{const p=spot(e);if(!p)return;drop(...p,1.5);trail=p;nextDrip=performance.now()+9000});
 addEventListener('pointerup',()=>trail=null); addEventListener('pointercancel',()=>trail=null);
 water.addEventListener('pointermove',e=>{if(!trail)return;const p=spot(e);if(p&&Math.hypot(p[0]-trail[0],p[1]-trail[1])>.035){drop(...p,.5);trail=p}});
 /* « click » et non « pointerdown » : faire défiler la page ne choisit pas d'étoile */
 water.addEventListener('click',e=>{
-  const p=spot(e); if(!p) return; const [sx,sy]=p;
+  const p=spot(e); if(!p) return touchRune(e); const [sx,sy]=p;
   let best=null,bd=95; for(const o of [...bodies,...placed]) if(o.seen){const d=Math.hypot(o.x-sx*SK,o.y-sy*SK)-(o.name?18:0)-(o.name==='Lune'?14:0); if(d<bd){bd=d;best=o}}
   if(best){best.wanted=undefined;pick(best)} else {sel=null;say(...(night?X.sombre:X.plein));drawSky()}
 });
@@ -576,10 +639,11 @@ $('lang').addEventListener('click',()=>{lang=lang==='fr'?'en':'fr';memory.set('l
 /* ---------- la carte à offrir ---------- */
 let cardUrl='', cardBlob=null;
 function drawCard(){
-  const o=sel, w=1080, hh=1350, c=document.createElement('canvas');c.width=w;c.height=hh;const x=c.getContext('2d'), Rc=345, cy=478, k=Rc/R;
-  x.fillStyle=rgb(teinte.bg);x.fillRect(0,0,w,hh);x.save();x.beginPath();x.rect(0,0,w,cy+Rc*1.42);x.clip();x.drawImage(stone,w/2-W/2*k,cy-H/2*k,W*k,H*k);x.restore();
+  const o=sel, w=1080, hh=1350, c=document.createElement('canvas');c.width=w;c.height=hh;const x=c.getContext('2d'), Rc=322, cy=470, k=Rc/R;
+  x.fillStyle=rgb(teinte.bg);x.fillRect(0,0,w,hh);x.save();x.beginPath();x.rect(0,0,w,cy+Rc*1.415);x.clip();x.drawImage(stone,w/2-W/2*k,cy-H/2*k,W*k,H*k);x.restore();
   x.save();x.beginPath();x.arc(w/2,cy,Rc,0,7);x.clip();x.drawImage(sky,w/2-Rc,cy-Rc,2*Rc,2*Rc);
   const q=x.createRadialGradient(w/2,cy,Rc*.86,w/2,cy,Rc);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.6)');x.fillStyle=q;x.fillRect(w/2-Rc,cy-Rc,2*Rc,2*Rc);x.restore();
+  if(runeNight()>0){x.save();x.translate(w/2,cy);paintRunes(x,Rc,()=>.8*runeNight());x.restore()}
   x.textAlign='center';
   const line=(t,y,size,color,font='Alegreya',max=960)=>{x.fillStyle=color;let z=size;do{x.font=`${z}px ${font},Alegreya,Georgia,serif`;z-=2}while(x.measureText(t).width>max&&z>18);x.fillText(t,w/2,y)};
   const word=$('word').value.trim(), y0=word?1000:965; if(word) line(word,y0,58,rgb(teinte.moss),'Metamorphous');

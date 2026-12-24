@@ -18,6 +18,7 @@ Dans les récits nordiques, Odin voulut boire à ce puits, et Mímir, qui le gar
 - **Lever les yeux** : le même ciel, au même instant, dans [Le ciel de Narbonne](https://github.com/Torvast/ciel-de-narbonne), et retour.
 - Aller à la prochaine éclipse de Lune visible d'ici, par exemple [celle du 31 décembre 2028](https://torvast.github.io/puits-de-mimir/#narbonne-2028-12-31-1752).
 - Troubler l'eau, plusieurs fois, vers le centre.
+- Réveiller les runes : gravées dans la margelle, éteintes le jour, elles respirent la nuit et s'embrasent quand une onde atteint la pierre. En toucher une dit le mot qu'elle écrit.
 - Voir la page suivre le Soleil : claire le jour, chaude au crépuscule, sombre la nuit. En journée, un bouton mène à la nuit suivante.
 - Faire tourner la nuit, changer de date (de 1800 à 2050) ou de lieu : 36 lieux, de Tromsø à Ushuaïa, ou ta position.
 - Guetter les étoiles filantes : beaucoup de toutes petites, une belle de temps en temps, et davantage les nuits de Perséides, de Géminides et des autres grands essaims.
@@ -35,6 +36,8 @@ Dans les récits nordiques, Odin voulut boire à ce puits, et Mímir, qui le gar
 | Années de départ de la lumière | Fiables à un an près environ jusqu'à 60 années-lumière, approximatives au-delà de 100 |
 | Voie lactée, étoiles filantes | Stylisées, sur le vrai plan galactique et depuis les vrais radiants |
 | Ondes | Vraie équation d'onde, sur une grille de 192 × 192 |
+| Lumière sur la pierre | Vient de la vraie direction du Soleil ou de la Lune. Le puits lui-même est imaginaire |
+| Runes | Vrai futhark récent, l'alphabet de l'époque viking. Les graphies *mimiR*, *uþin* et *auka* sont plausibles, pas copiées d'une inscription |
 | Taille de la Lune et des planètes | Très agrandie |
 | Un puits qui reflète tout le ciel | Impossible, évidemment |
 
@@ -54,7 +57,8 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 
 ## Fichiers
 
-- `index.html` : la page, l'eau et la pierre (WebGL, sans bibliothèque)
+- `index.html` : la page, l'eau et l'éclairage de la pierre (WebGL, sans bibliothèque)
+- `pierre/` : relief et couleurs du puits, sculptés par `outils/sculpter-pierre.py`
 - `astro.js` : les calculs astronomiques, d'après les éléments de Standish (JPL) et les séries de Meeus
 - `textes.js` : tous les textes, en français et en anglais
 - `ciel.json` : 5 042 étoiles visibles à l'œil nu, 214 étoiles proches plus faibles, et les constellations
@@ -63,7 +67,7 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `outils/generer-donnees.py` : régénère `ciel.json`
 - `outils/verifier-astro.py`, `outils/verifier-eclipses.cjs` : refont les comparaisons
 
-Après une modification de `astro.js`, `textes.js` ou `ciel.json`, augmenter leur numéro `?v=` dans `index.html` et dans `sw.js`, ainsi que le nom du cache.
+Après une modification de `astro.js`, `textes.js`, `ciel.json` ou `pierre/`, augmenter leur numéro `?v=` dans `index.html` et dans `sw.js`, ainsi que le nom du cache.
 
 ## Vie privée
 

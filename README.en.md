@@ -18,6 +18,7 @@ In the Norse stories, Odin wanted to drink from this well, and Mímir, who guard
 - **Look up**: the same sky, at the same moment, in [The sky over Narbonne](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.en.md), and back.
 - Go to the next lunar eclipse visible from here, for example [that of 31 December 2028](https://torvast.github.io/puits-de-mimir/?lang=en#narbonne-2028-12-31-1752).
 - Disturb the water, several times, near the centre.
+- Wake the runes: carved into the rim, dark by day, they breathe at night and flare when a ripple reaches the stone. Touch one to learn the word it spells.
 - See the page follow the Sun: light by day, warm at dusk, dark at night. During the day, a button leads to the next night.
 - Turn the night, change the date (1800 to 2050) or the place: 36 places, from Tromsø to Ushuaia, or your own location.
 - Watch for shooting stars: many tiny ones, a fine one now and then, and more of them on the nights of the Perseids, the Geminids and the other major showers.
@@ -37,6 +38,8 @@ The page follows your browser's language; a link at the bottom switches between 
 | Year the light left | Reliable to within about a year up to 60 light-years, approximate beyond 100 |
 | Milky Way, shooting stars | Stylised, along the true galactic plane and from the true radiants |
 | Ripples | A real wave equation, on a 192 × 192 grid |
+| Light on the stone | Comes from the true direction of the Sun or Moon. The well itself is imaginary |
+| Runes | Real Younger Futhark, the alphabet of the Viking Age. The spellings *mimiR*, *uþin* and *auka* are plausible, not copied from an inscription |
 | Size of the Moon and planets | Greatly enlarged |
 | A well that reflects the whole sky | Impossible, of course |
 
@@ -56,7 +59,8 @@ Without graphics acceleration, the page draws a simpler version of the well.
 
 ## Files
 
-- `index.html`: the page, the water and the stone (WebGL, no library)
+- `index.html`: the page, the water and the lighting of the stone (WebGL, no library)
+- `pierre/`: relief and colours of the well, sculpted by `outils/sculpter-pierre.py`
 - `astro.js`: the astronomy, from Standish's elements (JPL) and Meeus's series
 - `textes.js`: every text, in French and English
 - `ciel.json`: 5,042 naked-eye stars, 214 fainter nearby stars, and the constellations
@@ -64,7 +68,7 @@ Without graphics acceleration, the page draws a simpler version of the well.
 - `polices/`: Metamorphous and Alegreya
 - `outils/`: scripts that regenerate `ciel.json` and redo the comparisons
 
-After changing `astro.js`, `textes.js` or `ciel.json`, raise their `?v=` number in `index.html` and `sw.js`, along with the cache name.
+After changing `astro.js`, `textes.js`, `ciel.json` or `pierre/`, raise their `?v=` number in `index.html` and `sw.js`, along with the cache name.
 
 ## Privacy
 
