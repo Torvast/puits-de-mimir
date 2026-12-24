@@ -31,7 +31,7 @@ def verifie(nom, vrai, detail=''):
 # joue vingt secondes d'ambiance hors ligne : même calcul qu'en direct, sans dépendre d'une carte son
 ECOUTE = """async ([alt, ete, cigales, musique]) => {
   const O = window.OfflineAudioContext || window.webkitOfflineAudioContext, c = new O(2, 44100 * 20, 44100), j = Sons.instrument(c);
-  j.scene({ alt, montant: alt > 0 && alt < 12, ete, cigales, eclipse: 0 }); j.musique(musique); j.sortie.gain.value = 1; j.ecrire(20); j.goutte(5, 0, 1.5); j.cloche(6, 440);
+  j.scene({ alt, montant: alt > 0 && alt < 12, ete, cigales, eclipse: 0 }); j.musique(musique); j.runes(musique); j.sortie.gain.value = 1; j.ecrire(20); j.goutte(5, 0, 1.5); j.cloche(6, 440);
   const b = await c.startRendering(), r = []; let haut = 0;
   for (let s = 1; s < 20; s++) { let e = 0; for (let v = 0; v < 2; v++) { const x = b.getChannelData(v); for (let i = s * 44100; i < (s + 1) * 44100; i++) { e += x[i] * x[i]; if (!(Math.abs(x[i]) <= haut)) haut = Math.abs(x[i]) } } r.push(10 * Math.log10(e / 88200 + 1e-12)) }
   return { haut, bas: Math.min(...r), fort: Math.max(...r) } }"""
@@ -68,19 +68,40 @@ with sync_playwright() as p:
             q.click('#save')
         verifie('carte', pathlib.Path(d.value.path()).read_bytes()[:4] == b'\x89PNG', l)
         q.click('#shut')
-        # le son : muet au départ, allumé et coupé par son bouton, sans une erreur
-        verifie('bouton du son', q.is_visible('#snd') and not q.is_visible('#mus'), l)
-        avant = q.inner_text('#snd')
-        q.click('#snd')
-        q.wait_for_timeout(2500)
-        verifie('son allumé', q.inner_text('#snd') != avant and q.is_visible('#mus'), l)
-        q.click('#mus')
-        verifie('musique coupée', q.get_attribute('#mus', 'aria-pressed') == 'false', l)
+        # les gestes précédents ont réveillé l'ambiance ; sur une machine sans carte son, elle peut rester en attente
+        verifie('bouton du son', q.is_visible('#snd'), l)
+        if q.is_visible('#mus'):
+            verifie('réglages du son', q.get_attribute('#mus', 'aria-pressed') == 'true' and q.get_attribute('#run', 'aria-pressed') == 'false', l)
+            q.click('#mus')
+            q.click('#run')
+            verifie('son réglé', q.get_attribute('#mus', 'aria-pressed') == 'false' and q.get_attribute('#run', 'aria-pressed') == 'true', l)
+        else:
+            print('  son en attente', l)
         b = q.locator('#water').bounding_box()
         for i in range(12):
             q.mouse.click(b['x'] + b['width'] * (.3 + .035 * i), b['y'] + b['height'] * (.35 + .03 * (i * 5 % 11)))
-        q.click('#snd')
-        verifie('son coupé', q.inner_text('#snd') == avant, l)
+        if q.is_visible('#mus'):
+            q.click('#snd')
+            verifie('son coupé', not q.is_visible('#mus') and q.evaluate("localStorage['puits-son']") == 'non', l)
+        # pleines lunes : l'année, les rouges, les mémorables, et le saut vers l'une d'elles
+        q.click('#moons')
+        verifie('treize pleines lunes en 2026', q.locator('#mrows .row').count() == 13, l)
+        q.locator('#mtabs button').nth(1).click()
+        verifie('neuf lunes rouges de 2020 à 2029', q.locator('#mrows .row').count() == 9, l)
+        q.locator('#mtabs button').nth(2).click()
+        q.locator('#mrows .row').nth(6).click()
+        q.wait_for_timeout(300)
+        verifie('éclipse de 2018', '2018' in q.inner_text('#when') and '406' in q.inner_text('#say'), q.inner_text('#say'))
+        # zodiaque : 22 juillet 1984, le Soleil passe du Cancer au Lion dans la journée
+        q.click('#zodiac')
+        q.fill('#zd', '1984-07-22')
+        q.click('#zod2 .go')
+        verifie('deux signes sans l\'heure', q.locator('#sign svg').count() == 2 and q.locator('#zrows .row').count() == 7, l)
+        q.fill('#zh', '23:15')
+        q.click('#zod2 .go')
+        verifie('un signe et l\'ascendant avec l\'heure', q.locator('#sign svg').count() == 1 and q.locator('#zrows .row').count() == 8, l)
+        q.click('#zgo')
+        verifie('ciel de naissance', '1984' in q.inner_text('#when'), q.inner_text('#when'))
         c.close()
 
     c, q = ouvre('#narbonne-2026-12-24-2300')

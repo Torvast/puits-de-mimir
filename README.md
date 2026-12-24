@@ -17,9 +17,11 @@ Dans les récits nordiques, Odin voulut boire à ce puits, et Mímir, qui le gar
 - **En faire une carte**, avec un petit mot, à enregistrer ou à partager.
 - **Lever les yeux** : le même ciel, au même instant, dans [Le ciel de Narbonne](https://github.com/Torvast/ciel-de-narbonne), et retour.
 - Aller à la prochaine éclipse de Lune visible d'ici, par exemple [celle du 31 décembre 2028](https://torvast.github.io/puits-de-mimir/#narbonne-2028-12-31-1752).
+- **Retrouver les pleines lunes**, de 1800 à 2050 : lunes rouges, super-lunes, lunes bleues, lune rousse, et quelques-unes restées mémorables. Un appui, et le puits y va.
+- **Ouvrir le zodiaque** : les signes et les astres du moment ou d'un ciel de naissance, à côté des vraies constellations, et le zodiaque dessiné sur l'eau. L'astrologie y est racontée comme une tradition, pas comme une science.
 - Troubler l'eau, plusieurs fois, vers le centre.
 - Réveiller les runes : gravées dans la margelle, éteintes le jour, elles respirent la nuit et s'embrasent quand une onde atteint la pierre. En toucher une dit le mot qu'elle écrit.
-- **Écouter le puits** : un bouton réveille des gouttes, du vent, des oiseaux à l'aube, des grillons les nuits chaudes, des cigales aux après-midi d'été méditerranéens, une chouette. La musique se coupe à part. Rien ne sonne sans un appui.
+- **Écouter le puits** : un bouton réveille des gouttes, du vent, des oiseaux à l'aube, des grillons les nuits chaudes, des cigales aux après-midi d'été méditerranéens, une chouette, sur une musique de fond qui se coupe à part. L'ambiance commence au premier geste sur la page. « Chant des runes », éteint au départ, ajoute la lyre et fait sonner les étoiles.
 - Voir la page suivre le Soleil : claire le jour, chaude au crépuscule, sombre la nuit. En journée, un bouton mène à la nuit suivante.
 - Faire tourner la nuit, changer de date (de 1800 à 2050) ou de lieu : 161 lieux, dont 66 en Espagne, de Tromsø à Ushuaïa, ou ta position.
 - Guetter les étoiles filantes : beaucoup de toutes petites, une belle de temps en temps, et davantage les nuits de Perséides, de Géminides et des autres grands essaims.
@@ -34,6 +36,9 @@ La page suit la langue de ton navigateur ; deux boutons, en bas, passent du fran
 | Position des étoiles, de la Lune et des planètes | Calculée, au plus 0,16° d'écart avec [PyEphem](https://rhodesmill.org/pyephem/) sur 240 positions (10 astres, 4 lieux, 6 dates) |
 | Phase de la Lune | Calculée |
 | Éclipses de Lune | Calculées : 2,5 minutes d'écart au plus avec [Astronomy Engine](https://github.com/cosinekitty/astronomy) sur 343 éclipses, de 1900 à 2050. Couleur de l'ombre stylisée |
+| Pleines lunes | Calculées : 3,4 minutes et 30 km d'écart au plus avec la Swiss Ephemeris sur 3 105 pleines lunes. Super-lune selon la définition de Fred Espenak |
+| Signes du zodiaque | Calculés : 0,23° d'écart au plus pour les astres, 0,34° pour l'ascendant. Un astre tout près d'une limite est signalé |
+| Traits de caractère | Tradition astrologique. Aucun test solide ne les a confirmés |
 | Éclipses de Soleil | Ignorées |
 | Météo | Ignorée |
 | Années de départ de la lumière | Fiables à un an près environ jusqu'à 60 années-lumière, approximatives au-delà de 100 |
@@ -67,19 +72,21 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `astro.js` : les calculs astronomiques, d'après les éléments de Standish (JPL) et les séries de Meeus
 - `textes.js` : tous les textes, en français, en anglais et en espagnol
 - `sons.js` : l'ambiance et la musique, calculées avec Web Audio
+- `zodiaque.js` : les symboles des signes et les vraies constellations le long du chemin du Soleil
 - `ciel.json` : 5 042 étoiles visibles à l'œil nu, 214 étoiles proches plus faibles, et les constellations
 - `sw.js`, `manifest.webmanifest` : le hors-ligne et l'installation
 - `polices/` : Metamorphous et Alegreya
 - `outils/generer-donnees.py` : régénère `ciel.json`
 - `outils/verifier-astro.py`, `outils/verifier-eclipses.cjs` : refont les comparaisons
+- `outils/generer-zodiaque.py`, `outils/verifier-lunes-zodiaque.py` : la table des constellations, et la comparaison à la Swiss Ephemeris
 - `outils/verifier-sons.py` : joue l'ambiance hors ligne et mesure ses niveaux
 - `outils/essais.py` : ouvre la page dans les moteurs de Chrome, Firefox et Safari ; GitHub le relance à chaque modification
 
-Après une modification de `astro.js`, `textes.js`, `sons.js`, `ciel.json` ou `pierre/`, augmenter leur numéro `?v=` dans `index.html` et dans `sw.js`, ainsi que le nom du cache.
+Après une modification de `astro.js`, `textes.js`, `sons.js`, `zodiaque.js`, `ciel.json` ou `pierre/`, augmenter leur numéro `?v=` dans `index.html` et dans `sw.js`, ainsi que le nom du cache.
 
 ## Vie privée
 
-Ni compte, ni traceur, ni ressource chargée depuis un autre site. Ta position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur. L'année que tu cherches n'est écrite que dans le lien, si tu le copies. La carte est dessinée sur ton appareil. Seuls la ville, la langue et le choix de la musique sont retenus, dans ton navigateur. « Lever les yeux » n'emporte pas ta position : seulement la ville la plus proche de la liste.
+Ni compte, ni traceur, ni ressource chargée depuis un autre site. Ta position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur. L'année que tu cherches n'est écrite que dans le lien, si tu le copies. La carte est dessinée sur ton appareil. Une date de naissance n'est ni gardée ni envoyée. Seuls la ville, la langue et les choix du son et du zodiaque sont retenus, dans ton navigateur. « Lever les yeux » n'emporte pas ta position : seulement la ville la plus proche de la liste.
 
 ## Licence et crédits
 

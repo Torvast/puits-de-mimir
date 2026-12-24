@@ -19,7 +19,7 @@ SCENES = {
 }
 JOUER = """async ([scene, musique, duree]) => {
   const c = new OfflineAudioContext(2, 48000 * duree, 48000), j = Sons.instrument(c);
-  j.scene(scene); j.musique(musique); j.sortie.gain.value = 1; j.ecrire(duree);
+  j.scene(scene); j.musique(musique); j.runes(musique); j.sortie.gain.value = 1; j.ecrire(duree);
   if (scene.touches) for (let i = 0; i < 24; i++) { j.goutte(3 + i * .1, 0, 1.5); j.cloche(3 + i * .1, 440 + i * 20); }
   const b = await c.startRendering(), x = new Float32Array(b.length * 2);
   for (let v = 0; v < 2; v++) { const y = b.getChannelData(v); for (let i = 0; i < y.length; i++) x[2 * i + v] = y[i] }

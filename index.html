@@ -60,7 +60,7 @@ header p{color:var(--soft);margin:.3em 0 0}
 
 <style>
 main{max-width:620px;margin:0 auto;padding:0 18px 48px}
-#say{min-height:5.6em;text-align:center}
+#say{min-height:5.6em;padding-bottom:14px;text-align:center}
 #say b{display:block;font:400 23px/1.25 Metamorphous,Alegreya,Georgia,serif;margin-bottom:.2em}
 #say span{color:var(--soft)}
 #tonight{display:block;margin:0 auto 18px;padding:0 22px}
@@ -69,7 +69,7 @@ main{max-width:620px;margin:0 auto;padding:0 18px 48px}
 #listen{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px}
 #listen button{display:flex;align-items:center;gap:8px}
 #snd .w{opacity:0}#snd.on .w{opacity:1}
-#near button[aria-pressed=true],#mus[aria-pressed=true]{border-color:var(--moss);color:var(--moss)}
+#near button[aria-pressed=true],#listen [aria-pressed=true]{border-color:var(--moss);color:var(--moss)}
 .time{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-top:1px solid var(--line);padding-top:16px}
 .time label{grid-column:1/-1}
 .time input{width:100%;height:44px;margin:0;accent-color:var(--moss)}
@@ -82,6 +82,24 @@ main{max-width:620px;margin:0 auto;padding:0 18px 48px}
 .plain{border:0;background:none;color:var(--moss);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 10px}
 .up{display:block;max-width:420px;margin:0 auto 20px;padding:10px 16px 11px;border-radius:14px;background:#14254a;color:#e8eefc;text-align:center;text-decoration:none;line-height:1.3}
 .up b{display:block;font:400 20px/1.3 Metamorphous,Georgia,serif}.up span{font-size:16px;color:#b9c8e6}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:0 auto 22px}
+.duo button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--field);line-height:1.25;text-align:center}
+.duo svg{margin-bottom:4px;color:var(--moss)}.duo b{font:400 18px/1.25 Metamorphous,Georgia,serif}.duo span{font-size:15px;color:var(--soft)}
+.tabs{display:flex;gap:6px;margin:0 0 12px}
+.tabs button{flex:1 1 auto;min-height:44px;padding:4px 8px;font-size:17px;border:1px solid var(--line);border-radius:22px;background:none;line-height:1.15}
+.tabs [aria-pressed=true]{background:var(--moss);border-color:var(--moss);color:var(--on);font-weight:600}
+.when{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin-bottom:8px;text-align:center;font:400 22px/1.2 Metamorphous,Georgia,serif}
+.when button{width:52px;height:44px;border:1px solid var(--line);border-radius:22px;background:var(--field)}
+.when input{text-align:center;font:inherit}
+.rows{display:grid;margin:0 0 12px}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 12px;align-items:center;width:100%;padding:9px 0;border:0;border-top:1px solid var(--line);background:none;text-align:start;line-height:1.3}
+.row svg{grid-row:span 2;width:34px;height:34px}.row span{color:var(--soft);font-size:16px}.row i{font-style:normal;color:var(--moss)}
+.row.next b::after{content:attr(data-next);margin-inline-start:.5em;padding:1px 8px;border-radius:9px;background:var(--moss);color:var(--on);font-size:14px}
+#zod2{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+#sign{display:grid;justify-items:center;text-align:center;margin:14px 0;gap:2px}#sign svg{width:84px;height:84px;color:var(--moss)}#sign b{font:400 25px/1.25 Metamorphous,Georgia,serif}
+.zform{display:grid;grid-template-columns:1fr 1fr;gap:10px}.zform>:nth-child(n+3){grid-column:1/-1}
+.head{position:sticky;top:-18px;z-index:1;margin:-18px -18px 0;padding:18px 18px 2px;background:var(--bg)}
+.end{position:sticky;bottom:-12px;margin:10px -18px -12px;padding:8px 18px 12px;background:var(--bg);border-top:1px solid var(--line)}
 details .plain,.tale .plain{padding-inline:0}.tale small+small{margin-top:.8em}
 dialog{width:min(440px,calc(100% - 24px));max-height:94dvh;overflow-y:auto;padding:18px 18px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#050807d9}
@@ -103,9 +121,13 @@ details[open] summary::before{content:"\2212"}
 <main>
   <div id="say" aria-live="polite"><b>Touche l'eau</b><span>Chaque étoile a une date.</span></div>
   <button class="go" id="tonight" data-t="cetteNuit" hidden>Voir cette nuit</button>
-  <div id="listen" role="group" aria-label="Son" data-al="son" hidden><button id="snd"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13l-4.5 4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span></span></button><button id="mus" data-t="musique" hidden>Musique</button></div>
+  <div id="listen" role="group" aria-label="Son" data-al="son" hidden><button id="snd"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13l-4.5 4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span></span></button><button id="mus" data-t="musique" hidden>Musique</button><button id="run" data-t="chantRunes" hidden>Chant des runes</button></div>
   <div id="near" role="group" aria-label="Astres visibles" data-al="astres"></div>
   <a class="up" id="up" href="https://torvast.github.io/ciel-de-narbonne/"><b data-t="lever">Lever les yeux</b><span data-t="leverAide">Le même ciel, au même instant, vu depuis le sol</span></a>
+  <div class="duo">
+    <button id="moons"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e9e4d2"/><path d="M12 2a10 10 0 0 0 0 20 13 13 0 0 1 0-20" fill="#b4502f"/></svg><b data-t="lunes">Les pleines lunes</b><span id="nextmoon"></span></button>
+    <button id="zodiac"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path id="zicon"/></svg><b data-t="zodiaque">Le zodiaque</b><span data-t="zodiaqueAide">Signes, planètes, ciel de naissance</span></button>
+  </div>
   <form id="year" novalidate>
     <label for="y" data-t="annee">Donne une année au puits</label>
     <input class="field" id="y" type="number" inputmode="numeric" min="1" max="2100" autocomplete="off" placeholder="Une naissance ?" data-ph="anneeVide">
@@ -144,10 +166,39 @@ details[open] summary::before{content:"\2212"}
   <div class="acts"><a class="go" id="save" download="etoile.png" data-t="enregistrer">Enregistrer</a><button class="go" id="give" data-t="partager" hidden>Partager</button><button class="plain" id="shut" data-t="fermer">Fermer</button></div>
   <p data-t="carteAide">Si le bouton ne fait rien, appuie longuement sur l'image pour l'enregistrer.</p>
 </dialog>
+<dialog id="mlist" aria-labelledby="mt">
+  <div class="head">
+  <h2 id="mt" data-t="lunes">Les pleines lunes</h2>
+  <div class="tabs" id="mtabs" role="group"></div>
+  <div class="when" id="mwhen"><button id="mprev" data-al="plusTot">‹</button><span id="mspan"></span><button id="mnext" data-al="plusTard">›</button></div>
+  </div>
+  <div class="rows" id="mrows"></div>
+  <p data-t="lunesNotes"></p>
+  <div class="acts end"><button class="go" data-close data-t="fermer">Fermer</button></div>
+</dialog>
+<dialog id="zlist" aria-labelledby="zt">
+  <h2 id="zt" data-t="zodiaque">Le zodiaque</h2>
+  <div id="sign"></div>
+  <div class="rows" id="zrows"></div>
+  <div class="acts"><button class="go" id="zgo" data-t="zVoir">Voir ce ciel dans le puits</button><button class="plain" id="zdraw"></button></div>
+  <form id="zod2" novalidate>
+    <h2 data-t="zNaissance">Un ciel de naissance</h2>
+    <div class="zform">
+      <label><span data-t="date">Date</span><input class="field" id="zd" type="date" min="1800-01-01" max="2050-12-31"></label>
+      <label><span data-t="zHeure">Heure, si tu la connais</span><input class="field" id="zh" type="time"></label>
+      <label><span data-t="lieu">Lieu</span><select class="field" id="zp"></select></label>
+      <button class="go" data-t="zLire">Lire ce ciel</button>
+    </div>
+    <p data-t="zPrive"></p>
+  </form>
+  <p data-t="zNotes"></p>
+  <div class="acts end"><button class="go" data-close data-t="fermer">Fermer</button></div>
+</dialog>
 
-<script src="astro.js?v=3"></script>
-<script src="textes.js?v=9"></script>
-<script src="sons.js?v=1"></script>
+<script src="astro.js?v=4"></script>
+<script src="textes.js?v=10"></script>
+<script src="sons.js?v=2"></script>
+<script src="zodiaque.js?v=1"></script>
 <script>
 {
 /* Les lieux : copie de lieux.js, dans « Le ciel de Narbonne » (MIT ; coordonnées en partie de GeoNames, CC BY 4.0).
@@ -368,6 +419,22 @@ function theme(alt){
   root.style.colorScheme=bright?'light':'dark'; document.querySelector('meta[name=theme-color]').content=`rgb(${teinte.bg})`;
 }
 
+/* le chemin du Soleil, ses douze signes de 30°, et les vraies constellations derrière */
+let zod=memory.get('zodiaque')==='oui', signs=[];
+const ZCON=['Ari','Tau','Gem','Cnc','Leo','Vir','Lib','Sco','Oph','Sgr','Cap','Aqr','Psc'], ZP=Zodiaque.TRAITS.map(t=>new Path2D(t));
+function drawZodiac(A,vis){
+  const gold=[232,208,138]; g.save(); g.lineCap=g.lineJoin='round'; g.shadowColor='rgba(6,12,24,.75)'; g.shadowBlur=7;
+  if(vis>.05){g.strokeStyle=rgb([183,203,116],.4*vis);g.lineWidth=2;g.beginPath();for(const k of ZCON) if(k!==sel?.con) for(const line of L[k]||[]){let on=false;for(const [ra,dec] of line){const h=A.altaz(ra,dec);if(h.alt<-3){on=false;continue}const p=proj(h.alt,h.az);on?g.lineTo(...p):g.moveTo(...p);on=true}}g.stroke()}
+  g.strokeStyle=rgb(gold,.8);g.lineWidth=2.6;g.setLineDash([2,11]);g.beginPath();let on=false;
+  for(let l=0;l<=360;l+=3){const h=A.ecliptic(l);if(h.alt<-2){on=false;continue}const p=proj(h.alt,h.az);on?g.lineTo(...p):g.moveTo(...p);on=true}
+  g.stroke();g.setLineDash([]);
+  for(let i=0;i<12;i++){
+    const a=A.ecliptic(i*30,-5),b=A.ecliptic(i*30,5); if(a.alt>0&&b.alt>0){g.beginPath();g.moveTo(...proj(a.alt,a.az));g.lineTo(...proj(b.alt,b.az));g.stroke()}
+    const h=A.ecliptic(i*30+15,11); if(h.alt<4) continue; const [x,y]=proj(h.alt,h.az); signs.push({i,x,y});
+    g.save();g.translate(x-39,y-39);g.scale(3.25,3.25);g.lineWidth=1.7;g.strokeStyle=rgb(gold);g.stroke(ZP[i]);g.restore();
+  }
+  g.restore();
+}
 function drawSky(){
   const d=date(), A=Astro.at(d,LAT,LON), sun=A.sun, moon=A.moon;
   sunAlt=sun.alt; theme(sun.alt); $('tonight').hidden=sun.alt<-6;
@@ -396,6 +463,7 @@ function drawSky(){
     for(const line of L[sel.con]) line.forEach(([ra,dec],i)=>{const h=A.altaz(ra,dec),p=proj(Math.max(h.alt,-20),h.az);i?g.lineTo(...p):g.moveTo(...p)});
     g.stroke();
   }
+  signs=[]; if(zod) drawZodiac(A,vis);
   for(const s of sel?.faint?[...S,sel]:S){
     const h=A.altaz(s.ra,s.dec); if(h.alt<0) continue;
     const [x,y]=proj(h.alt,h.az), near=moon.alt>0?clamp(Math.hypot(x-mp[0],y-mp[1])/300+ecl,.12):1;
@@ -414,7 +482,7 @@ function drawSky(){
     q=g.createRadialGradient(x,y,r,x,y,r*4.5);q.addColorStop(0,rgb(BC[b.name],.35*v));q.addColorStop(1,rgb(BC[b.name],0));g.fillStyle=q;g.beginPath();g.arc(x,y,r*4.5,0,7);g.fill();
   }
   if(moon.alt>-1){
-    const [x,y]=mp, r=25, sp=proj(Math.max(sun.alt,-60),sun.az), o=1-day*.45;
+    const [x,y]=mp, r=25*384400/moon.dist, /* plus grosse au périgée */ sp=proj(Math.max(sun.alt,-60),sun.az), o=1-day*.45;
     g.save(); g.translate(x,y); g.rotate(Math.atan2(sp[1]-y,sp[0]-x));
     g.fillStyle=rgb([40,50,66],1-.96*day); g.beginPath(); g.arc(0,0,r,0,7); g.fill();
     g.fillStyle=rgb(BC.Lune,o); g.beginPath(); g.arc(0,0,r,-Math.PI/2,Math.PI/2);
@@ -428,7 +496,7 @@ function drawSky(){
       q=g.createRadialGradient(cx,cy,a,cx,cy,b);q.addColorStop(0,'rgba(12,14,22,.5)');q.addColorStop(1,'rgba(12,14,22,0)');g.fillStyle=q;g.beginPath();g.arc(cx,cy,b,0,7);g.arc(cx,cy,a,0,7,true);g.fill();
       q=g.createRadialGradient(cx,cy,0,cx,cy,a);q.addColorStop(0,'rgba(92,26,14,.93)');q.addColorStop(.7,'rgba(138,48,24,.9)');q.addColorStop(.93,'rgba(120,62,44,.88)');q.addColorStop(1,'rgba(58,52,58,.86)');g.fillStyle=q;g.beginPath();g.arc(cx,cy,a,0,7);g.fill();g.restore();
     }
-    bodies.push({name:'Lune',shadow:moon.shadow,x,y,alt:moon.alt,az:moon.az,lit:moon.lit,seen:true,waxing:moon.waxing});
+    bodies.push({name:'Lune',dist:moon.dist,shadow:moon.shadow,x,y,alt:moon.alt,az:moon.az,lit:moon.lit,seen:true,waxing:moon.waxing});
   }
   if(sel){const s=[...bodies,...placed].find(p=>p.name===sel.name&&p.id===sel.id); if(s){if(sel.wanted){s.wanted=sel.wanted;s.turned=sel.turned}sel=s;
     g.strokeStyle='#b7cb74';g.lineWidth=3;g.beginPath();g.arc(s.x,s.y,s.name==='Lune'?38:21,0,7);g.stroke();
@@ -442,7 +510,7 @@ function drawSky(){
   /* « Lever les yeux » : même nuit, même minute, dans l'autre projet */
   $('up').href='https://torvast.github.io/ciel-de-narbonne/'+(asked?'?lang='+lang:'')+'#'+nearestPlace().id+'-'+civil(new Date(d-432e5))+'-'+wall(d).slice(11).replace(':','');
   $('now').disabled=today;
-  chips(); dirty=true; ambiance(d);
+  chips(); moonHint(); dirty=true; ambiance(d);
 }
 
 /* l'ambiance suit l'heure solaire, la saison et la latitude du puits : grillons des nuits chaudes, cigales des étés méditerranéens */
@@ -771,16 +839,101 @@ water.addEventListener('pointermove',e=>{if(!trail)return;const p=spot(e);if(p&&
 water.addEventListener('click',e=>{
   const p=spot(e); if(!p) return touchRune(e); const [sx,sy]=p;
   let best=null,bd=95; for(const o of [...bodies,...placed]) if(o.seen){const d=Math.hypot(o.x-sx*SK,o.y-sy*SK)-(o.name?18:0)-(o.name==='Lune'?14:0); if(d<bd){bd=d;best=o}}
+  const z=signs.map(o=>[Math.hypot(o.x-sx*SK,o.y-sy*SK),o.i]).filter(o=>o[0]<58&&o[0]-25<bd).sort((a,b)=>a[0]-b[0])[0];
+  if(z){sel=null;drawSky();return say(X.signes[z[1]],X.zSigne(X.elements[Zodiaque.element(z[1])],X.traits[z[1]]))}
   if(best){best.wanted=undefined;pick(best)} else {sel=null;say(...(night?X.sombre:X.plein));drawSky()}
 });
 $('year').addEventListener('submit',e=>{e.preventDefault();$('y').blur();search(+$('y').value);if(sel?.wanted)stage.scrollIntoView({block:'start',behavior:still?'auto':'smooth'})});
-/* ---------- le son : jamais sans un appui ; seul le choix « avec ou sans musique » est retenu ---------- */
-let ringing=false, music=memory.get('musique')!=='non';
-Sons.musique(music); Sons.surChant((n,times)=>{if(!still)glow(n,i=>times[i])});
-function soundLabels(){$('snd').lastElementChild.textContent=ringing?X.sonOff:X.sonOn;$('snd').classList.toggle('on',ringing);$('mus').hidden=!ringing;$('mus').setAttribute('aria-pressed',music)}
+/* ---------- le son : l'ambiance commence au premier geste, le chant des runes seulement sur demande ; les trois choix sont retenus ---------- */
+let music=memory.get('fond')!=='non', song=memory.get('runes')==='oui';
+Sons.musique(music); Sons.runes(song); Sons.surChant((n,times)=>{if(!still)glow(n,i=>times[i])}); Sons.surEtat(()=>soundLabels());
+function soundLabels(){const on=Sons.sonne;$('snd').lastElementChild.textContent=on?X.sonOff:X.sonOn;$('snd').classList.toggle('on',on);$('mus').hidden=$('run').hidden=!on;$('mus').setAttribute('aria-pressed',music);$('run').setAttribute('aria-pressed',song)}
 $('listen').hidden=!Sons.possible;
-$('snd').addEventListener('click',()=>{ringing=!ringing;ringing?Sons.allume():Sons.eteint();soundLabels()});
-$('mus').addEventListener('click',()=>{music=!music;memory.set('musique',music?'oui':'non');Sons.musique(music);soundLabels()});
+$('snd').addEventListener('click',()=>{const off=Sons.sonne;memory.set('son',off?'non':'oui');off?Sons.eteint():Sons.allume();soundLabels()});
+$('mus').addEventListener('click',()=>{music=!music;memory.set('fond',music?'oui':'non');Sons.musique(music);soundLabels()});
+$('run').addEventListener('click',()=>{song=!song;memory.set('runes',song?'oui':'non');Sons.runes(song);soundLabels()});
+if(Sons.possible&&memory.get('son')!=='non') setTimeout(()=>Sons.allume(),900);
+
+/* ---------- pleines lunes ---------- */
+for(const b of document.querySelectorAll('[data-close]'))b.addEventListener('click',()=>b.closest('dialog').close());
+for(const id of ['mlist','zlist'])$(id).addEventListener('click',e=>{if(e.target===$(id))$(id).close()});
+const tag=(n,o={},...k)=>{const e=Object.assign(document.createElement(n),o);e.append(...k);return e};
+const icon=html=>{const t=document.createElement('template');t.innerHTML=html;return t.content.firstChild};
+const local=d=>wall(d).split(/[- :]/).map(Number);
+const first=t=>lang==='fr'?t.replace(/(^|\s)1 (?=[a-zéû])/,(m,a)=>a+'1er '):t;
+const hour=d=>d.toLocaleTimeString(X.locale,{timeZone:ZONE,hour:'2-digit',minute:'2-digit'}).replace(':',lang==='fr'?'\u00a0h\u00a0':':');
+const dayName=(d,year)=>first(d.toLocaleDateString(X.locale,{timeZone:ZONE,weekday:year?undefined:'long',day:'numeric',month:'long',year:year?'numeric':undefined}));
+function easter(y){const a=y%19,b=y/100|0,c=y%100,d=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,e=(32+2*(b%4)+2*(c>>2)-d-c%4)%7,f=d+e-7*((a+11*d+22*e)/451|0)+114;return Date.UTC(y,(f/31|0)-1,f%31+1,12)}
+/* surnoms et particularités d'une pleine lune, à la date du lieu choisi */
+function describe(f,list){
+  const [y,m]=local(f.date), tags=[], same=list.filter(o=>o.date<f.date&&local(o.date).slice(0,2).join()===[y,m].join());
+  const eq=Date.UTC(y,8,22,18), harvest=m>8&&m<11&&Math.abs(f.date-eq)<14.77*864e5;
+  let k=Math.floor((easter(y)-Date.UTC(2000,0,6,18))/2551442877)-1; while(+Astro.phase(k)<easter(y))k++;
+  const blue=same.length>0, name=blue?X.luneBleue:harvest?X.luneMoisson:m===9?X.luneMais:X.nomsLunes[m-1];
+  if(f.mag>=1)tags.push(X.luneRouge);else if(f.mag>.005)tags.push(X.lunePartielle(Math.max(1,Math.round(f.mag*100))));else if(f.pen>.7)tags.push(X.lunePenombre);
+  if(f.close>=.9)tags.push(X.superLune);if(f.close<=.1)tags.push(X.microLune);
+  if(Math.abs(Astro.phase(k+.5)-f.date)<864e5)tags.push(X.luneRousse);
+  return {name,tags};
+}
+const disc=f=>icon(`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="${(9.6*384400/f.dist).toFixed(1)}" fill="${f.mag>=1?'#b4502f':'#e9e4d2'}" stroke="#8a8a7a" stroke-width=".6"/><path d="M7 9a2.5 2.5 0 1 0 .01 0M14.5 7a1.8 1.8 0 1 0 .01 0M14 13.5a2 2 0 1 0 .01 0" fill="${f.mag>=1?'#8c3a20':'#cfcab6'}"/>${f.mag>.005&&f.mag<1?`<path d="M12 2.4a9.6 9.6 0 0 1 0 19.2a${(9.6/Math.max(.08,Math.abs(1-2*f.mag))).toFixed(1)} ${(9.6/Math.max(.08,Math.abs(1-2*f.mag))).toFixed(1)} 0 0 ${f.mag>.5?0:1} 0-19.2" fill="#5c2c20" opacity=".9"/>`:''}</svg>`);
+const FAMOUS=['1859-08-13','1912-01-04','1992-12-09','2000-07-16','2014-01-16','2016-11-14','2018-07-27','2026-12-24','2028-12-31','2034-11-25'];
+let mtab=0, myear=0;
+const between=(a,b)=>Astro.fullMoons(new Date(Date.UTC(a,0,1)-ahead(a)),new Date(Date.UTC(b,0,1)-ahead(b)));
+const ahead=y=>{const d=Date.UTC(y,0,1);return Date.parse(wall(new Date(d)).replace(' ','T')+'Z')-d}; /* l'année commence à minuit, heure du lieu */
+function moonRows(){
+  const dec=Math.floor(myear/10)*10, a=mtab?dec:myear, b=mtab?Math.min(2051,dec+10):myear+1, now=Date.now();
+  $('mtabs').replaceChildren(...X.lunesOnglets.map((t,i)=>{const e=tag('button',{textContent:t,onclick(){mtab=i;moonRows()}});e.setAttribute('aria-pressed',i===mtab);return e}));
+  $('mwhen').hidden=mtab===2; $('mspan').textContent=mtab?`${a}-${b-1}`:a; $('mprev').disabled=a<=1800; $('mnext').disabled=b>=2051;
+  const all=mtab===2?FAMOUS.map(d=>{const t=Date.parse(d+'T12:00Z');return Astro.fullMoons(new Date(t-6912e5),new Date(t+6912e5))[0]}):between(a,b), show=mtab===1?all.filter(f=>f.mag>=1):all, next=show.find(f=>+f.peak>now-36e5);
+  $('mrows').replaceChildren(...show.map((f,i)=>{
+    const {name,tags}=describe(f,mtab===2?Astro.fullMoons(new Date(+f.date-31*864e5),f.date):all), when=f.mag>.005?f.peak:f.date, seen=f.mag>.02&&Astro.watch(f,LAT,LON).mag>0;
+    if(f.mag>.02&&!seen)tags.push(X.pasIci); const line=tag('span',{},mtab===2?X.memorables[i]:name);
+    if(mtab<2||tags.length)for(const t of tags)line.append(' · ',tag(t===X.pasIci?'span':'i',{textContent:t}));
+    const e=tag('button',{className:'row'+(f===next&&mtab<2?' next':''),onclick(){showMoon(f,name,tags)}},disc(f),tag('b',{textContent:`${dayName(when,mtab>0)}, ${hour(when)}`}),line);
+    e.at=+f.date;e.children[1].dataset.next=X.laProchaine;return e}));
+}
+function showMoon(f,name,tags){
+  const w=Astro.watch(f,LAT,LON); $('mlist').close(); goTo(w.date);drawSky();
+  const km=Math.round(f.dist).toLocaleString(X.locale), moon=bodies.find(b=>b.name==='Lune'); if(moon)pick(moon,true);
+  const [title,text]=[$('say').children[0],$('say').children[1]]; if(title)title.textContent=name;
+  if(text)text.textContent=[tags.filter(t=>t!==X.pasIci).join(', '),X.aKm(km)].filter(Boolean).join(' · ').replace(/^./,c=>c.toUpperCase())+'. '+(tags.includes(X.pasIci)?X.eclipseCouchee+' ':'')+(moon?text.textContent:X.couchee);
+  stage.scrollIntoView({block:'start',behavior:still?'auto':'smooth'});
+}
+$('moons').addEventListener('click',()=>{mtab=0;myear=clamp(local(date())[0],1800,2050);moonRows();$('mlist').showModal();const rows=[...$('mrows').children];(rows.find(e=>e.at>+date()-12e5*36)||rows.at(-1)).scrollIntoView({block:'center'})});
+for(const [id,d] of [['mprev',-1],['mnext',1]])$(id).addEventListener('click',()=>{myear=clamp((mtab?Math.floor(myear/10)*10:myear)+d*(mtab?10:1),1800,2050);moonRows()});
+let hintKey='';
+function moonHint(){const n=new Date(),k=[here.id,lang,ZONE,civil(n)].join();if(k===hintKey)return;hintKey=k;const f=Astro.fullMoons(new Date(n-36e5),new Date(+n+31*864e5))[0];$('nextmoon').textContent=X.prochaineLune(first(f.date.toLocaleDateString(X.locale,{timeZone:ZONE,day:'numeric',month:'long'})).replace(' ','\u00a0'))}
+
+/* ---------- zodiaque : rien de ce qu'on y écrit n'est gardé ni envoyé ---------- */
+const glyph=i=>icon(`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${Zodiaque.TRAITS[i]}"/></svg>`);
+$('zicon').setAttribute('d',Zodiaque.TRAITS[9]);
+let birth=null;
+function readZodiac(){
+  const d=birth?.date||date(), p=birth?.place||here, exact=!birth||birth.timed, J=Astro.J2000(d), list=Astro.zodiac(d);
+  if(exact)list.splice(2,0,{name:'Ascendant',lon:Astro.rising(d,p.la,p.lo),lat:0});
+  const real=o=>cname({con:Zodiaque.vraie(o.lon-J,o.lat)}), signOf=x=>Zodiaque.signe(x)[0];
+  /* sans l'heure, un astre peut changer de signe dans la journée : on donne alors les deux */
+  const day=exact?null:[-12,12].map(h=>Astro.zodiac(new Date(+d+h*36e5))), both=k=>day?day.map(l=>signOf(l[k].lon)).filter((x,i,l)=>l.indexOf(x)===i):[signOf(list[k].lon)];
+  const suns=both(0), names=l=>l.length>1?X.ouBien(X.signes[l[0]],X.signes[l[1]]):X.signes[l[0]];
+  const when=first(d.toLocaleDateString(X.locale,{timeZone:p.tz,day:'numeric',month:'long',year:'numeric'}))+(exact?', '+d.toLocaleTimeString(X.locale,{timeZone:p.tz,hour:'2-digit',minute:'2-digit'}).replace(':',lang==='fr'?'\u00a0h\u00a0':':'):'');
+  $('sign').replaceChildren(tag('div',{},...suns.map(glyph)),tag('b',{textContent:X.soleilEn(names(suns))}),tag('span',{textContent:`${when}, ${p.id==='ici'?X.ici:p[lang]}`}),
+    ...(suns.length>1?[tag('span',{textContent:X.zDeuxSignes})]:[tag('span',{textContent:X.zSigne(X.elements[Zodiaque.element(suns[0])],X.traits[suns[0]])}),tag('span',{textContent:typo(X.zVrai(real(list[0])))})]));
+  $('zrows').replaceChildren(...list.map((o,k)=>{
+    const [i,deg]=Zodiaque.signe(o.lon), two=both(k), edge={Jupiter:.2,Saturne:.25,Ascendant:.4}[o.name]||.04, other=deg<edge?(i+11)%12:deg>30-edge?(i+1)%12:-1;
+    const title=`${X.noms[o.name]||o.name}${lang==='fr'?'\u00a0':''}: ${names(two)}${two.length>1||!exact&&k===1?'':` ${Math.floor(deg)}°`}${two.length<2&&other>=0?' '+typo(X.zLimite(X.signes[other])):''}`;
+    const l=tag('span',{},X.roles[o.name]);if(two.length<2)l.append(' · '+X.traits[i]);if(o.back)l.append(' · ',tag('i',{textContent:X.retrograde}));if(o.name!=='Ascendant'&&(exact||k!==1))l.append(' · ',typo(X.zEtoiles(real(o))));
+    return tag('div',{className:'row'},glyph(two[0]),tag('b',{textContent:title}),l)}));
+  $('zdraw').textContent=zod?X.zEfface:X.zDessine;
+}
+function setZodiac(on){zod=on;memory.set('zodiaque',on?'oui':'non')}
+$('zodiac').addEventListener('click',()=>{birth=null;$('zd').value=$('zh').value='';$('zp').replaceChildren(...[...$('place').children].filter(o=>o.tagName==='OPTGROUP').map(o=>o.cloneNode(true)));$('zp').value=nearestPlace().id;readZodiac();$('zlist').showModal();$('zlist').scrollTop=0});
+$('zod2').addEventListener('submit',e=>{
+  e.preventDefault();const v=$('zd').value,y=+v.slice(0,4),t=$('zh').value; if(!v||y<1800||y>2050)return $('zd').focus();
+  const place=PLACES.find(p=>p.id===$('zp').value), z=ZONE; ZONE=place.tz; const [h,m]=(t||'12:00').split(':').map(Number); birth={date:unwall(v,h,m),place,timed:!!t}; ZONE=z;
+  readZodiac();$('zlist').scrollTo({top:0,behavior:still?'auto':'smooth'});
+});
+$('zgo').addEventListener('click',()=>{setZodiac(true);$('zlist').close();if(birth){settle(birth.place);$('place').value=birth.place.id;goTo(birth.date)}sel=null;moved();stage.scrollIntoView({block:'start',behavior:still?'auto':'smooth'})});
+$('zdraw').addEventListener('click',()=>{setZodiac(!zod);drawSky();$('zdraw').textContent=zod?X.zEfface:X.zDessine});
 let raf=0;
 function welcome(){if(!night)return say(X.accueil,sunAlt<0?X.accueilSoir:X.accueilJour);const sh=!still&&shower();say(X.accueil,X.accueilTexte+(sh?X.essaim(X.essaims[sh[0]]):''))}
 function moved(){
@@ -822,9 +975,10 @@ function follow(){
 addEventListener('hashchange',follow);
 
 /* ---------- langue ---------- */
+const typo=t=>lang==='fr'?t.replace(/ ([:;?!»%])/g,'\u00a0$1').replace(/« /g,'«\u00a0'):t; /* espaces insécables */
 function speak(){
   X=TEXTES[lang];document.documentElement.lang=lang;document.title=X.titre;document.querySelector('meta[name=description]').content=X.description;
-  for(const e of document.querySelectorAll('[data-t]'))e.textContent=X[e.dataset.t];
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=typo(X[e.dataset.t]);
   for(const e of document.querySelectorAll('[data-al]'))e.setAttribute('aria-label',X[e.dataset.al]);
   for(const e of document.querySelectorAll('[data-ph]'))e.placeholder=X[e.dataset.ph];
   water.setAttribute('aria-label',X.eau);$('langs').replaceChildren(...Object.keys(LANGS).filter(l=>l!==lang).map(l=>{const b=document.createElement('button');b.className='plain';b.lang=l;b.textContent=LANGS[l];b.onclick=()=>choose(l);return b}));

@@ -17,9 +17,11 @@ En los relatos nórdicos, Odín quiso beber de este pozo, y Mímir, que lo guard
 - **Hacer una tarjeta**, con unas palabras, para guardarla o compartirla.
 - **Alzar la vista**: el mismo cielo, en el mismo instante, en [El cielo de Narbona](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.es.md), y volver.
 - Ir al próximo eclipse de Luna visible desde aquí, por ejemplo [el del 31 de diciembre de 2028](https://torvast.github.io/puits-de-mimir/?lang=es#narbonne-2028-12-31-1752).
+- **Encontrar las lunas llenas**, de 1800 a 2050: lunas rojas, superlunas, lunas azules y algunas memorables. Un toque, y el pozo va hasta allí.
+- **Abrir el zodiaco**: los signos y los astros del momento o de un cielo natal, junto a las constelaciones reales, y el zodiaco dibujado en el agua. La astrología se cuenta aquí como una tradición, no como una ciencia.
 - Enturbiar el agua, varias veces, hacia el centro.
 - Despertar las runas: grabadas en el brocal, apagadas de día, respiran de noche y se encienden cuando una onda alcanza la piedra. Al tocar una, se lee la palabra que escribe.
-- **Escuchar el pozo**: un botón despierta gotas, viento, pájaros al alba, grillos en las noches cálidas, cigarras en las tardes del verano mediterráneo y un búho. La música se quita aparte. Nada suena sin pulsar.
+- **Escuchar el pozo**: un botón despierta gotas, viento, pájaros al alba, grillos en las noches cálidas, cigarras en las tardes del verano mediterráneo y un búho, sobre una música de fondo que se quita aparte. El ambiente empieza con el primer toque en la página. «Canto de las runas», apagado al principio, añade la lira y hace sonar las estrellas.
 - Ver cómo la página sigue al Sol: clara de día, cálida en el crepúsculo, oscura de noche. Durante el día, un botón lleva a la noche siguiente.
 - Hacer girar la noche, cambiar de fecha (de 1800 a 2050) o de lugar: 161 lugares, 66 de ellos en España, de Tromsø a Ushuaia, o tu ubicación.
 - Esperar las estrellas fugaces: muchas muy pequeñas, una hermosa de vez en cuando, y más en las noches de Perseidas, Gemínidas y las demás lluvias importantes.
@@ -34,6 +36,9 @@ La página sigue el idioma de tu navegador; dos botones, al final, permiten pasa
 | Posición de las estrellas, la Luna y los planetas | Calculada, a 0,16° como máximo de [PyEphem](https://rhodesmill.org/pyephem/) en 240 posiciones (10 astros, 4 lugares, 6 fechas) |
 | Fase de la Luna | Calculada |
 | Eclipses de Luna | Calculados: 2,5 minutos de diferencia como máximo con [Astronomy Engine](https://github.com/cosinekitty/astronomy) en 343 eclipses, de 1900 a 2050. Color de la sombra estilizado |
+| Lunas llenas | Calculadas: 3,4 minutos y 30 km de diferencia como máximo con la Swiss Ephemeris en 3105 lunas llenas. Superlunas según la definición de Fred Espenak |
+| Signos del zodiaco | Calculados: 0,23° de diferencia como máximo para los astros, 0,34° para el ascendente. Se avisa cuando un astro está muy cerca de un límite |
+| Rasgos de carácter | Tradición astrológica. Ninguna prueba sólida los ha confirmado |
 | Eclipses de Sol | No se tienen en cuenta |
 | Tiempo meteorológico | No se tiene en cuenta |
 | Año en que partió la luz | Fiable con un margen de un año, más o menos, hasta 60 años luz; aproximado más allá de 100 |
@@ -60,7 +65,7 @@ Después, abre <http://localhost:8000>. Los archivos y las herramientas se descr
 
 ## Privacidad
 
-Sin cuenta, sin rastreadores, sin nada cargado desde otro sitio. Tu ubicación, si la das, se redondea a la décima de grado y se queda en tu navegador. El año que buscas solo se escribe en el enlace, si lo copias. La tarjeta se dibuja en tu dispositivo. Solo se recuerdan el lugar, el idioma y la opción de música, en tu navegador. «Alzar la vista» no se lleva tu ubicación: solo la ciudad más cercana de la lista.
+Sin cuenta, sin rastreadores, sin nada cargado desde otro sitio. Tu ubicación, si la das, se redondea a la décima de grado y se queda en tu navegador. El año que buscas solo se escribe en el enlace, si lo copias. La tarjeta se dibuja en tu dispositivo. Una fecha de nacimiento no se guarda ni se envía. Solo se recuerdan el lugar, el idioma y las opciones de sonido y de zodiaco, en tu navegador. «Alzar la vista» no se lleva tu ubicación: solo la ciudad más cercana de la lista.
 
 ## Licencia y créditos
 

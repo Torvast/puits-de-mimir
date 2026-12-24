@@ -17,9 +17,11 @@ In the Norse stories, Odin wanted to drink from this well, and Mímir, who guard
 - **Make a card**, with a few words, to save or share.
 - **Look up**: the same sky, at the same moment, in [The sky over Narbonne](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.en.md), and back.
 - Go to the next lunar eclipse visible from here, for example [that of 31 December 2028](https://torvast.github.io/puits-de-mimir/?lang=en#narbonne-2028-12-31-1752).
+- **Find the full moons**, from 1800 to 2050: red moons, supermoons, blue moons, and a few memorable ones. One touch and the well goes there.
+- **Open the zodiac**: the signs and planets of the moment or of a birth sky, beside the real constellations, and the zodiac drawn on the water. Astrology is told here as a tradition, not as a science.
 - Disturb the water, several times, near the centre.
 - Wake the runes: carved into the rim, dark by day, they breathe at night and flare when a ripple reaches the stone. Touch one to learn the word it spells.
-- **Listen to the well**: a button wakes drops, wind, birds at dawn, crickets on warm nights, cicadas on Mediterranean summer afternoons, an owl. The music can be turned off separately. Nothing sounds until you press.
+- **Listen to the well**: a button wakes drops, wind, birds at dawn, crickets on warm nights, cicadas on Mediterranean summer afternoons, an owl, over background music that can be turned off separately. The ambience begins with your first touch on the page. “Rune song”, off at first, adds the lyre and makes the stars ring.
 - See the page follow the Sun: light by day, warm at dusk, dark at night. During the day, a button leads to the next night.
 - Turn the night, change the date (1800 to 2050) or the place: 161 places, 66 of them in Spain, from Tromsø to Ushuaia, or your own location.
 - Watch for shooting stars: many tiny ones, a fine one now and then, and more of them on the nights of the Perseids, the Geminids and the other major showers.
@@ -34,6 +36,9 @@ The page follows your browser's language; two buttons at the bottom switch betwe
 | Position of the stars, Moon and planets | Computed, within 0.16° of [PyEphem](https://rhodesmill.org/pyephem/) over 240 positions (10 bodies, 4 places, 6 dates) |
 | Phase of the Moon | Computed |
 | Lunar eclipses | Computed: within 2.5 minutes of [Astronomy Engine](https://github.com/cosinekitty/astronomy) over 343 eclipses, from 1900 to 2050. Shadow colour stylised |
+| Full moons | Computed: within 3.4 minutes and 30 km of the Swiss Ephemeris over 3,105 full moons. Supermoons follow Fred Espenak's definition |
+| Zodiac signs | Computed: within 0.23° for the planets, 0.34° for the ascendant. A body close to a boundary is flagged |
+| Character traits | Astrological tradition. No solid test has confirmed them |
 | Solar eclipses | Ignored |
 | Weather | Ignored |
 | Year the light left | Reliable to within about a year up to 60 light-years, approximate beyond 100 |
@@ -67,16 +72,17 @@ Without graphics acceleration, the page draws a simpler version of the well.
 - `astro.js`: the astronomy, from Standish's elements (JPL) and Meeus's series
 - `textes.js`: every text, in French, English and Spanish
 - `sons.js`: the ambience and music, computed with Web Audio
+- `zodiaque.js`: the symbols of the signs and the real constellations along the Sun's path
 - `ciel.json`: 5,042 naked-eye stars, 214 fainter nearby stars, and the constellations
 - `sw.js`, `manifest.webmanifest`: offline use and installation
 - `polices/`: Metamorphous and Alegreya
 - `outils/`: scripts that regenerate `ciel.json`, redo the comparisons, measure the sound and open the page in the Chrome, Firefox and Safari engines
 
-After changing `astro.js`, `textes.js`, `sons.js`, `ciel.json` or `pierre/`, raise their `?v=` number in `index.html` and `sw.js`, along with the cache name.
+After changing `astro.js`, `textes.js`, `sons.js`, `zodiaque.js`, `ciel.json` or `pierre/`, raise their `?v=` number in `index.html` and `sw.js`, along with the cache name.
 
 ## Privacy
 
-No account, no tracker, nothing loaded from another site. Your location, if you give it, is rounded to a tenth of a degree and stays in your browser. The year you look for is only written in the link, if you copy it. The card is drawn on your device. Only the chosen place, language and music setting are remembered, in your browser. "Look up" does not carry your location: only the nearest place on the list.
+No account, no tracker, nothing loaded from another site. Your location, if you give it, is rounded to a tenth of a degree and stays in your browser. The year you look for is only written in the link, if you copy it. The card is drawn on your device. A birth date is neither kept nor sent. Only the chosen place, language, sound and zodiac settings are remembered, in your browser. "Look up" does not carry your location: only the nearest place on the list.
 
 ## Licence and credits
 

@@ -1,6 +1,7 @@
 /* L'ambiance du puits, entièrement calculée (Web Audio) : aucun enregistrement, aucun échantillon, aucun fichier audio.
    La mélodie, ce sont les runes de la margelle : huit runes différentes, huit notes. Les trois mots gravés se chantent donc.
-   Rien ne démarre sans un appui. Sons.possible, .allume(), .eteint(), .musique(oui), .scene({…}), .goutte(x, k), .etoile(ci), .mot(n)
+   L'ambiance démarre au premier geste sur la page : les navigateurs refusent plus tôt. Le chant des runes et des étoiles attend qu'on le demande.
+   Sons.possible, .allume(), .eteint(), .sonne, .musique(oui), .runes(oui), .scene({…}), .goutte(x, k), .etoile(ci), .mot(n), .surChant(f), .surEtat(f)
    © 2026 Torvast. SPDX-License-Identifier: CC-BY-SA-4.0 */
 {
 const Contexte = window.AudioContext || window.webkitAudioContext;
@@ -15,7 +16,7 @@ const CLOCHES = [293.66, 349.23, 392, 440, 523.25, 587.33, 698.46, 783.99, 880];
 /* Un instrument branché sur un contexte audio : en direct, ou hors ligne pour outils/verifier-sons.py */
 function instrument(c, chante = () => {}) {
   const sr = c.sampleRate, garde = {};
-  let scene = { alt: -30, montant: false, ete: 0, cigales: false, eclipse: 0 }, musique = true;
+  let scene = { alt: -30, montant: false, ete: 0, cigales: false, eclipse: 0 }, musique = true, runes = false;
   const gain = (vers, v = 1) => { const g = c.createGain(); g.gain.value = v; g.connect(vers); return g };
   const filtre = (vers, type, f, q = .7) => { const b = c.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; b.connect(vers); return b };
   const cote = (vers, p) => { if (!c.createStereoPanner) return vers; const n = c.createStereoPanner(); n.pan.value = borne(p, -1, 1); n.connect(vers); return n };
@@ -156,7 +157,7 @@ function instrument(c, chante = () => {}) {
     },
     chouette: t => { if (scene.alt > -8) return 3; chouette(t); return hasard(38, 85) },
     mot: t => {
-      if (!musique) return 1;
+      if (!runes) return 1;
       if (!suite.length) suite = Math.random() < .3 ? [0, 1, 2] : [choix([0, 0, 1, 2]), choix([1, 2])];
       const pas = (scene.alt > -2 ? .54 : .66) * (1 + .35 * scene.eclipse) * hasard(.94, 1.08);
       return mot(t, suite.shift(), { pas, v: hasard(.2, .28), octave: Math.random() < .22 ? 2 : 1, reponse: Math.random() < .3 }) + (suite.length ? hasard(1.6, 3) : hasard(5.5, 11));
@@ -166,14 +167,15 @@ function instrument(c, chante = () => {}) {
     sortie, goutte, cloche, mot, corde,
     ecrire(jusque) { for (const k in voix) while (quand[k] < jusque) { const t = Math.max(quand[k], c.currentTime + .02); quand[k] = t + voix[k](t) } },
     scene(s) { scene = s; quand.regle = 0 },
-    musique(oui) { musique = oui; suite = []; quand.mot = c.currentTime + 1; quand.regle = 0 },
+    musique(oui) { musique = oui; quand.regle = 0 },
+    runes(oui) { runes = oui; suite = []; quand.mot = c.currentTime + .6 },
     repos(d) { quand.mot = Math.max(quand.mot, c.currentTime + d) },
   };
 }
 
 /* ---- en direct ---- */
 const VOLUME = 1;
-let c = null, jeu = null, voulu = false, avecMusique = true, derniere = null, horloge = 0, fin = 0, dernier = 0, surChant = () => {};
+let c = null, jeu = null, voulu = false, avecMusique = true, avecRunes = false, derniere = null, horloge = 0, fin = 0, dernier = 0, surChant = () => {}, surEtat = () => {};
 const pret = () => voulu && jeu && c.state === 'running';
 const reprendre = () => { if (voulu && !document.hidden && c && c.state !== 'running') c.resume()?.catch?.(() => {}) };
 const monte = (v, d) => { const p = jeu.sortie.gain, t = c.currentTime; p.cancelScheduledValues(t); p.setTargetAtTime(v, t, d) };
@@ -182,25 +184,29 @@ function reveil() { clearTimeout(fin); clearInterval(horloge); reprendre(); mont
 function sommeil(d) { monte(0, d); clearInterval(horloge); clearTimeout(fin); fin = setTimeout(() => c.suspend()?.catch?.(() => {}), d * 5000) }
 window.Sons = {
   possible: !!Contexte, instrument,
-  allume() { // à appeler depuis un appui : les navigateurs refusent un son lancé tout seul
+  get sonne() { return !!pret() },
+  allume() { // sans geste, le contexte reste en attente et le premier geste le réveille
     voulu = true;
     if (!c) {
       try { if (navigator.audioSession) navigator.audioSession.type = 'ambient' } catch {} // iPhone et iPad : se mêle à la musique déjà en cours au lieu de la couper
       c = new Contexte();
       jeu = instrument(c, (n, temps) => surChant(n, temps.map(t => performance.now() + (t - c.currentTime) * 1000)));
       if (derniere) jeu.scene(derniere);
-      jeu.musique(avecMusique); c.onstatechange = ecrit;
+      jeu.musique(avecMusique); jeu.runes(avecRunes); c.onstatechange = () => { ecrit(); surEtat() };
       document.addEventListener('visibilitychange', () => { if (voulu) document.hidden ? sommeil(.12) : reveil() });
-      for (const e of ['pointerup', 'keydown']) addEventListener(e, reprendre, { passive: true }); // après un appel, une alarme…
+      /* premier geste, ou retour d'un appel ou d'une alarme ; les boutons du son décident pour eux-mêmes */
+      for (const e of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, x => x.target.closest?.('#listen') || reprendre(), { passive: true, capture: true });
     }
-    reveil();
+    reveil(); surEtat();
   },
-  eteint() { voulu = false; if (jeu) sommeil(.25) },
+  eteint() { voulu = false; if (jeu) sommeil(.25); surEtat() },
   musique(oui) { avecMusique = oui; jeu?.musique(oui) },
+  runes(oui) { avecRunes = oui; jeu?.runes(oui) },
   scene(s) { if (derniere && Object.keys(s).every(k => typeof s[k] === 'number' ? Math.abs(s[k] - derniere[k]) < .02 : s[k] === derniere[k])) return; derniere = s; jeu?.scene(s) },
   goutte(x, k) { if (!pret() || performance.now() - dernier < 80) return; dernier = performance.now(); jeu.goutte(c.currentTime + .01, x * 2 - 1, k) },
-  etoile(ci) { if (pret()) jeu.cloche(c.currentTime + .03, CLOCHES[Math.round(borne((1.6 - ci) / 1.8) * (CLOCHES.length - 1))]) },
-  mot(n) { if (!pret()) return false; jeu.repos(6); jeu.mot(c.currentTime + .05, n, { pas: .34 }); return true },
+  etoile(ci) { if (pret() && avecRunes) jeu.cloche(c.currentTime + .03, CLOCHES[Math.round(borne((1.6 - ci) / 1.8) * (CLOCHES.length - 1))]) },
+  mot(n) { if (!pret() || !avecRunes) return false; jeu.repos(6); jeu.mot(c.currentTime + .05, n, { pas: .34 }); return true },
   surChant(f) { surChant = f },
+  surEtat(f) { surEtat = f },
 };
 }

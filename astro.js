@@ -54,6 +54,53 @@ const Astro = (() => {
     const sep = Math.acos(Math.min(1, c(M.lat) * c(M.lon - lon))) / D, umbra = 1.02 * (0.99834 * par + 0.00244 - 0.2666), penumbra = 1.02 * (0.99834 * par + 0.00244 + 0.2666);
     return { lon, sep, size, umbra, penumbra, mag: (umbra + size - sep) / (2 * size) };
   }
+  /* ---- pleines lunes ---- */
+  const LUNE = 29.530588861, enDate = jd => new Date((jd - 2440587.5) * 864e5), rang = d => Math.floor((d / 864e5 + 2440587.5 - 2451550.09766) / LUNE);
+  /* la phase numéro k (0 : nouvelle lune, 0,5 : pleine lune) : l'instant où la Lune est à cet angle du Soleil */
+  function phase(k) {
+    const but = m(k * 360); let t = 2451550.09766 + LUNE * k;
+    for (let i = 0; i < 6; i++) { const T = (t - 2451545) / 36525; t -= (m(moonEcl(T).lon - sunLon(T) - but + 180) - 180) / 12.1907; }
+    return enDate(t);
+  }
+  /* pleines lunes entre deux dates : distance, éclipse éventuelle, et place entre l'apogée (0) et le périgée (1) les plus proches */
+  function fullMoons(from, to) {
+    const out = [];
+    for (let k = rang(+from) - 1; ; k++) {
+      const date = phase(k + .5); if (date >= to) return out; if (date < from) continue;
+      const D0 = x => moonEcl(jde(new Date(+date + x * 36e5))).dist, dist = D0(0); let near = null, far = null;
+      for (let x = 0; x < 400 && !(near && far); x += 6) for (const y of x ? [x, -x] : [0]) { const [a, b, z] = [D0(y - 6), D0(y), D0(y + 6)]; if (b <= a && b <= z) near ??= b; if (b >= a && b >= z) far ??= b; }
+      let peak = +date, u = shadow(date);
+      if (u.sep < 2) { for (let w = 36e5; w > 2e4; w /= 2) { const [a, b, z] = [peak - w, peak, peak + w].map(x => shadow(new Date(x)).sep); if (a < b && a <= z) peak -= w; else if (z < b) peak += w; } u = shadow(new Date(peak)); }
+      out.push({ date, dist, close: (far - dist) / (far - near), mag: u.mag, pen: (u.penumbra + u.size - u.sep) / (2 * u.size), peak: new Date(peak) });
+    }
+  }
+  /* le moment où regarder une pleine lune d'ici : l'éclipse à son plus profond si la Lune est levée, sinon une nuit bien noire, Lune haute, au plus près de la phase */
+  function watch(f, LAT, LON) {
+    let best = null;
+    if (f.mag > .02) for (let o = -120; o <= 120; o += 5) { const date = new Date(+f.peak + o * 6e4), g = shadow(date).mag; if (g > .02 && (!best || g > best.mag + 1e-4) && at(date, LAT, LON).moon.alt > 4) best = { date, mag: g }; }
+    if (best) return best;
+    for (let o = 0; o <= 900; o += 20) for (const y of o ? [o, -o] : [0]) {
+      const date = new Date(+f.date + y * 6e4), A = at(date, LAT, LON), note = Math.min(A.moon.alt, 25) - Math.max(0, A.sun.alt + 9) * 3 - o / 60;
+      if (!best || note > best.note) best = { date, note, mag: 0 };
+    }
+    return best;
+  }
+
+  /* ---- zodiaque : longitudes comptées depuis l'équinoxe de la date, comme le font les signes ---- */
+  function zodiac(date) {
+    const lieu = d => { const T = jde(d), E = helio(EL.Terre, T + DT), o = { Soleil: { lon: sunLon(T), lat: 0 }, Lune: moonEcl(T) };
+      for (const n of ['Mercure', 'Vénus', 'Mars', 'Jupiter', 'Saturne']) { const x = helio(EL[n], T + DT).map((v, i) => v - E[i]); o[n] = { lon: m(Math.atan2(x[1], x[0]) / D + 1.39697 * T), lat: Math.asin(x[2] / Math.hypot(...x)) / D }; }
+      return o; };
+    const a = lieu(date), b = lieu(new Date(+date + 432e5));
+    return Object.keys(a).map(name => ({ name, lon: a[name].lon, lat: a[name].lat, back: m(b[name].lon - a[name].lon) > 180 }));
+  }
+  /* l'ascendant : le degré de l'écliptique qui se lève à l'est */
+  function rising(date, LAT, LON) {
+    const jd = date.getTime() / 864e5 + 2440587.5, l = m(280.46061837 + 360.98564736629 * (jd - 2451545) + LON);
+    return m(Math.atan2(c(l), -(s(l) * c(EPS) + Math.tan(LAT * D) * s(EPS))) / D);
+  }
+  const J2000 = date => 1.39697 * jde(date); /* ce que la précession a ajouté aux longitudes depuis l'an 2000 */
+
   /* prochaine éclipse, partielle ou totale, dont la Lune est levée ici : l'instant où elle y est la plus profonde */
   function nextEclipse(from, LAT, LON) {
     let k = Math.floor((from.getTime() / 864e5 + 2440587.5 - 2451550.09766) / 29.530588861) - 1;
@@ -86,8 +133,10 @@ const Astro = (() => {
     moon.lit = (1 - c(el)) / 2; moon.waxing = m(M.lon - S.lon) < 180;
     const u = shadow(date);
     if (u.sep < u.penumbra + u.size) { const h = horiz(equ(u.lon, 0)); h.alt -= Math.asin(6378.14 / M.dist) / D * c(h.alt); moon.shadow = { ...u, alt: h.alt, az: h.az }; }
-    return { sun, moon, planets, altaz };
+    moon.dist = M.dist;
+    const ecliptic = (lon, lat = 0) => horiz(equ(lon, lat));
+    return { sun, moon, planets, altaz, ecliptic };
   }
-  return { at, shadow, nextEclipse };
+  return { at, shadow, nextEclipse, phase, fullMoons, watch, zodiac, rising, J2000 };
 })();
 if (typeof module !== 'undefined') module.exports = Astro;
