@@ -1,6 +1,6 @@
 /* Hors-ligne : le réseau d'abord, pour avoir toujours la dernière version, et la copie gardée s'il manque ou traîne. */
-const CACHE = 'puits-18';
-const FICHIERS = ['./', 'astro.js?v=5', 'textes.js?v=17', 'sons.js?v=2', 'zodiaque.js?v=2', 'prenoms.js?v=3', 'ciel.json?v=4', 'manifest.webmanifest', 'icone.svg', 'icone-192.png', 'pierre/relief.webp?v=1', 'pierre/couleur.webp?v=1',
+const CACHE = 'puits-19';
+const FICHIERS = ['./', 'astro.js?v=5', 'textes.js?v=18', 'sons.js?v=2', 'zodiaque.js?v=2', 'prenoms.js?v=3', 'ciel.json?v=4', 'manifest.webmanifest', 'icone.svg', 'icone-192.png', 'pierre/relief.webp?v=1', 'pierre/couleur.webp?v=1',
   ...['metamorphous-latin-400', 'alegreya-latin-400', 'alegreya-latin-600', 'alegreya-greek-400', 'alegreya-greek-600'].map(n => `polices/${n}-normal.woff2`)];
 
 self.addEventListener('install', e => e.waitUntil(

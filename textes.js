@@ -142,7 +142,7 @@ const TEXTES = (() => {
       prenomCombien: (n, a) => `In France, about ${n} births since 1900, with a peak in ${a}.`, prenomRare: 'In France, fewer than a hundred births since 1900; or it is spelled differently.',
       vTitre: 'Privacy, and taking care with children',
       vGarde: 'What you write here stays in your browser: no account, no tracker, nothing sent. A first name and a birth date are forgotten as soon as you close the page. They only leave it if you share an image or a link.',
-      vEnfant: 'For a child, take even more care. A first name, a birth date and a birthplace together say a lot, and what is public gets copied and stays. Untick what is not needed, send the image to family in a private message instead, ask the child too, if old enough, and get the other parent's agreement.',
+      vEnfant: 'For a child, take even more care. A first name, a birth date and a birthplace together say a lot, and what is public gets copied and stays. Untick what is not needed, send the image to family in a private message instead, ask the child too, if old enough, and get the other parent\'s agreement.',
       vCarte: 'A public post gets copied and stays. Untick whatever you would rather keep to yourself, especially if this is a child\'s name.',
       vCarteEnfant: 'This birth is less than eighteen years old: the date and place are unticked, and the choice is yours. For a child, a private message to family is better than a public post.', vCnil: 'Advice from the CNIL, the French data protection authority',
       groupes: ['Mainland France', 'Overseas France', 'Spain', 'Elsewhere'], maPosition: 'My location', ici: 'Here',
