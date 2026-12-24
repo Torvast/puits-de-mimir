@@ -3,7 +3,7 @@ const TEXTES = (() => {
   const lunePhase = { fr: ['pleine ou presque', 'croissante', 'décroissante'], en: ['full or nearly', 'waxing', 'waning'] };
   return {
     fr: {
-      titre: 'Le puits de Mímir', locale: 'fr-FR', autre: 'English',
+      titre: 'Le puits de Mímir', locale: 'fr-FR', autre: 'English', credit: 'Creusé à deux, la nuit du 23 au 24 décembre 2026, par', et: 'et',
       description: "Un puits de pierre dont l'eau reflète le vrai ciel, calculé en direct.",
       eau: "L'eau du puits, où se reflète le ciel. Touchez-la pour faire des ondes et nommer une étoile.",
       astres: 'Astres visibles', annee: 'Donne une année au puits', anneeVide: 'Une naissance ?', chercher: 'Chercher',
@@ -52,7 +52,7 @@ const TEXTES = (() => {
       carteAnnee: (a, loin, ancien) => ancien ? 'Sa lumière est partie avant notre ère' : `Sa lumière est partie ${loin ? 'vers' : 'en'} ${a}`, carteArrive: "et n'arrive que maintenant.", carteDans: c => `Constellation : ${c}`
     },
     en: {
-      titre: "Mímir's well", locale: 'en-GB', autre: 'Français',
+      titre: "Mímir's well", locale: 'en-GB', autre: 'Français', credit: 'Dug by two, on the night of 23 to 24 December 2026, by', et: 'and',
       description: 'A stone well whose water reflects the real sky, computed live.',
       eau: 'The water of the well, reflecting the sky. Touch it to make ripples and name a star.',
       astres: 'Visible now', annee: 'Give the well a year', anneeVide: 'A birth?', chercher: 'Search',

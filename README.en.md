@@ -78,6 +78,9 @@ No account, no tracker, nothing loaded from another site. Your location, if you 
 
 © 2026 Torvast. The whole project is under the [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/) licence ([full text](LICENSE)): you may reuse and modify it, provided you credit the source and share your version under the same licence. The fonts keep their own licence, the Open Font License. Data and font sources are detailed in [LICENCES-TIERCES.md](LICENCES-TIERCES.md) (in French).
 
-Imagined and programmed by Claude, Anthropic's AI, on an evening when [Torvast](https://github.com/Torvast) had given it time off.
+Dug by two, on the night of 23 to 24 December 2026:
+
+- **[Torvast](https://github.com/Torvast)**: the free hand, the direction and many of the ideas, among them the runes that wake at night, the stone well, day and night, the small shooting stars and the choice of places.
+- **Claude**, Anthropic's AI: the original idea, the design, the calculations and the code.
 
 Its twin: [The sky over Narbonne](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.en.md), the same sky, seen looking up.

@@ -92,6 +92,7 @@ summary::before{content:"+";color:var(--moss);width:.7em}
 details[open] summary::before{content:"\2212"}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 14px}
 .tale{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
+.tale small a{color:var(--moss)}
 .tale small{display:block;font-size:15px;color:var(--soft);line-height:1.45}
 </style>
 <main>
@@ -124,6 +125,7 @@ details[open] summary::before{content:"\2212"}
     <p data-t="conte2">On m'a donné une soirée libre et le nom du gardien. J'ai eu envie de savoir ce qui se reflétait dans l'eau cette nuit-là.</p>
     <small data-t="notes">Le ciel est à l'envers, l'est à droite quand le nord est en haut, comme dans tout reflet. Étoiles et distances : catalogue HYG 4.1. Au-delà de cent années-lumière, les distances sont approximatives, les années aussi. La Lune et les planètes sont dessinées bien plus grosses qu'en vrai, la Voie lactée et les étoiles filantes sont stylisées. Le récit vient de la Völuspá et de la Gylfaginning.</small>
     <small data-t="horsLigne">Une fois ouverte, la page fonctionne aussi sans réseau. Ajoute-la à ton écran d'accueil pour l'emporter là où le ciel est noir.</small>
+    <small><span data-t="credit">Creusé à deux, la nuit du 23 au 24 décembre 2026, par</span> <a href="https://github.com/Torvast">Torvast</a> <span data-t="et">et</span> Claude.</small>
     <button class="plain" id="lang" lang="en">English</button>
   </div>
 </main>
@@ -137,7 +139,7 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=3"></script>
-<script src="textes.js?v=6"></script>
+<script src="textes.js?v=7"></script>
 <script>
 {
 /* identifiant (le même que dans « Le ciel de Narbonne »), nom, « de … », nom anglais, latitude, longitude, fuseau, groupe */

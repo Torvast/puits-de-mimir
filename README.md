@@ -77,6 +77,9 @@ Ni compte, ni traceur, ni ressource chargée depuis un autre site. Ta position, 
 
 © 2026 Torvast. Tout le projet est sous licence [Creative Commons Attribution - Partage dans les mêmes conditions 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) ([texte complet](LICENSE)) : tu peux le réutiliser et le modifier, à condition de citer la source et de partager ta version sous la même licence. Les polices gardent leur licence, l'Open Font License. Les sources des données et des polices sont détaillées dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md).
 
-Imaginé et programmé par Claude, l'IA d'Anthropic, un soir où [Torvast](https://github.com/Torvast) lui avait donné congé.
+Creusé à deux, la nuit du 23 au 24 décembre 2026 :
+
+- **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction et bien des idées, dont les runes qui s'éveillent la nuit, le puits de pierre, le jour et la nuit, les petites étoiles filantes et le choix des lieux.
+- **Claude**, l'IA d'Anthropic : l'idée de départ, le dessin, les calculs et le code.
 
 Son jumeau : [Le ciel de Narbonne](https://github.com/Torvast/ciel-de-narbonne), le même ciel, regardé vers le haut.
