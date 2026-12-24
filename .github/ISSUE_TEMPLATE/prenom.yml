@@ -1,0 +1,38 @@
+name: Proposer un prénom · Suggest a name · Proponer un nombre
+description: Un prénom dont le puits ignore le sens, ou un sens à corriger.
+title: "[prénom] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cette page est **publique**. N'écris que le prénom : ni nom de famille, ni date, ni lieu de naissance.
+        *This page is public: write only the first name. Esta página es pública: escribe solo el nombre.*
+  - type: input
+    id: prenom
+    attributes:
+      label: Prénom · Name · Nombre
+      placeholder: Aylin
+    validations:
+      required: true
+  - type: input
+    id: sens
+    attributes:
+      label: Son sens, si tu le connais · Its meaning · Su sentido
+      placeholder: Le halo de la Lune
+  - type: input
+    id: origine
+    attributes:
+      label: Son origine · Its origin · Su origen
+      placeholder: turc
+  - type: input
+    id: source
+    attributes:
+      label: Une source · A source · Una fuente
+      description: Un dictionnaire, un livre, un lien. Sans source, il faudra en chercher une.
+  - type: checkboxes
+    id: accord
+    attributes:
+      label: Licence
+      options:
+        - label: J'accepte que ma proposition rejoigne le projet, sous licence CC BY-SA 4.0.
+          required: true

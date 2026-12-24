@@ -17,7 +17,7 @@ En los relatos nórdicos, Odín quiso beber de este pozo, y Mímir, que lo guard
 - **Hacer una tarjeta**, con unas palabras, para guardarla o compartirla.
 - **Alzar la vista**: el mismo cielo, en el mismo instante, en [El cielo de Narbona](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.es.md), y volver.
 - Ir al próximo eclipse de Luna visible desde aquí, por ejemplo [el del 31 de diciembre de 2028](https://torvast.github.io/puits-de-mimir/?lang=es#narbonne-2028-12-31-1752).
-- **Leer un nombre**: su sentido y su origen, para 2185 nombres, y su escritura en runas. Cuando los especialistas dudan, el pozo lo dice; cuando no sabe, calla.
+- **Leer un nombre**: su sentido y su origen, para 3038 nombres (los del 94 % de los niños nacidos en Francia desde 1900), su escritura en runas, y cuántos niños lo han recibido en Francia. Cuando los especialistas dudan, el pozo lo dice; cuando no sabe, calla.
 - **Compartir como imagen** la estrella, la luna o el cielo que se ve: una historia (1080 × 1920), una publicación (1080 × 1350) o un formato horizontal (1600 × 900), para Instagram, Facebook o X.
 - **Encontrar las lunas llenas**, de 1800 a 2050: lunas rojas, superlunas, lunas azules y algunas memorables. Un toque, y el pozo va hasta allí.
 - **Abrir el zodiaco**: la rueda, los signos, los astros, el ascendente, el descendente, el medio cielo y las casas, para el momento presente o para un nacimiento (día, mes, hora y lugar), junto a las constelaciones reales. El zodiaco se dibuja en el agua, y ese cielo se comparte con un enlace o una tarjeta. La astrología se cuenta aquí como una tradición, no como una ciencia.
@@ -25,7 +25,8 @@ En los relatos nórdicos, Odín quiso beber de este pozo, y Mímir, que lo guard
 - Despertar las runas: grabadas en el brocal, apagadas de día, respiran de noche y se encienden cuando una onda alcanza la piedra. Al tocar una, se lee la palabra que escribe.
 - **Escuchar el pozo**: un botón despierta gotas, viento, pájaros al alba, grillos en las noches cálidas, cigarras en las tardes del verano mediterráneo y un búho, sobre una música de fondo que se quita aparte. El ambiente empieza con el primer toque en la página. «Canto de las runas», apagado al principio, añade la lira y hace sonar las estrellas.
 - Ver cómo la página sigue al Sol: clara de día, cálida en el crepúsculo, oscura de noche. Durante el día, un botón lleva a la noche siguiente.
-- Hacer girar la noche, cambiar de fecha (de 1800 a 2050) o de lugar: 161 lugares, 66 de ellos en España, de Tromsø a Ushuaia, o tu ubicación.
+- Hacer girar la noche, o cambiar de fecha, de 1800 a 2050.
+- **Cambiar de lugar**, justo debajo del título: tu ubicación, cualquiera de los 34 963 municipios de Francia, o 161 lugares de aquí y de allá, 66 de ellos en España, de Tromsø a Ushuaia.
 - Esperar las estrellas fugaces: muchas muy pequeñas, una hermosa de vez en cuando, y más en las noches de Perseidas, Gemínidas y las demás lluvias importantes.
 - Llevarla sin conexión: una vez abierta, la página funciona sin red y se instala en la pantalla de inicio.
 
@@ -67,9 +68,23 @@ python3 -m http.server 8000
 
 Después, abre <http://localhost:8000>. Los archivos y las herramientas se describen en la [presentación en francés](README.md#fichiers).
 
+## Los robots
+
+Tres pequeños robots, una tarea cada uno. Funcionan en GitHub, nunca en la página, y **no publican nada**: proponen, alguien revisa.
+
+| Robot | Su tarea | Cuándo |
+| --- | --- | --- |
+| [Municipios](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-communes.yml) | Relee los nacimientos del Insee y la lista de municipios, propone un `communes.txt` al día | En febrero y en agosto |
+| [Nombres](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-prenoms.yml) | Actualiza los nacimientos por nombre, y enumera los nombres corrientes que el pozo aún no sabe explicar | En febrero y en agosto |
+| [Bienvenida](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-accueil.yml) | Responde a una propuesta: si el nombre ya se conoce, cuántos nacimientos, qué línea añadir | Con cada propuesta |
+
+Ningún robot escribe el sentido de un nombre: hace falta una fuente, y alguien que la lea. GitHub adormece los robots de un repositorio tras sesenta días sin cambios; el botón «Run workflow», en su página, los despierta.
+
+¿Falta un nombre? [Propónlo](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml). ¿Una ciudad fuera de Francia? [Propónla](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml).
+
 ## Privacidad
 
-Sin cuenta, sin rastreadores, sin nada cargado desde otro sitio: los enlaces a Facebook y X son simples enlaces, sin sus scripts. Tu ubicación, si la das, se redondea a la décima de grado y se queda en tu navegador. El año que buscas solo se escribe en el enlace, si lo copias. La tarjeta se dibuja en tu dispositivo. Un nombre no se guarda ni se pone en un enlace; solo aparece en la imagen que decidas compartir. Una fecha de nacimiento no se guarda; solo sale de la página si compartes el enlace o la tarjeta de ese cielo, y el enlace la pone después de `#`, que los servidores no reciben. Solo se recuerdan el lugar, el idioma y las opciones de sonido y de zodiaco, en tu navegador. «Alzar la vista» no se lleva tu ubicación: solo la ciudad más cercana de la lista.
+Sin cuenta, sin rastreadores, sin nada cargado desde otro sitio: los enlaces a Facebook y X son simples enlaces, sin sus scripts. Tu ubicación, si la das, se redondea a la décima de grado y se queda en tu navegador. El año que buscas solo se escribe en el enlace, si lo copias. La tarjeta se dibuja en tu dispositivo. Un nombre no se guarda ni se pone en un enlace; solo aparece en la imagen que decidas compartir. Las listas de municipios y de nombres se cargan enteras: ni siquiera el servidor sabe qué buscas. «Proponer un nombre» abre un formulario público en GitHub, vacío: nada de lo que escribes aquí se envía allí. Una fecha de nacimiento no se guarda; solo sale de la página si compartes el enlace o la tarjeta de ese cielo, y el enlace la pone después de `#`, que los servidores no reciben. Solo se recuerdan el lugar elegido (o las palabras «mi ubicación», sin coordenadas), el idioma y las opciones de sonido y de zodiaco, en tu navegador. «Alzar la vista» no se lleva tu ubicación: solo la ciudad más cercana de la lista.
 
 ## Licencia y créditos
 
@@ -77,7 +92,7 @@ Sin cuenta, sin rastreadores, sin nada cargado desde otro sitio: los enlaces a F
 
 Excavado a dos, la noche del 23 al 24 de diciembre de 2026:
 
-- **[Torvast](https://github.com/Torvast)**: la carta blanca, la dirección y muchas de las ideas, entre ellas las runas que despiertan de noche, el pozo de piedra, el día y la noche, las pequeñas estrellas fugaces, las lunas llenas, el zodiaco, el sentido de los nombres, compartir como imagen y la elección de los lugares.
+- **[Torvast](https://github.com/Torvast)**: la carta blanca, la dirección y muchas de las ideas, entre ellas las runas que despiertan de noche, el pozo de piedra, el día y la noche, las pequeñas estrellas fugaces, las lunas llenas, el zodiaco, el sentido de los nombres, compartir como imagen, los robots y la elección de los lugares.
 - **Claude**, la IA de Anthropic: la idea inicial, el dibujo, los cálculos, la música y el código.
 
 Gracias a **Tornado**, que sugirió darle un sonido al pozo.

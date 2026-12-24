@@ -1,0 +1,25 @@
+# Robot d'accueil : répond aux propositions de prénoms et de lieux. Il ne peut écrire que dans les tickets.
+name: Robot d'accueil
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  accueil:
+    if: github.repository == 'Torvast/puits-de-mimir' && github.event.issue.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 outils/robots/accueil.py /tmp/reponse.md
+      - run: if [ -s /tmp/reponse.md ]; then gh api "repos/$GITHUB_REPOSITORY/issues/$TICKET/comments" -F body=@/tmp/reponse.md --jq .html_url; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TICKET: ${{ github.event.issue.number }}

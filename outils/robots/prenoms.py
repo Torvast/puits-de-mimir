@@ -1,0 +1,48 @@
+"""Robot des prénoms : une seule tâche, comparer le dictionnaire du puits au fichier des prénoms de l'INSEE.
+Il met à jour prenoms-france.txt (combien de naissances, année de pointe) et dresse la liste des prénoms courants dont le
+puits ignore encore le sens. Il n'invente jamais un sens : c'est un travail humain, avec une source.
+Usage : python3 outils/robots/prenoms.py    SPDX-License-Identifier: CC-BY-SA-4.0"""
+import collections
+from urllib.parse import quote
+from commun import RACINE, connu, dernier_millesime, dictionnaire, nombre, nu
+
+SEUIL = 100
+an, lignes = dernier_millesime('https://www.insee.fr/fr/statistiques/fichier/8595130/prenoms-{a}-nat_csv.zip')
+assert lignes[0].split(';')[:4] == ['sexe', 'prenom', 'periode', 'valeur'], lignes[0]
+annees, formes = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
+for l in lignes[1:]:
+    _, nom, periode, valeur, *_ = l.split(';')
+    if nu(nom) and periode.isdigit():
+        annees[nu(nom)][int(periode)] += int(valeur)
+        formes[nu(nom)][nom] += int(valeur)
+total = {k: sum(c.values()) for k, c in annees.items()}
+recents = {k: sum(v for a, v in c.items() if a > an - 10) for k, c in annees.items()}
+
+# Des garde-fous : une source abîmée ne doit jamais arriver jusqu'au site.
+assert 80_000_000 < sum(total.values()) < 110_000_000, sum(total.values())
+assert max(annees['kevin'], key=annees['kevin'].get) in range(1989, 1994), 'la pointe de Kévin a bougé'
+
+garde = sorted((k for k in total if total[k] >= SEUIL), key=lambda k: (-total[k], k))
+texte = [f'# Prénoms donnés au moins {SEUIL} fois en France depuis 1900, avec leur total et leur année de pointe. Insee, fichier des prénoms, édition {an}. Licence Ouverte 2.0.']
+texte += [f'{k} {total[k]} {min(annees[k], key=lambda a: (-annees[k][a], a))}' for k in garde]
+(RACINE / 'prenoms-france.txt').write_text('\n'.join(texte), 'utf-8')
+
+livre = dictionnaire()
+beau = {k: '-'.join(m.capitalize() for m in formes[k].most_common(1)[0][0].split('-')) for k in garde}
+part = lambda t: 100 * sum(v for k, v in t.items() if connu(formes[k].most_common(1)[0][0], livre)) / sum(t.values())
+manque = [k for k in garde if not connu(beau[k], livre)]
+def liste(t, n):
+    return '\n'.join(f'- [ ] **{beau[k]}** : {nombre(t[k])} naissances ([Wiktionnaire](https://fr.wiktionary.org/wiki/{quote(beau[k])}))' for k in sorted(manque, key=lambda k: -t[k])[:n])
+print(f'''Le robot des prénoms a comparé le dictionnaire du puits au fichier de l'Insee, édition {an}.
+
+Le puits connaît le sens du prénom de **{str(round(part(total), 1)).replace('.', ',')} %** des enfants nés en France depuis 1900, et de **{str(round(part(recents), 1)).replace('.', ',')} %** de ceux nés depuis {an - 9}.
+
+### Les prénoms d'aujourd'hui qui lui manquent le plus, naissances {an - 9}-{an}
+
+{liste(recents, 40)}
+
+### Et depuis 1900
+
+{liste(total, 20)}
+
+Pour en ajouter un : une ligne dans `prenoms.js`, et une source vérifiée. Si les spécialistes hésitent, un `?` devant l'origine. Si personne ne sait, le puits préfère se taire.''')

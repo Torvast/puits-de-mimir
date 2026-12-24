@@ -17,7 +17,7 @@ In the Norse stories, Odin wanted to drink from this well, and Mímir, who guard
 - **Make a card**, with a few words, to save or share.
 - **Look up**: the same sky, at the same moment, in [The sky over Narbonne](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.en.md), and back.
 - Go to the next lunar eclipse visible from here, for example [that of 31 December 2028](https://torvast.github.io/puits-de-mimir/?lang=en#narbonne-2028-12-31-1752).
-- **Read a first name**: its meaning and origin, for 2,185 names, and its spelling in runes. When scholars disagree, the well says so; when it does not know, it stays silent.
+- **Read a first name**: its meaning and origin, for 3,038 names (borne by 94% of the children born in France since 1900), its spelling in runes, and how many children received it in France. When scholars disagree, the well says so; when it does not know, it stays silent.
 - **Share as an image** the star, moon or sky on display: a story (1080 × 1920), a post (1080 × 1350) or a landscape (1600 × 900), for Instagram, Facebook or X.
 - **Find the full moons**, from 1800 to 2050: red moons, supermoons, blue moons, and a few memorable ones. One touch and the well goes there.
 - **Open the zodiac**: the wheel, signs, planets, ascendant, descendant, midheaven and houses, for the present moment or for a birth (day, month, time and place), beside the real constellations. The zodiac can be drawn on the water, and the sky shared as a link or a card. Astrology is told here as a tradition, not as a science.
@@ -25,7 +25,8 @@ In the Norse stories, Odin wanted to drink from this well, and Mímir, who guard
 - Wake the runes: carved into the rim, dark by day, they breathe at night and flare when a ripple reaches the stone. Touch one to learn the word it spells.
 - **Listen to the well**: a button wakes drops, wind, birds at dawn, crickets on warm nights, cicadas on Mediterranean summer afternoons, an owl, over background music that can be turned off separately. The ambience begins with your first touch on the page. “Rune song”, off at first, adds the lyre and makes the stars ring.
 - See the page follow the Sun: light by day, warm at dusk, dark at night. During the day, a button leads to the next night.
-- Turn the night, change the date (1800 to 2050) or the place: 161 places, 66 of them in Spain, from Tromsø to Ushuaia, or your own location.
+- Turn the night, or change the date, from 1800 to 2050.
+- **Change place**, right under the title: your location, any of the 34,963 towns and villages of France, or 161 places near and far, 66 of them in Spain, from Tromsø to Ushuaia.
 - Watch for shooting stars: many tiny ones, a fine one now and then, and more of them on the nights of the Perseids, the Geminids and the other major showers.
 - Take it offline: once opened, the page works without a connection and can be installed on the home screen.
 
@@ -78,6 +79,7 @@ Without graphics acceleration, the page draws a simpler version of the well.
 - `sons.js`: the ambience and music, computed with Web Audio
 - `zodiaque.js`: the symbols of the signs and the real constellations along the Sun's path
 - `prenoms.js`: the dictionary of first names and their spelling in runes
+- `communes.txt`, `prenoms-france.txt`: the towns of France, and births per first name, kept up to date by the robots
 - `ciel.json`: 5,042 naked-eye stars, 214 fainter nearby stars, and the constellations
 - `sw.js`, `manifest.webmanifest`: offline use and installation
 - `polices/`: Metamorphous and Alegreya
@@ -85,9 +87,23 @@ Without graphics acceleration, the page draws a simpler version of the well.
 
 After changing `astro.js`, `textes.js`, `sons.js`, `zodiaque.js`, `prenoms.js`, `ciel.json` or `pierre/`, raise their `?v=` number in `index.html` and `sw.js`, along with the cache name.
 
+## The robots
+
+Three small robots, one task each. They run on GitHub, never in the page, and **publish nothing**: they suggest, someone reviews.
+
+| Robot | Its task | When |
+| --- | --- | --- |
+| [Towns](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-communes.yml) | Reads INSEE's births and the list of towns again, suggests an updated `communes.txt` | February and August |
+| [Names](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-prenoms.yml) | Updates births per first name, and lists common names the well cannot explain yet | February and August |
+| [Welcome](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-accueil.yml) | Answers a suggestion: is the name already known, how many births, which line to add | On each suggestion |
+
+No robot writes the meaning of a name: that takes a source, and someone to read it. GitHub puts the robots of a repository to sleep after sixty days without a change; the “Run workflow” button on their page wakes them.
+
+A name is missing? [Suggest it](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml). A city outside France? [Suggest it](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml).
+
 ## Privacy
 
-No account, no tracker, nothing loaded from another site: the Facebook and X links are plain links, without their scripts. Your location, if you give it, is rounded to a tenth of a degree and stays in your browser. The year you look for is only written in the link, if you copy it. The card is drawn on your device. A first name is neither kept nor put in a link; it only appears on the image you choose to share. A birth date is not kept; it only leaves the page if you share the link or card of that sky, and the link puts it after the `#`, which servers do not receive. Only the chosen place, language, sound and zodiac settings are remembered, in your browser. "Look up" does not carry your location: only the nearest place on the list.
+No account, no tracker, nothing loaded from another site: the Facebook and X links are plain links, without their scripts. Your location, if you give it, is rounded to a tenth of a degree and stays in your browser. The year you look for is only written in the link, if you copy it. The card is drawn on your device. A first name is neither kept nor put in a link; it only appears on the image you choose to share. The lists of towns and names load whole: not even the server knows what you are looking for. “Suggest a name” opens a public form on GitHub, empty: nothing you wrote here is sent there. A birth date is not kept; it only leaves the page if you share the link or card of that sky, and the link puts it after the `#`, which servers do not receive. Only the chosen place (or the words “my location”, without coordinates), language, sound and zodiac settings are remembered, in your browser. "Look up" does not carry your location: only the nearest place on the list.
 
 ## Licence and credits
 
@@ -95,7 +111,7 @@ No account, no tracker, nothing loaded from another site: the Facebook and X lin
 
 Dug by two, on the night of 23 to 24 December 2026:
 
-- **[Torvast](https://github.com/Torvast)**: the free hand, the direction and many of the ideas, among them the runes that wake at night, the stone well, day and night, the small shooting stars, the full moons, the zodiac, the meaning of names, sharing as an image and the choice of places.
+- **[Torvast](https://github.com/Torvast)**: the free hand, the direction and many of the ideas, among them the runes that wake at night, the stone well, day and night, the small shooting stars, the full moons, the zodiac, the meaning of names, sharing as an image, the robots and the choice of places.
 - **Claude**, Anthropic's AI: the original idea, the design, the calculations, the music and the code.
 
 Thanks to **Tornado**, who suggested giving the well a sound.

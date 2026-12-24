@@ -37,6 +37,17 @@ La liste `PLACES`, dans `index.html`, est copiée de `lieux.js`, dans
 vient de [GeoNames](https://www.geonames.org/), sous licence
 [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), arrondies au millième de degré.
 
+## Communes et prénoms : Insee, IGN et OpenStreetMap
+
+`communes.txt` et `prenoms-france.txt` sont produits par les robots du projet (`outils/robots/`) à partir de données publiques, sous
+[Licence Ouverte 2.0](https://www.data.gouv.fr/pages/legal/licences/etalab-2.0), compatible avec la licence CC BY-SA 4.0 du puits :
+
+- [Fichier des prénoms](https://www.insee.fr/fr/statistiques/8595130), Insee, édition 2025, paru le 16 juillet 2026 : total des naissances et année de pointe, pour les prénoms donnés au moins 100 fois.
+- [Naissances par commune](https://www.insee.fr/fr/statistiques/1893255), Insee, état civil, paru le 9 juillet 2026 : seul le classement des communes est gardé.
+- [API Découpage administratif](https://www.data.gouv.fr/dataservices/api-decoupage-administratif-api-geo), Etalab, d'après l'IGN : nom et centre des communes, arrondi au dixième de degré. Pour les 88 communes des collectivités d'outre-mer, les contours viennent d'[OpenStreetMap](https://www.openstreetmap.org/copyright), © les contributeurs d'OpenStreetMap, licence ODbL.
+
+Ni l'Insee, ni l'IGN n'ont relu ce projet. Le sens des prénoms (`prenoms.js`) n'en vient pas : il a été écrit pour le puits.
+
 ## Polices
 
 Dans `polices/`, sous [SIL Open Font License 1.1](https://openfontlicense.org) :

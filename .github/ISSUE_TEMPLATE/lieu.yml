@@ -1,0 +1,23 @@
+name: Proposer un lieu · Suggest a place · Proponer un lugar
+description: Une ville hors de France qui manque au puits. Toutes les communes de France y sont déjà.
+title: "[lieu] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cette page est **publique**. Donne une ville, jamais une adresse.
+        *This page is public: give a city, never an address. Esta página es pública: da una ciudad, nunca una dirección.*
+  - type: input
+    id: lieu
+    attributes:
+      label: Lieu · Place · Lugar
+      placeholder: Lisbonne
+    validations:
+      required: true
+  - type: input
+    id: pays
+    attributes:
+      label: Pays · Country · País
+      placeholder: Portugal
+    validations:
+      required: true

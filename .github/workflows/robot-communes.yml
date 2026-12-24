@@ -1,0 +1,26 @@
+# Robot des communes : relit l'INSEE deux fois par an et propose un communes.txt à jour. Il ne publie rien lui-même.
+name: Robot des communes
+
+on:
+  schedule:
+    - cron: '17 5 6 2,8 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: robot-communes
+
+jobs:
+  communes:
+    if: github.repository == 'Torvast/puits-de-mimir'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 outils/robots/communes.py > /tmp/rapport.md && cat /tmp/rapport.md
+      - run: |
+          outils/robots/proposer.sh robot/communes 'Robot des communes : une mise à jour à relire' /tmp/rapport.md communes.txt
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -45,6 +45,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 header{text-align:center;padding:22px 16px 0;position:relative;z-index:2}
 header p{color:var(--soft);margin:.3em 0 0}
+#where{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;background:none;color:var(--moss);font-size:17px}
+#where span{text-decoration:underline;text-underline-offset:3px}
 #stage{position:relative;width:100%;height:min(100vw,72vh,720px);height:min(100vw,72svh,720px);margin-top:4px}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #water{touch-action:manipulation;cursor:pointer}
@@ -52,6 +54,7 @@ header p{color:var(--soft);margin:.3em 0 0}
 <header>
   <h1 data-t="titre">Le puits de Mímir</h1>
   <p id="when">Le ciel de Narbonne, en ce moment</p>
+  <button id="where"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 21.5s7-6.6 7-11.8a7 7 0 0 0-14 0c0 5.2 7 11.8 7 11.8z"/><circle cx="12" cy="9.7" r="2.4"/></svg><span data-t="changerLieu">Changer de lieu</span></button>
 </header>
 <div id="stage">
   <canvas id="stone" aria-hidden="true"></canvas>
@@ -100,7 +103,7 @@ main{max-width:620px;margin:0 auto;padding:0 18px 48px}
 .row.next b::after{content:attr(data-next);margin-inline-start:.5em;padding:1px 8px;border-radius:9px;background:var(--moss);color:var(--on);font-size:14px}
 #zod2{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
 #sign{display:grid;justify-items:center;text-align:center;margin:14px 0;gap:2px}#who{margin:0 0 14px;padding:14px 12px;border:1px solid var(--line);border-radius:14px;background:var(--field);text-align:center}
-#who b{display:block;font:400 24px/1.25 Metamorphous,Georgia,serif}#who svg{display:block;height:46px;max-width:100%;margin:8px auto;color:var(--moss)}#who span{display:block}#who small{display:block;margin-top:6px;font-size:14px;color:var(--soft)}
+#who b{display:block;font:400 24px/1.25 Metamorphous,Georgia,serif}#who svg{display:block;height:46px;max-width:100%;margin:8px auto;color:var(--moss)}#who span{display:block}#who .n{font-size:16px;color:var(--ink)}#who a{display:inline-flex;align-items:center}#who small{display:block;margin-top:6px;font-size:14px;color:var(--soft)}
 #wheel svg{display:block;width:100%;max-width:360px;margin:0 auto 10px}
 #sign svg{width:84px;height:84px;color:var(--moss)}#sign b{font:400 25px/1.25 Metamorphous,Georgia,serif}
 .zform{display:grid;grid-template-columns:1fr 1fr;gap:10px}.zform>:nth-child(n+3){grid-column:1/-1}
@@ -115,6 +118,8 @@ h2{font:400 24px/1.2 Metamorphous,Georgia,serif;margin:0 0 10px}
 .social{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin-top:8px;font-size:16px}.social a{color:var(--moss);min-height:44px;display:flex;align-items:center}
 .check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:22px;height:22px;accent-color:var(--moss)}
 #zlist .links{justify-content:flex-start;margin:0 0 6px}#zlist .links .plain{padding-inline:0;margin-inline-end:14px}
+#plc .go,#plc .field{margin:0 0 4px}#plc label{display:block;margin-top:16px}#plc label span{display:block;margin-bottom:3px}#plc p{min-height:1.4em}
+#hits{display:grid}#hits button{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 12px;min-height:46px;padding:6px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:start;line-height:1.25}#hits span{color:var(--soft);font-size:16px}
 dialog p{margin:8px 0 0;font-size:15px;color:var(--soft)}[hidden]{display:none!important}
 .field{width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink);font:inherit}
 details{border-top:1px solid var(--line);margin-top:14px}
@@ -169,6 +174,7 @@ details[open] summary::before{content:"\2212"}
     <small data-t="notesSon">Le son est calculé par la page, comme le ciel : aucun enregistrement. Il suit l'heure et la saison du puits. Huit runes différentes, huit notes : la mélodie joue les trois mots gravés. Les étoiles rouges sonnent grave, les bleues aigu. Sur un téléphone, le mode silencieux peut le couper.</small>
     <small data-t="horsLigne">Une fois ouverte, la page fonctionne aussi sans réseau. Ajoute-la à ton écran d'accueil pour l'emporter là où le ciel est noir.</small>
     <small><span data-t="credit">Creusé à deux, la nuit du 23 au 24 décembre 2026, par</span> <a href="https://github.com/Torvast">Torvast</a> <span data-t="et">et</span> Claude. <span data-t="merci">Merci à Tornado, qui a soufflé l'idée du son.</span></small>
+    <small><span data-t="manque">Il manque un prénom ou un lieu ?</span> <a class="sug" data-g="prenom" target="_blank" rel="noopener" data-t="proposePrenom">Proposer un prénom</a>, <a class="sug" data-g="lieu" target="_blank" rel="noopener" data-t="proposeLieu">proposer un lieu</a>. <span data-t="proposeAide">Le formulaire s'ouvre sur GitHub, qui demande un compte.</span></small>
     <div id="langs"></div>
   </div>
 </main>
@@ -183,6 +189,15 @@ details[open] summary::before{content:"\2212"}
   <p id="chelp"></p>
   <div class="social"><span data-t="cLien">Publier un lien vers le puits :</span> <a id="fb" target="_blank" rel="noopener">Facebook</a> <a id="tw" target="_blank" rel="noopener">X</a></div>
   <p data-t="carteAide">Si le bouton ne fait rien, appuie longuement sur l'image pour l'enregistrer.</p>
+</dialog>
+<dialog id="plc" aria-labelledby="pt">
+  <h2 id="pt" data-t="ouPuits">Où est le puits ?</h2>
+  <button class="go" id="me" data-t="maPosition">Ma position</button>
+  <p id="mehelp" role="status"></p>
+  <label><span data-t="chercheCommune">Une commune de France, même toute petite</span><input class="field" id="cq" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search"></label>
+  <div id="hits" aria-live="polite"></div>
+  <label><span data-t="villeListe">Ou un lieu de la liste, en France et ailleurs</span><select class="field" id="pick"></select></label>
+  <div class="acts end"><button class="go" data-close data-t="fermer">Fermer</button></div>
 </dialog>
 <dialog id="mlist" aria-labelledby="mt">
   <div class="head">
@@ -219,10 +234,10 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=5"></script>
-<script src="textes.js?v=13"></script>
+<script src="textes.js?v=14"></script>
 <script src="sons.js?v=2"></script>
 <script src="zodiaque.js?v=2"></script>
-<script src="prenoms.js?v=1"></script>
+<script src="prenoms.js?v=2"></script>
 <script>
 {
 /* Les lieux : copie de lieux.js, dans « Le ciel de Narbonne » (MIT ; coordonnées en partie de GeoNames, CC BY 4.0).
@@ -973,7 +988,7 @@ function readZodiac(){
   const when=first(d.toLocaleDateString(X.locale,{timeZone:p.tz,day:'numeric',month:'long',year:'numeric'}))+(exact?', '+d.toLocaleTimeString(X.locale,{timeZone:p.tz,hour:'2-digit',minute:'2-digit'}).replace(':',lang==='fr'?'\u00a0h\u00a0':':'):'');
   $('sign').replaceChildren(tag('div',{},...suns.map(glyph)),tag('b',{textContent:X.soleilEn(signNames(suns))}),tag('span',{textContent:`${when}, ${p.id==='ici'?X.ici:p[lang]}`}),
     ...(suns.length>1?[tag('span',{textContent:typo(X.zDeuxSignes)})]:[tag('span',{textContent:X.zSigne(X.elements[Zodiaque.element(suns[0])],X.traits[suns[0]])}),tag('span',{textContent:typo(X.zVrai(skyConst(list[0].lon,0,d)))})]));
-  $('who').hidden=!who; if(who){const l=nameSense();$('who').replaceChildren(tag('b',{textContent:who}),nameRunes(46),...(l.length?l:[typo(X.prenomInconnu)]).map(t=>tag('span',{textContent:t})),tag('small',{textContent:typo(X.prenomNote)}))}
+  $('who').hidden=!who; if(who){const l=nameSense();$('who').replaceChildren(tag('b',{textContent:who}),nameRunes(46),...(l.length?l:[typo(X.prenomInconnu)]).map(t=>tag('span',{textContent:t})),l.length?'':tag('a',{className:'plain',href:PROPOSE+'prenom.yml',target:'_blank',rel:'noopener',textContent:X.proposeSens}),tag('small',{className:'n',textContent:nameCount()}),tag('small',{textContent:typo(X.prenomNote)}))}
   $('wheel').replaceChildren(wheel({list,a}));
   const colon=lang==='fr'?'\u00a0: ':': ', row=(pic,name,sign,...lines)=>tag('div',{className:'row'},pic,tag('b',{},name+colon,...sign),...lines.map(t=>tag('span',{},...[t].flat())));
   const place=(lon,edge)=>{const [i,deg]=Zodiaque.signe(lon),o=deg<edge?(i+11)%12:deg>30-edge?(i+1)%12:-1;return [SVG(Zodiaque.TRAITS[i]),`${X.signes[i]} ${Math.floor(deg)}°${o>=0?' '+typo(X.zLimite(X.signes[o])):''}`]};
@@ -989,16 +1004,16 @@ function readZodiac(){
 }
 function setZodiac(on){zod=on;memory.set('zodiaque',on?'oui':'non')}
 function openZodiac(){
-  $('zn').value=who;$('zd').value=birth?.day||'';$('zh').value=birth?.time||'';$('zp').replaceChildren(...[...$('place').children].filter(o=>o.tagName==='OPTGROUP').map(o=>o.cloneNode(true)));
-  $('zp').value=birth&&birth.place.id!=='ici'?birth.place.id:nearestPlace().id;readZodiac();if(!$('zlist').open)$('zlist').showModal();$('zlist').scrollTop=0;
+  $('zn').value=who;$('zd').value=birth?.day||'';$('zh').value=birth?.time||'';fillPlaces($('zp'),birth?.place,here);
+  $('zp').value=birth&&birth.place.id!=='ici'?birth.place.id:here.id==='ici'?nearestPlace().id:here.id;readZodiac();if(!$('zlist').open)$('zlist').showModal();$('zlist').scrollTop=0;
 }
 $('zodiac').addEventListener('click',openZodiac);
 $('zod2').addEventListener('submit',e=>{
   e.preventDefault();const v=$('zd').value,y=+v.slice(0,4); who=$('zn').value.trim(); if(v?y<1800||y>2050:!who)return $('zd').focus();
-  if(v)birth=newBirth(v,$('zh').value,PLACES.find(p=>p.id===$('zp').value));readZodiac();$('zlist').scrollTo({top:0,behavior:still?'auto':'smooth'});
+  if(v)birth=newBirth(v,$('zh').value,known($('zp').value));readZodiac();$('zlist').scrollTo({top:0,behavior:still?'auto':'smooth'});
 });
 $('zback').addEventListener('click',()=>{birth=null;who='';openZodiac()});
-function goBirth(){if(birth){settle(birth.place);$('place').value=birth.place.id;goTo(new Date(+birth.date+2e3))}sel=null;moved()}
+function goBirth(){if(birth){settle(birth.place);fillPlaces($('place'),here);goTo(new Date(+birth.date+2e3))}sel=null;moved()}
 $('zgo').addEventListener('click',()=>{setZodiac(true);$('zlist').close();goBirth();stage.scrollIntoView({block:'start',behavior:still?'auto':'smooth'})});
 /* partager : la date ne quitte la page que dans ce lien, après le #, que les serveurs ne reçoivent pas */
 const skyLink=()=>{const {d,p,exact}=reading(),z=ZONE;ZONE=p.tz;const w=wall(d);ZONE=z;const q=p.id==='ici'?nearestPlace().id:p.id;return location.href.split(/[?#]/)[0]+`#ciel-${w.slice(0,10)}${exact?'-'+w.slice(11).replace(':',''):''}-${q}`};
@@ -1014,7 +1029,11 @@ const two=n=>String(n).padStart(2,'0'), real=(y,m,d)=>new Date(Date.UTC(y,m-1,d)
 let birth=null;
 function newBirth(day,time,place){const z=ZONE;ZONE=place.tz;const [h,m]=(time||'12:00').split(':').map(Number),date=unwall(day,h,m);ZONE=z;return {day,time,place,date,timed:!!time,year:+day.slice(0,4)}}
 /* le prénom, comme la naissance, ne vit que dans cette page ouverte */
-let who='';
+let who='', births=null, counting=null;
+const PROPOSE='https://github.com/Torvast/puits-de-mimir/issues/new?template=';
+/* le fichier entier se charge, quel que soit le prénom : même le serveur ne sait pas lequel on cherche */
+const loadBirths=()=>counting||=fetch('prenoms-france.txt',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{births=new Map(t.split('\n').slice(1).map(l=>{const [n,t,a]=l.split(' ');return [n,[+t,+a]]}));if(who&&$('zlist').open)readZodiac()}).catch(()=>{counting=null});
+const nameCount=()=>{if(!births){loadBirths();return ''}const o=births.get(Prenoms.cle(who));return typo(o?X.prenomCombien((+o[0].toPrecision(3)).toLocaleString(X.locale),o[1]):X.prenomRare)};
 const nameRunes=(h,c='currentColor')=>{const l=Prenoms.runes(who),w=1.32;return l.length?icon(`<svg viewBox="0 0 ${(l.length*w).toFixed(2)} 2.3" height="${h}" role="img" aria-label="${X.prenomEnRunes}" fill="none" stroke="${c}" stroke-width=".17" stroke-linecap="round" stroke-linejoin="round">${l.map((k,i)=>`<path d="${Prenoms.TRACES[k].map(([a,b,d,e])=>`M${((i+.5)*w+a*.92).toFixed(2)} ${(1.15-b).toFixed(2)}L${((i+.5)*w+d*.92).toFixed(2)} ${(1.15-e).toFixed(2)}`).join('')}"/>`).join('')}</svg>`):''};
 const nameSense=()=>{const l=Prenoms.cherche(who);return l.filter(o=>o.fr).map(o=>(l.length>1?o.mot+(lang==='fr'?'\u00a0: ':': '):'')+typo(X.prenomSens(o[lang],X.origines[o.origine],o.discute)))};
 /* les signes possibles d'un astre ce jour-là : deux si l'heure manque et qu'il change de signe */
@@ -1035,7 +1054,7 @@ function moved(){
 /* heure locale au puits, « AAAA-MM-JJ HH:MM », et l'inverse */
 function wall(d){return new Intl.DateTimeFormat('sv-SE',{timeZone:ZONE,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(d)}
 function unwall(day,h,min){const u=Date.parse(day+'T00:00Z')+(h*60+min)*6e4;let t=u;for(let i=0;i<2;i++)t=u-(Date.parse(wall(new Date(t)).replace(' ','T')+'Z')-Math.floor(t/6e4)*6e4);return new Date(t)}
-function nearestPlace(){if(here.id!=='ici')return here;const D=Math.PI/180,k=p=>Math.sin(p.la*D)*Math.sin(LAT*D)+Math.cos(p.la*D)*Math.cos(LAT*D)*Math.cos((p.lo-LON)*D);return PLACES.reduce((a,b)=>k(b)>k(a)?b:a)}
+function nearestPlace(){if(PLACES.includes(here))return here;const D=Math.PI/180,k=p=>Math.sin(p.la*D)*Math.sin(LAT*D)+Math.cos(p.la*D)*Math.cos(LAT*D)*Math.cos((p.lo-LON)*D);return PLACES.reduce((a,b)=>k(b)>k(a)?b:a)}
 function goTo(when){const m=(when-Date.now())/6e4;days=Math.round(m/1440);offset=m-days*1440;$('t').value=offset;$('d').value=civil(new Date(Date.now()+days*864e5))}
 $('t').addEventListener('input',e=>{offset=+e.target.value;cancelAnimationFrame(raf);raf=requestAnimationFrame(moved)});
 $('d').addEventListener('change',e=>{const v=e.target.value,y=+v.slice(0,4);if(v&&(y<1800||y>2050))return;days=v?Math.round((Date.parse(v)-Date.parse(civil(new Date())))/864e5):0;moved()});
@@ -1049,21 +1068,78 @@ $('ecl').addEventListener('click',()=>{
   const e=Astro.nextEclipse(new Date(Math.max(Date.now(),+date()+216e5)),LAT,LON); if(!e||e.date.getUTCFullYear()>2050) return say(...X.eclipseNon);
   goTo(e.date);drawSky();const moon=bodies.find(b=>b.name==='Lune');if(moon)pick(moon);$('say').children[1].textContent=X.eclipseVue(e.mag>=1)+' '+$('say').children[1].textContent;stage.scrollIntoView({block:'start',behavior:still?'auto':'smooth'});
 });
-$('place').addEventListener('change',e=>{
-  const p=PLACES.find(p=>p.id===e.target.value);
-  if(p){settle(p);memory.set('lieu',p.id);return moved()}
-  const no=()=>{e.target.value=here.id;say(...X.posNon)};
-  if(!navigator.geolocation) return no();
-  navigator.geolocation.getCurrentPosition(({coords:c})=>{const z=x=>Math.round(x*10)/10;settle({id:'ici',la:z(c.latitude),lo:z(c.longitude),tz:Intl.DateTimeFormat().resolvedOptions().timeZone});moved()},no,{timeout:9000});
-});
+/* ---------- choisir le lieu : la position, une commune de France, ou un lieu de la liste. Tout se cherche dans cette page ---------- */
+const EXTRA=new Map(), known=id=>PLACES.find(p=>p.id===id)||EXTRA.get(id);
+const plainName=s=>s.toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').replace(/\bst(e?)\b/g,'saint$1').trim();
+const FAR={971:'America/Guadeloupe',972:'America/Martinique',973:'America/Cayenne',974:'Indian/Reunion',975:'America/Miquelon',976:'Indian/Mayotte',977:'America/Guadeloupe',978:'America/Guadeloupe',986:'Pacific/Wallis',987:'Pacific/Tahiti',988:'Pacific/Noumea',
+  /* les Marquises et les Gambier ont leur propre heure */
+  98718:'Pacific/Marquesas',98723:'Pacific/Marquesas',98731:'Pacific/Marquesas',98746:'Pacific/Marquesas',98756:'Pacific/Marquesas',98757:'Pacific/Marquesas',98719:'Pacific/Gambier'};
+let communes=null, asking=null;
+const depOf=c=>c.slice(0,/^9[78]/.test(c)?3:2);
+/* communes.txt ne se charge que si l'on ouvre ce choix ; les communes y sont rangées par nombre de naissances */
+const loadCommunes=()=>asking||=fetch('communes.txt',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+  const [,,d,...l]=t.split('\n'), deps=Object.fromEntries(d.split('|').map(x=>[x.split(' ',1)[0],x.slice(x.indexOf(' ')+1)]));
+  communes=l.map(x=>{const [c,la,lo]=x.split(' ',3),n=x.slice(c.length+la.length+lo.length+3);return {c,la:la/10,lo:lo/10,n,k:plainName(n),dep:deps[depOf(c)]}});
+}).catch(()=>{asking=null;throw 0});
+const ofName=n=>/^Les /.test(n)?'des '+n.slice(4):/^Le /.test(n)?'du '+n.slice(3):/^[aeiouyàâéèêëîïôœ]/i.test(n)?'d’'+n:'de '+n;
+function placeOf(c){
+  const p=PLACES.find(p=>p.gr<2&&plainName(p.fr)===c.k&&Math.abs(p.la-c.la)<.2&&Math.abs(p.lo-c.lo)<.3); if(p)return p;
+  const q=known('c'+c.c)||{id:'c'+c.c,fr:c.n,en:c.n,es:c.n,de:ofName(c.n),la:c.la,lo:c.lo,tz:FAR[c.c]||FAR[depOf(c.c)]||'Europe/Paris'};EXTRA.set(q.id,q);return q;
+}
+function seek(q){
+  const m=/(?:^|\s)\(?(\d{2,3}|2[ab])\)?(?=\s|$)/i.exec(q), dep=m?.[1].toUpperCase(), k=plainName(m?q.replace(m[0],' '):q), hit=[[],[],[]];
+  if(k.length<2&&!dep)return [];
+  for(const c of communes){if(dep&&!c.c.startsWith(dep))continue;const i=c.k===k?0:c.k.startsWith(k)?1:(' '+c.k).includes(' '+k)?2:-1;if(i>=0&&hit[i].length<8)hit[i].push(c)}
+  return hit.flat().slice(0,8);
+}
+/* une liste déroulante : la commune choisie s'il y en a une, les 161 lieux, puis de quoi en chercher d'autres */
+function fillPlaces(el,...more){
+  const own=[...new Set(more.filter(p=>p&&p.id!=='ici'&&!PLACES.includes(p)))];
+  el.replaceChildren(...own.map(p=>new Option(p[lang],p.id)),...(lang==='es'?[2,0,1,3]:[0,1,2,3]).map(i=>{const o=document.createElement('optgroup');o.label=X.groupes[i];o.append(...PLACES.filter(p=>p.gr===i).sort((a,b)=>(b.id==='narbonne')-(a.id==='narbonne')||a[lang].localeCompare(b[lang],lang)).map(p=>new Option(p[lang],p.id)));return o}));
+  if(el.id!=='pick')el.append(new Option(X.autreCommune,'autre'));
+  if(el.id==='place'&&here.id==='ici')el.prepend(new Option(X.maPosition,'ici'));
+  if(el.id==='place')el.value=here.id;
+}
+let chosen=null, turn=0;
+function useSpot(p){settle(p);memory.set('lieu',p.id==='ici'||PLACES.includes(p)?p.id:[p.id,p.fr,p.la,p.lo,p.tz].join('|'));fillPlaces($('place'),here);moved()}
+function choose1(p){turn++;$('plc').close();chosen(p)}
+function openPlace(then,me=true){
+  chosen=then;turn++;$('me').hidden=!me;$('me').disabled=false;$('mehelp').hidden=!me;$('mehelp').textContent=typo(X.posAide);$('cq').value='';$('hits').replaceChildren();
+  fillPlaces($('pick'));$('pick').prepend(new Option('—',''));$('pick').value=PLACES.includes(here)&&me?here.id:'';$('plc').showModal();loadCommunes().catch(()=>{});
+}
+async function showHits(){
+  const q=$('cq').value, note=t=>$('hits').replaceChildren(tag('span',{textContent:typo(t)}));
+  if(!q.trim())return $('hits').replaceChildren();
+  if(!communes){note(X.patience);try{await loadCommunes()}catch{return note(X.communesNon)}}
+  if(q!==$('cq').value)return;
+  const l=seek(q); if(!l.length)return plainName(q).length<2?$('hits').replaceChildren():note(X.communeInconnue);
+  $('hits').replaceChildren(...l.map(c=>tag('button',{type:'button',onclick(){choose1(placeOf(c))}},c.n,tag('span',{textContent:`${c.dep} (${depOf(c.c)})`}))));
+}
+/* la position : arrondie au dixième de degré, jamais écrite nulle part ; seul le choix « ma position » est retenu */
+function locate(done,no){
+  if(!navigator.geolocation)return no();
+  navigator.geolocation.getCurrentPosition(({coords:c})=>{const z=x=>Math.round(x*10)/10;done({id:'ici',la:z(c.latitude),lo:z(c.longitude),tz:Intl.DateTimeFormat().resolvedOptions().timeZone})},no,{timeout:12000,maximumAge:6e5});
+}
+$('where').addEventListener('click',()=>openPlace(useSpot));
+$('cq').addEventListener('input',showHits);
+$('cq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('hits').querySelector('button')?.click()}});
+$('pick').addEventListener('change',e=>{const p=known(e.target.value);if(p)choose1(p)});
+/* certains navigateurs ne préviennent pas quand la demande est ignorée : au bout de quinze secondes, la page le dit d'elle-même */
+$('me').addEventListener('click',()=>{const t=++turn,no=()=>{clearTimeout(late);if(t!==turn)return;$('me').disabled=false;$('mehelp').textContent=typo(X.posNon.join('. '))},late=setTimeout(no,15000);$('me').disabled=true;$('mehelp').textContent=typo(X.posCherche);locate(p=>{clearTimeout(late);if(t===turn)choose1(p)},no)});
+$('place').addEventListener('change',e=>{const v=e.target.value,p=known(v);if(p)return useSpot(p);e.target.value=here.id;if(v==='autre')openPlace(useSpot)});
+$('zp').addEventListener('change',e=>{if(e.target.value!=='autre')return;const old=birth?.place||(here.id==='ici'?nearestPlace():here);e.target.value=old.id;openPlace(p=>{fillPlaces($('zp'),p);$('zp').value=p.id},false)});
+$('plc').addEventListener('click',e=>{if(e.target===$('plc'))$('plc').close()});
+$('plc').addEventListener('close',()=>{turn++});
 /* liens : #annee-1969, ou #ville-AAAA-MM-JJ-HHMM comme dans « Le ciel de Narbonne » (une heure avant midi est celle du lendemain matin) */
 function follow(){
-  const n=/^#ciel-(\d{4}-\d\d-\d\d)(?:-(\d\d)(\d\d))?-([a-z-]+)$/.exec(location.hash), np=n&&PLACES.find(p=>p.id===n[4]), [ny,nm,nd]=n?n[1].split('-').map(Number):[];
+  const far=/-(c(\d[\dAB]\d{3}))$/.exec(location.hash); /* une commune : il faut d'abord son nom et sa place */
+  if(far&&!known(far[1])){loadCommunes().then(()=>{const c=communes.find(c=>c.c===far[2]);if(c){placeOf(c);EXTRA.has(far[1])&&follow()}}).catch(()=>{});return true}
+  const n=/^#ciel-(\d{4}-\d\d-\d\d)(?:-(\d\d)(\d\d))?-(c\w{5}|[a-z-]+)$/.exec(location.hash), np=n&&known(n[4]), [ny,nm,nd]=n?n[1].split('-').map(Number):[];
   if(np&&ny>=1800&&ny<=2050&&real(ny,nm,nd)&&(!n[2]||+n[2]<24&&+n[3]<60)){birth=newBirth(n[1],n[2]?n[2]+':'+n[3]:'',np);zod=true;goBirth();openZodiac();return true}
   const y=/^#annee-(\d{1,4})$/.exec(location.hash); if(y){$('y').value=y[1];search(+y[1]);return true}
   const m=/^#([a-z-]+)-(\d{4}-\d\d-\d\d)-(\d\d)(\d\d)$/.exec(location.hash), p=m&&PLACES.find(p=>p.id===m[1]);
   if(!p||isNaN(Date.parse(m[2]))||m[2]<'1800'||m[2]>'2051') return false;
-  settle(p);$('place').value=p.id;const w=unwall(m[2],+m[3]<12?+m[3]+24:+m[3],+m[4]);if(Math.abs(w-Date.now())<9e4){days=offset=0}else goTo(new Date(+w+2e3));moved();
+  settle(p);fillPlaces($('place'),here);const w=unwall(m[2],+m[3]<12?+m[3]+24:+m[3],+m[4]);if(Math.abs(w-Date.now())<9e4){days=offset=0}else goTo(new Date(+w+2e3));moved();
   const moon=bodies.find(b=>b.name==='Lune');if(moon?.shadow?.mag>.01)pick(moon);return true;
 }
 addEventListener('hashchange',follow);
@@ -1077,8 +1153,8 @@ function speak(){
   for(const e of document.querySelectorAll('[data-ph]'))e.placeholder=X[e.dataset.ph];
   water.setAttribute('aria-label',X.eau);$('langs').replaceChildren(...Object.keys(LANGS).filter(l=>l!==lang).map(l=>{const b=document.createElement('button');b.className='plain';b.lang=l;b.textContent=LANGS[l];b.onclick=()=>choose(l);return b}));
   /* Narbonne en tête ; l'Espagne d'abord pour qui lit en espagnol */
-  $('place').replaceChildren(...(lang==='es'?[2,0,1,3]:[0,1,2,3]).map(i=>{const o=document.createElement('optgroup');o.label=X.groupes[i];o.append(...PLACES.filter(p=>p.gr===i).sort((a,b)=>(b.id==='narbonne')-(a.id==='narbonne')||a[lang].localeCompare(b[lang],lang)).map(p=>new Option(p[lang],p.id)));return o}),new Option(X.maPosition,'ici'));
-  $('place').value=here.id; soundLabels();
+  fillPlaces($('place'),here); soundLabels();
+  for(const e of document.querySelectorAll('.sug'))e.href=PROPOSE+e.dataset.g+'.yml';
   const m=$('ym').value;$('ym').replaceChildren(new Option('—',''),...Array.from({length:12},(_,i)=>new Option(new Date(Date.UTC(2000,i,9)).toLocaleDateString(X.locale,{month:'long',timeZone:'UTC'}),i+1)));$('ym').value=m;$('yhelp').textContent=typo(X.anneeAide(here.id==='ici'?X.ici:here[lang]));
 }
 function choose(l){lang=l;memory.set('langue',l);speak();stones();moved();scrollTo({top:0,behavior:still?'auto':'smooth'})}
@@ -1139,7 +1215,10 @@ $('card').addEventListener('click',e=>{if(e.target===$('card'))$('card').close()
 
 /* ---------- hors-ligne : seulement sur le site publié ou en local ---------- */
 if('serviceWorker' in navigator&&/(^localhost|\.github\.io)$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(()=>{});
-{const id=memory.get('lieu'),p=PLACES.find(p=>p.id===id);if(p)settle(p)}
+{ const v=memory.get('lieu')||'',p=known(v),[id,n,la,lo,tz]=v.split('|');
+  if(p)settle(p);else if(/^c\d[\dAB]\d{3}$/.test(id)&&n&&!isNaN(la)&&!isNaN(lo)&&[...Object.values(FAR),'Europe/Paris'].includes(tz)){const q={id,fr:n,en:n,es:n,de:ofName(n),la:+la,lo:+lo,tz};EXTRA.set(id,q);settle(q)}
+  /* « ma position » : seulement si l'autorisation tient toujours, sans jamais redemander */
+  else if(v==='ici'&&!location.hash){const start=here;navigator.permissions?.query({name:'geolocation'}).then(s=>{if(s.state==='granted')locate(p=>{if(here===start)useSpot(p)},()=>{})}).catch(()=>{})} }
 speak(); $('d').value=civil(new Date());
 const ro=new ResizeObserver(resize); ro.observe(stage);
 document.fonts?.load('34px Metamorphous').then(()=>{stones();dirty=true}).catch(()=>{});

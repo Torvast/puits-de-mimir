@@ -17,7 +17,7 @@ Dans les récits nordiques, Odin voulut boire à ce puits, et Mímir, qui le gar
 - **En faire une carte**, avec un petit mot, à enregistrer ou à partager.
 - **Lever les yeux** : le même ciel, au même instant, dans [Le ciel de Narbonne](https://github.com/Torvast/ciel-de-narbonne), et retour.
 - Aller à la prochaine éclipse de Lune visible d'ici, par exemple [celle du 31 décembre 2028](https://torvast.github.io/puits-de-mimir/#narbonne-2028-12-31-1752).
-- **Lire un prénom** : son sens et son origine, pour 2 185 prénoms, et son écriture en runes. Quand les spécialistes hésitent, le puits le dit ; quand il ne sait pas, il se tait.
+- **Lire un prénom** : son sens et son origine, pour 3 038 prénoms (portés par 94 % des enfants nés en France depuis 1900), son écriture en runes, et combien d'enfants l'ont reçu en France. Quand les spécialistes hésitent, le puits le dit ; quand il ne sait pas, il se tait.
 - **Partager en image** l'étoile, la lune ou le ciel affichés : une story (1080 × 1920), un post (1080 × 1350) ou un paysage (1600 × 900), pour Instagram, Facebook ou X.
 - **Retrouver les pleines lunes**, de 1800 à 2050 : lunes rouges, super-lunes, lunes bleues, lune rousse, et quelques-unes restées mémorables. Un appui, et le puits y va.
 - **Ouvrir le zodiaque** : la roue, les signes, les astres, l'ascendant, le descendant, le milieu du ciel et les maisons, pour l'instant présent ou pour une naissance (jour, mois, heure et lieu), à côté des vraies constellations. Le zodiaque se dessine sur l'eau, et ce ciel se partage par un lien ou une carte. L'astrologie y est racontée comme une tradition, pas comme une science.
@@ -25,7 +25,8 @@ Dans les récits nordiques, Odin voulut boire à ce puits, et Mímir, qui le gar
 - Réveiller les runes : gravées dans la margelle, éteintes le jour, elles respirent la nuit et s'embrasent quand une onde atteint la pierre. En toucher une dit le mot qu'elle écrit.
 - **Écouter le puits** : un bouton réveille des gouttes, du vent, des oiseaux à l'aube, des grillons les nuits chaudes, des cigales aux après-midi d'été méditerranéens, une chouette, sur une musique de fond qui se coupe à part. L'ambiance commence au premier geste sur la page. « Chant des runes », éteint au départ, ajoute la lyre et fait sonner les étoiles.
 - Voir la page suivre le Soleil : claire le jour, chaude au crépuscule, sombre la nuit. En journée, un bouton mène à la nuit suivante.
-- Faire tourner la nuit, changer de date (de 1800 à 2050) ou de lieu : 161 lieux, dont 66 en Espagne, de Tromsø à Ushuaïa, ou ta position.
+- Faire tourner la nuit, ou changer de date, de 1800 à 2050.
+- **Changer de lieu**, juste sous le titre : ta position, n'importe laquelle des 34 963 communes de France, ou 161 lieux d'ici et d'ailleurs, dont 66 en Espagne, de Tromsø à Ushuaïa.
 - Guetter les étoiles filantes : beaucoup de toutes petites, une belle de temps en temps, et davantage les nuits de Perséides, de Géminides et des autres grands essaims.
 - L'emporter hors réseau : une fois ouverte, la page fonctionne sans connexion et s'installe sur l'écran d'accueil.
 
@@ -42,6 +43,8 @@ La page suit la langue de ton navigateur ; deux boutons, en bas, passent du fran
 | Signes du zodiaque | Calculés : 0,23° d'écart au plus pour les astres, 0,34° pour l'ascendant, 0,02° pour le milieu du ciel. Maisons par signes entiers. Un astre tout près d'une limite est signalé |
 | Traits de caractère | Tradition astrologique. Aucun test solide ne les a confirmés |
 | Sens des prénoms | Dictionnaire écrit pour le projet, relu en partie avec des sources en ligne. Les origines discutées sont signalées |
+| Naissances par prénom | [Fichier des prénoms de l'Insee](https://www.insee.fr/fr/statistiques/8595130), de 1900 à 2025, effectifs arrondis par l'Insee |
+| Communes de France | Centre arrondi au dixième de degré, rangées par nombre de naissances sur dix ans ([Insee, état civil](https://www.insee.fr/fr/statistiques/1893255)) |
 | Prénoms en runes | Transcription à l'oreille vers les seize runes du futhark récent : une approximation, pas une graphie attestée |
 | Éclipses de Soleil | Ignorées |
 | Météo | Ignorée |
@@ -78,6 +81,7 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `sons.js` : l'ambiance et la musique, calculées avec Web Audio
 - `zodiaque.js` : les symboles des signes et les vraies constellations le long du chemin du Soleil
 - `prenoms.js` : le dictionnaire des prénoms et leur transcription en runes
+- `communes.txt`, `prenoms-france.txt` : les communes de France, et les naissances par prénom, tenues à jour par les robots
 - `ciel.json` : 5 042 étoiles visibles à l'œil nu, 214 étoiles proches plus faibles, et les constellations
 - `sw.js`, `manifest.webmanifest` : le hors-ligne et l'installation
 - `polices/` : Metamorphous et Alegreya
@@ -85,13 +89,28 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `outils/verifier-astro.py`, `outils/verifier-eclipses.cjs` : refont les comparaisons
 - `outils/generer-zodiaque.py`, `outils/verifier-lunes-zodiaque.py` : la table des constellations, et la comparaison à la Swiss Ephemeris
 - `outils/verifier-sons.py` : joue l'ambiance hors ligne et mesure ses niveaux
+- `outils/verifier-prenoms.mjs` : relit le dictionnaire, les traductions et les données
 - `outils/essais.py` : ouvre la page dans les moteurs de Chrome, Firefox et Safari ; GitHub le relance à chaque modification
+
+## Les robots
+
+Trois petits robots, une tâche chacun. Ils tournent chez GitHub, jamais dans la page, et **ne publient rien** : ils proposent, quelqu'un relit.
+
+| Robot | Sa tâche | Quand |
+| --- | --- | --- |
+| [Des communes](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-communes.yml) | Relit les naissances de l'Insee et la liste des communes, propose un `communes.txt` à jour | En février et en août |
+| [Des prénoms](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-prenoms.yml) | Met à jour les naissances par prénom, et liste les prénoms courants que le puits ne sait pas encore expliquer | En février et en août |
+| [D'accueil](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-accueil.yml) | Répond à une proposition : le prénom est-il déjà connu, combien de naissances, quelle ligne ajouter | À chaque proposition |
+
+Aucun robot n'écrit le sens d'un prénom : il faut une source et quelqu'un pour la lire. Les machines de GitHub mettent en sommeil les robots d'un dépôt resté soixante jours sans modification ; le bouton « Run workflow », sur leur page, les relance.
+
+Il manque un prénom ? [Propose-le](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml). Une ville hors de France ? [Propose-la](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml).
 
 Après une modification de `astro.js`, `textes.js`, `sons.js`, `zodiaque.js`, `prenoms.js`, `ciel.json` ou `pierre/`, augmenter leur numéro `?v=` dans `index.html` et dans `sw.js`, ainsi que le nom du cache.
 
 ## Vie privée
 
-Ni compte, ni traceur, ni ressource chargée depuis un autre site : les liens Facebook et X sont de simples liens, sans leurs scripts. Ta position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur. L'année que tu cherches n'est écrite que dans le lien, si tu le copies. La carte est dessinée sur ton appareil. Un prénom n'est ni gardé, ni mis dans un lien ; il n'apparaît que sur l'image que tu choisis de partager. Une date de naissance n'est pas gardée ; elle ne quitte la page que si tu partages le lien ou la carte de ce ciel, et le lien la place après le `#`, que les serveurs ne reçoivent pas. Seuls la ville, la langue et les choix du son et du zodiaque sont retenus, dans ton navigateur. « Lever les yeux » n'emporte pas ta position : seulement la ville la plus proche de la liste.
+Ni compte, ni traceur, ni ressource chargée depuis un autre site : les liens Facebook et X sont de simples liens, sans leurs scripts. Ta position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur. L'année que tu cherches n'est écrite que dans le lien, si tu le copies. La carte est dessinée sur ton appareil. Un prénom n'est ni gardé, ni mis dans un lien ; il n'apparaît que sur l'image que tu choisis de partager. Les listes de communes et de prénoms se chargent en entier : même le serveur ne sait pas ce que tu cherches. « Proposer un prénom » ouvre un formulaire public chez GitHub, vide : rien de ce que tu as écrit ici n'y est envoyé. Une date de naissance n'est pas gardée ; elle ne quitte la page que si tu partages le lien ou la carte de ce ciel, et le lien la place après le `#`, que les serveurs ne reçoivent pas. Seuls le lieu choisi (ou les mots « ma position », sans coordonnées), la langue et les choix du son et du zodiaque sont retenus, dans ton navigateur. « Lever les yeux » n'emporte pas ta position : seulement la ville la plus proche de la liste.
 
 ## Licence et crédits
 
@@ -99,7 +118,7 @@ Ni compte, ni traceur, ni ressource chargée depuis un autre site : les liens Fa
 
 Creusé à deux, la nuit du 23 au 24 décembre 2026 :
 
-- **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction et bien des idées, dont les runes qui s'éveillent la nuit, le puits de pierre, le jour et la nuit, les petites étoiles filantes, les pleines lunes, le zodiaque, le sens des prénoms, le partage en image et le choix des lieux.
+- **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction et bien des idées, dont les runes qui s'éveillent la nuit, le puits de pierre, le jour et la nuit, les petites étoiles filantes, les pleines lunes, le zodiaque, le sens des prénoms, le partage en image, les robots et le choix des lieux.
 - **Claude**, l'IA d'Anthropic : l'idée de départ, le dessin, les calculs, la musique et le code.
 
 Merci à **Tornado**, qui a soufflé l'idée de donner un son au puits.

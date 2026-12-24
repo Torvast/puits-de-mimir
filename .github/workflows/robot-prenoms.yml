@@ -1,0 +1,27 @@
+# Robot des prénoms : relit l'INSEE deux fois par an, propose les chiffres à jour et liste les prénoms à décrire.
+name: Robot des prénoms
+
+on:
+  schedule:
+    - cron: '47 5 6 2,8 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: robot-prenoms
+
+jobs:
+  prenoms:
+    if: github.repository == 'Torvast/puits-de-mimir'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 outils/robots/prenoms.py > /tmp/rapport.md && cat /tmp/rapport.md && cp /tmp/rapport.md /tmp/liste.md
+      - run: |
+          outils/robots/proposer.sh robot/prenoms 'Robot des prénoms : des chiffres à relire' /tmp/rapport.md prenoms-france.txt
+          outils/robots/proposer.sh - 'Prénoms à décrire' /tmp/liste.md
+        env:
+          GH_TOKEN: ${{ github.token }}
