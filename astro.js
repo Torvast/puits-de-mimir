@@ -134,6 +134,9 @@ const Astro = (() => {
     }
     return null;
   }
+  /* équation du temps, en minutes : ce que le vrai Soleil a d'avance sur le Soleil moyen, celui des montres */
+  const equation = date => { const T = jde(date), S = equ(sunEcl(T).lon, 0).ra; return 4 * (m(280.46646 + 36000.76983 * (T + DT(T)) - S + 180) - 180); };
+
   /* ---- éclipses de Soleil, vues d'un lieu : ici la parallaxe change tout ---- */
   /* part du diamètre du Soleil mordue (mag), part de sa surface cachée (obsc), écart entre les centres et demi-diamètres en degrés */
   function solar(date, LAT, LON) {
@@ -200,6 +203,6 @@ const Astro = (() => {
     const ecliptic = (lon, lat = 0) => horiz(equ(lon, lat));
     return { sun, moon, planets, altaz, ecliptic };
   }
-  return { at, shadow, solar, nextSolar, nextEclipse, phase, fullMoons, watch, zodiac, angles, starLon, J2000 };
+  return { at, shadow, equation, solar, nextSolar, nextEclipse, phase, fullMoons, watch, zodiac, angles, starLon, J2000 };
 })();
 if (typeof module !== 'undefined') module.exports = Astro;

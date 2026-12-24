@@ -1,4 +1,4 @@
-/* Vérifie que les pièces en runes sont imprimables, pour des centaines de prénoms du dictionnaire : maillage fermé, bien orienté, sans triangle plat, cotes tenues.
+/* Vérifie que les pièces en runes sont imprimables, pour des centaines de prénoms du dictionnaire et des cadrans de tous les pays : maillage fermé, bien orienté, sans triangle plat, cotes tenues.
    Usage : node outils/verifier-relief.mjs [un prénom sur combien, 12 par défaut] */
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
@@ -21,4 +21,6 @@ for (const nom of [...noms.filter((_, i) => i % un === 0), 'io', 'marie-antoinet
     n++; if (ouvert || plats || !(volume > 0) || P.long > Relief.FORMES[forme].max + .01 || P.trait < 1.19) { defauts++; console.log('DÉFAUT', nom, forme, { ouvert, plats, volume: volume.toFixed(0), long: P.long.toFixed(1), trait: P.trait.toFixed(2) }); }
   }
 }
+/* le cadran solaire, tous les quatre degrés : cadran() refuse lui-même une pièce ouverte */
+for (let lat = -88; lat < 90; lat += 4) for (const decal of [0, 1.8]) { n++; try { if (Relief.cadran({ lat, decal }).lignes.length < 5) throw Error('trop peu de lignes'); } catch (e) { defauts++; console.log('DÉFAUT cadran', lat, decal, e.message); } }
 console.log(`${n} pièces, ${defauts} en défaut`); process.exit(defauts ? 1 : 0);

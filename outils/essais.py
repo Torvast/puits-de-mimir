@@ -227,6 +227,25 @@ with sync_playwright() as p:
     q.click('#stl [data-close]')
     q.click('#zlist [data-close]')
 
+    # le cadran solaire, réglé pour le lieu, et le rappel d'agenda
+    q.click('#dialb')
+    q.wait_for_function("!document.querySelector('#stg').disabled", timeout=20000)
+    with q.expect_download() as d:
+        q.click('#stg')
+    b = pathlib.Path(d.value.path()).read_bytes()
+    verifie('cadran STL', len(b) == 84 + 50 * struct.unpack('<I', b[80:84])[0] and len(b) > 200000 and d.value.suggested_filename == 'cadran-solaire-narbonne-heure-legale.stl', d.value.suggested_filename)
+    verifie('cadran, trois heures', q.locator('#stt button').count() == 3 and 'Narbonne' in q.inner_text('#sti'))
+    q.click('#stl [data-close]')
+    q.evaluate("document.querySelector('#sol').closest('details').open=true")
+    q.click('#sol')
+    q.wait_for_timeout(400)
+    with q.expect_download() as d:
+        q.click('#say .links button')
+    ics = pathlib.Path(d.value.path()).read_bytes().decode()
+    verifie('rappel', ics.startswith('BEGIN:VCALENDAR\r\n') and 'DTSTART:' in ics and ics.count('BEGIN:VALARM') == 2 and max(len(x.encode()) for x in ics.split('\r\n')) <= 75)
+    q.click('#now')
+    q.wait_for_timeout(300)
+
     # deux ciels : une image, des faits, et le puits revient exactement où il était
     avant = q.inner_text('#when')
     q.click('#twinb')

@@ -19,6 +19,8 @@ Dans les récits nordiques, Odin voulut boire à ce puits, et Mímir, qui le gar
 - Aller à la prochaine éclipse de Lune visible d'ici, par exemple [celle du 31 décembre 2028](https://torvast.github.io/puits-de-mimir/#narbonne-2028-12-31-1752).
 - **Aller à la prochaine éclipse de Soleil** visible d'ici, par exemple [celle du 2 août 2027 à Narbonne](https://torvast.github.io/puits-de-mimir/#narbonne-2027-08-01-1100), qui cachera 74 % du Soleil. Début, maximum et fin sont donnés pour ton lieu. À la totalité, la nuit tombe sur le puits et les runes s'allument, comme [à Reims le 11 août 1999](https://torvast.github.io/puits-de-mimir/#reims-1999-08-11-1226). **Dehors, ne regarde jamais le Soleil sans lunettes d'éclipse ISO 12312-2, ni son reflet dans l'eau.**
 - **Imprimer un prénom en 3D** : porte-clés ou plaque en runes, dans un fichier STL calculé par la page, à trancher sans support.
+- **Imprimer un cadran solaire** réglé pour ton lieu : heure d'hiver, heure d'été ou heure solaire, dans un fichier STL. Horizontal presque partout, incliné comme l'axe de la Terre près de l'équateur, retourné dans l'hémisphère sud.
+- **Se faire rappeler** une éclipse ou une pleine lune : un fichier d'agenda écrit par la page, ou un lien vers Google Agenda qui ne contient que l'événement.
 - **Mettre deux ciels côte à côte** : deux naissances, les faits qui les rapprochent, ce qu'en dit la tradition, et une image à garder.
 - **Lire un prénom** : son sens et son origine, pour 3 397 prénoms (portés par 95 % des enfants nés en France depuis 1900), son écriture en runes, et combien d'enfants l'ont reçu en France. Quand les spécialistes hésitent, le puits le dit ; quand il ne sait pas, il se tait.
 - **Partager en image** l'étoile, la lune ou le ciel affichés, avec le prénom, son sens et les signes si tu les as donnés au puits, chacun avec sa case à décocher : une story (1080 × 1920), un post (1080 × 1350) ou un paysage (1600 × 900), pour Instagram, Facebook ou X.
@@ -51,6 +53,7 @@ La page suit la langue de ton navigateur ; deux boutons, en bas, passent du fran
 | Prénoms en runes | Transcription à l'oreille vers les seize runes du futhark récent : une approximation, pas une graphie attestée |
 | Éclipses de Soleil | Calculées pour le lieu : 73 secondes d'écart au plus sur le maximum, 111 sur le début ou la fin, 0,7 point sur la part cachée, avec Astronomy Engine sur 353 éclipses vues de 6 lieux, de 1900 à 2050. Tout près du bord d'une bande de totalité, le puits peut se tromper de nature. Couronne et crépuscule stylisés |
 | Prénoms en 3D | Maillage fermé et orienté, vérifié sur 4 730 pièces ; une impression réelle n'a pas encore été faite |
+| Cadran solaire | Vérifié en faisant passer de vrais rayons de Soleil (Astronomy Engine) par l'aiguille du fichier : 3 691 heures lues sur l'ombre, de 77° sud à 89° nord, 0,06 minute d'écart au plus, une fois retirée l'équation du temps. La pose, l'épaisseur de l'ombre et l'imprimante ajoutent la leur ; aucun n'a encore été imprimé |
 | Deux ciels | Écart, Lune et étoiles calculés ; le reste est une tradition, et c'est écrit |
 | Météo | Ignorée |
 | Années de départ de la lumière | Fiables à un an près environ jusqu'à 60 années-lumière, approximatives au-delà de 100 |
@@ -86,7 +89,7 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `sons.js` : l'ambiance et la musique, calculées avec Web Audio
 - `zodiaque.js` : les symboles des signes et les vraies constellations le long du chemin du Soleil
 - `prenoms.js` : le dictionnaire des prénoms et leur transcription en runes
-- `relief.js`, `earcut.js` : les prénoms en volume, et la bibliothèque qui découpe leurs faces en triangles
+- `relief.js`, `earcut.js` : les prénoms en volume, le cadran solaire, et la bibliothèque qui découpe leurs faces en triangles
 - `communes.txt`, `prenoms-france.txt` : les communes de France, et les naissances par prénom, tenues à jour par les robots
 - `ciel.json` : 5 042 étoiles visibles à l'œil nu, 214 étoiles proches plus faibles, et les constellations
 - `sw.js`, `manifest.webmanifest` : le hors-ligne et l'installation
@@ -96,7 +99,8 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `outils/generer-zodiaque.py`, `outils/verifier-lunes-zodiaque.py` : la table des constellations, et la comparaison à la Swiss Ephemeris
 - `outils/verifier-sons.py` : joue l'ambiance hors ligne et mesure ses niveaux
 - `outils/verifier-prenoms.mjs` : relit le dictionnaire, les traductions et les données
-- `outils/verifier-relief.mjs` : vérifie que les prénoms en 3D donnent des pièces fermées
+- `outils/verifier-relief.mjs` : vérifie que les prénoms et les cadrans en 3D donnent des pièces fermées
+- `outils/verifier-cadran.cjs` : lit l'heure sur l'ombre du cadran
 - `outils/essais.py` : ouvre la page dans les moteurs de Chrome, Firefox et Safari ; GitHub le relance à chaque modification
 
 ## Les robots
@@ -117,7 +121,7 @@ Après une modification de `astro.js`, `textes.js`, `sons.js`, `zodiaque.js`, `p
 
 ## Vie privée
 
-Ni compte, ni traceur, ni ressource chargée depuis un autre site : les liens Facebook et X sont de simples liens, sans leurs scripts. Ta position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur. L'année que tu cherches n'est écrite que dans le lien, si tu le copies. La carte est dessinée sur ton appareil. Un prénom n'est ni gardé, ni mis dans un lien ; il n'apparaît que sur l'image que tu choisis de partager. Les listes de communes et de prénoms se chargent en entier : même le serveur ne sait pas ce que tu cherches. « Proposer un prénom » ouvre un formulaire public chez GitHub, vide : rien de ce que tu as écrit ici n'y est envoyé. Une date de naissance n'est pas gardée ; elle ne quitte la page que si tu partages le lien ou la carte de ce ciel, et le lien la place après le `#`, que les serveurs ne reçoivent pas. Seuls le lieu choisi (ou les mots « ma position », sans coordonnées), la langue et les choix du son et du zodiaque sont retenus, dans ton navigateur. « Lever les yeux » n'emporte pas ta position : seulement la ville la plus proche de la liste.
+Ni compte, ni traceur, ni ressource chargée depuis un autre site : les liens Facebook et X sont de simples liens, sans leurs scripts. Ta position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur. L'année que tu cherches n'est écrite que dans le lien, si tu le copies. La carte est dessinée sur ton appareil. Le lien vers Google Agenda n'est suivi que si tu le touches ; il transmet à Google l'événement et, si tu as choisi une ville, son nom. Un prénom n'est ni gardé, ni mis dans un lien ; il n'apparaît que sur l'image que tu choisis de partager. Les listes de communes et de prénoms se chargent en entier : même le serveur ne sait pas ce que tu cherches. « Proposer un prénom » ouvre un formulaire public chez GitHub, vide : rien de ce que tu as écrit ici n'y est envoyé. Une date de naissance n'est pas gardée ; elle ne quitte la page que si tu partages le lien ou la carte de ce ciel, et le lien la place après le `#`, que les serveurs ne reçoivent pas. Seuls le lieu choisi (ou les mots « ma position », sans coordonnées), la langue et les choix du son et du zodiaque sont retenus, dans ton navigateur. « Lever les yeux » n'emporte pas ta position : seulement la ville la plus proche de la liste.
 
 ### Précautions pour les enfants
 
