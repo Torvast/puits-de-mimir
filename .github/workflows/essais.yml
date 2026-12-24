@@ -43,3 +43,44 @@ jobs:
           pactl set-default-sink puits
       - name: Essayer la page
         run: /tmp/essais/bin/python outils/essais.py ${{ matrix.moteur }}
+
+  # Le site ne change que si tout ce qui précède a réussi. Une version qui échoue reste ici, l'ancienne reste en ligne.
+  publier:
+    needs: [gardien, navigateurs]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.repository == 'Torvast/puits-de-mimir'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.depot.outputs.page_url }}
+    concurrency:
+      group: publier
+      cancel-in-progress: false
+    steps:
+      - name: Est-ce bien la dernière version ?
+        id: tri
+        run: |
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          tete=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          echo "mode : $mode ; dernière version : $tete"
+          if [ "$mode" = workflow ] && [ "$tete" = "$GITHUB_SHA" ]; then echo 'va=oui' >> "$GITHUB_OUTPUT"; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - if: steps.tri.outputs.va == 'oui'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Ne garder que ce que le site sert
+        if: steps.tri.outputs.va == 'oui'
+        run: mkdir /tmp/site && cp -r *.html *.js *.json *.txt *.webmanifest *.svg *.png *.jpg *.md LICENSE pierre polices /tmp/site/
+      - if: steps.tri.outputs.va == 'oui'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: /tmp/site
+      - if: steps.tri.outputs.va == 'oui'
+        id: depot
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
