@@ -864,7 +864,12 @@ he|Celui qu'on a demandé|The one asked for|El que fue pedido|saul
 ?ce|Désirée, ou une forme d'Hélène|Wished for, or a form of Helen|Deseada, o una forma de Elena|eileen aileen
 ?gr|Facile à vivre|Easy-going|De trato fácil|raissa
 ?sa|Nouvelle, en hindi|New, in Hindi|Nueva, en hindi|naya
-?ar|Le compagnon, l'ami|The companion, the friend|El compañero, el amigo|aniss`;
+?ar|Le compagnon, l'ami|The companion, the friend|El compañero, el amigo|aniss
+fr|Le roi|The king|El rey|leroy leeroy
+?sl|Peut-être accuser, quereller|Perhaps to accuse, to argue|Quizá acusar, discutir|vadim vadym
+?he|Repos|Rest|Descanso|manoah manoa
+?ar|Noble, de pure souche|Noble, of pure lineage|Noble, de pura cepa|asil assil aseel
+?ar|Peut-être un troupeau de chameaux ; aussi le nom de l'Inde|Perhaps a herd of camels; also the name of India|Quizá una manada de camellos; también el nombre de la India|hind hend`;
 const nu = s => s.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '');
 const LIVRE = new Map();
 for (const l of RACINES.split('\n')) { const [o, fr, en, es, noms] = l.split('|'), f = { origine: o.replace('?', ''), discute: o[0] === '?', fr, en, es }; for (const n of noms.split(' ')) LIVRE.set(nu(n), f) }

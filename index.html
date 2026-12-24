@@ -90,7 +90,7 @@ main{max-width:620px;margin:0 auto;padding:0 18px 48px}
 .up b{display:block;font:400 20px/1.3 Metamorphous,Georgia,serif}.up span{font-size:16px;color:#b9c8e6}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:0 auto 22px}
 .duo button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--field);line-height:1.25;text-align:center}
-.duo #dialb{grid-column:1/-1}.duo svg{margin-bottom:4px;color:var(--moss)}.duo b{font:400 18px/1.25 Metamorphous,Georgia,serif}.duo span{font-size:15px;color:var(--soft)}
+.duo svg{margin-bottom:4px;color:var(--moss)}.duo b{font:400 18px/1.25 Metamorphous,Georgia,serif}.duo span{font-size:15px;color:var(--soft)}
 .tabs{display:flex;gap:6px;margin:0 0 12px}
 .tabs button{flex:1 1 auto;min-height:44px;padding:4px 8px;font-size:17px;border:1px solid var(--line);border-radius:22px;background:none;line-height:1.15}
 .tabs [aria-pressed=true]{background:var(--moss);border-color:var(--moss);color:var(--on);font-weight:600}
@@ -113,7 +113,7 @@ details .plain,.tale .plain{padding-inline:0}.tale small+small{margin-top:.8em}
 dialog{width:min(440px,calc(100% - 24px));max-height:94dvh;overflow-y:auto;padding:18px 18px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#050807d9}
 h2{font:400 24px/1.2 Metamorphous,Georgia,serif;margin:0 0 10px}
-#stc{display:block;width:100%;margin:4px 0}#stp{padding-inline:0}#say .links a{display:inline-flex;align-items:center}#twf fieldset{margin:14px 0 0;padding:0;border:0}#twf legend{padding:0 0 4px;font:400 19px/1.25 Metamorphous,Georgia,serif}#twf .zform>:nth-child(3){grid-column:auto}#twf .zform>*{min-width:0}#twf .go{margin-top:14px}#twl{margin:14px 0 0;padding:0;list-style:none;line-height:1.4}#twl li{padding:9px 0;border-top:1px solid var(--line)}#twl b{display:block;font-weight:600}
+#stc{display:block;width:100%;margin:4px 0}#stp{padding-inline:0}#stm{display:block;margin:4px 0 10px}#stm input{width:100%;height:44px;accent-color:var(--moss)}#say .links a{display:inline-flex;align-items:center}#twf fieldset{margin:14px 0 0;padding:0;border:0}#twf legend{padding:0 0 4px;font:400 19px/1.25 Metamorphous,Georgia,serif}#twf .zform>:nth-child(3){grid-column:auto}#twf .zform>*{min-width:0}#twf .go{margin-top:14px}#twl{margin:14px 0 0;padding:0;list-style:none;line-height:1.4}#twl li{padding:9px 0;border-top:1px solid var(--line)}#twl b{display:block;font-weight:600}
 #shot,#tws{display:block;width:100%;max-height:56dvh;object-fit:contain;margin:12px 0}
 .acts{display:flex;flex-wrap:wrap;gap:8px}.acts a{display:flex;align-items:center;text-decoration:none}
 .social{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin-top:8px;font-size:16px}.social a{color:var(--moss);min-height:44px;display:flex;align-items:center}
@@ -142,11 +142,12 @@ details[open] summary::before{content:"\2212"}
   <div id="near" role="group" aria-label="Astres visibles" data-al="astres"></div>
   <a class="up" id="up" href="https://torvast.github.io/ciel-de-narbonne/"><b data-t="lever">Lever les yeux</b><span data-t="leverAide">Le même ciel, au même instant, vu depuis le sol</span></a>
   <div class="duo">
+    <button id="eveb"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 2.6 0 0 0 16 0a8 2.6 0 0 0-16 0v5c0 1.5 3.6 2.7 8 2.7s8-1.2 8-2.7v-5M12 2.5l.9 2.3 2.3.9-2.3.9L12 8.9l-.9-2.3-2.3-.9 2.3-.9zM5 5.5v.01M19 4v.01M18 8.5v.01"/></svg><b data-t="soir">Ce soir dans le puits</b><span data-t="soirAide">Lune, planètes, étoiles filantes</span></button>
     <button id="moons"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e9e4d2"/><path d="M12 2a10 10 0 0 0 0 20 13 13 0 0 1 0-20" fill="#b4502f"/></svg><b data-t="lunes">Les pleines lunes</b><span id="nextmoon"></span></button>
     <button id="zodiac"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path id="zicon"/></svg><b data-t="zodiaque">Le zodiaque</b><span data-t="zodiaqueAide">Signes, planètes, ciel de naissance</span></button>
+    <button id="dialb"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M12 19V8l6.5 11M4.5 14.5l2 1M7 10l1.5 1.6M12 3v2M19.5 14.5l-1 .6"/></svg><b data-t="cadran">Un cadran solaire à imprimer</b><span data-t="cadranAide">Réglé pour ton lieu, en 3D</span></button>
     <button id="share"><b data-t="partageImage">Partager en image</b><span data-t="partageAide">Story ou post : Instagram, Facebook, X</span></button>
     <button id="twinb"><b data-t="deuxCiels">Deux ciels côte à côte</b><span data-t="deuxAide">Pour un couple, des amis, une famille</span></button>
-    <button id="dialb"><b data-t="cadran">Un cadran solaire à imprimer</b><span data-t="cadranAide">Réglé pour ton lieu, en 3D</span></button>
   </div>
   <form id="year" novalidate>
     <h2 data-t="annee">Donne une date au puits</h2>
@@ -279,10 +280,23 @@ details[open] summary::before{content:"\2212"}
   </div>
   <div class="acts end"><button class="go" data-close data-t="fermer">Fermer</button></div>
 </dialog>
+<dialog id="eve" aria-labelledby="ev0">
+  <div class="head">
+  <h2 id="ev0">Ce soir dans le puits</h2>
+  <div class="when"><button id="evp" data-al="nuitAvant">‹</button><span id="evd"></span><button id="evn" data-al="nuitApres">›</button></div>
+  </div>
+  <div class="rows" id="evr"></div>
+  <p id="evno"></p>
+  <p data-t="soirToucher"></p>
+  <div class="acts end"><button class="go" data-close data-t="fermer">Fermer</button></div>
+</dialog>
+
 <dialog id="stl" aria-labelledby="st0">
   <h2 id="st0" >Un prénom à imprimer en 3D</h2>
+  <div class="tabs" id="stw" role="group" data-al="cadranOu" hidden></div>
   <div class="tabs" id="stt" role="group" data-al="stlForme"></div>
   <canvas id="stc" width="800" height="430" role="img"></canvas>
+  <label id="stm" hidden><span></span><input type="range" min="0" max="355" step="5"></label>
   <p id="sti" role="status"></p>
   <p id="sth"></p>
   <button class="plain" id="stp" data-t="changerLieu" hidden>Changer de lieu</button>
@@ -290,10 +304,10 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=7"></script>
-<script src="textes.js?v=20"></script>
+<script src="textes.js?v=21"></script>
 <script src="sons.js?v=2"></script>
 <script src="zodiaque.js?v=2"></script>
-<script src="prenoms.js?v=3"></script>
+<script src="prenoms.js?v=4"></script>
 <script>
 {
 /* Les lieux : copie de lieux.js, dans « Le ciel de Narbonne » (MIT ; coordonnées en partie de GeoNames, CC BY 4.0).
@@ -1028,7 +1042,7 @@ function showMoon(f,name,tags){
   const w=Astro.watch(f,LAT,LON); $('mlist').close(); goTo(w.date);drawSky();
   const km=Math.round(f.dist).toLocaleString(X.locale), moon=bodies.find(b=>b.name==='Lune'); if(moon)pick(moon,true);
   const [title,text]=[$('say').children[0],$('say').children[1]]; if(title)title.textContent=name;
-  if(text)text.textContent=[tags.filter(t=>t!==X.pasIci).join(', '),X.aKm(km)].filter(Boolean).join(' · ').replace(/^./,c=>c.toUpperCase())+'. '+(tags.includes(X.pasIci)?X.eclipseCouchee+' ':'')+(moon?text.textContent:X.couchee);
+  if(text)text.textContent=[tags.filter(t=>t!==X.pasIci&&!(moon?.shadow?.mag>.01&&t===X.lunePartielle(Math.max(1,Math.round(f.mag*100))))).join(', '),X.aKm(km)].filter(Boolean).join(' · ').replace(/^./,c=>c.toUpperCase())+'. '+(tags.includes(X.pasIci)?X.eclipseCouchee+' ':'')+(moon?text.textContent:X.couchee);
   if(!(f.mag>.02&&Astro.watch(f,LAT,LON).mag>0)&&moon)remind(name,+w.date,+w.date+36e5,X.aKm(km).replace(/^./,c=>c.toUpperCase())+'.');
   stage.scrollIntoView({block:'start',behavior:still?'auto':'smooth'});
 }
@@ -1313,14 +1327,15 @@ function drawCard(){
 /* ---------- un prénom en runes, à imprimer en 3D : le fichier se calcule ici, à la demande ---------- */
 let stlKind='cle', tools=null;
 const script=u=>new Promise((ok,no)=>document.head.append(tag('script',{src:u,onload:ok,onerror:no})));
-const loadRelief=()=>tools||=Promise.all([script('earcut.js?v=1'),script('relief.js?v=2')]).catch(e=>{tools=null;throw e});
+const loadRelief=()=>tools||=Promise.all([script('earcut.js?v=1'),script('relief.js?v=3')]).catch(e=>{tools=null;throw e});
 /* les onglets, l'attente, l'aperçu et l'enregistrement servent aux deux objets : le prénom et le cadran */
 let stlTurn=0;
-async function openStl({titre,aide,formes,forme,choisir,fabrique,cotes,fichier,lieu}){
-  const turn=++stlTurn;$('st0').textContent=titre;$('sth').textContent=typo(aide);$('stp').hidden=!lieu;
+async function openStl({titre,aide,formes,forme,choisir,fabrique,cotes,fichier,lieu,poses}){
+  const turn=++stlTurn;$('st0').textContent=titre;$('sth').textContent=typo(aide);$('stp').hidden=!lieu;$('stw').hidden=!poses;$('stm').hidden=!poses||!dialWall;
   $('stt').replaceChildren(...Object.keys(formes).map(k=>{const b=tag('button',{type:'button',textContent:formes[k],onclick(){choisir(k)}});b.setAttribute('aria-pressed',k===forme);return b}));
   $('stg').disabled=true;$('sti').textContent=X.patience;$('stc').getContext('2d').clearRect(0,0,800,$('stc').height);if(!$('stl').open)$('stl').showModal();
   let P;try{await loadRelief();await new Promise(ok=>setTimeout(ok,30));if(turn!==stlTurn)return;P=fabrique()}catch{if(turn===stlTurn)$('sti').textContent=X.stlNon;return}
+  if(P.lignes?.length<3){$('sti').textContent=X.murOmbre;return}
   $('stc').height=P.tourne?560:430;Relief.apercu($('stc'),P,[206,202,190],[150,176,84]);$('stc').setAttribute('aria-label',titre);
   $('sti').textContent=typo(cotes(P));$('stg').disabled=false;$('stg').onclick=()=>saveFile(Relief.stl(P.tri),fichier+'.stl');
 }
@@ -1328,19 +1343,65 @@ const mm=v=>(Math.round(v*10)/10).toLocaleString(X.locale);
 function saveFile(blob,name){const u=URL.createObjectURL(blob),a=tag('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
 function openName(){openStl({titre:X.stlTitre,aide:X.stlAide,formes:X.stlFormes,forme:stlKind,choisir(k){stlKind=k;openName()},fabrique:()=>Relief.piece(Prenoms.runes(who),stlKind),
   cotes:P=>X.stlCotes(mm(P.long),mm(P.haut),mm(P.epais),mm(P.socle)),fichier:`runes-${Prenoms.cle(who).replace(/[^a-z0-9]+/g,'-')||'prenom'}-${X.stlFichier[stlKind]}`})}
-/* le cadran, réglé pour la latitude du lieu ; ses lignes tiennent compte de la longitude et du fuseau, sauf en heure solaire */
-let dialKind='legale';
+/* le cadran, au sol ou au mur, réglé pour la latitude du lieu ; ses lignes tiennent compte de la longitude et du fuseau, sauf en heure solaire */
+let dialKind='legale', dialWall=false, dialAz=null;
+const wallText=()=>X.murVers(X.dirs[Math.round(dialAz/45)%8],dialAz);
 const zoneHours=d=>{const f=Math.floor(d/6e4)*6e4;return (Date.parse(wall(new Date(f)).replace(' ','T')+'Z')-f)/36e5};
 function openDial(){
   const now=new Date(),y=now.getUTCFullYear(),z=[0,6].map(m=>zoneHours(new Date(Date.UTC(y,m,10)))),hiver=Math.min(...z),ete=Math.max(...z),deux=ete>hiver;if(!deux&&dialKind==='ete')dialKind='legale';
   const formes=deux?{legale:X.cadranHiver,ete:X.cadranEte,solaire:X.cadranSolaire}:{legale:X.cadranLegale,solaire:X.cadranSolaire}, decal=dialKind==='solaire'?0:(dialKind==='ete'?ete:hiver)-LON/15, sud=LAT<0;
   /* de combien l'ombre avance ou retarde aujourd'hui, par rapport à l'heure que le cadran montre, ou à la montre pour l'heure solaire */
   const n=Math.round(Astro.equation(now)-(dialKind==='solaire'?(zoneHours(now)-LON/15)*60:0)), base=dialKind==='solaire'?X.cadranMontre:X.cadranSur(formes[dialKind].toLowerCase()), lieu=here.id==='ici'?X.ici:here[lang];
-  openStl({titre:X.cadran,aide:[X.cadranPose(sud),X.cadranJour(n,base),X.cadranAnnee,X.cadranMatiere].join(' '),formes,forme:dialKind,choisir(k){dialKind=k;openDial()},lieu:true,fabrique:()=>Relief.cadran({lat:LAT,decal}),
-    cotes:P=>X.cadranCotes(lieu,mm(P.long),mm(P.haut),mm(P.epais),P.pente?'':mm(P.socle)),fichier:`${X.cadranFichier}-${here.id==='ici'?Math.round(Math.abs(LAT))+(sud?'s':'n'):plainName(here[lang]).replace(/ /g,'-')}-${X.cadranFichiers[dialKind]}`});
+  dialAz??=sud?0:180;$('stw').replaceChildren(...X.murPoses.map((n,i)=>{const b=tag('button',{type:'button',textContent:n,onclick(){dialWall=!!i;openDial()}});b.setAttribute('aria-pressed',dialWall===!!i);return b}));
+  $('stm').children[0].textContent=wallText();$('stm').children[1].value=dialAz;$('stm').children[1].setAttribute('aria-valuetext',wallText());
+  openStl({titre:X.cadran,poses:true,aide:[dialWall?X.murPose:X.cadranPose(sud),X.cadranJour(n,base),X.cadranAnnee,X.cadranMatiere].join(' '),formes,forme:dialKind,choisir(k){dialKind=k;openDial()},lieu:true,fabrique:()=>Relief.cadran(dialWall?{lat:LAT,decal,mur:dialAz}:{lat:LAT,decal}),
+    cotes:P=>X.cadranCotes(lieu,mm(P.long),mm(P.haut),mm(P.epais),P.pente?'':mm(P.socle)),fichier:`${X.cadranFichier}-${here.id==='ici'?Math.round(Math.abs(LAT))+(sud?'s':'n'):plainName(here[lang]).replace(/ /g,'-')}-${dialWall?`${X.murFichier}-${dialAz}-`:''}${X.cadranFichiers[dialKind]}`});
 }
 $('dialb').addEventListener('click',openDial);
+$('stm').children[1].addEventListener('input',e=>{dialAz=+e.target.value;$('stm').children[0].textContent=wallText();e.target.setAttribute('aria-valuetext',wallText())});
+$('stm').children[1].addEventListener('change',()=>openDial());
 $('stp').addEventListener('click',()=>openPlace(p=>{useSpot(p);openDial()}));
+
+/* ---------- ce soir dans le puits : ce qu'une nuit donne à voir d'ici, de midi à midi ---------- */
+let eveDay='';
+const dayPlus=(day,n)=>new Date(Date.parse(day+'T00:00Z')+n*864e5).toISOString().slice(0,10);
+/* hauteur à partir de laquelle on voit une planète, et noirceur qu'il lui faut */
+const SEEN={Vénus:[5,-4],Jupiter:[6,-6],Mercure:[4,-7],Mars:[8,-9],Saturne:[8,-9]};
+function nightSky(day){
+  const a=+unwall(day,12,0), b=+unwall(dayPlus(day,1),12,0), S=[];for(let t=a;t<=b;t+=3e5)S.push({t,...Astro.at(new Date(t),LAT,LON)});
+  /* les passages d'un astre à une hauteur donnée, à quelques secondes près */
+  const passe=(f,h)=>S.slice(1).flatMap((q,i)=>{const p=S[i];if((f(p)>h)===(f(q)>h))return [];let u=p.t,v=q.t;for(let k=0;k<7;k++){const m=(u+v)/2;if((f(Astro.at(new Date(m),LAT,LON))>h)===(f(p)>h))u=m;else v=m}return [{t:v,up:f(q)>h}]});
+  const haut=(l,f)=>l.reduce((m,q)=>!m||f(q)>f(m)?q:m,null), soleil=q=>q.sun.alt, lune=q=>q.moon.alt, bord=passe(soleil,-.83), noir=passe(soleil,-18), nuit=S.filter(q=>q.sun.alt<-6);
+  const R={a,b,S,nuit,set:bord.find(x=>!x.up)?.t,rise:bord.findLast(x=>x.up)?.t,polaire:S.every(q=>q.sun.alt<-.83),dark:S.some(q=>q.sun.alt<-18)?[noir.find(x=>!x.up)?.t,noir.findLast(x=>x.up)?.t]:null};
+  const l=passe(lune,-.83), top=haut(nuit.length?nuit:S,lune);R.moon={up:l.find(x=>x.up)?.t,down:l.find(x=>!x.up)?.t,top:top.moon.alt>3?top:null,lit:top.moon.lit,waxing:top.moon.waxing};
+  R.planets=Object.keys(SEEN).map(name=>{const f=q=>q.planets.find(p=>p.name===name),v=S.filter(q=>f(q).alt>SEEN[name][0]&&q.sun.alt<SEEN[name][1]),m=haut(v,q=>f(q).alt);return {name,ok:v.length>2,from:v[0]?.t,to:v.at(-1)?.t,top:m?.t,at:m&&f(m)}});
+  /* l'essaim du moment, sinon le prochain */
+  const y=+day.slice(0,4), mid=(a+b)/2, pics=[y,y+1].flatMap(y=>SHOWERS.map(s=>({i:s[0],t:Date.UTC(y,s[1]-1,s[2],23),ra:s[3],dec:s[4]}))), e=pics.find(s=>Math.abs(mid-s.t)<1.6*864e5);
+  if(e){const f=q=>q.altaz(e.ra,e.dec).alt,m=haut(S.filter(q=>q.sun.alt<(R.dark?-18:-12)),f);R.shower={...e,ok:!!m&&f(m)>12,top:m?.t,gene:!!m&&m.moon.alt>5&&m.moon.lit>.5}}else R.shower={...pics.find(s=>s.t>mid),later:true};
+  return R;
+}
+const phaseIcon=(k,plus)=>icon(`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6" fill="#3a4048" stroke="#8a8a7a" stroke-width=".6"/><path transform="${plus===LAT<0?'rotate(180 12 12)':''}" d="M12 2.4a9.6 9.6 0 0 1 0 19.2a${Math.max(.01,9.6*Math.abs(1-2*k)).toFixed(2)} 9.6 0 0 ${k>.5?1:0} 0-19.2" fill="#e9e4d2"/></svg>`);
+const ball=c=>icon(`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="${c}" stroke="#8a8a7a" stroke-width=".6"/></svg>`);
+const TEINTES={Vénus:'#f4ecd0',Jupiter:'#e3c49c',Mercure:'#b9b2a6',Mars:'#d0663c',Saturne:'#e2cf94'};
+function openEve(){
+  const R=nightSky(eveDay), go=(t,name)=>()=>{$('eve').close();goTo(new Date(t));moved();const o=name&&bodies.find(b=>b.name===name);if(o)pick(o,true);stage.scrollIntoView({block:'start',behavior:still?'auto':'smooth'})};
+  const row=(ic,b,s,f)=>{const e=tag('button',{className:'row',type:'button',onclick:f},ic,tag('b',{textContent:b}),tag('span',{textContent:typo(s)}));return e}, h=t=>hourOf(new Date(Math.round(t/6e4)*6e4)), noon=new Date(R.a), rows=[];
+  $('ev0').textContent=eveDay===civil(new Date())?X.soir:X.soirAutre;$('evd').textContent=dayName(noon,Math.abs(noon-Date.now())>3e10);
+  $('evp').disabled=eveDay<='1800-01-01';$('evn').disabled=eveDay>='2050-12-30';
+  const nuit=R.nuit.length>2;
+  rows.push(row(SVG('M3 17h18M7 17a5 5 0 0 1 10 0M12 4v4m0 0l-2-2m2 2l2-2M4.5 11.5l1.4 1M19.5 11.5l-1.4 1'),X.soirSoleil,nuit||R.set?[R.set?X.soirCouche(h(R.set)):R.polaire?X.soirPolaire:'',R.dark?(R.dark[0]&&R.dark[1]?X.soirNoir(h(R.dark[0]),h(R.dark[1])):''):X.soirPasNoir,R.rise?X.soirLeve(h(R.rise)):''].filter(Boolean).join(' '):X.nuitNon[1],go(R.dark?.[0]||R.nuit[0]?.t||R.set||R.a)));
+  const M=R.moon;rows.push(row(phaseIcon(M.lit,M.waxing),X.laLune,[X.soirLune(Math.round(M.lit*100),M.lit>.985||M.lit<.015?0:M.waxing?1:2),M.up||M.down?X.soirLuneHeures(M.up&&h(M.up),M.down&&h(M.down),M.up<M.down):'',M.top?'':X.soirLuneBasse].filter(Boolean).join(' '),go(M.top?M.top.t:R.nuit[0]?.t||R.a,M.top&&'Lune')));
+  const vues=nuit?R.planets.filter(p=>p.ok).sort((a,b)=>a.from-b.from):[];
+  for(const p of vues)rows.push(row(ball(TEINTES[p.name]),label(p),X.soirPlanete(h(p.from),h(p.to),h(p.top),where(p.at)),go(p.top,p.name)));
+  const s=R.shower, nom=first(X.essaims[s.i]);
+  if(s.later)rows.push(row(SVG('M20 4L9 15M14 4l-6 6M20 10l-6 6M7 14.5l.8 1.7 1.7.8-1.7.8L7 19.5l-.8-1.7-1.7-.8 1.7-.8z'),nom,X.soirEssaimPlusTard(new Date(s.t).toLocaleDateString(X.locale,{timeZone:'UTC',day:'numeric',month:'long'})),()=>{eveDay=new Date(s.t).toISOString().slice(0,10);openEve()}));
+  else if(nuit)rows.push(row(SVG('M20 4L9 15M14 4l-6 6M20 10l-6 6M7 14.5l.8 1.7 1.7.8-1.7.8L7 19.5l-.8-1.7-1.7-.8 1.7-.8z'),nom,s.ok?X.soirEssaim(h(s.top))+(s.gene?' '+X.soirGene:''):X.soirEssaimBas,go(s.ok?s.top:R.nuit[0].t)));
+  $('evr').replaceChildren(...rows);
+  const non=R.planets.filter(p=>!vues.includes(p)).map(label);$('evno').textContent=nuit&&non.length?X.soirInvisibles(new Intl.ListFormat(X.locale,{type:'conjunction'}).format(non)):'';
+  if(!$('eve').open){$('eve').showModal();$('eve').scrollTop=0}
+}
+$('eveb').addEventListener('click',()=>{const w=wall(date());eveDay=+w.slice(11,13)<12&&sunAlt<0?dayPlus(w.slice(0,10),-1):w.slice(0,10);openEve()});
+for(const [id,d] of [['evp',-1],['evn',1]])$(id).addEventListener('click',()=>{eveDay=dayPlus(eveDay,d);openEve()});
 
 /* ---------- le rappel : un fichier d'agenda écrit ici, ou un lien vers Google Agenda qui ne contient que l'événement ---------- */
 /* ne garder que le temps où l'astre est levé ici */

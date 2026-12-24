@@ -23,4 +23,6 @@ for (const nom of [...noms.filter((_, i) => i % un === 0), 'io', 'marie-antoinet
 }
 /* le cadran solaire, tous les quatre degrés : cadran() refuse lui-même une pièce ouverte */
 for (let lat = -88; lat < 90; lat += 4) for (const decal of [0, 1.8]) { n++; try { if (Relief.cadran({ lat, decal }).lignes.length < 5) throw Error('trop peu de lignes'); } catch (e) { defauts++; console.log('DÉFAUT cadran', lat, decal, e.message); } }
+/* et au mur, façade par façade ; à moins de trois heures lisibles, la page refuse d'elle-même */
+for (let lat = -60; lat <= 72; lat += 12) for (let mur = 0; mur < 360; mur += 20) { n++; try { Relief.cadran({ lat, decal: .8, mur }); } catch (e) { defauts++; console.log('DÉFAUT cadran mural', lat, mur, e.message); } }
 console.log(`${n} pièces, ${defauts} en défaut`); process.exit(defauts ? 1 : 0);

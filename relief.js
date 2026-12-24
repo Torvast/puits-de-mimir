@@ -104,9 +104,19 @@ const Relief = (() => {
     for (const k of n.keys()) { const [a, b] = k.split('|'); if (!n.has(b + '|' + a)) return false; } return true;
   }
   const ecart = (A, B) => { let m = 1e9; for (const [a, b, c, d] of A) for (const [e, f, g, h] of B) for (let i = 0; i <= 6; i++) { const x = a + (c - a) * i / 6, y = b + (d - b) * i / 6, vx = g - e, vy = h - f, k = Math.max(0, Math.min(1, ((x - e) * vx + (y - f) * vy) / (vx * vx + vy * vy || 1))); m = Math.min(m, Math.hypot(x - e - k * vx, y - f - k * vy)); } return m; };
+  /* pose l'aiguille sur la plaque : le profil (distance le long de l'aiguille, hauteur), étiré sur son épaisseur t, depuis le point O dans la direction u */
+  function monte(A, { bord, T, Z, boucles, trous, profil, t, O = [0, 0], u = [0, 1] }) {
+    const w = [u[1], -u[0]], lieu = (s, a) => [O[0] + a * u[0] + s * w[0], O[1] + a * u[1] + s * w[1]], a0 = profil[0][0], a1 = profil.at(-1)[0];
+    A.piece({ pied: bord(.4), plein: bord(0), fin: bord(1), trous, T, c: 1, Z, boucles, pieds: [[lieu(-t / 2, a0), lieu(t / 2, a0), lieu(t / 2, a1), lieu(-t / 2, a1)]] });
+    const P = profil.map(([a, z]) => s => [...lieu(s, a), z + T]), moy = k => profil.reduce((s, q) => s + q[k], 0) / profil.length, m = [...lieu(0, moy(0)), moy(1) + T], e = t / 2;
+    /* chaque triangle regarde vers l'extérieur */
+    const pose = (...v) => { const [a, b, c] = v, p = b.map((x, i) => x - a[i]), q = c.map((x, i) => x - a[i]), n = [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]]; A.pose(n.reduce((s, x, i) => s + x * (a[i] - m[i]), 0) > 0 ? v : [a, c, b], 2); };
+    for (const s of [-e, e]) for (let i = 1; i < P.length - 1; i++) pose(P[0](s), P[i](s), P[i + 1](s));
+    for (let i = 0; i < P.length - 1; i++) { const a = P[i](-e), b = P[i](e), c = P[i + 1](e), d = P[i + 1](-e); pose(a, b, c); pose(a, c, d); }
+  }
   /* lat : latitude ; decal : ce que la montre a d'avance sur le Soleil moyen, en heures (0 pour un cadran d'heure solaire).
      Repère : y vers le pôle visible (le nord, ou le sud dans l'hémisphère sud), x à droite. Rend aussi les lignes d'heures, pour les vérifier. */
-  const cadran = o => { let P; for (const pas of [.2, .19, .21, .17]) if (ferme((P = tailler(o, pas)).tri)) return P; throw Error('pièce ouverte'); };
+  const essaie = f => o => { for (const pas of [.2, .19, .21, .17]) { const P = f(o, pas); if (P.lignes.length < 3 || ferme(P.tri)) return P; } throw Error('pièce ouverte'); };
   function tailler({ lat, decal = 0 }, pas) {
     const D = Math.PI / 180, f = Math.abs(lat), sud = lat < 0 ? -1 : 1, t = 3, T = 3.2, Z = T + .8, r = .6, polaire = f < 20, A = atelier(), traits = [], lignes = [], noms = [];
     /* angle horaire de chaque heure, tant que le Soleil peut être levé (au solstice d'été, moins trois degrés) */
@@ -145,18 +155,52 @@ const Relief = (() => {
       orne([...'mimiy'].flatMap((k, i) => { const a = (-90 + (i - 2) * 9) * D; return mot(k, 57 * Math.cos(a), 57 * Math.sin(a), 4); }));
       plaque.push((d) => rond(0, 0, R - d, 144));
     }
-    const [L, H, bord] = plaque, pied = [[-t / 2, profil[0][0]], [t / 2, profil[0][0]], [t / 2, profil.at(-1)[0]], [-t / 2, profil.at(-1)[0]]];
-    A.piece({ pied: bord(.4), plein: bord(0), fin: bord(1), trous: [], T, c: 1, Z, boucles: contours([...traits, ...noms], r, pas), pieds: [pied] });
-    /* l'aiguille : le profil, étiré sur son épaisseur ; chaque triangle regarde vers l'extérieur */
-    const P = profil.map(([y, z]) => [y, z + T]), m = [0, P.reduce((s, q) => s + q[0], 0) / P.length, P.reduce((s, q) => s + q[1], 0) / P.length];
-    const pose = (...v) => { const [a, b, c] = v, p = b.map((x, i) => x - a[i]), q = c.map((x, i) => x - a[i]), n = [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]]; A.pose(n.reduce((s, x, i) => s + x * (a[i] - m[i]), 0) > 0 ? v : [a, c, b], 2); };
-    for (const x of [-t / 2, t / 2]) for (let i = 1; i < P.length - 1; i++) pose([x, ...P[0]], [x, ...P[i]], [x, ...P[i + 1]]);
-    for (let i = 0; i < P.length - 1; i++) { const a = [-t / 2, ...P[i]], b = [t / 2, ...P[i]], c = [t / 2, ...P[i + 1]], d = [-t / 2, ...P[i + 1]]; pose(a, b, c); pose(a, c, d); }
+    const [L, H, bord] = plaque; monte(A, { bord, T, Z, boucles: contours([...traits, ...noms], r, pas), trous: [], profil, t });
     /* près de l'équateur, toute la table monte vers le pôle : le dessous reste à plat */
     const pente = polaire ? Math.tan(f * D) : 0, tri = pente ? A.tri.map(t => t.map(([x, y, z]) => [x, y, z > 0 ? z + (y + H / 2) * pente : 0])) : A.tri;
     const haut = tri.reduce((s, t) => Math.max(s, t[0][2], t[1][2], t[2][2]), 0);
     return { tri, part: A.part, long: L, haut: H, epais: haut, socle: T, relief: Z, trait: 2 * r, polaire, pente, lignes, heures: lignes.length, aiguille: { t, profil, T }, tourne: true };
   }
+  /* ---------- le cadran mural ---------- */
+  /* mur : la direction que regarde la façade, en degrés depuis le nord vers l'est. Repère : x à droite et y en haut pour qui regarde le mur, z vers lui.
+     L'aiguille reste parallèle à l'axe de la Terre ; quand le mur l'est presque aussi (plein est, plein ouest), elle flotte à hauteur fixe et les heures deviennent parallèles. */
+  function taillerMur({ lat, decal = 0, mur }, pas) {
+    const D = Math.PI / 180, s = x => Math.sin(x * D), c = x => Math.cos(x * D), R = 75, N = 49, t = 3, T = 3.2, Z = T + .8, r = .6, A = atelier(), traits = [], noms = [], lignes = [];
+    const droite = [-c(mur), s(mur), 0], face = [s(mur), c(mur), 0], plat = ([e, n, h]) => [e * droite[0] + n * droite[1], h, e * face[0] + n * face[1]]; /* est, nord, haut : vers le repère du mur */
+    let axe = plat([0, c(lat), s(lat)]); if (axe[2] < 0) axe = axe.map(v => -v);
+    const long = Math.hypot(axe[0], axe[1]), u = long > 1e-6 ? [axe[0] / long, axe[1] / long] : [0, -1], w = [u[1], -u[0]], k = axe[2] / Math.max(long, 1e-6), loin = k < .21, h = loin ? 22 : 0;
+    const O = loin ? [0, 0] : [-21 * u[0], -21 * u[1]], b = loin ? 0 : Math.min(59, 60 / k), e = Math.min(2.5, b / 6);
+    const profil = loin ? [[-36, 0], [-36, h - 36 * k - 2], [-34, h - 34 * k], [34, h + 34 * k], [36, h + 34 * k - 2], [36, 0]] : [[0, 0], [b - e, (b - e) * k], [b, (b - e) * k - Math.min(e, (b - e) * k / 2)], [b, 0]];
+    const cote = ([x, y]) => [(x - O[0]) * u[0] + (y - O[1]) * u[1], (x - O[0]) * w[0] + (y - O[1]) * w[1]], gene = p => { const [a, q] = cote(p); return Math.abs(q) < t / 2 + 1.5 && a > profil[0][0] - 1.5 && a < profil.at(-1)[0] + 1.5; };
+    /* le Soleil à cette heure-là, s'il peut éclairer la façade à un moment de l'année */
+    const soleil = H => { for (const d of [0, 6, -6, 12, -12, 18, -18, 23, -23]) { const v = plat([-c(d) * s(H), c(lat) * s(d) - s(lat) * c(d) * c(H), s(lat) * s(d) + c(lat) * c(d) * c(H)]); if (v[1] > .05 && v[2] > .08) return v; } return null; };
+    const cercle = (p, q, C) => { const m = p[0] * q[0] + p[1] * q[1], g = m * m - (p[0] * p[0] + p[1] * p[1] - C * C); return g > 0 ? [-m - Math.sqrt(g), -m + Math.sqrt(g)] : null; };
+    const toutes = []; for (let i = -48; i < 96; i++) { const H = 15 * (i / 2 - 12 - decal), v = H > -180 && H <= 180 && soleil(H); if (v) toutes.push({ h: i / 2, H, v }); }
+    for (const o of toutes) {
+      /* l'ombre de l'aiguille : une droite, portée par le plan qui contient l'aiguille et le Soleil */
+      const { v } = o; let q = [axe[0] - v[0] * axe[2] / v[2], axe[1] - v[1] * axe[2] / v[2]]; const n = Math.hypot(...q); q = [q[0] / n, q[1] / n];
+      const base = [O[0] - v[0] * h / v[2], O[1] - v[1] * h / v[2]], vers = loin ? cote(base)[1] : q[0] * w[0] + q[1] * w[1], avant = loin || q[0] * u[0] + q[1] * u[1] >= 0, x = Math.sign(vers) * (avant ? 1 : -1) * t / 2;
+      o.p = [base[0] + x * w[0], base[1] + x * w[1]]; o.q = q; o.ecart = Math.abs(vers); o.plein = o.h % 1 === 0;
+    }
+    const libre = (l, d) => !noms.length || ecart(l, noms) > d;
+    for (const o of toutes.sort((a, b) => a.ecart - b.ecart)) {
+      const { p, q } = o, I = cercle(p, q, N), J = cercle(p, q, 57); if (!I || !J) continue;
+      let a = loin ? I[0] : 9, fin = I[1]; const at = x => [p[0] + x * q[0], p[1] + x * q[1]]; if (!o.plein) a = Math.max(a, fin - 4.5);
+      /* le plus long morceau que l'aiguille ne recouvre pas */
+      let m = [0, 0], d = null; for (let x = a; x <= fin + 1e-9; x += .5) { if (gene(at(x))) d = null; else { d ??= x; if (x - d > m[1] - m[0]) m = [d, x]; } } if (m[1] - m[0] < (o.plein ? 6 : 2)) continue; if (fin - m[1] < .6) m[1] = fin;
+      traits.push([...at(m[0]), ...at(m[1])]); if (!o.plein) continue;
+      lignes.push({ h: o.h, H: o.H, a: loin ? at(m[0]) : p, b: at(m[1]) }); const l = mot(String(((o.h % 24) + 24) % 24), ...at(J[1]), 3.9); if (libre(l, 3.2)) noms.push(...l);
+    }
+    for (let i = 0; i < 96; i++) { const a = i * Math.PI / 48, d = a + Math.PI / 48; traits.push([N * Math.cos(a), N * Math.sin(a), N * Math.cos(d), N * Math.sin(d)]); }
+    const orne = (l, d = 2.2) => libre(l, d) && ecart(l, traits) > d && l.every(q => !gene([q[0], q[1]]) && !gene([q[2], q[3]])) && noms.push(...l), S = sens => [...'mimiy'].flatMap((g, i) => { const a = sens * 90 + (i - 2) * -9 * sens; return mot(g, 57 * c(a), 57 * s(a), 4); });
+    orne([[-3, 69.4, 0, 72.4], [0, 72.4, 3, 69.4]], 1.1); /* la flèche vise le haut */
+    for (const [x, y] of [[0, 37], [0, -37], [-33, 0], [33, 0], [-28, 24], [28, 24]]) if (orne(mot(Math.round(Math.abs(lat)) + (lat < 0 ? '°S' : '°N'), x, y, 3.2))) break;
+    orne(S(1)) || orne(S(-1));
+    const trous = [55, 125].map(a => rond(68 * c(a), 68 * s(a), 2.2, 32).reverse()); /* deux trous pour des vis de 4 mm */
+    monte(A, { bord: d => rond(0, 0, R - d, 144), T, Z, boucles: contours([...traits, ...noms], r, pas), trous, profil, t, O, u });
+    return { tri: A.tri, part: A.part, long: 2 * R, haut: 2 * R, epais: T + Math.max(...profil.map(q => q[1])), socle: T, relief: Z, trait: 2 * r, mur, plat, lignes, heures: lignes.length, tourne: true, debout: true };
+  }
+  const cadran = essaie((o, pas) => o.mur === undefined ? tailler(o, pas) : taillerMur(o, pas));
   /* STL binaire, en millimètres */
   function stl(tri) {
     const v = new DataView(new ArrayBuffer(84 + 50 * tri.length)); [..."Le puits de Mimir, runes a imprimer (mm)"].forEach((c, i) => v.setUint8(i, c.charCodeAt(0)));
@@ -169,12 +213,12 @@ const Relief = (() => {
   }
   /* aperçu : vue de trois quarts, éclairée d'en haut à gauche ; deux teintes, celles du socle et du relief */
   function apercu(toile, P, socle, relief) {
-    const x = toile.getContext('2d'), a = P.tourne ? .62 : 0, ca = Math.cos(a), sa = Math.sin(a), ky = P.tourne ? .62 : .72, kz = P.tourne ? .78 : 1.25, tour = ([p, q, z]) => [p * ca - q * sa, p * sa + q * ca, z], vue = p => { const [q, s, z] = tour(p); return [q, -s * ky - z * kz]; };
+    const x = toile.getContext('2d'), a = P.tourne ? .62 : 0, ca = Math.cos(a), sa = Math.sin(a), ky = P.tourne ? .62 : .72, kz = P.tourne ? .78 : 1.25, tour = ([p, q, z]) => [p * ca - q * sa, p * sa + q * ca, z], vue = P.debout ? ([q, s, z]) => [q + z * .55, -s + z * .4] : p => { const [q, s, z] = tour(p); return [q, -s * ky - z * kz]; };
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const t of P.tri) for (const p of t) { const [u, v] = vue(p); x0 = Math.min(x0, u); x1 = Math.max(x1, u); y0 = Math.min(y0, v); y1 = Math.max(y1, v); }
     const m = 26, e = Math.min((toile.width - 2 * m) / (x1 - x0), (toile.height - 2 * m) / (y1 - y0)), dx = toile.width / 2 - (x0 + x1) / 2 * e, dy = toile.height / 2 - (y0 + y1) / 2 * e;
     x.clearRect(0, 0, toile.width, toile.height); x.lineJoin = 'round';
-    const l = P.tri.map((t, i) => { const [a, b, c] = t.map(tour), p = b.map((v, i) => v - a[i]), q = c.map((v, i) => v - a[i]), n = [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]], L = Math.hypot(...n) || 1; return { t, part: P.part[i], n: n.map(v => v / L), loin: (a[1] + b[1] + c[1]) / 3, bas: Math.min(a[2], b[2], c[2]) }; })
-      .filter(f => f.n[2] * ky - f.n[1] * .6 > .01).sort((f, g) => f.part - g.part || (P.tourne ? g.loin - f.loin : f.bas - g.bas || g.loin - f.loin));
+    const l = P.tri.map((t, i) => { const [a, b, c] = P.debout ? t : t.map(tour), p = b.map((v, i) => v - a[i]), q = c.map((v, i) => v - a[i]), n = [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]], L = Math.hypot(...n) || 1; return { t, part: P.part[i], n: n.map(v => v / L), loin: P.debout ? -(a[2] + b[2] + c[2]) / 3 : (a[1] + b[1] + c[1]) / 3, bas: Math.min(a[2], b[2], c[2]) }; })
+      .filter(f => (P.debout ? f.n[2] - f.n[0] * .55 + f.n[1] * .4 : f.n[2] * ky - f.n[1] * .6) > .01).sort((f, g) => f.part - g.part || (P.tourne ? g.loin - f.loin : f.bas - g.bas || g.loin - f.loin));
     for (const f of l) {
       const lum = .42 + .58 * Math.max(0, f.n[2] * .8 - f.n[1] * .15 - f.n[0] * .45);
       x.fillStyle = x.strokeStyle = `rgb(${(f.part ? relief : socle).map(v => Math.round(v * lum))})`; x.lineWidth = 1.2;
