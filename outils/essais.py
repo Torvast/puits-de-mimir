@@ -1,7 +1,7 @@
 """Banc d'essai : ouvre le puits dans un vrai navigateur, le touche un peu partout et écoute ses sons.
 Usage : python3 outils/essais.py [chromium|firefox|webkit]   (pip install playwright, puis playwright install)
 Sort en erreur au premier défaut trouvé, après avoir tout essayé. SPDX-License-Identifier: CC-BY-SA-4.0"""
-import functools, http.server, os, pathlib, sys, threading
+import functools, http.server, os, pathlib, sys, threading, time
 from playwright.sync_api import sync_playwright
 
 ICI = pathlib.Path(__file__).resolve().parent.parent
@@ -70,6 +70,10 @@ with sync_playwright() as p:
         q.click('#shut')
         # les gestes précédents ont réveillé l'ambiance ; sur une machine sans carte son, elle peut rester en attente
         verifie('bouton du son', q.is_visible('#snd'), l)
+        debut = time.time()
+        while not q.is_visible('#mus') and time.time() - debut < 10:
+            q.wait_for_timeout(100)
+        print(f'  {l} : son réveillé {time.time() - debut:.1f} s après les gestes' if q.is_visible('#mus') else f'  {l} : son en attente', flush=True)
         if q.is_visible('#mus'):
             verifie('réglages du son', q.get_attribute('#mus', 'aria-pressed') == 'true' and q.get_attribute('#run', 'aria-pressed') == 'false', l)
             q.click('#mus')
