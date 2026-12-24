@@ -86,13 +86,25 @@ Ningún robot escribe el sentido de un nombre: hace falta una fuente, y alguien 
 
 Sin cuenta, sin rastreadores, sin nada cargado desde otro sitio: los enlaces a Facebook y X son simples enlaces, sin sus scripts. Tu ubicación, si la das, se redondea a la décima de grado y se queda en tu navegador. El año que buscas solo se escribe en el enlace, si lo copias. La tarjeta se dibuja en tu dispositivo. Un nombre no se guarda ni se pone en un enlace; solo aparece en la imagen que decidas compartir. Las listas de municipios y de nombres se cargan enteras: ni siquiera el servidor sabe qué buscas. «Proponer un nombre» abre un formulario público en GitHub, vacío: nada de lo que escribes aquí se envía allí. Una fecha de nacimiento no se guarda; solo sale de la página si compartes el enlace o la tarjeta de ese cielo, y el enlace la pone después de `#`, que los servidores no reciben. Solo se recuerdan el lugar elegido (o las palabras «mi ubicación», sin coordenadas), el idioma y las opciones de sonido y de zodiaco, en tu navegador. «Alzar la vista» no se lleva tu ubicación: solo la ciudad más cercana de la lista.
 
+### Precauciones para los niños
+
+Un nombre, una fecha y un lugar de nacimiento juntos dicen mucho de alguien, y lo público se copia y permanece. El pozo ayuda a pensarlo:
+
+- para un nacimiento de hace menos de dieciocho años, la fecha y el lugar aparecen desmarcados en la imagen, y una nota explica por qué;
+- cada dato tiene su casilla: desmarca lo que no haga falta, incluido el nombre;
+- un mensaje privado a la familia es mejor que una publicación;
+- el enlace de un cielo de nacimiento contiene la fecha, la hora y el lugar: envíalo solo a personas de confianza;
+- no escribas nunca la fecha de nacimiento de un niño en una propuesta en GitHub: allí sería pública.
+
+Para saber más, [los consejos de la CNIL](https://www.cnil.fr/en/sharing-photos-and-videos-your-child-social-networks-what-risks) (en inglés) sobre fotos y vídeos de niños. Es información general, no asesoramiento jurídico.
+
 ## Licencia y créditos
 
 © 2026 Torvast. Todo el proyecto, música y sonidos incluidos, está bajo licencia [Creative Commons Atribución-CompartirIgual 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es) ([texto completo](LICENSE)): puedes reutilizarlo y modificarlo, siempre que cites la fuente y compartas tu versión bajo la misma licencia. Las tipografías conservan la suya, la Open Font License. Las fuentes de los datos y las tipografías se detallan en [LICENCES-TIERCES.md](LICENCES-TIERCES.md) (en francés).
 
 Excavado a dos, la noche del 23 al 24 de diciembre de 2026:
 
-- **[Torvast](https://github.com/Torvast)**: la carta blanca, la dirección y muchas de las ideas, entre ellas las runas que despiertan de noche, el pozo de piedra, el día y la noche, las pequeñas estrellas fugaces, las lunas llenas, el zodiaco, el sentido de los nombres, compartir como imagen, los robots y la elección de los lugares.
+- **[Torvast](https://github.com/Torvast)**: la carta blanca, la dirección y muchas de las ideas, entre ellas las runas que despiertan de noche, el pozo de piedra, el día y la noche, las pequeñas estrellas fugaces, las lunas llenas, el zodiaco, el sentido de los nombres, compartir como imagen, los robots, las precauciones para los niños y la elección de los lugares.
 - **Claude**, la IA de Anthropic: la idea inicial, el dibujo, los cálculos, la música y el código.
 
 Gracias a **Tornado**, que sugirió darle un sonido al pozo.

@@ -132,6 +132,7 @@ with sync_playwright() as p:
         image = q.get_attribute('#shot', 'alt')
         verifie('image complète', all(t in image for t in ('Zoé', '1984')) and q.locator('#opts label:visible').count() >= 4, image)
         verifie('le prénom ne part pas dans le lien', 'Zo' not in q.get_attribute('#tw', 'href'), l)
+        verifie('adulte : la date est cochée, et un mot de prudence', q.is_checked('#showdate') and q.is_visible('#care') and q.locator('#care a').count() == 0, l)
         for case in ('#oname', '#osense', '#showdate'):
             q.uncheck(case)
         attend('Zoé', False)
@@ -139,6 +140,23 @@ with sync_playwright() as p:
         verifie('image sans prénom ni date', len(q.get_attribute('#shot', 'alt')) > 20, l)
         for case in ('#oname', '#osense', '#showdate'):
             q.check(case)
+        q.click('#shut')
+        # un enfant : la date et le lieu ne partent pas d'eux-mêmes, et la page dit pourquoi
+        q.fill('#y', str(time.localtime().tm_year - 6))
+        q.click('#share')
+        attend('Zoé')
+        image = q.get_attribute('#shot', 'alt')
+        verifie('enfant : date et lieu décochés', not q.is_checked('#showdate') and q.locator('#care a').count() == 1 and 'Narbon' not in image and 'Tokyo' not in image and str(time.localtime().tm_year - 6) not in image, image)
+        q.check('#showdate')
+        attend(str(time.localtime().tm_year - 6))
+        q.click('#shut')
+        q.click('#share')
+        attend('Zoé')
+        verifie('le choix de la personne est respecté', q.is_checked('#showdate'), l)
+        q.click('#shut')
+        q.fill('#y', '1984')
+        q.click('#share')
+        attend('1984')
         q.click('#shut')
         # les trois formats d'image, à la bonne taille, depuis le bouton de partage
         q.click('#share')

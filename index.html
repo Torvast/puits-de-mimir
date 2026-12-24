@@ -52,11 +52,11 @@ header p{color:var(--soft);margin:.3em 0 0}
 #water{touch-action:manipulation;cursor:pointer}
 </style>
 <header>
-  <h1 data-t="titre">Le puits de Mímir</h1>
+  <h1 id="nom" data-t="titre">Le puits de Mímir</h1>
   <p id="when">Le ciel de Narbonne, en ce moment</p>
   <button id="where"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 21.5s7-6.6 7-11.8a7 7 0 0 0-14 0c0 5.2 7 11.8 7 11.8z"/><circle cx="12" cy="9.7" r="2.4"/></svg><span data-t="changerLieu">Changer de lieu</span></button>
 </header>
-<div id="stage">
+<div id="stage" role="region" aria-labelledby="nom">
   <canvas id="stone" aria-hidden="true"></canvas>
   <canvas id="water" role="img" aria-label="L'eau du puits, où se reflète le ciel. Touchez-la pour faire des ondes et nommer une étoile."></canvas>
 </div>
@@ -116,6 +116,7 @@ h2{font:400 24px/1.2 Metamorphous,Georgia,serif;margin:0 0 10px}
 #shot{display:block;width:100%;max-height:56dvh;object-fit:contain;margin:12px 0}
 .acts{display:flex;flex-wrap:wrap;gap:8px}.acts a{display:flex;align-items:center;text-decoration:none}
 .social{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin-top:8px;font-size:16px}.social a{color:var(--moss);min-height:44px;display:flex;align-items:center}
+#care{margin:4px 0 0;padding:10px 12px;border:1px solid var(--line);border-inline-start:3px solid var(--moss);border-radius:8px;background:var(--field);color:var(--ink);font-size:16px;line-height:1.4}#care a,.tale details a{color:var(--moss)}.tale details{margin:.8em 0 0;border:0;font-size:15px;color:var(--soft);line-height:1.45}.tale details p{margin:0 0 .7em}
 #opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 10px;margin:10px 0 4px;padding:0;border:0}#opts legend{padding:0;color:var(--soft);font-size:16px}
 .check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:22px;height:22px;accent-color:var(--moss)}
 #zlist .links{justify-content:flex-start;margin:0 0 6px}#zlist .links .plain{padding-inline:0;margin-inline-end:14px}
@@ -176,6 +177,10 @@ details[open] summary::before{content:"\2212"}
     <small data-t="horsLigne">Une fois ouverte, la page fonctionne aussi sans réseau. Ajoute-la à ton écran d'accueil pour l'emporter là où le ciel est noir.</small>
     <small><span data-t="credit">Creusé à deux, la nuit du 23 au 24 décembre 2026, par</span> <a href="https://github.com/Torvast">Torvast</a> <span data-t="et">et</span> Claude. <span data-t="merci">Merci à Tornado, qui a soufflé l'idée du son.</span></small>
     <small><span data-t="manque">Il manque un prénom ou un lieu ?</span> <a class="sug" data-g="prenom" target="_blank" rel="noopener" data-t="proposePrenom">Proposer un prénom</a>, <a class="sug" data-g="lieu" target="_blank" rel="noopener" data-t="proposeLieu">proposer un lieu</a>. <span data-t="proposeAide">Le formulaire s'ouvre sur GitHub, qui demande un compte.</span></small>
+    <details id="privacy"><summary data-t="vTitre">Vie privée, et précautions pour les enfants</summary>
+      <p data-t="vGarde"></p>
+      <p><span data-t="vEnfant"></span> <a class="cnil" target="_blank" rel="noopener" data-t="vCnil">Les conseils de la CNIL</a></p>
+    </details>
     <div id="langs"></div>
   </div>
 </main>
@@ -191,6 +196,7 @@ details[open] summary::before{content:"\2212"}
     <label class="check"><input type="checkbox" id="showdate" checked> <span data-t="carteDate">La date et le lieu</span></label>
   </fieldset>
   <div class="tabs" id="cfmt" role="group" data-al="cFormat"></div>
+  <p id="care" hidden></p>
   <img id="shot" alt="">
   <div class="acts"><a class="go" id="save" download="etoile.png" data-t="enregistrer">Enregistrer</a><button class="go" id="give" data-t="cPartager" hidden>Partager l'image</button><button class="plain" id="shut" data-t="fermer">Fermer</button></div>
   <p id="chelp"></p>
@@ -241,7 +247,7 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=5"></script>
-<script src="textes.js?v=15"></script>
+<script src="textes.js?v=16"></script>
 <script src="sons.js?v=2"></script>
 <script src="zodiaque.js?v=2"></script>
 <script src="prenoms.js?v=3"></script>
@@ -1165,6 +1171,7 @@ function speak(){
   water.setAttribute('aria-label',X.eau);$('langs').replaceChildren(...Object.keys(LANGS).filter(l=>l!==lang).map(l=>{const b=document.createElement('button');b.className='plain';b.lang=l;b.textContent=LANGS[l];b.onclick=()=>choose(l);return b}));
   /* Narbonne en tête ; l'Espagne d'abord pour qui lit en espagnol */
   fillPlaces($('place'),here); soundLabels();
+  for(const e of document.querySelectorAll('.cnil'))e.href=CNIL[lang];
   for(const e of document.querySelectorAll('.sug'))e.href=PROPOSE+e.dataset.g+'.yml';
   const m=$('ym').value;$('ym').replaceChildren(new Option('—',''),...Array.from({length:12},(_,i)=>new Option(new Date(Date.UTC(2000,i,9)).toLocaleDateString(X.locale,{month:'long',timeZone:'UTC'}),i+1)));$('ym').value=m;$('yhelp').textContent=typo(X.anneeAide(here.id==='ici'?X.ici:here[lang]));
 }
@@ -1234,13 +1241,21 @@ function drawCard(){
   c.toBlob(b=>{if(!b||turn!==cardAsked)return;cardBlob=b;cardStale=false;URL.revokeObjectURL(cardUrl);cardUrl=URL.createObjectURL(b);$('shot').src=$('save').href=cardUrl;$('shot').alt=alt;
     let ok=false;try{ok=!!navigator.canShare?.({files:[new File([b],'etoile.png',{type:'image/png'})]})}catch{}$('give').hidden=!ok;const go=afterCard;afterCard=null;go?.click()},'image/png');
 }
+/* les cases de départ : pour un enfant, la date et le lieu sont décochés, et un mot dit pourquoi ; ensuite, c'est la personne qui décide */
+let careFor=null;
+const isChild=()=>!!birth&&+birth.date>new Date().setFullYear(new Date().getFullYear()-18);
+function care(){
+  const key=birth?birth.day:'', child=isChild(); if(key!==careFor){careFor=key;$('showdate').checked=!child}
+  $('care').hidden=!who&&!birth; $('care').replaceChildren(typo(child?X.vCarteEnfant:X.vCarte)+' ',...(child?[tag('a',{href:CNIL[lang],target:'_blank',rel:'noopener',textContent:X.vCnil})]:[]));
+}
+const CNIL={fr:'https://www.cnil.fr/fr/partage-de-photos-et-videos-de-votre-enfant-sur-les-reseaux-sociaux-quels-sont-les-risques'};CNIL.en=CNIL.es='https://www.cnil.fr/en/sharing-photos-and-videos-your-child-social-networks-what-risks';
 function openCard(kind,r){
   cardKind=kind;cardSky=birth?reading():who?null:r||null;$('ct').textContent=who||birth?X.partageImage:{star:X.carteTitre,sky:X.carteCiel,well:X.partageImage}[kind];
   const show=(id,on)=>$(id).closest('label').hidden=!on; show('oname',who);show('osense',who&&nameSense().length);show('osign',cardSky);show('ostar',sel&&(who||cardSky));
   /* la Lune ou une planète de ce soir ne vont pas d'elles-mêmes avec une naissance : à cocher si on le veut */
   if(sel){if(who||cardSky)$('ostar').checked=!!sel.ly;$('ostart').textContent=sel.ly?label(sel)||X.sansNom:$('say').children[0].textContent}
   /* l'image d'avant disparaît tout de suite : on ne doit jamais pouvoir partager celle de quelqu'un d'autre */
-  cardStale=true;cardBlob=null;$('shot').removeAttribute('src');$('shot').alt='';paint();drawCard();$('card').showModal();
+  care();cardStale=true;cardBlob=null;$('shot').removeAttribute('src');$('shot').alt='';paint();drawCard();$('card').showModal();
 }
 /* un formulaire rempli mais pas encore validé compte aussi : on le lit avant de faire l'image */
 let fresh=false;

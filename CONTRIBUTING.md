@@ -1,0 +1,34 @@
+# Contribuer au puits
+
+*English and Spanish speakers are welcome: write in your own language. / Escribe en tu idioma, sin problema.*
+
+## Proposer un prénom ou un lieu
+
+Le plus simple : [un prénom](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml) ou [un lieu](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml). Un robot répond, puis quelqu'un relit.
+
+Ces pages sont **publiques** : n'y écris ni nom de famille, ni date de naissance, ni adresse, et rien sur un enfant.
+
+## Ajouter soi-même un prénom
+
+Une ligne par racine, dans `prenoms.js` :
+
+```text
+origine|français|anglais|espagnol|prénoms séparés par des espaces
+```
+
+- un `?` devant l'origine quand les spécialistes ne sont pas d'accord ;
+- une source sérieuse dans la demande : un dictionnaire, un livre, pas seulement un site de prénoms ;
+- si personne ne sait, on n'écrit rien : le puits préfère se taire ;
+- puis `node outils/verifier-prenoms.mjs`, qui signale les doublons et les oublis.
+
+## Modifier la page
+
+1. `python3 -m http.server 8000`, puis <http://localhost:8000>.
+2. Chaque texte existe en français, en anglais et en espagnol, dans `textes.js`.
+3. Rien ne se charge depuis un autre site, et rien de ce que le visiteur écrit ne quitte la page sans son geste.
+4. Augmente les numéros `?v=` dans `index.html` et `sw.js`, et le nom du cache.
+5. `python3 outils/essais.py` ouvre la page dans un vrai navigateur ; GitHub le refait dans trois moteurs à chaque demande.
+
+## Licence
+
+En contribuant, tu acceptes que ton apport soit partagé sous [CC BY-SA 4.0](LICENSE), comme le reste du projet.

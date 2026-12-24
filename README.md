@@ -104,7 +104,7 @@ Trois petits robots, une tâche chacun. Ils tournent chez GitHub, jamais dans la
 
 Aucun robot n'écrit le sens d'un prénom : il faut une source et quelqu'un pour la lire. Les machines de GitHub mettent en sommeil les robots d'un dépôt resté soixante jours sans modification ; le bouton « Run workflow », sur leur page, les relance.
 
-Il manque un prénom ? [Propose-le](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml). Une ville hors de France ? [Propose-la](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml).
+Pour aider, tout est dans [CONTRIBUTING.md](CONTRIBUTING.md). Il manque un prénom ? [Propose-le](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml). Une ville hors de France ? [Propose-la](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml).
 
 Après une modification de `astro.js`, `textes.js`, `sons.js`, `zodiaque.js`, `prenoms.js`, `ciel.json` ou `pierre/`, augmenter leur numéro `?v=` dans `index.html` et dans `sw.js`, ainsi que le nom du cache.
 
@@ -112,13 +112,25 @@ Après une modification de `astro.js`, `textes.js`, `sons.js`, `zodiaque.js`, `p
 
 Ni compte, ni traceur, ni ressource chargée depuis un autre site : les liens Facebook et X sont de simples liens, sans leurs scripts. Ta position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur. L'année que tu cherches n'est écrite que dans le lien, si tu le copies. La carte est dessinée sur ton appareil. Un prénom n'est ni gardé, ni mis dans un lien ; il n'apparaît que sur l'image que tu choisis de partager. Les listes de communes et de prénoms se chargent en entier : même le serveur ne sait pas ce que tu cherches. « Proposer un prénom » ouvre un formulaire public chez GitHub, vide : rien de ce que tu as écrit ici n'y est envoyé. Une date de naissance n'est pas gardée ; elle ne quitte la page que si tu partages le lien ou la carte de ce ciel, et le lien la place après le `#`, que les serveurs ne reçoivent pas. Seuls le lieu choisi (ou les mots « ma position », sans coordonnées), la langue et les choix du son et du zodiaque sont retenus, dans ton navigateur. « Lever les yeux » n'emporte pas ta position : seulement la ville la plus proche de la liste.
 
+### Précautions pour les enfants
+
+Un prénom, une date et un lieu de naissance réunis en disent long sur quelqu'un, et ce qui est public se copie et reste. Le puits aide à y penser :
+
+- pour une naissance de moins de dix-huit ans, la date et le lieu sont décochés d'avance sur l'image, et un mot l'explique ;
+- chaque information a sa case : décoche ce qui n'est pas utile, le prénom compris ;
+- un message privé aux proches vaut mieux qu'un post public ;
+- le lien d'un ciel de naissance contient la date, l'heure et le lieu : ne l'envoie qu'à des personnes de confiance ;
+- n'écris jamais la date de naissance d'un enfant dans une proposition sur GitHub, elle y serait publique.
+
+Pour aller plus loin, [les conseils de la CNIL](https://www.cnil.fr/fr/partage-de-photos-et-videos-de-votre-enfant-sur-les-reseaux-sociaux-quels-sont-les-risques) sur les photos et les vidéos d'enfants. Ce sont des informations générales, pas un avis juridique.
+
 ## Licence et crédits
 
 © 2026 Torvast. Tout le projet, musique et sons compris, est sous licence [Creative Commons Attribution - Partage dans les mêmes conditions 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) ([texte complet](LICENSE)) : tu peux le réutiliser et le modifier, à condition de citer la source et de partager ta version sous la même licence. Les polices gardent leur licence, l'Open Font License. Les sources des données et des polices sont détaillées dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md).
 
 Creusé à deux, la nuit du 23 au 24 décembre 2026 :
 
-- **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction et bien des idées, dont les runes qui s'éveillent la nuit, le puits de pierre, le jour et la nuit, les petites étoiles filantes, les pleines lunes, le zodiaque, le sens des prénoms, le partage en image, les robots et le choix des lieux.
+- **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction et bien des idées, dont les runes qui s'éveillent la nuit, le puits de pierre, le jour et la nuit, les petites étoiles filantes, les pleines lunes, le zodiaque, le sens des prénoms, le partage en image, les robots, les précautions pour les enfants et le choix des lieux.
 - **Claude**, l'IA d'Anthropic : l'idée de départ, le dessin, les calculs, la musique et le code.
 
 Merci à **Tornado**, qui a soufflé l'idée de donner un son au puits.

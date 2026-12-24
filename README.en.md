@@ -105,13 +105,25 @@ A name is missing? [Suggest it](https://github.com/Torvast/puits-de-mimir/issues
 
 No account, no tracker, nothing loaded from another site: the Facebook and X links are plain links, without their scripts. Your location, if you give it, is rounded to a tenth of a degree and stays in your browser. The year you look for is only written in the link, if you copy it. The card is drawn on your device. A first name is neither kept nor put in a link; it only appears on the image you choose to share. The lists of towns and names load whole: not even the server knows what you are looking for. “Suggest a name” opens a public form on GitHub, empty: nothing you wrote here is sent there. A birth date is not kept; it only leaves the page if you share the link or card of that sky, and the link puts it after the `#`, which servers do not receive. Only the chosen place (or the words “my location”, without coordinates), language, sound and zodiac settings are remembered, in your browser. "Look up" does not carry your location: only the nearest place on the list.
 
+### Taking care with children
+
+A first name, a birth date and a birthplace together say a lot about someone, and what is public gets copied and stays. The well helps you think about it:
+
+- for a birth less than eighteen years ago, the date and place start unticked on the image, with a note saying why;
+- each piece of information has its own checkbox: untick what is not needed, the name included;
+- a private message to family is better than a public post;
+- the link to a birth sky contains the date, time and place: send it only to people you trust;
+- never write a child's birth date in a suggestion on GitHub, where it would be public.
+
+To learn more, see [the CNIL's advice](https://www.cnil.fr/en/sharing-photos-and-videos-your-child-social-networks-what-risks) on photos and videos of children. This is general information, not legal advice.
+
 ## Licence and credits
 
 © 2026 Torvast. The whole project, music and sounds included, is under the [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/) licence ([full text](LICENSE)): you may reuse and modify it, provided you credit the source and share your version under the same licence. The fonts keep their own licence, the Open Font License. Data and font sources are detailed in [LICENCES-TIERCES.md](LICENCES-TIERCES.md) (in French).
 
 Dug by two, on the night of 23 to 24 December 2026:
 
-- **[Torvast](https://github.com/Torvast)**: the free hand, the direction and many of the ideas, among them the runes that wake at night, the stone well, day and night, the small shooting stars, the full moons, the zodiac, the meaning of names, sharing as an image, the robots and the choice of places.
+- **[Torvast](https://github.com/Torvast)**: the free hand, the direction and many of the ideas, among them the runes that wake at night, the stone well, day and night, the small shooting stars, the full moons, the zodiac, the meaning of names, sharing as an image, the robots, the care taken with children and the choice of places.
 - **Claude**, Anthropic's AI: the original idea, the design, the calculations, the music and the code.
 
 Thanks to **Tornado**, who suggested giving the well a sound.
