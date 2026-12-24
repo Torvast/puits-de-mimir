@@ -1,7 +1,7 @@
 """Banc d'essai : ouvre le puits dans un vrai navigateur, le touche un peu partout et écoute ses sons.
 Usage : python3 outils/essais.py [chromium|firefox|webkit]   (pip install playwright, puis playwright install)
 Sort en erreur au premier défaut trouvé, après avoir tout essayé. SPDX-License-Identifier: CC-BY-SA-4.0"""
-import functools, http.server, os, pathlib, sys, threading, time
+import functools, http.server, os, pathlib, struct, sys, threading, time
 from playwright.sync_api import sync_playwright
 
 ICI = pathlib.Path(__file__).resolve().parent.parent
@@ -111,6 +111,7 @@ with sync_playwright() as p:
         q.select_option('#ym', '7')
         q.fill('#y', '1984')
         q.fill('#yh', '23:15')
+        q.fill('#yn', 'Mickaël')
         q.click('#year .go')
         verifie('étoile et ciel de naissance', q.locator('#say .zs').count() == 1 and '1984' in q.inner_text('#say'), q.inner_text('#say'))
         q.locator('#say .links button').last.click()
@@ -118,9 +119,22 @@ with sync_playwright() as p:
         q.click('#zcard')
         with q.expect_download(timeout=30000) as d:
             q.click('#save')
-        verifie('carte du ciel', d.value.suggested_filename == 'ciel.png' and pathlib.Path(d.value.path()).read_bytes()[:4] == b'\x89PNG', l)
+        verifie('carte du ciel', d.value.suggested_filename == 'puits-de-mimir-story.png' and pathlib.Path(d.value.path()).read_bytes()[:4] == b'\x89PNG', l)
         q.click('#shut')
-        verifie('rien de la naissance n\'est gardé', '1984' not in q.evaluate('JSON.stringify(localStorage)'), l)
+        garde = q.evaluate('JSON.stringify(localStorage)')
+        verifie('rien de la naissance n\'est gardé', '1984' not in garde and 'Micka' not in garde, garde)
+        verifie('prénom', q.locator('#who svg path').count() == 6 and 'Mickaël' in q.evaluate("document.querySelector('#who').textContent"), l)
+        # les trois formats d'image, à la bonne taille, depuis le bouton de partage
+        q.click('#share')
+        for i, (nom, taille) in enumerate({'story': (1080, 1920), 'post': (1080, 1350), 'wide': (1600, 900)}.items()):
+            q.locator('#cfmt button').nth(i).click()
+            with q.expect_download(timeout=30000) as d:
+                q.click('#save')
+            octets = pathlib.Path(d.value.path()).read_bytes()
+            verifie('format ' + nom, nom in d.value.suggested_filename and struct.unpack('>II', octets[16:24]) == taille, d.value.suggested_filename)
+        verifie('liens de partage', 'facebook.com/sharer' in q.get_attribute('#fb', 'href') and 'x.com/intent' in q.get_attribute('#tw', 'href') and '1984' not in q.get_attribute('#tw', 'href'), l)
+        q.click('#shut')
+        q.fill('#yn', '')
         q.fill('#yd', '31')
         q.select_option('#ym', '2')
         q.click('#year .go')
@@ -135,6 +149,8 @@ with sync_playwright() as p:
         r = q.evaluate(ECOUTE, scene)
         print(f"  {nom} : de {r['bas']:.0f} à {r['fort']:.0f} dB, crête {r['haut']:.2f}", flush=True)
         verifie('on entend ' + nom, -58 < r['bas'] and -40 < r['fort'] < -8 and r['haut'] < 1, str(r))
+    noms = q.evaluate("['Marie','Jean','Louise','Gabriel','Mohamed','Lucía','Emily'].filter(n=>!Prenoms.cherche(n)[0].fr)")
+    verifie('prénoms courants', noms == [], str(noms))
     c.close()
     c, q = ouvre('#sevilla-2027-07-20-2330', largeur=1280, hauteur=800, reduced_motion='reduce')
     verifie('ordinateur', q.is_visible('#snd'))

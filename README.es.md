@@ -17,6 +17,8 @@ En los relatos nórdicos, Odín quiso beber de este pozo, y Mímir, que lo guard
 - **Hacer una tarjeta**, con unas palabras, para guardarla o compartirla.
 - **Alzar la vista**: el mismo cielo, en el mismo instante, en [El cielo de Narbona](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.es.md), y volver.
 - Ir al próximo eclipse de Luna visible desde aquí, por ejemplo [el del 31 de diciembre de 2028](https://torvast.github.io/puits-de-mimir/?lang=es#narbonne-2028-12-31-1752).
+- **Leer un nombre**: su sentido y su origen, para 2185 nombres, y su escritura en runas. Cuando los especialistas dudan, el pozo lo dice; cuando no sabe, calla.
+- **Compartir como imagen** la estrella, la luna o el cielo que se ve: una historia (1080 × 1920), una publicación (1080 × 1350) o un formato horizontal (1600 × 900), para Instagram, Facebook o X.
 - **Encontrar las lunas llenas**, de 1800 a 2050: lunas rojas, superlunas, lunas azules y algunas memorables. Un toque, y el pozo va hasta allí.
 - **Abrir el zodiaco**: la rueda, los signos, los astros, el ascendente, el descendente, el medio cielo y las casas, para el momento presente o para un nacimiento (día, mes, hora y lugar), junto a las constelaciones reales. El zodiaco se dibuja en el agua, y ese cielo se comparte con un enlace o una tarjeta. La astrología se cuenta aquí como una tradición, no como una ciencia.
 - Enturbiar el agua, varias veces, hacia el centro.
@@ -39,6 +41,8 @@ La página sigue el idioma de tu navegador; dos botones, al final, permiten pasa
 | Lunas llenas | Calculadas: 3,4 minutos y 30 km de diferencia como máximo con la Swiss Ephemeris en 3105 lunas llenas. Superlunas según la definición de Fred Espenak |
 | Signos del zodiaco | Calculados: 0,23° de diferencia como máximo para los astros, 0,34° para el ascendente, 0,02° para el medio cielo. Casas por signos enteros. Se avisa cuando un astro está muy cerca de un límite |
 | Rasgos de carácter | Tradición astrológica. Ninguna prueba sólida los ha confirmado |
+| Sentido de los nombres | Diccionario escrito para este proyecto, contrastado en parte con fuentes en línea. Se señalan los orígenes discutidos |
+| Nombres en runas | Transcripción de oído a las dieciséis runas del futhark joven: una aproximación, no una grafía atestiguada |
 | Eclipses de Sol | No se tienen en cuenta |
 | Tiempo meteorológico | No se tiene en cuenta |
 | Año en que partió la luz | Fiable con un margen de un año, más o menos, hasta 60 años luz; aproximado más allá de 100 |
@@ -65,7 +69,7 @@ Después, abre <http://localhost:8000>. Los archivos y las herramientas se descr
 
 ## Privacidad
 
-Sin cuenta, sin rastreadores, sin nada cargado desde otro sitio. Tu ubicación, si la das, se redondea a la décima de grado y se queda en tu navegador. El año que buscas solo se escribe en el enlace, si lo copias. La tarjeta se dibuja en tu dispositivo. Una fecha de nacimiento no se guarda; solo sale de la página si compartes el enlace o la tarjeta de ese cielo, y el enlace la pone después de `#`, que los servidores no reciben. Solo se recuerdan el lugar, el idioma y las opciones de sonido y de zodiaco, en tu navegador. «Alzar la vista» no se lleva tu ubicación: solo la ciudad más cercana de la lista.
+Sin cuenta, sin rastreadores, sin nada cargado desde otro sitio: los enlaces a Facebook y X son simples enlaces, sin sus scripts. Tu ubicación, si la das, se redondea a la décima de grado y se queda en tu navegador. El año que buscas solo se escribe en el enlace, si lo copias. La tarjeta se dibuja en tu dispositivo. Un nombre no se guarda ni se pone en un enlace; solo aparece en la imagen que decidas compartir. Una fecha de nacimiento no se guarda; solo sale de la página si compartes el enlace o la tarjeta de ese cielo, y el enlace la pone después de `#`, que los servidores no reciben. Solo se recuerdan el lugar, el idioma y las opciones de sonido y de zodiaco, en tu navegador. «Alzar la vista» no se lleva tu ubicación: solo la ciudad más cercana de la lista.
 
 ## Licencia y créditos
 

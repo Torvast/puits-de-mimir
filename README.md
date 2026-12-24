@@ -17,6 +17,8 @@ Dans les récits nordiques, Odin voulut boire à ce puits, et Mímir, qui le gar
 - **En faire une carte**, avec un petit mot, à enregistrer ou à partager.
 - **Lever les yeux** : le même ciel, au même instant, dans [Le ciel de Narbonne](https://github.com/Torvast/ciel-de-narbonne), et retour.
 - Aller à la prochaine éclipse de Lune visible d'ici, par exemple [celle du 31 décembre 2028](https://torvast.github.io/puits-de-mimir/#narbonne-2028-12-31-1752).
+- **Lire un prénom** : son sens et son origine, pour 2 185 prénoms, et son écriture en runes. Quand les spécialistes hésitent, le puits le dit ; quand il ne sait pas, il se tait.
+- **Partager en image** l'étoile, la lune ou le ciel affichés : une story (1080 × 1920), un post (1080 × 1350) ou un paysage (1600 × 900), pour Instagram, Facebook ou X.
 - **Retrouver les pleines lunes**, de 1800 à 2050 : lunes rouges, super-lunes, lunes bleues, lune rousse, et quelques-unes restées mémorables. Un appui, et le puits y va.
 - **Ouvrir le zodiaque** : la roue, les signes, les astres, l'ascendant, le descendant, le milieu du ciel et les maisons, pour l'instant présent ou pour une naissance (jour, mois, heure et lieu), à côté des vraies constellations. Le zodiaque se dessine sur l'eau, et ce ciel se partage par un lien ou une carte. L'astrologie y est racontée comme une tradition, pas comme une science.
 - Troubler l'eau, plusieurs fois, vers le centre.
@@ -39,6 +41,8 @@ La page suit la langue de ton navigateur ; deux boutons, en bas, passent du fran
 | Pleines lunes | Calculées : 3,4 minutes et 30 km d'écart au plus avec la Swiss Ephemeris sur 3 105 pleines lunes. Super-lune selon la définition de Fred Espenak |
 | Signes du zodiaque | Calculés : 0,23° d'écart au plus pour les astres, 0,34° pour l'ascendant, 0,02° pour le milieu du ciel. Maisons par signes entiers. Un astre tout près d'une limite est signalé |
 | Traits de caractère | Tradition astrologique. Aucun test solide ne les a confirmés |
+| Sens des prénoms | Dictionnaire écrit pour le projet, relu en partie avec des sources en ligne. Les origines discutées sont signalées |
+| Prénoms en runes | Transcription à l'oreille vers les seize runes du futhark récent : une approximation, pas une graphie attestée |
 | Éclipses de Soleil | Ignorées |
 | Météo | Ignorée |
 | Années de départ de la lumière | Fiables à un an près environ jusqu'à 60 années-lumière, approximatives au-delà de 100 |
@@ -73,6 +77,7 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `textes.js` : tous les textes, en français, en anglais et en espagnol
 - `sons.js` : l'ambiance et la musique, calculées avec Web Audio
 - `zodiaque.js` : les symboles des signes et les vraies constellations le long du chemin du Soleil
+- `prenoms.js` : le dictionnaire des prénoms et leur transcription en runes
 - `ciel.json` : 5 042 étoiles visibles à l'œil nu, 214 étoiles proches plus faibles, et les constellations
 - `sw.js`, `manifest.webmanifest` : le hors-ligne et l'installation
 - `polices/` : Metamorphous et Alegreya
@@ -82,11 +87,11 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `outils/verifier-sons.py` : joue l'ambiance hors ligne et mesure ses niveaux
 - `outils/essais.py` : ouvre la page dans les moteurs de Chrome, Firefox et Safari ; GitHub le relance à chaque modification
 
-Après une modification de `astro.js`, `textes.js`, `sons.js`, `zodiaque.js`, `ciel.json` ou `pierre/`, augmenter leur numéro `?v=` dans `index.html` et dans `sw.js`, ainsi que le nom du cache.
+Après une modification de `astro.js`, `textes.js`, `sons.js`, `zodiaque.js`, `prenoms.js`, `ciel.json` ou `pierre/`, augmenter leur numéro `?v=` dans `index.html` et dans `sw.js`, ainsi que le nom du cache.
 
 ## Vie privée
 
-Ni compte, ni traceur, ni ressource chargée depuis un autre site. Ta position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur. L'année que tu cherches n'est écrite que dans le lien, si tu le copies. La carte est dessinée sur ton appareil. Une date de naissance n'est pas gardée ; elle ne quitte la page que si tu partages le lien ou la carte de ce ciel, et le lien la place après le `#`, que les serveurs ne reçoivent pas. Seuls la ville, la langue et les choix du son et du zodiaque sont retenus, dans ton navigateur. « Lever les yeux » n'emporte pas ta position : seulement la ville la plus proche de la liste.
+Ni compte, ni traceur, ni ressource chargée depuis un autre site : les liens Facebook et X sont de simples liens, sans leurs scripts. Ta position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur. L'année que tu cherches n'est écrite que dans le lien, si tu le copies. La carte est dessinée sur ton appareil. Un prénom n'est ni gardé, ni mis dans un lien ; il n'apparaît que sur l'image que tu choisis de partager. Une date de naissance n'est pas gardée ; elle ne quitte la page que si tu partages le lien ou la carte de ce ciel, et le lien la place après le `#`, que les serveurs ne reçoivent pas. Seuls la ville, la langue et les choix du son et du zodiaque sont retenus, dans ton navigateur. « Lever les yeux » n'emporte pas ta position : seulement la ville la plus proche de la liste.
 
 ## Licence et crédits
 

@@ -78,7 +78,7 @@ main{max-width:620px;margin:0 auto;padding:0 18px 48px}
 .go:disabled{background:var(--field);color:var(--soft);cursor:default}
 #year{display:grid;grid-template-columns:4.2em minmax(0,1fr) 5.4em;gap:10px;align-items:end;margin:0 0 18px;border-top:1px solid var(--line);padding-top:16px}
 #year h2,#year p{grid-column:1/-1;margin:0}#year h2{font-size:21px}
-#year .wide{grid-column:1/3}
+#year .wide,#year .full{grid-column:1/-1}
 #year label span{font-size:16px;color:var(--soft)}
 #year p{color:var(--soft);font-size:16px}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 8px}
@@ -87,7 +87,7 @@ main{max-width:620px;margin:0 auto;padding:0 18px 48px}
 .up b{display:block;font:400 20px/1.3 Metamorphous,Georgia,serif}.up span{font-size:16px;color:#b9c8e6}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:0 auto 22px}
 .duo button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--field);line-height:1.25;text-align:center}
-.duo svg{margin-bottom:4px;color:var(--moss)}.duo b{font:400 18px/1.25 Metamorphous,Georgia,serif}.duo span{font-size:15px;color:var(--soft)}
+.duo #share{grid-column:1/-1}.duo svg{margin-bottom:4px;color:var(--moss)}.duo b{font:400 18px/1.25 Metamorphous,Georgia,serif}.duo span{font-size:15px;color:var(--soft)}
 .tabs{display:flex;gap:6px;margin:0 0 12px}
 .tabs button{flex:1 1 auto;min-height:44px;padding:4px 8px;font-size:17px;border:1px solid var(--line);border-radius:22px;background:none;line-height:1.15}
 .tabs [aria-pressed=true]{background:var(--moss);border-color:var(--moss);color:var(--on);font-weight:600}
@@ -99,7 +99,9 @@ main{max-width:620px;margin:0 auto;padding:0 18px 48px}
 .row svg{grid-row:span 2;width:34px;height:34px}.row span{color:var(--soft);font-size:16px}.row b svg{width:19px;height:19px;vertical-align:-3px;margin-inline-end:.25em;color:var(--moss)}.row span+span{grid-column:2;font-size:15px}.row i{font-style:normal;color:var(--moss)}
 .row.next b::after{content:attr(data-next);margin-inline-start:.5em;padding:1px 8px;border-radius:9px;background:var(--moss);color:var(--on);font-size:14px}
 #zod2{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
-#sign{display:grid;justify-items:center;text-align:center;margin:14px 0;gap:2px}#wheel svg{display:block;width:100%;max-width:360px;margin:0 auto 10px}
+#sign{display:grid;justify-items:center;text-align:center;margin:14px 0;gap:2px}#who{margin:0 0 14px;padding:14px 12px;border:1px solid var(--line);border-radius:14px;background:var(--field);text-align:center}
+#who b{display:block;font:400 24px/1.25 Metamorphous,Georgia,serif}#who svg{display:block;height:46px;max-width:100%;margin:8px auto;color:var(--moss)}#who span{display:block}#who small{display:block;margin-top:6px;font-size:14px;color:var(--soft)}
+#wheel svg{display:block;width:100%;max-width:360px;margin:0 auto 10px}
 #sign svg{width:84px;height:84px;color:var(--moss)}#sign b{font:400 25px/1.25 Metamorphous,Georgia,serif}
 .zform{display:grid;grid-template-columns:1fr 1fr;gap:10px}.zform>:nth-child(n+3){grid-column:1/-1}
 .head{position:sticky;top:-18px;z-index:1;margin:-18px -18px 0;padding:18px 18px 2px;background:var(--bg)}
@@ -110,6 +112,7 @@ dialog::backdrop{background:#050807d9}
 h2{font:400 24px/1.2 Metamorphous,Georgia,serif;margin:0 0 10px}
 #shot{display:block;width:100%;max-height:56dvh;object-fit:contain;margin:12px 0}
 .acts{display:flex;flex-wrap:wrap;gap:8px}.acts a{display:flex;align-items:center;text-decoration:none}
+.social{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin-top:8px;font-size:16px}.social a{color:var(--moss);min-height:44px;display:flex;align-items:center}
 .check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:22px;height:22px;accent-color:var(--moss)}
 #zlist .links{justify-content:flex-start;margin:0 0 6px}#zlist .links .plain{padding-inline:0;margin-inline-end:14px}
 dialog p{margin:8px 0 0;font-size:15px;color:var(--soft)}[hidden]{display:none!important}
@@ -133,6 +136,7 @@ details[open] summary::before{content:"\2212"}
   <div class="duo">
     <button id="moons"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e9e4d2"/><path d="M12 2a10 10 0 0 0 0 20 13 13 0 0 1 0-20" fill="#b4502f"/></svg><b data-t="lunes">Les pleines lunes</b><span id="nextmoon"></span></button>
     <button id="zodiac"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path id="zicon"/></svg><b data-t="zodiaque">Le zodiaque</b><span data-t="zodiaqueAide">Signes, planètes, ciel de naissance</span></button>
+    <button id="share"><b data-t="partageImage">Partager en image</b><span data-t="partageAide">Story ou post : Instagram, Facebook, X</span></button>
   </div>
   <form id="year" novalidate>
     <h2 data-t="annee">Donne une date au puits</h2>
@@ -140,7 +144,8 @@ details[open] summary::before{content:"\2212"}
     <label><span data-t="mois">Mois</span><select class="field" id="ym"></select></label>
     <label><span data-t="anneeN">Année</span><input class="field" id="y" type="number" inputmode="numeric" min="1" max="2100" autocomplete="off"></label>
     <label class="wide"><span data-t="zHeure">Heure (facultatif)</span><input class="field" id="yh" type="time"></label>
-    <button class="go" data-t="chercher">Chercher</button>
+    <label class="full"><span data-t="prenom">Prénom (facultatif)</span><input class="field" id="yn" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false"></label>
+    <button class="go full" data-t="chercher">Chercher</button>
     <p id="yhelp"></p>
   </form>
   <div class="time">
@@ -168,12 +173,15 @@ details[open] summary::before{content:"\2212"}
   </div>
 </main>
 <dialog id="card" aria-labelledby="ct">
-  <h2 id="ct">Une étoile à offrir</h2>
+  <h2 id="ct"></h2>
   <label for="word" data-t="carteMot">Un petit mot (facultatif)</label>
   <input class="field" id="word" maxlength="60" autocomplete="off" placeholder="Pour toi" data-ph="carteExemple">
   <label id="datebox" class="check" hidden><input type="checkbox" id="showdate" checked> <span data-t="carteDate">Écrire la date et le lieu</span></label>
+  <div class="tabs" id="cfmt" role="group" data-al="cFormat"></div>
   <img id="shot" alt="">
-  <div class="acts"><a class="go" id="save" download="etoile.png" data-t="enregistrer">Enregistrer</a><button class="go" id="give" data-t="partager" hidden>Partager</button><button class="plain" id="shut" data-t="fermer">Fermer</button></div>
+  <div class="acts"><a class="go" id="save" download="etoile.png" data-t="enregistrer">Enregistrer</a><button class="go" id="give" data-t="cPartager" hidden>Partager l'image</button><button class="plain" id="shut" data-t="fermer">Fermer</button></div>
+  <p id="chelp"></p>
+  <div class="social"><span data-t="cLien">Publier un lien vers le puits :</span> <a id="fb" target="_blank" rel="noopener">Facebook</a> <a id="tw" target="_blank" rel="noopener">X</a></div>
   <p data-t="carteAide">Si le bouton ne fait rien, appuie longuement sur l'image pour l'enregistrer.</p>
 </dialog>
 <dialog id="mlist" aria-labelledby="mt">
@@ -189,6 +197,7 @@ details[open] summary::before{content:"\2212"}
 <dialog id="zlist" aria-labelledby="zt">
   <h2 id="zt" data-t="zodiaque">Le zodiaque</h2>
   <div id="sign"></div>
+  <div id="who" hidden></div>
   <div id="wheel"></div>
   <div class="acts"><button class="go" id="zgo" data-t="zVoir">Voir ce ciel dans le puits</button><button class="go" id="zcard" data-t="carte">En faire une carte</button><button class="go" id="zshare" data-t="zPartage">Partager le lien</button></div>
   <p data-t="zLien"></p>
@@ -200,6 +209,7 @@ details[open] summary::before{content:"\2212"}
       <label><span data-t="date">Date</span><input class="field" id="zd" type="date" min="1800-01-01" max="2050-12-31"></label>
       <label><span data-t="zHeure">Heure, si tu la connais</span><input class="field" id="zh" type="time"></label>
       <label><span data-t="lieu">Lieu</span><select class="field" id="zp"></select></label>
+      <label><span data-t="prenom">Prénom (facultatif)</span><input class="field" id="zn" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false"></label>
       <button class="go" data-t="zLire">Lire ce ciel</button>
     </div>
     <p data-t="zPrive"></p>
@@ -209,9 +219,10 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=5"></script>
-<script src="textes.js?v=11"></script>
+<script src="textes.js?v=12"></script>
 <script src="sons.js?v=2"></script>
 <script src="zodiaque.js?v=2"></script>
+<script src="prenoms.js?v=1"></script>
 <script>
 {
 /* Les lieux : copie de lieux.js, dans « Le ciel de Narbonne » (MIT ; coordonnées en partie de GeoNames, CC BY 4.0).
@@ -545,7 +556,7 @@ const link=(t,f)=>{const b=document.createElement('button');b.className='plain';
 const say=(b,t,o)=>{
   $('say').querySelector('.links')?.remove(); $('say').querySelector('.zs')?.remove(); $('say').children[0].textContent=b; $('say').children[1].textContent=t;
   if(!o) return; const d=document.createElement('div'); d.className='links';
-  d.append(link(X.carte,()=>openCard()));
+  d.append(link(X.carte,()=>openCard('star')));
   if(o.wanted) d.append(link(X.copier,async c=>{const u=location.href.split(/[?#]/)[0]+'#annee-'+o.wanted;try{await navigator.clipboard.writeText(u);c.textContent=X.copie}catch{c.textContent=u}}));
   $('say').append(d); if(o.wanted&&birth?.year===o.wanted) birthLine();
 };
@@ -867,10 +878,11 @@ water.addEventListener('click',e=>{
   if(best){best.wanted=undefined;pick(best)} else {sel=null;say(...(night?X.sombre:X.plein));drawSky()}
 });
 $('year').addEventListener('submit',e=>{
-  e.preventDefault(); const [d,m,y]=[+$('yd').value,+$('ym').value,+$('y').value], t=$('yh').value; document.activeElement?.blur?.();
+  e.preventDefault(); const [d,m,y]=[+$('yd').value,+$('ym').value,+$('y').value], t=$('yh').value; document.activeElement?.blur?.(); who=$('yn').value.trim();
+  if(!y&&!d&&!m&&who){birth=null;sel=null;drawSky();say(who,nameSense().join(' ; ')||typo(X.prenomInconnu));const l=tag('div',{className:'links'});l.append(link(X.prenomEnRunes,openZodiac));$('say').append(l);return stage.scrollIntoView({block:'start',behavior:still?'auto':'smooth'})}
   if(y&&!!d!==!!m) return say(...X.dateManque); if(d&&!real(y||2000,m,d)) return say(...X.dateFausse);
   birth=d&&y>=1800&&y<=2050?newBirth(`${y}-${two(m)}-${two(d)}`,t,here):null; search(y);
-  if(birth&&!$('say').querySelector('.zs')) birthLine(); if(d&&y&&!birth) $('say').append(tag('span',{className:'zs',textContent:X.zHors}));
+  if((birth||who)&&!$('say').querySelector('.zs')) birthLine(); if(d&&y&&!birth) $('say').append(tag('span',{className:'zs',textContent:X.zHors}));
   if(sel?.wanted||birth) stage.scrollIntoView({block:'start',behavior:still?'auto':'smooth'})});
 /* ---------- le son : l'ambiance commence au premier geste, le chant des runes seulement sur demande ; les trois choix sont retenus ---------- */
 let music=memory.get('fond')!=='non', song=memory.get('runes')==='oui';
@@ -961,6 +973,7 @@ function readZodiac(){
   const when=first(d.toLocaleDateString(X.locale,{timeZone:p.tz,day:'numeric',month:'long',year:'numeric'}))+(exact?', '+d.toLocaleTimeString(X.locale,{timeZone:p.tz,hour:'2-digit',minute:'2-digit'}).replace(':',lang==='fr'?'\u00a0h\u00a0':':'):'');
   $('sign').replaceChildren(tag('div',{},...suns.map(glyph)),tag('b',{textContent:X.soleilEn(signNames(suns))}),tag('span',{textContent:`${when}, ${p.id==='ici'?X.ici:p[lang]}`}),
     ...(suns.length>1?[tag('span',{textContent:typo(X.zDeuxSignes)})]:[tag('span',{textContent:X.zSigne(X.elements[Zodiaque.element(suns[0])],X.traits[suns[0]])}),tag('span',{textContent:typo(X.zVrai(skyConst(list[0].lon,0,d)))})]));
+  $('who').hidden=!who; if(who){const l=nameSense();$('who').replaceChildren(tag('b',{textContent:who}),nameRunes(46),...(l.length?l:[typo(X.prenomInconnu)]).map(t=>tag('span',{textContent:t})),tag('small',{textContent:typo(X.prenomNote)}))}
   $('wheel').replaceChildren(wheel({list,a}));
   const colon=lang==='fr'?'\u00a0: ':': ', row=(pic,name,sign,...lines)=>tag('div',{className:'row'},pic,tag('b',{},name+colon,...sign),...lines.map(t=>tag('span',{},...[t].flat())));
   const place=(lon,edge)=>{const [i,deg]=Zodiaque.signe(lon),o=deg<edge?(i+11)%12:deg>30-edge?(i+1)%12:-1;return [SVG(Zodiaque.TRAITS[i]),`${X.signes[i]} ${Math.floor(deg)}°${o>=0?' '+typo(X.zLimite(X.signes[o])):''}`]};
@@ -972,19 +985,19 @@ function readZodiac(){
   const letters=k=>icon(`<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">${X.anglesCourts[k]}</text></svg>`);
   if(a) rows.splice(2,0,...['asc','desc','mc','fc'].map(k=>row(letters(k),X.angles[k][0],place(a[k],k==='asc'||k==='desc'?.4:.04),X.angles[k][1]+' · '+X.traits[Zodiaque.signe(a[k])[0]])));
   $('zrows').replaceChildren(...rows);
-  $('zdraw').textContent=zod?X.zEfface:X.zDessine; $('zback').hidden=!birth;
+  $('zdraw').textContent=zod?X.zEfface:X.zDessine; $('zback').hidden=!birth&&!who;
 }
 function setZodiac(on){zod=on;memory.set('zodiaque',on?'oui':'non')}
 function openZodiac(){
-  $('zd').value=birth?.day||'';$('zh').value=birth?.time||'';$('zp').replaceChildren(...[...$('place').children].filter(o=>o.tagName==='OPTGROUP').map(o=>o.cloneNode(true)));
+  $('zn').value=who;$('zd').value=birth?.day||'';$('zh').value=birth?.time||'';$('zp').replaceChildren(...[...$('place').children].filter(o=>o.tagName==='OPTGROUP').map(o=>o.cloneNode(true)));
   $('zp').value=birth&&birth.place.id!=='ici'?birth.place.id:nearestPlace().id;readZodiac();if(!$('zlist').open)$('zlist').showModal();$('zlist').scrollTop=0;
 }
 $('zodiac').addEventListener('click',openZodiac);
 $('zod2').addEventListener('submit',e=>{
-  e.preventDefault();const v=$('zd').value,y=+v.slice(0,4); if(!v||y<1800||y>2050)return $('zd').focus();
-  birth=newBirth(v,$('zh').value,PLACES.find(p=>p.id===$('zp').value));readZodiac();$('zlist').scrollTo({top:0,behavior:still?'auto':'smooth'});
+  e.preventDefault();const v=$('zd').value,y=+v.slice(0,4); who=$('zn').value.trim(); if(v?y<1800||y>2050:!who)return $('zd').focus();
+  if(v)birth=newBirth(v,$('zh').value,PLACES.find(p=>p.id===$('zp').value));readZodiac();$('zlist').scrollTo({top:0,behavior:still?'auto':'smooth'});
 });
-$('zback').addEventListener('click',()=>{birth=null;openZodiac()});
+$('zback').addEventListener('click',()=>{birth=null;who='';openZodiac()});
 function goBirth(){if(birth){settle(birth.place);$('place').value=birth.place.id;goTo(new Date(+birth.date+2e3))}sel=null;moved()}
 $('zgo').addEventListener('click',()=>{setZodiac(true);$('zlist').close();goBirth();stage.scrollIntoView({block:'start',behavior:still?'auto':'smooth'})});
 /* partager : la date ne quitte la page que dans ce lien, après le #, que les serveurs ne reçoivent pas */
@@ -994,18 +1007,22 @@ $('zshare').addEventListener('click',async()=>{
   if(navigator.share) try{return await navigator.share({title:X.titre,text,url})}catch(e){if(e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);done(X.copie)}catch{prompt(X.copier,url)}
 });
-$('zcard').addEventListener('click',()=>{setZodiac(true);$('zlist').close();stage.scrollIntoView({block:'start',behavior:'auto'});const r=reading();goBirth();openCard(r)});
+$('zcard').addEventListener('click',()=>{setZodiac(true);$('zlist').close();stage.scrollIntoView({block:'start',behavior:'auto'});const r=reading();goBirth();openCard('sky',r)});
 $('zdraw').addEventListener('click',()=>{setZodiac(!zod);drawSky();$('zdraw').textContent=zod?X.zEfface:X.zDessine});
 const two=n=>String(n).padStart(2,'0'), real=(y,m,d)=>new Date(Date.UTC(y,m-1,d)).getUTCDate()===d;
 /* une naissance ne vit que dans cette page ouverte : jamais dans la mémoire du navigateur */
 let birth=null;
 function newBirth(day,time,place){const z=ZONE;ZONE=place.tz;const [h,m]=(time||'12:00').split(':').map(Number),date=unwall(day,h,m);ZONE=z;return {day,time,place,date,timed:!!time,year:+day.slice(0,4)}}
+/* le prénom, comme la naissance, ne vit que dans cette page ouverte */
+let who='';
+const nameRunes=(h,c='currentColor')=>{const l=Prenoms.runes(who),w=1.32;return l.length?icon(`<svg viewBox="0 0 ${(l.length*w).toFixed(2)} 2.3" height="${h}" role="img" aria-label="${X.prenomEnRunes}" fill="none" stroke="${c}" stroke-width=".17" stroke-linecap="round" stroke-linejoin="round">${l.map((k,i)=>`<path d="${Prenoms.TRACES[k].map(([a,b,d,e])=>`M${((i+.5)*w+a*.92).toFixed(2)} ${(1.15-b).toFixed(2)}L${((i+.5)*w+d*.92).toFixed(2)} ${(1.15-e).toFixed(2)}`).join('')}"/>`).join('')}</svg>`):''};
+const nameSense=()=>{const l=Prenoms.cherche(who);return l.filter(o=>o.fr).map(o=>(l.length>1?o.mot+(lang==='fr'?'\u00a0: ':': '):'')+typo(X.prenomSens(o[lang],X.origines[o.origine],o.discute)))};
 /* les signes possibles d'un astre ce jour-là : deux si l'heure manque et qu'il change de signe */
 const signNames=l=>l.length>1?X.ouBien(X.signes[l[0]],X.signes[l[1]]):X.signes[l[0]];
 const span=(d,name,exact)=>[...new Set((exact?[0]:[-12,12]).map(h=>Zodiaque.signe(Astro.zodiac(new Date(+d+h*36e5)).find(o=>o.name===name).lon)[0]))];
 const trio=(d,p,exact)=>X.zTrio(signNames(span(d,'Soleil',exact)),signNames(span(d,'Lune',exact)),exact?X.signes[Zodiaque.signe(Astro.angles(d,p.la,p.lo).asc)[0]]:'');
 function birthLine(){
-  const l=tag('div',{className:'links'}),e=tag('span',{className:'zs',textContent:X.zNe+typo(trio(birth.date,birth.place,birth.timed))+'.'}); l.append(link(X.zLire,openZodiac));
+  const l=tag('div',{className:'links'}),e=tag('span',{className:'zs',textContent:[who&&nameSense().length?`${who}, ${nameSense().join(' ; ')}`:'',birth?typo(X.zNe)+typo(trio(birth.date,birth.place,birth.timed))+'.':''].filter(Boolean).join(' ')}); l.append(link(X.zLire,openZodiac));
   $('say').querySelector('.zs')?.remove();$('say').children[1].after(e);const old=$('say').querySelector('.links');old?old.append(...l.children):$('say').append(l);
 }
 let raf=0;
@@ -1069,34 +1086,49 @@ function choose(l){lang=l;memory.set('langue',l);speak();stones();moved();scroll
 /* ---------- la carte à offrir ---------- */
 let cardUrl='', cardBlob=null;
 let cardAsked=0, cardStale=false, afterCard=null;
-let cardSky=null;
+let cardKind='star', cardSky=null, cardShape=memory.get('format')||'story';
+/* place du puits, du texte et du pied ; une story garde 250 pixels libres en haut et en bas, que les applis recouvrent */
+const SHAPES={story:{w:1080,h:1920,cx:540,cy:715,Rc:345,tx:540,max:900,a:1240,b:1595,f:[1632,1668]},post:{w:1080,h:1350,cx:540,cy:470,Rc:322,tx:540,max:960,a:935,b:1245,f:[1285,1322]},wide:{w:1600,h:900,cx:460,cy:450,Rc:300,tx:1235,max:630,a:110,b:760,f:[806,848]}};
+if(!SHAPES[cardShape])cardShape='story';
+const cardFoot=(p,d,hour)=>(p.id==='ici'?'':p[lang]+', ')+first(d.toLocaleDateString(X.locale,{timeZone:p.tz,day:'numeric',month:'long',year:'numeric'}))+(hour?', '+d.toLocaleTimeString(X.locale,{timeZone:p.tz,hour:'2-digit',minute:'2-digit'}).replace(':',lang==='fr'?'\u00a0h\u00a0':':'):'');
+function cardWords(){
+  const k=cardSky, o=sel||{}, here1={...here,tz:ZONE};
+  if(cardKind==='sky'){
+    const suns=span(k.d,'Soleil',k.exact), sun=X.soleilEn(signNames(suns)), rest=typo(X.zTrio('',signNames(span(k.d,'Lune',k.exact)),k.a?X.signes[Zodiaque.signe(k.a.asc)[0]]:'')), sense=who?nameSense()[0]:'';
+    return {title:who||sun,runes:who?Prenoms.runes(who):[],lines:[sense&&[sense,32,'soft'],who&&[sun,46,'ink','Metamorphous'],[rest,40,'ink'],suns.length<2&&[typo(X.zSigne(X.elements[Zodiaque.element(suns[0])],X.traits[suns[0]])),32,'soft'],suns.length<2&&!who&&[typo(X.zVrai(skyConst(k.list[0].lon,0,k.d))),30,'soft']],foot:$('showdate').checked?cardFoot(k.p,k.d):'',text:`${sun}, ${rest}.`};
+  }
+  if(cardKind==='star'){
+    const far=o.ly>=100, a=o.wanted&&left(o.ly)===o.wanted?o.wanted:left(o.ly), t=label(o)||X.sansNom;
+    return {title:t,lines:[[X.carteAnnee(a,far,a<1),42,'ink'],[X.carteArrive,42,'ink'],[typo(X.carteDans(cname(o))),30,'soft']],foot:cardFoot(here1,date()),text:`${t}. ${X.carteAnnee(a,far,a<1)} ${X.carteArrive}`,hash:o.wanted?'#annee-'+o.wanted:''};
+  }
+  const [b,t]=[$('say').children[0].textContent,$('say').children[1].textContent], own=!!sel, sub=own?(/^.*?[.!?](?=\s|$)/.exec(t)||[t])[0]:zod?typo(trio(date(),here1,true))+'.':'';
+  return {title:own?b:X.titre,lines:[sub&&[sub,38,'ink']],foot:cardFoot(here1,date(),true),text:own?`${b}. ${sub}`:X.description};
+}
 function drawCard(){
   const turn=++cardAsked;clearTimeout(typing);
-  const o=sel||{}, k0=cardSky, w=1080, hh=1350, c=document.createElement('canvas');c.width=w;c.height=hh;const x=c.getContext('2d'), Rc=322, cy=470, k=Rc/R;
-  x.fillStyle=rgb(teinte.bg);x.fillRect(0,0,w,hh);x.save();x.beginPath();x.rect(0,0,w,cy+Rc*1.415);x.clip();x.drawImage(stone,w/2-W/2*k,cy-H/2*k,W*k,H*k);x.restore();
-  x.save();x.beginPath();x.arc(w/2,cy,Rc,0,7);x.clip();x.drawImage(sky,w/2-Rc,cy-Rc,2*Rc,2*Rc);
-  const q=x.createRadialGradient(w/2,cy,Rc*.86,w/2,cy,Rc);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.6)');x.fillStyle=q;x.fillRect(w/2-Rc,cy-Rc,2*Rc,2*Rc);x.restore();
-  if(runeNight()>0){x.save();x.translate(w/2,cy);paintRunes(x,Rc,()=>.8*runeNight());x.restore()}
+  const {w,h:hh,cx,cy,Rc,tx,max,a:top,b:low,f}=SHAPES[cardShape], c=document.createElement('canvas');c.width=w;c.height=hh;const x=c.getContext('2d'), k=Rc/R, S=Rc*1.415, W0=cardWords();
+  x.fillStyle=rgb(teinte.bg);x.fillRect(0,0,w,hh);x.save();x.beginPath();x.rect(cx-S,cy-S,2*S,2*S);x.clip();x.drawImage(stone,cx-W/2*k,cy-H/2*k,W*k,H*k);x.restore();
+  x.save();x.beginPath();x.arc(cx,cy,Rc,0,7);x.clip();x.drawImage(sky,cx-Rc,cy-Rc,2*Rc,2*Rc);
+  const q=x.createRadialGradient(cx,cy,Rc*.86,cx,cy,Rc);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.6)');x.fillStyle=q;x.fillRect(cx-Rc,cy-Rc,2*Rc,2*Rc);x.restore();
+  if(runeNight()>0){x.save();x.translate(cx,cy);paintRunes(x,Rc,()=>.8*runeNight());x.restore()}
   x.textAlign='center';
-  const line=(t,y,size,color,font='Alegreya',max=960)=>{x.fillStyle=color;let z=size;do{x.font=`${z}px ${font},Alegreya,Georgia,serif`;z-=2}while(x.measureText(t).width>max&&z>18);x.fillText(t,w/2,y)};
-  const word=$('word').value.trim(), y0=word?1000:965; if(word) line(word,y0,58,rgb(teinte.moss),'Metamorphous');
-  let alt; const foot=(p,d)=>(p.id==='ici'?'':p[lang]+', ')+first(d.toLocaleDateString(X.locale,{timeZone:p.tz,day:'numeric',month:'long',year:'numeric'}));
-  if(k0){
-    const suns=span(k0.d,'Soleil',k0.exact), sun=X.soleilEn(signNames(suns)), rest=X.zTrio('',signNames(span(k0.d,'Lune',k0.exact)),k0.a?X.signes[Zodiaque.signe(k0.a.asc)[0]]:'');
-    line(sun,y0+(word?82:40),word?50:64,rgb(teinte.ink),'Metamorphous');line(typo(rest),y0+(word?142:112),42,rgb(teinte.ink));
-    if(suns.length<2){line(typo(X.zSigne(X.elements[Zodiaque.element(suns[0])],X.traits[suns[0]])),y0+(word?190:166),34,rgb(teinte.soft));line(typo(X.zVrai(skyConst(k0.list[0].lon,0,k0.d))),y0+(word?236:218),30,rgb(teinte.soft))}
-    if($('showdate').checked) line(foot(k0.p,k0.d),1280,30,rgb(teinte.soft)); alt=`${sun}. ${typo(rest)}`;
-  } else {
-    const far=o.ly>=100, a=o.wanted&&left(o.ly)===o.wanted?o.wanted:left(o.ly);
-    line(label(o)||X.sansNom,y0+(word?82:40),word?50:64,rgb(teinte.ink),'Metamorphous');
-    line(X.carteAnnee(a,far,a<1),y0+(word?142:112),42,rgb(teinte.ink));line(X.carteArrive,y0+(word?192:164),42,rgb(teinte.ink));
-    line(X.carteDans(cname(o)),y0+(word?240:220),30,rgb(teinte.soft)); line(foot({...here,tz:ZONE},date()),1280,30,rgb(teinte.soft)); alt=`${label(o)}. ${X.carteAnnee(a,far,a<1)} ${X.carteArrive}`;
-  }
-  line('torvast.github.io/puits-de-mimir',1320,24,rgb(teinte.soft));
+  const size=(t,z,font)=>{do{x.font=`${z}px ${font},Alegreya,Georgia,serif`;z-=2}while(x.measureText(t).width>max&&z>18);return z+2}, line=(t,y,z,color,font='Alegreya')=>{size(t,z,font);x.fillStyle=color;x.fillText(t,tx,y)};
+  /* le texte s'empile et se centre dans la place qui lui revient */
+  const word=$('word').value.trim(), stack=[word&&[word,54,'moss','Metamorphous'],[W0.title,word?54:64,'ink','Metamorphous'],W0.runes?.length&&[W0.runes,60,'moss'],...W0.lines].filter(Boolean);
+  const tall=([,z])=>z*1.32, k1=Math.min(1,(low-top)/stack.reduce((n,l)=>n+tall(l),0)); let y=top+((low-top)-stack.reduce((n,l)=>n+tall(l),0)*k1)/2;
+  for(const [t,z0,color,font] of stack){const z=z0*k1, high=z*1.32;
+    if(Array.isArray(t)){const u=Math.min(z*.5,max/t.length/1.32);x.save();x.strokeStyle=rgb(teinte[color]);x.lineWidth=u*.17;x.lineCap=x.lineJoin='round';t.forEach((r,i)=>{const mx=tx+(i-(t.length-1)/2)*u*1.32,my=y+high/2;x.beginPath();for(const [a,b,d,e] of Prenoms.TRACES[r]){x.moveTo(mx+a*u*.92,my-b*u);x.lineTo(mx+d*u*.92,my-e*u)}x.stroke()});x.restore()}
+    else line(t,y+z*1.02,z,rgb(teinte[color]),font); y+=high}
+  if(W0.foot) line(W0.foot,f[0],30,rgb(teinte.soft)); line('torvast.github.io/puits-de-mimir',f[1],24,rgb(teinte.soft));
+  const alt=W0.text, site='https://torvast.github.io/puits-de-mimir/'+(lang==='fr'?'':'?lang='+lang)+(W0.hash||'');
+  $('fb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(site); $('tw').href='https://x.com/intent/tweet?text='+encodeURIComponent(W0.text)+'&url='+encodeURIComponent(site);
+  $('cfmt').replaceChildren(...Object.keys(SHAPES).map(n=>{const b=tag('button',{textContent:X.cFormats[n],onclick(){cardShape=n;memory.set('format',n);cardStale=true;drawCard()}});b.setAttribute('aria-pressed',n===cardShape);return b}));
+  $('save').download=`puits-de-mimir-${cardShape}.png`; $('chelp').textContent=typo(X.cAide[cardShape]);
   c.toBlob(b=>{if(!b||turn!==cardAsked)return;cardBlob=b;cardStale=false;URL.revokeObjectURL(cardUrl);cardUrl=URL.createObjectURL(b);$('shot').src=$('save').href=cardUrl;$('shot').alt=alt;
     let ok=false;try{ok=!!navigator.canShare?.({files:[new File([b],'etoile.png',{type:'image/png'})]})}catch{}$('give').hidden=!ok;const go=afterCard;afterCard=null;go?.click()},'image/png');
 }
-function openCard(r){cardSky=r?.list?r:null;if(!cardSky&&!sel?.ly)return;$('ct').textContent=cardSky?X.carteCiel:X.carteTitre;$('datebox').hidden=!cardSky;$('save').download=cardSky?'ciel.png':'etoile.png';if(cardSky)paint();drawCard();$('card').showModal()}
+function openCard(kind,r){cardKind=kind;cardSky=r;$('ct').textContent={star:X.carteTitre,sky:X.carteCiel,well:X.partageImage}[kind];$('datebox').hidden=kind!=='sky';paint();drawCard();$('card').showModal()}
+$('share').addEventListener('click',()=>openCard(sel?.ly?'star':'well'));
 $('showdate').addEventListener('change',()=>{cardStale=true;drawCard()});
 /* un mot tout juste écrit : attendre sa carte avant d'enregistrer ou de partager */
 for(const id of ['save','give'])$(id).addEventListener('click',e=>{if(!cardStale)return;e.preventDefault();e.stopImmediatePropagation();afterCard=e.currentTarget;drawCard()},true);
