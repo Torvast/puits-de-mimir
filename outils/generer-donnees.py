@@ -6,7 +6,7 @@ Sources : https://github.com/astronexus/HYG-Database et https://github.com/ofroh
 import csv, json, os, sys
 
 NOMS = {"Barnard's Star": "Étoile de Barnard", "Luyten's Star": "Étoile de Luyten", "Kapteyn's Star": "Étoile de Kapteyn", "Van Maanen's Star": "Étoile de Van Maanen",
-        "Betelgeuse": "Bételgeuse", "Vega": "Véga", "Altair": "Altaïr", "Aldebaran": "Aldébaran",
+        "Betelgeuse": "Bételgeuse", "Vega": "Véga", "Altair": "Altaïr", "Aldebaran": "Aldébaran", "Antares": "Antarès",
         "Regulus": "Régulus", "Polaris": "Étoile Polaire", "Rigil Kentaurus": "Alpha du Centaure"}
 GREC = dict(zip("Alp Bet Gam Del Eps Zet Eta The Iot Kap Lam Mu Nu Xi Omi Pi Rho Sig Tau Ups Phi Chi Psi Ome".split(), "αβγδεζηθικλμνξοπρστυφχψω"))
 
@@ -24,6 +24,14 @@ lire = lambda nom: json.load(open(os.path.join(celestial, nom), encoding="utf-8"
 
 con = {c["id"].rstrip("12"): c["properties"]["fr"] for c in lire("constellations.json")}
 con["Eri"] = "Éridan"
+ES = dict(m.split(":") for m in """And:Andrómeda Ant:Máquina_Neumática Aps:Ave_del_Paraíso Aqr:Acuario Aql:Águila Ara:Altar Ari:Aries Aur:Auriga Boo:Boyero Cae:Cincel Cam:Jirafa
+Cnc:Cáncer CVn:Lebreles CMa:Can_Mayor CMi:Can_Menor Cap:Capricornio Car:Quilla Cas:Casiopea Cen:Centauro Cep:Cefeo Cet:Ballena Cha:Camaleón Cir:Compás Col:Paloma
+Com:Cabellera_de_Berenice CrA:Corona_Austral CrB:Corona_Boreal Crv:Cuervo Crt:Copa Cru:Cruz_del_Sur Cyg:Cisne Del:Delfín Dor:Dorada Dra:Dragón Equ:Caballo_Menor Eri:Erídano
+For:Horno Gem:Géminis Gru:Grulla Her:Hércules Hor:Reloj Hya:Hidra Hyi:Hidra_Austral Ind:Indio Lac:Lagarto Leo:Leo LMi:León_Menor Lep:Liebre Lib:Libra Lup:Lobo Lyn:Lince
+Lyr:Lira Men:Mesa Mic:Microscopio Mon:Unicornio Mus:Mosca Nor:Regla Oct:Octante Oph:Ofiuco Ori:Orión Pav:Pavo Peg:Pegaso Per:Perseo Phe:Fénix Pic:Pintor Psc:Piscis
+PsA:Pez_Austral Pup:Popa Pyx:Brújula Ret:Retículo Sge:Flecha Sgr:Sagitario Sco:Escorpio Scl:Escultor Sct:Escudo Ser:Serpiente Sex:Sextante Tau:Tauro Tel:Telescopio
+Tri:Triángulo TrA:Triángulo_Austral Tuc:Tucán UMa:Osa_Mayor UMi:Osa_Menor Vel:Vela Vir:Virgo Vol:Pez_Volador Vul:Zorra""".split())
+ES = {k: v.replace("_", " ") for k, v in ES.items()}
 en = {c["id"].rstrip("12"): c["properties"]["en"] for c in lire("constellations.json")}
 stars = []
 for r in csv.DictReader(open(hyg, encoding="utf-8")):
@@ -53,5 +61,5 @@ for f in lire("constellations.lines.json"):
         [[round(a, 2), round(b, 2)] for a, b in trace] for trace in f["geometry"]["coordinates"])
 
 sortie = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ciel.json")
-json.dump({"stars": stars, "near": near, "lines": lines, "con": con, "en": en}, open(sortie, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+json.dump({"stars": stars, "near": near, "lines": lines, "con": con, "en": en, "es": ES}, open(sortie, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print(len(stars), "étoiles,", len(near), "étoiles proches")

@@ -1,0 +1,71 @@
+# El pozo de Mímir
+
+[Français](README.md) · [English](README.en.md) · **Español**
+
+Un pozo de piedra cubierto de musgo, visto desde arriba. Su agua refleja el cielo real, el de Narbona o el de otro lugar, calculado en directo.
+
+**[Mirar en el agua](https://torvast.github.io/puits-de-mimir/?lang=es)** · [Madrid](https://torvast.github.io/puits-de-mimir/?lang=es#madrid-2026-12-25-2200) · [Barcelona](https://torvast.github.io/puits-de-mimir/?lang=es#barcelona-2026-12-25-2200) · [Sevilla](https://torvast.github.io/puits-de-mimir/?lang=es#sevilla-2026-12-25-2200)
+
+[![El agua en calma del pozo, bajo la Luna llena del 23 de diciembre de 2026](partage.jpg)](https://torvast.github.io/puits-de-mimir/?lang=es)
+
+En los relatos nórdicos, Odín quiso beber de este pozo, y Mímir, que lo guarda, le pidió un ojo a cambio.
+
+## Qué se puede hacer
+
+- Tocar una estrella: la página da su distancia y el año en que partió su luz.
+- **Darle un año al pozo**, el de un nacimiento o el de un encuentro: muestra una estrella cuya luz partió ese año y no llega hasta ahora. Si hace falta, hace girar la noche hasta encontrarla. Para los años recientes busca estrellas cercanas que el ojo no ve, y lo dice. Un botón copia el enlace, por ejemplo [1969](https://torvast.github.io/puits-de-mimir/?lang=es#annee-1969).
+- **Hacer una tarjeta**, con unas palabras, para guardarla o compartirla.
+- **Alzar la vista**: el mismo cielo, en el mismo instante, en [El cielo de Narbona](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.es.md), y volver.
+- Ir al próximo eclipse de Luna visible desde aquí, por ejemplo [el del 31 de diciembre de 2028](https://torvast.github.io/puits-de-mimir/?lang=es#narbonne-2028-12-31-1752).
+- Enturbiar el agua, varias veces, hacia el centro.
+- Despertar las runas: grabadas en el brocal, apagadas de día, respiran de noche y se encienden cuando una onda alcanza la piedra. Al tocar una, se lee la palabra que escribe.
+- Ver cómo la página sigue al Sol: clara de día, cálida en el crepúsculo, oscura de noche. Durante el día, un botón lleva a la noche siguiente.
+- Hacer girar la noche, cambiar de fecha (de 1800 a 2050) o de lugar: 161 lugares, 66 de ellos en España, de Tromsø a Ushuaia, o tu ubicación.
+- Esperar las estrellas fugaces: muchas muy pequeñas, una hermosa de vez en cuando, y más en las noches de Perseidas, Gemínidas y las demás lluvias importantes.
+- Llevarla sin conexión: una vez abierta, la página funciona sin red y se instala en la pantalla de inicio.
+
+La página sigue el idioma de tu navegador; dos botones, al final, permiten pasar del español al francés o al inglés.
+
+## Qué es exacto y qué no
+
+| Elemento | Estado |
+| --- | --- |
+| Posición de las estrellas, la Luna y los planetas | Calculada, a 0,16° como máximo de [PyEphem](https://rhodesmill.org/pyephem/) en 240 posiciones (10 astros, 4 lugares, 6 fechas) |
+| Fase de la Luna | Calculada |
+| Eclipses de Luna | Calculados: 2,5 minutos de diferencia como máximo con [Astronomy Engine](https://github.com/cosinekitty/astronomy) en 343 eclipses, de 1900 a 2050. Color de la sombra estilizado |
+| Eclipses de Sol | No se tienen en cuenta |
+| Tiempo meteorológico | No se tiene en cuenta |
+| Año en que partió la luz | Fiable con un margen de un año, más o menos, hasta 60 años luz; aproximado más allá de 100 |
+| Vía Láctea, estrellas fugaces | Estilizadas, sobre el verdadero plano galáctico y desde los verdaderos radiantes |
+| Ondas | Una ecuación de onda real, en una cuadrícula de 192 × 192 |
+| Luz sobre la piedra | Viene de la dirección real del Sol o de la Luna. El pozo es imaginario |
+| Runas | Futhark joven auténtico, el alfabeto de la época vikinga. Las grafías *mimiR*, *uþin* y *auka* son verosímiles, no copiadas de una inscripción |
+| Tamaño de la Luna y los planetas | Muy ampliado |
+| Un pozo que refleja todo el cielo | Imposible, claro |
+
+El cielo está invertido, con el este a la derecha cuando el norte está arriba, como en todo reflejo.
+
+## Abrirlo en casa
+
+No hay nada que compilar, solo hace falta un pequeño servidor local:
+
+```sh
+python3 -m http.server 8000
+```
+
+Después, abre <http://localhost:8000>. Los archivos y las herramientas se describen en la [presentación en francés](README.md#fichiers).
+
+## Privacidad
+
+Sin cuenta, sin rastreadores, sin nada cargado desde otro sitio. Tu ubicación, si la das, se redondea a la décima de grado y se queda en tu navegador. El año que buscas solo se escribe en el enlace, si lo copias. La tarjeta se dibuja en tu dispositivo. Solo se recuerdan el lugar y el idioma elegidos, en tu navegador. «Alzar la vista» no se lleva tu ubicación: solo la ciudad más cercana de la lista.
+
+## Licencia y créditos
+
+© 2026 Torvast. Todo el proyecto está bajo licencia [Creative Commons Atribución-CompartirIgual 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es) ([texto completo](LICENSE)): puedes reutilizarlo y modificarlo, siempre que cites la fuente y compartas tu versión bajo la misma licencia. Las tipografías conservan la suya, la Open Font License. Las fuentes de los datos y las tipografías se detallan en [LICENCES-TIERCES.md](LICENCES-TIERCES.md) (en francés).
+
+Excavado a dos, la noche del 23 al 24 de diciembre de 2026:
+
+- **[Torvast](https://github.com/Torvast)**: la carta blanca, la dirección y muchas de las ideas, entre ellas las runas que despiertan de noche, el pozo de piedra, el día y la noche, las pequeñas estrellas fugaces y la elección de los lugares.
+- **Claude**, la IA de Anthropic: la idea inicial, el dibujo, los cálculos y el código.
+
+Su gemelo: [El cielo de Narbona](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.es.md), el mismo cielo, mirado hacia arriba.

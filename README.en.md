@@ -1,6 +1,6 @@
 # Mímir's well
 
-[Français](README.md) · **English**
+[Français](README.md) · **English** · [Español](README.es.md)
 
 A mossy stone well, seen from above. Its water reflects the real sky, over Narbonne or elsewhere, computed live.
 
@@ -20,11 +20,11 @@ In the Norse stories, Odin wanted to drink from this well, and Mímir, who guard
 - Disturb the water, several times, near the centre.
 - Wake the runes: carved into the rim, dark by day, they breathe at night and flare when a ripple reaches the stone. Touch one to learn the word it spells.
 - See the page follow the Sun: light by day, warm at dusk, dark at night. During the day, a button leads to the next night.
-- Turn the night, change the date (1800 to 2050) or the place: 36 places, from Tromsø to Ushuaia, or your own location.
+- Turn the night, change the date (1800 to 2050) or the place: 161 places, 66 of them in Spain, from Tromsø to Ushuaia, or your own location.
 - Watch for shooting stars: many tiny ones, a fine one now and then, and more of them on the nights of the Perseids, the Geminids and the other major showers.
 - Take it offline: once opened, the page works without a connection and can be installed on the home screen.
 
-The page follows your browser's language; a link at the bottom switches between French and English.
+The page follows your browser's language; two buttons at the bottom switch between French, English and Spanish.
 
 ## What is accurate, and what is not
 
@@ -53,7 +53,7 @@ No build step, just a small local server:
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. To add a place, extend the `PLACES` list in `index.html`.
+Then open <http://localhost:8000>. The places are those of [The sky over Narbonne](https://github.com/Torvast/ciel-de-narbonne/blob/main/lieux.js), with the same identifiers: to add one, extend `lieux.js` there and the `PLACES` list in `index.html` here.
 
 Without graphics acceleration, the page draws a simpler version of the well.
 
@@ -62,7 +62,7 @@ Without graphics acceleration, the page draws a simpler version of the well.
 - `index.html`: the page, the water and the lighting of the stone (WebGL, no library)
 - `pierre/`: relief and colours of the well, sculpted by `outils/sculpter-pierre.py`
 - `astro.js`: the astronomy, from Standish's elements (JPL) and Meeus's series
-- `textes.js`: every text, in French and English
+- `textes.js`: every text, in French, English and Spanish
 - `ciel.json`: 5,042 naked-eye stars, 214 fainter nearby stars, and the constellations
 - `sw.js`, `manifest.webmanifest`: offline use and installation
 - `polices/`: Metamorphous and Alegreya

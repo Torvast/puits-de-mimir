@@ -1,6 +1,6 @@
 # Le puits de Mímir
 
-**Français** · [English](README.en.md)
+**Français** · [English](README.en.md) · [Español](README.es.md)
 
 Un puits de pierre moussue, vu d'en haut. Son eau reflète le vrai ciel, celui de Narbonne ou d'ailleurs, calculé en direct.
 
@@ -20,9 +20,11 @@ Dans les récits nordiques, Odin voulut boire à ce puits, et Mímir, qui le gar
 - Troubler l'eau, plusieurs fois, vers le centre.
 - Réveiller les runes : gravées dans la margelle, éteintes le jour, elles respirent la nuit et s'embrasent quand une onde atteint la pierre. En toucher une dit le mot qu'elle écrit.
 - Voir la page suivre le Soleil : claire le jour, chaude au crépuscule, sombre la nuit. En journée, un bouton mène à la nuit suivante.
-- Faire tourner la nuit, changer de date (de 1800 à 2050) ou de lieu : 36 lieux, de Tromsø à Ushuaïa, ou ta position.
+- Faire tourner la nuit, changer de date (de 1800 à 2050) ou de lieu : 161 lieux, dont 66 en Espagne, de Tromsø à Ushuaïa, ou ta position.
 - Guetter les étoiles filantes : beaucoup de toutes petites, une belle de temps en temps, et davantage les nuits de Perséides, de Géminides et des autres grands essaims.
 - L'emporter hors réseau : une fois ouverte, la page fonctionne sans connexion et s'installe sur l'écran d'accueil.
+
+La page suit la langue de ton navigateur ; deux boutons, en bas, passent du français à l'anglais ou à l'espagnol.
 
 ## Ce qui est exact, ce qui ne l'est pas
 
@@ -51,7 +53,7 @@ Aucune compilation, il faut seulement un petit serveur local :
 python3 -m http.server 8000
 ```
 
-Puis ouvrir <http://localhost:8000>. Pour ajouter une ville, complète la liste `PLACES` dans `index.html`.
+Puis ouvrir <http://localhost:8000>. Les lieux sont ceux du [Ciel de Narbonne](https://github.com/Torvast/ciel-de-narbonne/blob/main/lieux.js), avec les mêmes identifiants : pour en ajouter un, complète `lieux.js` là-bas et la liste `PLACES` dans `index.html` ici.
 
 Sans accélération graphique, la page dessine une version plus simple du puits.
 
@@ -60,7 +62,7 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `index.html` : la page, l'eau et l'éclairage de la pierre (WebGL, sans bibliothèque)
 - `pierre/` : relief et couleurs du puits, sculptés par `outils/sculpter-pierre.py`
 - `astro.js` : les calculs astronomiques, d'après les éléments de Standish (JPL) et les séries de Meeus
-- `textes.js` : tous les textes, en français et en anglais
+- `textes.js` : tous les textes, en français, en anglais et en espagnol
 - `ciel.json` : 5 042 étoiles visibles à l'œil nu, 214 étoiles proches plus faibles, et les constellations
 - `sw.js`, `manifest.webmanifest` : le hors-ligne et l'installation
 - `polices/` : Metamorphous et Alegreya

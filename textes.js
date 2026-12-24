@@ -1,9 +1,9 @@
-/* Tous les textes, en français et en anglais. Une clé présente dans une langue doit l'être dans l'autre. */
+/* Tous les textes, en français, en anglais et en espagnol. Une clé présente dans une langue doit l'être dans l'autre. */
 const TEXTES = (() => {
-  const lunePhase = { fr: ['pleine ou presque', 'croissante', 'décroissante'], en: ['full or nearly', 'waxing', 'waning'] };
+  const lunePhase = { fr: ['pleine ou presque', 'croissante', 'décroissante'], en: ['full or nearly', 'waxing', 'waning'], es: ['llena o casi', 'creciente', 'menguante'] };
   return {
     fr: {
-      titre: 'Le puits de Mímir', locale: 'fr-FR', autre: 'English', credit: 'Creusé à deux, la nuit du 23 au 24 décembre 2026, par', et: 'et',
+      titre: 'Le puits de Mímir', locale: 'fr-FR', credit: 'Creusé à deux, la nuit du 23 au 24 décembre 2026, par', et: 'et',
       description: "Un puits de pierre dont l'eau reflète le vrai ciel, calculé en direct.",
       eau: "L'eau du puits, où se reflète le ciel. Touchez-la pour faire des ondes et nommer une étoile.",
       astres: 'Astres visibles', annee: 'Donne une année au puits', anneeVide: 'Une naissance ?', chercher: 'Chercher',
@@ -14,7 +14,7 @@ const TEXTES = (() => {
       conte2: "On m'a donné une soirée libre et le nom du gardien. J'ai eu envie de savoir ce qui se reflétait dans l'eau cette nuit-là.",
       notes: "Le ciel est à l'envers, l'est à droite quand le nord est en haut, comme dans tout reflet. Étoiles et distances : catalogue HYG 4.1. Au-delà de cent années-lumière, les distances sont approximatives, les années aussi. La Lune et les planètes sont dessinées bien plus grosses qu'en vrai, la Voie lactée et les étoiles filantes sont stylisées. Le récit vient de la Völuspá et de la Gylfaginning.",
       horsLigne: "Une fois ouverte, la page fonctionne aussi sans réseau. Ajoute-la à ton écran d'accueil pour l'emporter là où le ciel est noir.",
-      groupes: ['France métropolitaine', 'Outre-mer', 'Ailleurs'], maPosition: 'Ma position', ici: 'Ici',
+      groupes: ['France métropolitaine', 'Outre-mer', 'Espagne', 'Ailleurs'], maPosition: 'Ma position', ici: 'Ici',
       ouest: 'O',
       cielDe: p => `Le ciel ${p.de}, en ce moment, `, cielIci: "Le ciel d'ici, en ce moment, ",
       dirs: ['le nord', 'le nord-est', "l'est", 'le sud-est', 'le sud', 'le sud-ouest', "l'ouest", 'le nord-ouest'],
@@ -52,7 +52,7 @@ const TEXTES = (() => {
       carteAnnee: (a, loin, ancien) => ancien ? 'Sa lumière est partie avant notre ère' : `Sa lumière est partie ${loin ? 'vers' : 'en'} ${a}`, carteArrive: "et n'arrive que maintenant.", carteDans: c => `Constellation : ${c}`
     },
     en: {
-      titre: "Mímir's well", locale: 'en-GB', autre: 'Français', credit: 'Dug by two, on the night of 23 to 24 December 2026, by', et: 'and',
+      titre: "Mímir's well", locale: 'en-GB', credit: 'Dug by two, on the night of 23 to 24 December 2026, by', et: 'and',
       description: 'A stone well whose water reflects the real sky, computed live.',
       eau: 'The water of the well, reflecting the sky. Touch it to make ripples and name a star.',
       astres: 'Visible now', annee: 'Give the well a year', anneeVide: 'A birth?', chercher: 'Search',
@@ -63,12 +63,12 @@ const TEXTES = (() => {
       conte2: "I was given a free evening and the guardian's name. I wanted to know what the water was reflecting that night.",
       notes: 'The sky is reversed, with east on the right when north is up, as in any reflection. Stars and distances: HYG 4.1 catalogue. Beyond a hundred light-years, distances are approximate, and so are the years. The Moon and planets are drawn much larger than life; the Milky Way and shooting stars are stylised. The story comes from the Völuspá and the Gylfaginning.',
       horsLigne: 'Once opened, the page also works without a network. Add it to your home screen and take it where the sky is dark.',
-      groupes: ['Mainland France', 'Overseas France', 'Elsewhere'], maPosition: 'My location', ici: 'Here',
+      groupes: ['Mainland France', 'Overseas France', 'Spain', 'Elsewhere'], maPosition: 'My location', ici: 'Here',
       ouest: 'W',
       cielDe: p => `The sky over ${p.en}, right now, `, cielIci: 'The sky above you, right now, ',
       dirs: ['the north', 'the north-east', 'the east', 'the south-east', 'the south', 'the south-west', 'the west', 'the north-west'],
       ou: (h, d) => `${h}° above the horizon, towards ${d}`,
-      noms: { Lune: 'Moon', Mercure: 'Mercury', Vénus: 'Venus', Saturne: 'Saturn', Bételgeuse: 'Betelgeuse', Véga: 'Vega', Altaïr: 'Altair', Aldébaran: 'Aldebaran', Régulus: 'Regulus', 'Étoile Polaire': 'Polaris', 'Alpha du Centaure': 'Alpha Centauri', 'Étoile de Barnard': "Barnard's Star", 'Étoile de Luyten': "Luyten's Star", 'Étoile de Kapteyn': "Kapteyn's Star", 'Étoile de Van Maanen': "Van Maanen's Star" }, laLune: 'The Moon',
+      noms: { Lune: 'Moon', Mercure: 'Mercury', Vénus: 'Venus', Saturne: 'Saturn', Bételgeuse: 'Betelgeuse', Véga: 'Vega', Altaïr: 'Altair', Aldébaran: 'Aldebaran', Régulus: 'Regulus', 'Étoile Polaire': 'Polaris', 'Alpha du Centaure': 'Alpha Centauri', Antarès: 'Antares', 'Étoile de Barnard': "Barnard's Star", 'Étoile de Luyten': "Luyten's Star", 'Étoile de Kapteyn': "Kapteyn's Star", 'Étoile de Van Maanen': "Van Maanen's Star" }, laLune: 'The Moon',
       lune: (pct, k, ou) => `${pct}% lit, ${lunePhase.en[k]}, ${ou}. Its light is a little over a second old.`,
       luneEclipse: (tot, pct, ou) => tot ? `Total eclipse. The Moon, ${ou}, is entirely inside the Earth's shadow. That red is the light of every sunset happening right then.` : `Partial eclipse: ${pct}% of its diameter is in the Earth's shadow. It is ${ou}.`,
       planete: (ou, t) => `A planet, ${ou}. Its light took ${t} to get here.`, minutes: m => m < 60 ? `${m} minutes` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`,
@@ -99,6 +99,55 @@ const TEXTES = (() => {
       carteTitre: 'A star to give', carteMot: 'A few words (optional)', carteExemple: 'For you', enregistrer: 'Save', partager: 'Share', fermer: 'Close',
       carteAide: 'If the button does nothing, press and hold the image to save it.',
       carteAnnee: (a, loin, ancien) => ancien ? 'Its light left before the Common Era' : `Its light left ${loin ? 'around' : 'in'} ${a}`, carteArrive: 'and is only arriving now.', carteDans: c => `Constellation: ${c}`
+    },
+    es: {
+      titre: 'El pozo de Mímir', locale: 'es-ES', credit: 'Excavado a dos, la noche del 23 al 24 de diciembre de 2026, por', et: 'y',
+      description: 'Un pozo de piedra cuya agua refleja el cielo real, calculado en directo.',
+      eau: 'El agua del pozo, donde se refleja el cielo. Tócala para hacer ondas y nombrar una estrella.',
+      astres: 'Astros visibles', annee: 'Dale un año al pozo', anneeVide: '¿Un nacimiento?', chercher: 'Buscar',
+      anneeAide: 'Mostrará una estrella cuya luz partió ese año y no llega hasta ahora.',
+      nuit: 'Hacer girar la noche', maintenant: 'Ahora', lever: 'Alzar la vista', leverAide: 'El mismo cielo, en el mismo instante, visto desde el suelo',
+      ailleurs: 'Otra noche, otro lugar', date: 'Fecha', lieu: 'Lugar', eclipse: 'Ir al próximo eclipse de Luna',
+      conte1: 'Odín quería beber de este pozo. Mímir, que lo guarda, le pidió un ojo a cambio, y el ojo se quedó en el fondo. No se ve cuando el agua está en calma: solo muestra el cielo. Hay que enturbiarla.',
+      conte2: 'Me dieron una velada libre y el nombre del guardián. Quise saber qué se reflejaba en el agua aquella noche.',
+      notes: 'El cielo está al revés, con el este a la derecha cuando el norte está arriba, como en todo reflejo. Estrellas y distancias: catálogo HYG 4.1. Más allá de cien años luz, las distancias son aproximadas, y los años también. La Luna y los planetas están dibujados mucho más grandes que en la realidad; la Vía Láctea y las estrellas fugaces están estilizadas. El relato procede de la Völuspá y de la Gylfaginning.',
+      horsLigne: 'Una vez abierta, la página también funciona sin conexión. Añádela a tu pantalla de inicio para llevarla allí donde el cielo es oscuro.',
+      groupes: ['Francia metropolitana', 'Francia de ultramar', 'España', 'Otros lugares'], maPosition: 'Mi ubicación', ici: 'Aquí',
+      ouest: 'O',
+      cielDe: p => `El cielo de ${/^(Guayana|Polinesia)/.test(p.es) ? 'la ' : ''}${p.es}, ahora mismo, `, cielIci: 'El cielo de aquí, ahora mismo, ',
+      dirs: ['el norte', 'el noreste', 'el este', 'el sureste', 'el sur', 'el suroeste', 'el oeste', 'el noroeste'],
+      ou: (h, d) => `a ${h}° de altura, hacia ${d}`,
+      noms: { Lune: 'Luna', Mercure: 'Mercurio', Vénus: 'Venus', Mars: 'Marte', Jupiter: 'Júpiter', Saturne: 'Saturno', Sirius: 'Sirio', Canopus: 'Canopo', Arcturus: 'Arturo', Procyon: 'Proción', Pollux: 'Pólux', Castor: 'Cástor', Spica: 'Espiga', Antarès: 'Antares', Denebola: 'Denébola', Bételgeuse: 'Betelgeuse', Véga: 'Vega', Altaïr: 'Altair', Aldébaran: 'Aldebarán', Régulus: 'Régulo', 'Étoile Polaire': 'Estrella Polar', 'Alpha du Centaure': 'Alfa Centauri', 'Proxima Centauri': 'Próxima Centauri', 'Étoile de Barnard': 'Estrella de Barnard', 'Étoile de Luyten': 'Estrella de Luyten', 'Étoile de Kapteyn': 'Estrella de Kapteyn', 'Étoile de Van Maanen': 'Estrella de Van Maanen' }, laLune: 'La Luna',
+      lune: (pct, k, ou) => `Iluminada al ${pct} %, ${lunePhase.es[k]}, ${ou}. Su luz tiene poco más de un segundo.`,
+      luneEclipse: (tot, pct, ou) => tot ? `Eclipse total. La Luna, ${ou}, está por completo en la sombra de la Tierra. Ese rojo es la luz de todas las puestas de Sol de ese momento.` : `Eclipse parcial: el ${pct} % de su diámetro está en la sombra de la Tierra. Se ve ${ou}.`,
+      planete: (ou, t) => `Un planeta, ${ou}. Su luz ha tardado ${t} en llegar.`, minutes: m => m < 60 ? `${m} minutos` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`,
+      sansNom: 'Estrella sin nombre', distInconnue: c => `Constelación: ${c}. Su distancia se conoce mal.`,
+      etoile: (c, env, al) => `Constelación: ${c}, a ${env ? 'unos ' : ''}${al} años luz.`,
+      partieEn: a => `Su luz partió en ${a}.`, partieVers: a => `Su luz partió hacia el año ${a}.`, partieAvant: 'Su luz partió antes de nuestra era.',
+      exacte: (a, loin) => `Su luz partió ${loin ? 'hacia' : 'en'} ${a}, el año que buscabas, y no llega hasta ahora.`,
+      proche: (a, loin) => `Ninguna estrella que el pozo conozca tiene exactamente esa fecha, vista desde aquí esta noche. Esta es la que más se acerca: ${loin ? 'hacia ' : ''}${a}.`,
+      tournee: 'El pozo ha hecho girar la noche hasta encontrarla.', const: c => `Constelación: ${c}.`,
+      oeil: 'Visible a simple vista.', oeilNoir: 'Visible a simple vista en una noche oscura, lejos de las ciudades.',
+      faible: m => `Demasiado débil para tus ojos, pero está ahí: harían falta ${m < 9 ? 'unos prismáticos' : m < 11.5 ? 'un telescopio pequeño' : 'un buen telescopio'}.`.replace('harían falta un ', 'haría falta un '),
+      jour: 'El día la oculta, pero está ahí.', approx: 'A esa distancia, el año es aproximado.',
+      copier: 'Copiar el enlace', copie: 'Enlace copiado', carte: 'Hacer una tarjeta',
+      attend: ['El pozo espera un año', 'Por ejemplo, el de un nacimiento.'],
+      tropTot: a => ['Demasiado pronto', `La estrella más cercana está a más de cuatro años luz. La luz de ${a} aún está en camino.`],
+      tait: ['El pozo calla', 'El catálogo de estrellas aún no ha llegado.'], rien: ['Nada de ese año', 'Ninguna estrella del catálogo se acerca, vista desde aquí.'],
+      accueil: 'Toca el agua', accueilTexte: 'Cada estrella tiene una fecha.', accueilJour: 'Es de día sobre el pozo. Las estrellas están ahí, pero el Sol las oculta.', accueilSoir: 'Entre dos luces: solo se adivinan las estrellas más brillantes.', cetteNuit: 'Ver esta noche',
+      nuitNon: ['Ahora no hay noche de verdad', 'En esta época, el Sol no baja lo suficiente aquí.'], essaim: n => ` Y las ${n} pasan estas noches: mira bien.`,
+      essaims: ['Cuadrántidas', 'Líridas', 'Eta Acuáridas', 'Perseidas', 'Oriónidas', 'Leónidas', 'Gemínidas', 'Úrsidas'],
+      sombre: ['Solo agua oscura', 'Prueba más cerca de una estrella brillante.'], plein: ['El día oculta las estrellas', 'Aun así, están ahí. Haz girar la noche para encontrarlas.'],
+      runes: [['Mímir', 'Estas cinco runas escriben mimiR, el nombre del guardián, con el alfabeto de los vikingos.'], ['Odín', 'Estas cuatro runas escriben uþin: Odín, el que quiso beber aquí.'], ['Auga', 'Estas cuatro runas escriben auka, por auga: el ojo. El que se quedó en el fondo.']],
+      runesJour: 'Solo brillan de noche.',
+      couchee: 'Bajo el horizonte en ese instante.', cetteEtoile: 'Esta estrella',
+      posNon: ['Ubicación no encontrada', 'Tu navegador no la ha dado. Elige en la lista la ciudad más cercana.'],
+      charge: ['Las estrellas no han venido', 'No se ha podido cargar el catálogo. Recarga la página para volver a intentarlo.'],
+      eclipseNon: ['Ningún eclipse a la vista', 'Ninguno será visible desde aquí en los próximos años.'],
+      eclipseVue: tot => tot ? 'Próximo eclipse total visible desde aquí.' : 'Próximo eclipse parcial visible desde aquí.',
+      carteTitre: 'Una estrella para regalar', carteMot: 'Unas palabras (opcional)', carteExemple: 'Para ti', enregistrer: 'Guardar', partager: 'Compartir', fermer: 'Cerrar',
+      carteAide: 'Si el botón no hace nada, mantén pulsada la imagen para guardarla.',
+      carteAnnee: (a, loin, ancien) => ancien ? 'Su luz partió antes de nuestra era' : `Su luz partió ${loin ? 'hacia' : 'en'} ${a}`, carteArrive: 'y no llega hasta ahora.', carteDans: c => `Constelación: ${c}`
     }
   };
 })();
