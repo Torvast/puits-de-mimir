@@ -65,8 +65,11 @@ main{max-width:620px;margin:0 auto;padding:0 18px 48px}
 #say span{color:var(--soft)}
 #tonight{display:block;margin:0 auto 18px;padding:0 22px}
 #near{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 20px}
-#near button{min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:22px;background:var(--field)}
-#near button[aria-pressed=true]{border-color:var(--moss);color:var(--moss)}
+#near button,#listen button{min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:22px;background:var(--field)}
+#listen{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px}
+#listen button{display:flex;align-items:center;gap:8px}
+#snd .w{opacity:0}#snd.on .w{opacity:1}
+#near button[aria-pressed=true],#mus[aria-pressed=true]{border-color:var(--moss);color:var(--moss)}
 .time{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-top:1px solid var(--line);padding-top:16px}
 .time label{grid-column:1/-1}
 .time input{width:100%;height:44px;margin:0;accent-color:var(--moss)}
@@ -100,6 +103,7 @@ details[open] summary::before{content:"\2212"}
 <main>
   <div id="say" aria-live="polite"><b>Touche l'eau</b><span>Chaque étoile a une date.</span></div>
   <button class="go" id="tonight" data-t="cetteNuit" hidden>Voir cette nuit</button>
+  <div id="listen" role="group" aria-label="Son" data-al="son" hidden><button id="snd"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13l-4.5 4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span></span></button><button id="mus" data-t="musique" hidden>Musique</button></div>
   <div id="near" role="group" aria-label="Astres visibles" data-al="astres"></div>
   <a class="up" id="up" href="https://torvast.github.io/ciel-de-narbonne/"><b data-t="lever">Lever les yeux</b><span data-t="leverAide">Le même ciel, au même instant, vu depuis le sol</span></a>
   <form id="year" novalidate>
@@ -126,6 +130,7 @@ details[open] summary::before{content:"\2212"}
     <p data-t="conte1">Odin voulait boire à ce puits. Mímir, qui le garde, demanda un œil en échange, et l'œil est resté au fond. On ne le voit pas quand l'eau est calme : elle ne montre que le ciel. Il faut la troubler.</p>
     <p data-t="conte2">On m'a donné une soirée libre et le nom du gardien. J'ai eu envie de savoir ce qui se reflétait dans l'eau cette nuit-là.</p>
     <small data-t="notes">Le ciel est à l'envers, l'est à droite quand le nord est en haut, comme dans tout reflet. Étoiles et distances : catalogue HYG 4.1. Au-delà de cent années-lumière, les distances sont approximatives, les années aussi. La Lune et les planètes sont dessinées bien plus grosses qu'en vrai, la Voie lactée et les étoiles filantes sont stylisées. Le récit vient de la Völuspá et de la Gylfaginning.</small>
+    <small data-t="notesSon">Le son est calculé par la page, comme le ciel : aucun enregistrement. Il suit l'heure et la saison du puits. Huit runes différentes, huit notes : la mélodie joue les trois mots gravés. Les étoiles rouges sonnent grave, les bleues aigu. Sur un téléphone, le mode silencieux peut le couper.</small>
     <small data-t="horsLigne">Une fois ouverte, la page fonctionne aussi sans réseau. Ajoute-la à ton écran d'accueil pour l'emporter là où le ciel est noir.</small>
     <small><span data-t="credit">Creusé à deux, la nuit du 23 au 24 décembre 2026, par</span> <a href="https://github.com/Torvast">Torvast</a> <span data-t="et">et</span> Claude.</small>
     <div id="langs"></div>
@@ -141,7 +146,8 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=3"></script>
-<script src="textes.js?v=8"></script>
+<script src="textes.js?v=9"></script>
+<script src="sons.js?v=1"></script>
 <script>
 {
 /* Les lieux : copie de lieux.js, dans « Le ciel de Narbonne » (MIT ; coordonnées en partie de GeoNames, CC BY 4.0).
@@ -436,7 +442,14 @@ function drawSky(){
   /* « Lever les yeux » : même nuit, même minute, dans l'autre projet */
   $('up').href='https://torvast.github.io/ciel-de-narbonne/'+(asked?'?lang='+lang:'')+'#'+nearestPlace().id+'-'+civil(new Date(d-432e5))+'-'+wall(d).slice(11).replace(':','');
   $('now').disabled=today;
-  chips(); dirty=true;
+  chips(); dirty=true; ambiance(d);
+}
+
+/* l'ambiance suit l'heure solaire, la saison et la latitude du puits : grillons des nuits chaudes, cigales des étés méditerranéens */
+function ambiance(d){
+  const jour=(d-Date.UTC(d.getUTCFullYear(),0,1))/864e5, a=Math.abs(LAT), t=((d/36e5+LON/15)%24+24)%24;
+  const ete=clamp(1-a/55+.45*Math.cos((jour-200)/58.13)*Math.sign(LAT)*Math.min(1,a/30));
+  Sons.scene({alt:sunAlt,montant:t<12,ete,cigales:ete>.55&&LAT>35&&LAT<45.5&&LON>-10&&LON<36,eclipse:copper});
 }
 
 const where=o=>X.ou(Math.round(o.alt),X.dirs[Math.round(o.az/45)%8]);
@@ -488,7 +501,7 @@ function search(y){
   if(best.turned!==undefined){offset=best.turned;$('t').value=offset;best.turned=true}
   best.wanted=y; [best.x,best.y]=proj(best.alt,best.az); pick(best,true);
 }
-function pick(o,drip){sel=o; if(drip) drop(o.x/SK,o.y/SK,1); drawSky(); tell(sel)}
+function pick(o,drip){sel=o; if(drip) drop(o.x/SK,o.y/SK,1); drawSky(); tell(sel); Sons.etoile(o.ci??(o.name==='Lune'?1.6:.7))}
 
 /* ---------- l'eau : une vraie équation d'onde sur une grille ---------- */
 const N=192, h=new Float32Array(N*N), v=new Float32Array(N*N), tr=new Float32Array(N*N), inside=new Uint8Array(N*N), px=new Uint8Array(N*N*4);
@@ -496,6 +509,7 @@ for(let j=0;j<N;j++)for(let i=0;i<N;i++) inside[j*N+i]=Math.hypot(i-N/2+.5,j-N/2
 for(let i=0;i<px.length;i+=4){px[i]=px[i+1]=128;px[i+3]=255} /* le pourtour de la grille ne bouge jamais */
 let energy=0;
 function drop(x,y,k){
+  Sons.goutte(x,k);
   if(flat){rings.push({x,y,k,t:performance.now()});if(!still||k>1)trouble=Math.min(1.3,trouble+k*.42*Math.max(0,1-Math.hypot(x-.5,y-.5)*1.6));calm=0;return}
   const cx=x*N, cy=y*N, r=3.4+k*1.3;
   for(let j=Math.max(1,cy-9|0);j<Math.min(N-1,cy+10);j++)for(let i=Math.max(1,cx-9|0);i<Math.min(N-1,cx+10);i++){
@@ -742,10 +756,11 @@ function frame(t){
   if(dirty||calm<200) paint();
 }
 const spot=e=>{const b=water.getBoundingClientRect(),x=(e.clientX-b.left-W/2)/R,y=(e.clientY-b.top-H/2)/R;return Math.hypot(x,y)>1?null:[(x+1)/2,(y+1)/2]};
+function glow(word,when){RUNES.filter(o=>o.word===word).forEach((o,i)=>o.call=when(i));calm=0}
 function touchRune(e){
   const b=water.getBoundingClientRect(),x=(e.clientX-b.left-W/2)/R,y=-(e.clientY-b.top-H/2)/R; let best=null,bd=.17;
   for(const o of RUNES){const d=Math.hypot(o.x*RUNE_R-x,o.y*RUNE_R-y);if(d<bd){bd=d;best=o}} if(!best) return;
-  const t=performance.now(); RUNES.filter(o=>o.word===best.word).forEach((o,i)=>o.call=t+i*(still?0:170)); calm=0;
+  if(!Sons.mot(best.word)||still) glow(best.word,i=>performance.now()+i*(still?0:170));
   sel=null; drawSky(); const [a,c]=X.runes[best.word]; say(a,c+(runeNight()>0?'':' '+X.runesJour));
 }
 let trail=null;
@@ -759,6 +774,13 @@ water.addEventListener('click',e=>{
   if(best){best.wanted=undefined;pick(best)} else {sel=null;say(...(night?X.sombre:X.plein));drawSky()}
 });
 $('year').addEventListener('submit',e=>{e.preventDefault();$('y').blur();search(+$('y').value);if(sel?.wanted)stage.scrollIntoView({block:'start',behavior:still?'auto':'smooth'})});
+/* ---------- le son : jamais sans un appui ; seul le choix « avec ou sans musique » est retenu ---------- */
+let ringing=false, music=memory.get('musique')!=='non';
+Sons.musique(music); Sons.surChant((n,times)=>{if(!still)glow(n,i=>times[i])});
+function soundLabels(){$('snd').lastElementChild.textContent=ringing?X.sonOff:X.sonOn;$('snd').classList.toggle('on',ringing);$('mus').hidden=!ringing;$('mus').setAttribute('aria-pressed',music)}
+$('listen').hidden=!Sons.possible;
+$('snd').addEventListener('click',()=>{ringing=!ringing;ringing?Sons.allume():Sons.eteint();soundLabels()});
+$('mus').addEventListener('click',()=>{music=!music;memory.set('musique',music?'oui':'non');Sons.musique(music);soundLabels()});
 let raf=0;
 function welcome(){if(!night)return say(X.accueil,sunAlt<0?X.accueilSoir:X.accueilJour);const sh=!still&&shower();say(X.accueil,X.accueilTexte+(sh?X.essaim(X.essaims[sh[0]]):''))}
 function moved(){
@@ -808,7 +830,7 @@ function speak(){
   water.setAttribute('aria-label',X.eau);$('langs').replaceChildren(...Object.keys(LANGS).filter(l=>l!==lang).map(l=>{const b=document.createElement('button');b.className='plain';b.lang=l;b.textContent=LANGS[l];b.onclick=()=>choose(l);return b}));
   /* Narbonne en tête ; l'Espagne d'abord pour qui lit en espagnol */
   $('place').replaceChildren(...(lang==='es'?[2,0,1,3]:[0,1,2,3]).map(i=>{const o=document.createElement('optgroup');o.label=X.groupes[i];o.append(...PLACES.filter(p=>p.gr===i).sort((a,b)=>(b.id==='narbonne')-(a.id==='narbonne')||a[lang].localeCompare(b[lang],lang)).map(p=>new Option(p[lang],p.id)));return o}),new Option(X.maPosition,'ici'));
-  $('place').value=here.id;
+  $('place').value=here.id; soundLabels();
 }
 function choose(l){lang=l;memory.set('langue',l);speak();stones();moved();scrollTo({top:0,behavior:still?'auto':'smooth'})}
 

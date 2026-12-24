@@ -19,6 +19,7 @@ En los relatos nórdicos, Odín quiso beber de este pozo, y Mímir, que lo guard
 - Ir al próximo eclipse de Luna visible desde aquí, por ejemplo [el del 31 de diciembre de 2028](https://torvast.github.io/puits-de-mimir/?lang=es#narbonne-2028-12-31-1752).
 - Enturbiar el agua, varias veces, hacia el centro.
 - Despertar las runas: grabadas en el brocal, apagadas de día, respiran de noche y se encienden cuando una onda alcanza la piedra. Al tocar una, se lee la palabra que escribe.
+- **Escuchar el pozo**: un botón despierta gotas, viento, pájaros al alba, grillos en las noches cálidas, cigarras en las tardes del verano mediterráneo y un búho. La música se quita aparte. Nada suena sin pulsar.
 - Ver cómo la página sigue al Sol: clara de día, cálida en el crepúsculo, oscura de noche. Durante el día, un botón lleva a la noche siguiente.
 - Hacer girar la noche, cambiar de fecha (de 1800 a 2050) o de lugar: 161 lugares, 66 de ellos en España, de Tromsø a Ushuaia, o tu ubicación.
 - Esperar las estrellas fugaces: muchas muy pequeñas, una hermosa de vez en cuando, y más en las noches de Perseidas, Gemínidas y las demás lluvias importantes.
@@ -39,6 +40,8 @@ La página sigue el idioma de tu navegador; dos botones, al final, permiten pasa
 | Vía Láctea, estrellas fugaces | Estilizadas, sobre el verdadero plano galáctico y desde los verdaderos radiantes |
 | Ondas | Una ecuación de onda real, en una cuadrícula de 192 × 192 |
 | Luz sobre la piedra | Viene de la dirección real del Sol o de la Luna. El pozo es imaginario |
+| Sonido | Calculado por completo, igual que el cielo: sin grabaciones. Los animales son imaginados, a la manera de los reales |
+| Música | Original. Ocho runas distintas en el brocal, ocho notas: la melodía toca *mimiR*, *uþin* y *auka*, con variaciones al azar. No es una reconstrucción de música vikinga |
 | Runas | Futhark joven auténtico, el alfabeto de la época vikinga. Las grafías *mimiR*, *uþin* y *auka* son verosímiles, no copiadas de una inscripción |
 | Tamaño de la Luna y los planetas | Muy ampliado |
 | Un pozo que refleja todo el cielo | Imposible, claro |
@@ -57,11 +60,11 @@ Después, abre <http://localhost:8000>. Los archivos y las herramientas se descr
 
 ## Privacidad
 
-Sin cuenta, sin rastreadores, sin nada cargado desde otro sitio. Tu ubicación, si la das, se redondea a la décima de grado y se queda en tu navegador. El año que buscas solo se escribe en el enlace, si lo copias. La tarjeta se dibuja en tu dispositivo. Solo se recuerdan el lugar y el idioma elegidos, en tu navegador. «Alzar la vista» no se lleva tu ubicación: solo la ciudad más cercana de la lista.
+Sin cuenta, sin rastreadores, sin nada cargado desde otro sitio. Tu ubicación, si la das, se redondea a la décima de grado y se queda en tu navegador. El año que buscas solo se escribe en el enlace, si lo copias. La tarjeta se dibuja en tu dispositivo. Solo se recuerdan el lugar, el idioma y la opción de música, en tu navegador. «Alzar la vista» no se lleva tu ubicación: solo la ciudad más cercana de la lista.
 
 ## Licencia y créditos
 
-© 2026 Torvast. Todo el proyecto está bajo licencia [Creative Commons Atribución-CompartirIgual 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es) ([texto completo](LICENSE)): puedes reutilizarlo y modificarlo, siempre que cites la fuente y compartas tu versión bajo la misma licencia. Las tipografías conservan la suya, la Open Font License. Las fuentes de los datos y las tipografías se detallan en [LICENCES-TIERCES.md](LICENCES-TIERCES.md) (en francés).
+© 2026 Torvast. Todo el proyecto, música y sonidos incluidos, está bajo licencia [Creative Commons Atribución-CompartirIgual 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es) ([texto completo](LICENSE)): puedes reutilizarlo y modificarlo, siempre que cites la fuente y compartas tu versión bajo la misma licencia. Las tipografías conservan la suya, la Open Font License. Las fuentes de los datos y las tipografías se detallan en [LICENCES-TIERCES.md](LICENCES-TIERCES.md) (en francés).
 
 Excavado a dos, la noche del 23 al 24 de diciembre de 2026:
 

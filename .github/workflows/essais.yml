@@ -1,0 +1,30 @@
+# À chaque modification de la page : on l'ouvre dans les moteurs de Chrome, Firefox et Safari, et on écoute le puits.
+name: Banc d'essai
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  navigateurs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        moteur: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Installer le navigateur
+        run: |
+          python3 -m venv /tmp/essais
+          /tmp/essais/bin/pip install --quiet playwright==1.63.0
+          /tmp/essais/bin/playwright install --with-deps ${{ matrix.moteur }}
+      - name: Essayer la page
+        run: /tmp/essais/bin/python outils/essais.py ${{ matrix.moteur }}

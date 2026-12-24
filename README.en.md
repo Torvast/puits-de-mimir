@@ -19,6 +19,7 @@ In the Norse stories, Odin wanted to drink from this well, and Mímir, who guard
 - Go to the next lunar eclipse visible from here, for example [that of 31 December 2028](https://torvast.github.io/puits-de-mimir/?lang=en#narbonne-2028-12-31-1752).
 - Disturb the water, several times, near the centre.
 - Wake the runes: carved into the rim, dark by day, they breathe at night and flare when a ripple reaches the stone. Touch one to learn the word it spells.
+- **Listen to the well**: a button wakes drops, wind, birds at dawn, crickets on warm nights, cicadas on Mediterranean summer afternoons, an owl. The music can be turned off separately. Nothing sounds until you press.
 - See the page follow the Sun: light by day, warm at dusk, dark at night. During the day, a button leads to the next night.
 - Turn the night, change the date (1800 to 2050) or the place: 161 places, 66 of them in Spain, from Tromsø to Ushuaia, or your own location.
 - Watch for shooting stars: many tiny ones, a fine one now and then, and more of them on the nights of the Perseids, the Geminids and the other major showers.
@@ -39,6 +40,8 @@ The page follows your browser's language; two buttons at the bottom switch betwe
 | Milky Way, shooting stars | Stylised, along the true galactic plane and from the true radiants |
 | Ripples | A real wave equation, on a 192 × 192 grid |
 | Light on the stone | Comes from the true direction of the Sun or Moon. The well itself is imaginary |
+| Sound | Entirely computed, like the sky: no recordings. The creatures are imagined, in the manner of real ones |
+| Music | Original. Eight different runes on the rim, eight notes: the melody plays *mimiR*, *uþin* and *auka*, with random variations. It is not a reconstruction of Viking music |
 | Runes | Real Younger Futhark, the alphabet of the Viking Age. The spellings *mimiR*, *uþin* and *auka* are plausible, not copied from an inscription |
 | Size of the Moon and planets | Greatly enlarged |
 | A well that reflects the whole sky | Impossible, of course |
@@ -63,20 +66,21 @@ Without graphics acceleration, the page draws a simpler version of the well.
 - `pierre/`: relief and colours of the well, sculpted by `outils/sculpter-pierre.py`
 - `astro.js`: the astronomy, from Standish's elements (JPL) and Meeus's series
 - `textes.js`: every text, in French, English and Spanish
+- `sons.js`: the ambience and music, computed with Web Audio
 - `ciel.json`: 5,042 naked-eye stars, 214 fainter nearby stars, and the constellations
 - `sw.js`, `manifest.webmanifest`: offline use and installation
 - `polices/`: Metamorphous and Alegreya
-- `outils/`: scripts that regenerate `ciel.json` and redo the comparisons
+- `outils/`: scripts that regenerate `ciel.json`, redo the comparisons, measure the sound and open the page in the Chrome, Firefox and Safari engines
 
-After changing `astro.js`, `textes.js`, `ciel.json` or `pierre/`, raise their `?v=` number in `index.html` and `sw.js`, along with the cache name.
+After changing `astro.js`, `textes.js`, `sons.js`, `ciel.json` or `pierre/`, raise their `?v=` number in `index.html` and `sw.js`, along with the cache name.
 
 ## Privacy
 
-No account, no tracker, nothing loaded from another site. Your location, if you give it, is rounded to a tenth of a degree and stays in your browser. The year you look for is only written in the link, if you copy it. The card is drawn on your device. Only the chosen place and language are remembered, in your browser. "Look up" does not carry your location: only the nearest place on the list.
+No account, no tracker, nothing loaded from another site. Your location, if you give it, is rounded to a tenth of a degree and stays in your browser. The year you look for is only written in the link, if you copy it. The card is drawn on your device. Only the chosen place, language and music setting are remembered, in your browser. "Look up" does not carry your location: only the nearest place on the list.
 
 ## Licence and credits
 
-© 2026 Torvast. The whole project is under the [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/) licence ([full text](LICENSE)): you may reuse and modify it, provided you credit the source and share your version under the same licence. The fonts keep their own licence, the Open Font License. Data and font sources are detailed in [LICENCES-TIERCES.md](LICENCES-TIERCES.md) (in French).
+© 2026 Torvast. The whole project, music and sounds included, is under the [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/) licence ([full text](LICENSE)): you may reuse and modify it, provided you credit the source and share your version under the same licence. The fonts keep their own licence, the Open Font License. Data and font sources are detailed in [LICENCES-TIERCES.md](LICENCES-TIERCES.md) (in French).
 
 Dug by two, on the night of 23 to 24 December 2026:
 
