@@ -93,6 +93,7 @@ Un nombre, una fecha y un lugar de nacimiento juntos dicen mucho de alguien, y l
 - para un nacimiento de hace menos de dieciocho años, la fecha y el lugar aparecen desmarcados en la imagen, y una nota explica por qué;
 - cada dato tiene su casilla: desmarca lo que no haga falta, incluido el nombre;
 - un mensaje privado a la familia es mejor que una publicación;
+- pregunta al niño, si tiene edad para opinar, y pide el acuerdo del otro progenitor, como aconseja la CNIL para las fotos;
 - el enlace de un cielo de nacimiento contiene la fecha, la hora y el lugar: envíalo solo a personas de confianza;
 - no escribas nunca la fecha de nacimiento de un niño en una propuesta en GitHub: allí sería pública.
 

@@ -119,6 +119,7 @@ Un prénom, une date et un lieu de naissance réunis en disent long sur quelqu'u
 - pour une naissance de moins de dix-huit ans, la date et le lieu sont décochés d'avance sur l'image, et un mot l'explique ;
 - chaque information a sa case : décoche ce qui n'est pas utile, le prénom compris ;
 - un message privé aux proches vaut mieux qu'un post public ;
+- demande son avis à l'enfant, s'il est en âge de le donner, et son accord à l'autre parent, comme le conseille la CNIL pour les photos ;
 - le lien d'un ciel de naissance contient la date, l'heure et le lieu : ne l'envoie qu'à des personnes de confiance ;
 - n'écris jamais la date de naissance d'un enfant dans une proposition sur GitHub, elle y serait publique.
 

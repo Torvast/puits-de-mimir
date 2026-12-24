@@ -112,6 +112,7 @@ A first name, a birth date and a birthplace together say a lot about someone, an
 - for a birth less than eighteen years ago, the date and place start unticked on the image, with a note saying why;
 - each piece of information has its own checkbox: untick what is not needed, the name included;
 - a private message to family is better than a public post;
+- ask the child, if old enough, and get the other parent's agreement, as the CNIL advises for photos;
 - the link to a birth sky contains the date, time and place: send it only to people you trust;
 - never write a child's birth date in a suggestion on GitHub, where it would be public.
 
