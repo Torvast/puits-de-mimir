@@ -58,7 +58,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.depot.outputs.page_url }}
+      url: ${{ steps.depot.outputs.page_url || steps.encore.outputs.page_url }}
     concurrency:
       group: publier
       cancel-in-progress: false
@@ -83,6 +83,20 @@ jobs:
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: /tmp/site
+          name: site-${{ github.run_attempt }} # un nom par tentative : relancer ne crée pas de doublon
+      # GitHub met parfois quelques secondes à retrouver le paquet qu'il vient de recevoir : on attend, et on réessaie une fois
+      - if: steps.tri.outputs.va == 'oui'
+        run: sleep 10
       - if: steps.tri.outputs.va == 'oui'
         id: depot
+        continue-on-error: true
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: site-${{ github.run_attempt }}
+      - if: steps.tri.outputs.va == 'oui' && steps.depot.outcome == 'failure'
+        run: sleep 60
+      - if: steps.tri.outputs.va == 'oui' && steps.depot.outcome == 'failure'
+        id: encore
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: site-${{ github.run_attempt }}
