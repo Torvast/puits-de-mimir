@@ -26,5 +26,11 @@ jobs:
           python3 -m venv /tmp/essais
           /tmp/essais/bin/pip install --quiet playwright==1.63.0
           /tmp/essais/bin/playwright install --with-deps ${{ matrix.moteur }}
+      - name: Brancher une carte son virtuelle
+        run: |
+          sudo apt-get install -y -qq pulseaudio > /dev/null
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=puits
+          pactl set-default-sink puits
       - name: Essayer la page
         run: /tmp/essais/bin/python outils/essais.py ${{ matrix.moteur }}

@@ -76,7 +76,7 @@ with sync_playwright() as p:
             q.click('#run')
             verifie('son réglé', q.get_attribute('#mus', 'aria-pressed') == 'false' and q.get_attribute('#run', 'aria-pressed') == 'true', l)
         else:
-            print('  son en attente', l)
+            verifie('son réveillé par un geste', not os.environ.get('CI'), l)
         b = q.locator('#water').bounding_box()
         for i in range(12):
             q.mouse.click(b['x'] + b['width'] * (.3 + .035 * i), b['y'] + b['height'] * (.35 + .03 * (i * 5 % 11)))
