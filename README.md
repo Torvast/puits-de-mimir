@@ -17,8 +17,8 @@ Dans les récits nordiques, Odin voulut boire à ce puits, et Mímir, qui le gar
 - **En faire une carte**, avec un petit mot, à enregistrer ou à partager.
 - **Lever les yeux** : le même ciel, au même instant, dans [Le ciel de Narbonne](https://github.com/Torvast/ciel-de-narbonne), et retour.
 - Aller à la prochaine éclipse de Lune visible d'ici, par exemple [celle du 31 décembre 2028](https://torvast.github.io/puits-de-mimir/#narbonne-2028-12-31-1752).
-- **Lire un prénom** : son sens et son origine, pour 3 038 prénoms (portés par 94 % des enfants nés en France depuis 1900), son écriture en runes, et combien d'enfants l'ont reçu en France. Quand les spécialistes hésitent, le puits le dit ; quand il ne sait pas, il se tait.
-- **Partager en image** l'étoile, la lune ou le ciel affichés : une story (1080 × 1920), un post (1080 × 1350) ou un paysage (1600 × 900), pour Instagram, Facebook ou X.
+- **Lire un prénom** : son sens et son origine, pour 3 397 prénoms (portés par 95 % des enfants nés en France depuis 1900), son écriture en runes, et combien d'enfants l'ont reçu en France. Quand les spécialistes hésitent, le puits le dit ; quand il ne sait pas, il se tait.
+- **Partager en image** l'étoile, la lune ou le ciel affichés, avec le prénom, son sens et les signes si tu les as donnés au puits, chacun avec sa case à décocher : une story (1080 × 1920), un post (1080 × 1350) ou un paysage (1600 × 900), pour Instagram, Facebook ou X.
 - **Retrouver les pleines lunes**, de 1800 à 2050 : lunes rouges, super-lunes, lunes bleues, lune rousse, et quelques-unes restées mémorables. Un appui, et le puits y va.
 - **Ouvrir le zodiaque** : la roue, les signes, les astres, l'ascendant, le descendant, le milieu du ciel et les maisons, pour l'instant présent ou pour une naissance (jour, mois, heure et lieu), à côté des vraies constellations. Le zodiaque se dessine sur l'eau, et ce ciel se partage par un lien ou une carte. L'astrologie y est racontée comme une tradition, pas comme une science.
 - Troubler l'eau, plusieurs fois, vers le centre.

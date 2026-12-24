@@ -17,8 +17,8 @@ In the Norse stories, Odin wanted to drink from this well, and Mímir, who guard
 - **Make a card**, with a few words, to save or share.
 - **Look up**: the same sky, at the same moment, in [The sky over Narbonne](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.en.md), and back.
 - Go to the next lunar eclipse visible from here, for example [that of 31 December 2028](https://torvast.github.io/puits-de-mimir/?lang=en#narbonne-2028-12-31-1752).
-- **Read a first name**: its meaning and origin, for 3,038 names (borne by 94% of the children born in France since 1900), its spelling in runes, and how many children received it in France. When scholars disagree, the well says so; when it does not know, it stays silent.
-- **Share as an image** the star, moon or sky on display: a story (1080 × 1920), a post (1080 × 1350) or a landscape (1600 × 900), for Instagram, Facebook or X.
+- **Read a first name**: its meaning and origin, for 3,397 names (borne by 95% of the children born in France since 1900), its spelling in runes, and how many children received it in France. When scholars disagree, the well says so; when it does not know, it stays silent.
+- **Share as an image** the star, moon or sky on display, with the name, its meaning and the signs if you gave them to the well, each with its own checkbox: a story (1080 × 1920), a post (1080 × 1350) or a landscape (1600 × 900), for Instagram, Facebook or X.
 - **Find the full moons**, from 1800 to 2050: red moons, supermoons, blue moons, and a few memorable ones. One touch and the well goes there.
 - **Open the zodiac**: the wheel, signs, planets, ascendant, descendant, midheaven and houses, for the present moment or for a birth (day, month, time and place), beside the real constellations. The zodiac can be drawn on the water, and the sky shared as a link or a card. Astrology is told here as a tradition, not as a science.
 - Disturb the water, several times, near the centre.

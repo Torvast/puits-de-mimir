@@ -124,6 +124,22 @@ with sync_playwright() as p:
         garde = q.evaluate('JSON.stringify(localStorage)')
         verifie('rien de la naissance n\'est gardé', '1984' not in garde and 'Micka' not in garde, garde)
         verifie('prénom', q.locator('#who svg path').count() == 6 and 'Mickaël' in q.evaluate("document.querySelector('#who').textContent"), l)
+        # l'image reprend le prénom, son sens, les signes et l'étoile, même si le formulaire n'est pas validé ; chaque case retire le sien
+        q.fill('#yn', 'Zoé')
+        q.click('#share')
+        attend = lambda t, oui=True: q.wait_for_function('([t, oui]) => { const a = document.querySelector("#shot").alt; return a !== "" && a.includes(t) === oui }', arg=[t, oui], timeout=30000)
+        attend('Zoé')
+        image = q.get_attribute('#shot', 'alt')
+        verifie('image complète', all(t in image for t in ('Zoé', '1984')) and q.locator('#opts label:visible').count() >= 4, image)
+        verifie('le prénom ne part pas dans le lien', 'Zo' not in q.get_attribute('#tw', 'href'), l)
+        for case in ('#oname', '#osense', '#showdate'):
+            q.uncheck(case)
+        attend('Zoé', False)
+        attend('1984', False)
+        verifie('image sans prénom ni date', len(q.get_attribute('#shot', 'alt')) > 20, l)
+        for case in ('#oname', '#osense', '#showdate'):
+            q.check(case)
+        q.click('#shut')
         # les trois formats d'image, à la bonne taille, depuis le bouton de partage
         q.click('#share')
         for i, (nom, taille) in enumerate({'story': (1080, 1920), 'post': (1080, 1350), 'wide': (1600, 900)}.items()):

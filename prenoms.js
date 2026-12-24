@@ -7,8 +7,8 @@ const RACINES = `he|Qui est comme Dieu ?|Who is like God?|¿Quién como Dios?|mi
 he|Dieu a guéri|God has healed|Dios ha sanado|raphael rafael raphaelle rafaela raffaele raffaella raphaele rafaelle
 he|Dieu est ma force|God is my strength|Dios es mi fuerza|gabriel gabrielle gabriela gabriele gabriella gaby djibril jibril
 he|Dieu est mon juge|God is my judge|Dios es mi juez|daniel danielle daniela daniele dany danny daniella
-he|Dieu fait grâce|God is gracious|Dios es misericordioso|jean jeanne jehanne joan juan juana john johan johanna jeannine janine jeanine jeannette ivan yvan ioan giovanni giovanna gianni gianna sean shawn ian yann yannick yannis yanis ianis joanna joana joanne jane janet jan jana hans yohan yohann yoann yoan johann johanne evan juanita jack joao ivana yahya johnny jonny yohanna jeannie johanny joannes joannie joanny jeannot yan yanni yohanne jehan ioana evann evane yohana jeanette janick jannick yanick yannik johana johannes janic jany johane jannik
-he|Grâce|Grace|Gracia|anne anna ana annie anita annette hannah hanna anouk anais annick anya ania ninon anouchka annaig hana nancy anny annabel anouck anick annik annyck
+he|Dieu fait grâce|God is gracious|Dios es misericordioso|jean jeanne jehanne joan juan juana john johan johanna jeannine janine jeanine jeannette ivan yvan ioan giovanni giovanna gianni gianna sean shawn ian yann yannick yannis yanis ianis joanna joana joanne jane janet jan jana hans yohan yohann yoann yoan johann johanne evan juanita jack joao ivana yahya johnny jonny yohanna jeannie johanny joannes joannie joanny jeannot yan yanni yohanne jehan ioana evann evane yohana jeanette janick jannick yanick yannik johana johannes janic jany johane jannik vanina ivanna iouan giovani
+he|Grâce|Grace|Gracia|anne anna ana annie anita annette hannah hanna anouk anais annick anya ania ninon anouchka annaig hana nancy anny annabel anouck anick annik annyck aina anja anneke
 he|Dieu ajoutera|God will add|Dios añadirá|joseph josephe josephine jose josefa josiane giuseppe josette youssef yousef yusuf josie joey giuseppina josepha youcef youssouf yossef youcif josephin josianne josyane joe josee josy
 he|Celui qui tient le talon, qui supplante|He who holds the heel, who supplants|El que sujeta el talón, el que suplanta|jacques jacqueline jacob james jaime jacobo iago yago jake jacky jacquie yacoub jacquelin jimmy jim jackie jacquette jacki jacquy jacquotte jaqueline
 he|Venu de Santiago, saint Jacques|From Santiago, Saint James|De Santiago, el apóstol|santiago tiago thiago
@@ -21,24 +21,24 @@ he|Il rira|He will laugh|Él reirá|isaac isaak ishaq ishak
 he|Princesse|Princess|Princesa|sarah sara sarra sally
 ?he|Lier, attacher|To bind, to join|Unir, atar|rebecca rebekah rebeca becky
 he|Brebis|Ewe|Oveja|rachel raquel rachele rachelle
-?he|Lasse, ou génisse|Weary, or wild cow|Cansada, o novilla|lea leah leia
+?he|Lasse, ou génisse|Weary, or wild cow|Cansada, o novilla|lea leah leia leya laya liya lyah liyah
 ?he|Amie, compagne|Friend, companion|Amiga, compañera|ruth
 ?pe|Étoile|Star|Estrella|esther ester esthere
-?he|Goutte de mer, rebelle ou aimée : les savants hésitent|Drop of the sea, rebel or beloved: scholars disagree|Gota de mar, rebelde o amada: los sabios dudan|marie maria mary myriam miriam mariam maryam meriem meryem mariette marion manon maryse marielle molly marisa marilou marise mia mya maryline marilyn mariama marilyne marylin marylise mariame mariem maryame marya
+?he|Goutte de mer, rebelle ou aimée : les savants hésitent|Drop of the sea, rebel or beloved: scholars disagree|Gota de mar, rebelde o amada: los sabios dudan|marie maria mary myriam miriam mariam maryam meriem meryem mariette marion manon maryse marielle molly marisa marilou marise mia mya maryline marilyn mariama marilyne marylin marylise mariame mariem maryame marya malia mariya mariye mariyam
 he|Marie et Anne réunies|Mary and Anne together|María y Ana juntas|marianne mariana marian marianna
 he|Dieu est mon serment|God is my oath|Dios es mi juramento|elisabeth elizabeth elise elisa elsa lise lisa isabelle isabel isabella babette betty bettina lisette lisbeth eliza beth elyse lison ysabel isabela liz ilse elisabetta lisy lisie elisia elyssa elissa lyse lysa liza elisea lysie
-he|Mon Dieu est Yahvé|My God is Yahweh|Mi Dios es Yahvé|elie elias eliott elliot elliott eliot ilyes ilyas elijah elia elya ilias iliès ilyan ilian ilyana iliana elyas eliette elyes ilyass iliass ylies ylyes
+he|Mon Dieu est Yahvé|My God is Yahweh|Mi Dios es Yahvé|elie elias eliott elliot elliott eliot ilyes ilyas elijah elia elya ilias iliès ilyan ilian ilyana iliana elyas eliette elyes ilyass iliass ylies ylyes lyes illyes illyas
 he|Dieu est avec nous|God is with us|Dios está con nosotros|emmanuel emmanuelle manuel manuela emanuel emanuele manu manolo emanuela manuella manoel
 ?he|Son nom est Dieu, ou Dieu a entendu|His name is God, or God has heard|Su nombre es Dios, o Dios ha oído|samuel samuele sam samuelle
 he|Il a entendu|He has heard|Él ha oído|simon simone simeon simona simonne
 arm|Jumeau|Twin|Gemelo|thomas tom tomas tommy thomasine tommaso
 he|Don de Dieu|Gift of God|Regalo de Dios|matthieu mathieu mathis matteo mateo matthias mathias matheo matt matthew mathys mattia matias mahe nathanael nathaniel natanael matis matisse mattis matys mattheo mathilin mathea matthis nathael natheo nateo nathaelle mattheis matheis nathanaelle
 he|Il a donné|He has given|Él ha dado|nathan
-he|Dieu a donné|God has given|Dios ha dado|jonathan jonathane johnathan
+he|Dieu a donné|God has given|Dios ha dado|jonathan jonathane johnathan yoni yonathan yonatan
 he|Fils de la main droite|Son of the right hand|Hijo de la mano derecha|benjamin benjamine ben benjy
 he|Repos|Rest|Descanso|noe noah
 ?he|Repos comme Noé, ou mouvement|Rest, like Noah, or movement|Descanso, como Noé, o movimiento|noa
-?he|Sens perdu, peut-être haute montagne|Meaning lost, perhaps high mountain|Sentido perdido, quizá montaña alta|aaron aron haroun
+?he|Sens perdu, peut-être haute montagne|Meaning lost, perhaps high mountain|Sentido perdido, quizá montaña alta|aaron aron haroun haron
 ?he|Tiré des eaux, selon la Bible|Drawn from the water, according to the Bible|Sacado de las aguas, según la Biblia|moise moussa moshe moses moises
 he|Paix|Peace|Paz|salomon solomon souleymane slimane salome sulayman soulayman souleyman suleyman souleimane soulaymane
 he|Solide, constant|Firm, steadfast|Firme, constante|ethan etan eytan
@@ -67,7 +67,7 @@ he|Yahvé s'est souvenu|Yahweh has remembered|Yahvé se ha acordado|zacharie zac
 ?pe|Gardien du trésor|Keeper of the treasure|Guardián del tesoro|gaspard jasper gaspar kasper casper
 ?he|Celle qui regarde ; un nom employé par Shakespeare|She who looks; a name used by Shakespeare|La que mira; un nombre usado por Shakespeare|jessica
 he|Le fleuve qui descend, le Jourdain|The river that flows down, the Jordan|El río que desciende, el Jordán|jordan jordane jordana
-he|Colombe|Dove|Paloma|jonas younes jonah yunus younous yona
+he|Colombe|Dove|Paloma|jonas younes jonah yunus younous yona youness younesse yunes
 he|Mon père est paix, d'Absalon|My father is peace, from Absalom|Mi padre es paz, de Absalón|axel axelle aksel
 he|Mont Carmel, le verger de Dieu|Mount Carmel, God's orchard|Monte Carmelo, el huerto de Dios|carmen carmel carmela carmelo
 ?he|Élevé, ascension|High, ascent|Elevado, ascenso|eli ely
@@ -78,26 +78,26 @@ gr|Celui qui défend|He who defends|El que defiende|alexis alexia alexei alessio
 gr|Qui aime les chevaux|Lover of horses|Amante de los caballos|philippe philippine felipe philip phil filippo phillip filipe filipa
 gr|Victoire du peuple|Victory of the people|Victoria del pueblo|nicolas nicole nicola nicholas nikolas colette colin nicolette nick coline niels nils klaus nico nicoletta nikolai nicolle nicolina nicolai
 gr|Invincible|Unconquered|Invencible|nikita
-gr|Travailleur de la terre|Worker of the earth|Trabajador de la tierra|georges georgette george jorge jordi georgina yuri iouri georgia giorgia giorgio joris georgine youri
+gr|Travailleur de la terre|Worker of the earth|Trabajador de la tierra|georges georgette george jorge jordi georgina yuri iouri georgia giorgia giorgio joris georgine youri jordy
 gr|Celui qui porte le Christ|He who carries Christ|El que lleva a Cristo|christophe christopher cristobal chris kristof cristoforo
 gr|Disciple du Christ|Follower of Christ|Discípulo de Cristo|christian christiane christine christina cristina christelle cristian cristiano christel kristen kirsten christiana kristel krystel christele chrystelle chrystele chrystel christianne kristina christa cristelle
 gr|Consacré à Dionysos|Devoted to Dionysus|Consagrado a Dioniso|denis denise dennis dionisio denys
 gr|Couronne|Crown|Corona|etienne stephane stephanie stephen steven steve esteban estefania stefan stefano stefania steeve stephan stefanie fanny stevie etiennette stephania stevens estevan steeven stephany steffi
 gr|Don de Dieu|Gift of God|Regalo de Dios|theodore theodora theo teo teodoro fedor dorothee dorothea dorothy theodor dora theodoros
-gr|Qui honore Dieu|Honouring God|Que honra a Dios|timothee timothy tim timothe timoteo
-gr|Honoré, estimé|Honoured|Honrado, estimado|timeo tymeo timmeo tymeho timotei thimeo thymeo timotheo
-?gr|Éclat, torche|Brightness, torch|Brillo, antorcha|helene helena elena ellen helen ilona elaine yelena eleni nelly nell elina helaine nelli eline elyne elyna heleen elene hellen
+gr|Qui honore Dieu|Honouring God|Que honra a Dios|timothee timothy tim timothe timoteo timote timothey timoty
+gr|Honoré, estimé|Honoured|Honrado, estimado|timeo tymeo timmeo tymeho timotei thimeo thymeo timotheo timaeo
+?gr|Éclat, torche|Brightness, torch|Brillo, antorcha|helene helena elena ellen helen ilona elaine yelena eleni nelly nell elina helaine nelli eline elyne elyna heleen elene hellen leyna leena
 ?gr|Pure, selon la tradition|Pure, according to tradition|Pura, según la tradición|catherine katherine kathleen karine karen caterina catalina katia cathy kate katarina ekaterina caitlin kathy katell katy carine katie katrin karin catarina kaitlyn katja katrina
 gr|Paix|Peace|Paz|irene irena irina irenee
 gr|Sagesse|Wisdom|Sabiduría|sophie sofia sophia sonia sofie sonja sonya
 gr|Vie|Life|Vida|zoe zoey
 gr|Jeune pousse verte|Young green shoot|Brote verde|chloe cloe
-gr|Laurier|Laurel|Laurel|daphne dafne
+gr|Laurier|Laurel|Laurel|daphne dafne daphnee
 gr|Brillante|Bright|Brillante|phoebe
 gr|Arc-en-ciel|Rainbow|Arcoíris|iris
 gr|Bonne|Good|Buena|agathe agata agatha
 gr|Pure, chaste|Pure, chaste|Pura, casta|agnes ines agnese agnieszka inez
-gr|Perle|Pearl|Perla|marguerite margaret margaux margot margarita marjorie greta rita maggie peggy megan margo gretel meghan marguerita margherita megane meghann megann meghane maguy margerie
+gr|Perle|Pearl|Perla|marguerite margaret margaux margot margarita marjorie greta rita maggie peggy megan margo gretel meghan marguerita margherita megane meghann megann meghane maguy margerie maggy magy
 ?oc|Forme provençale de Madeleine, ou de Marguerite selon les auteurs|Provençal form of Magdalene, or of Margaret, depending on the author|Forma provenzal de Magdalena, o de Margarita según los autores|magali magalie magaly
 gr|Sombre, noire|Dark, black|Oscura, negra|melanie melania melany
 gr|Abeille|Bee|Abeja|melissa melisse melina
@@ -114,23 +114,23 @@ gr|Voué à Déméter, déesse des moissons|Devoted to Demeter, goddess of the h
 gr|Jeune fille|Maiden|Doncella|corinne corine corinna cora
 gr|De Delphes, la ville de l'oracle|From Delphi, city of the oracle|De Delfos, la ciudad del oráculo|delphine delfina delphin
 gr|Bien né|Well born|Bien nacido|eugene eugenie eugenia eugenio
-gr|Qui parle bien|Well-spoken|Que habla bien|eulalie eulalia laia
-gr|Le jeune chevreau, ou l'égide|The young goat, or the aegis|El cabrito, o la égida|gilles giles gil
+gr|Qui parle bien|Well-spoken|Que habla bien|eulalie eulalia laia lalie laly
+gr|Le jeune chevreau, ou l'égide|The young goat, or the aegis|El cabrito, o la égida|gilles giles gil gillette
 gr|Éveillé, vigilant|Awake, watchful|Despierto, vigilante|gregoire gregory gregorio greg grigori
 gr|Qui tient bon|Holding fast|El que resiste|hector ettore
 gr|Qui libère les chevaux|Who frees the horses|El que libera los caballos|hippolyte hipolito
 gr|Nom sacré|Sacred name|Nombre sagrado|jerome jeronimo geronimo gerome
-gr|Guérisseur|Healer|Sanador|jason
+gr|Guérisseur|Healer|Sanador|jason jayson jaison jasson
 gr|Homme-lion|Lion-man|Hombre león|leandre leandro leander
 gr|Venue de Lydie, en Asie Mineure|From Lydia, in Asia Minor|De Lidia, en Asia Menor|lydie lydia lidia
 ?gr|Petite mère ; aussi le nom d'une des Pléiades|Little mother; also one of the Pleiades|Madrecita; también una de las Pléyades|maia maya maja
 ?gr|Tisserande|Weaver|Tejedora|penelope
-gr|Pierre, rocher|Stone, rock|Piedra, roca|pierre peter pedro pierrette petra perrine pietro pierrick piotr pete pierric perrin
+gr|Pierre, rocher|Stone, rock|Piedra, roca|pierre peter pedro pierrette petra perrine pietro pierrick piotr pete pierric perrin pierrot
 gr|Vénérable|Venerable|Venerable|sebastien sebastian sebastienne bastien sebastiano bastian bastienne sebastiana
 gr|Ami de Dieu|Friend of God|Amigo de Dios|theophile teofilo
 gr|Déesse, ou la fin de Dorothée|Goddess, or the end of Dorothea|Diosa, o el final de Dorotea|thea tea
 gr|Florissante, une des neuf Muses|Flourishing, one of the nine Muses|Floreciente, una de las nueve Musas|thalia
-gr|Épiphanie, apparition|Epiphany, appearance|Epifanía, aparición|tiphaine tiffany tifany typhaine tiphanie
+gr|Épiphanie, apparition|Epiphany, appearance|Epifanía, aparición|tiphaine tiffany tifany typhaine tiphanie tifenn tyfenn tiphanny tiphany tifaine
 gr|Nouveau|New|Nuevo|neo
 gr|Bonne nouvelle|Good news|Buena noticia|evangeline evangelina
 gr|Aide, secours|Help|Ayuda|ophelie ophelia ofelia
@@ -138,7 +138,7 @@ gr|De l'Olympe, montagne des dieux|From Olympus, mountain of the gods|Del Olimpo
 gr|Prophétesse|Prophetess|Profetisa|sibylle sybille sybil sibylla
 gr|Qui porte la victoire|Bringer of victory|La que trae la victoria|berenice
 gr|Ordre, univers|Order, universe|Orden, universo|come cosme cosimo cosima
-gr|Le Soleil|The Sun|El Sol|elio helio helios
+gr|Le Soleil|The Sun|El Sol|elio helio helios elyo
 gr|Étrangère|Foreign woman|Extranjera|barbara barbe
 ?gr|Moisson, ou l'île de Théra|Harvest, or the island of Thera|Cosecha, o la isla de Thera|therese teresa theresa tess tessa teresita
 gr|Du mont Cynthe, où naquit Artémis|From Mount Cynthus, birthplace of Artemis|Del monte Cinto, donde nació Artemisa|cynthia cindy cinthia
@@ -153,7 +153,7 @@ la|Lumière|Light|Luz|lucie lucia lucien lucienne lucy lucile lucille luciana lu
 la|Claire, illustre|Bright, famous|Clara, ilustre|claire clara clarisse chiara clair clarissa clarice
 la|De la famille romaine des Claudii ; le mot voulait dire boiteux|Of the Roman family of the Claudii; the word meant lame|De la familia romana de los Claudios; la palabra significaba cojo|claude claudine claudia claudie claudette claudio claudius
 la|Petit, humble|Small, humble|Pequeño, humilde|paul paule pauline paulette pablo paolo paola paula pavel paulo polina pol paulin paulina pau
-la|Couronné de laurier|Crowned with laurel|Coronado de laurel|laurent laurence lorenzo laura laure laurie lauren laurene laury lauryn lawrence laurine loris lars lorette lorie laurette laureline laurane laurena laurianne lauriane laureen lauryne lorenza lauryna lorene laurentine
+la|Couronné de laurier|Crowned with laurel|Coronado de laurel|laurent laurence lorenzo laura laure laurie lauren laurene laury lauryn lawrence laurine loris lars lorette lorie laurette laureline laurane laurena laurianne lauriane laureen lauryne lorenza lauryna lorene laurentine lorine loryne lorane
 la|Vainqueur|Victor, conqueror|Vencedor|vincent vincente vicente vincenzo vince victor victoire victoria victorine victorien vittorio vittoria vicky viktor viktoria
 la|Fort, en bonne santé|Strong, healthy|Fuerte, sano|valerie valeria valery valerian valentin valentine valentina valentino valeriane valerio valere valentyn
 la|En fleur|In bloom|En flor|florence florent florian florentin florentine floriane flore flora florine florie fleur flor
@@ -173,7 +173,7 @@ la|Vénérable|Venerable|Venerable|auguste augustin augustine austin agustin aug
 la|D'Hadria, qui a donné son nom à l'Adriatique|From Hadria, which gave the Adriatic its name|De Hadria, que dio nombre al Adriático|adrien adrienne adrian adriana adriano adriane hadrien
 la|Celle qui rend heureux|She who brings happiness|La que hace feliz|beatrice beatriz beatrix bea
 la|Qui bégaie|One who stammers|El que tartamudea|blaise blas
-?la|Jeune servant des cérémonies|Young attendant at ceremonies|Joven servidor de las ceremonias|camille camila camilla camilo camilia
+?la|Jeune servant des cérémonies|Young attendant at ceremonies|Joven servidor de las ceremonias|camille camila camilla camilo camilia camil camile
 la|Doux, bienveillant|Gentle, merciful|Dulce, clemente|clement clemence clementine clemente
 la|Constant, fidèle|Steadfast|Constante, fiel|constance constant constantin constantine constanza konstantin
 la|Désiré|Desired|Deseado|desire desiree didier desiderio
@@ -185,7 +185,7 @@ la|Gloire|Glory|Gloria|gloria
 la|Honneur|Honour|Honor|honore honorine honorin enora
 la|Joyeux|Cheerful|Alegre|hilaire hilary hillary hilario
 la|Juste|Just|Justo|justin justine juste justina justo
-la|Lys|Lily|Lirio|lily lilian liliane lili liliana lilia lylia lilly lillian lys lilya lylou
+la|Lys|Lily|Lirio|lily lilian liliane lili liliana lilia lylia lilly lillian lys lilya lylou lilie lylie lilyane lyliane lilliane
 la|De la mer|Of the sea|Del mar|marin marine marina marinette marino
 la|Le plus grand|The greatest|El más grande|maxime maximilien max maximilian maximus maximiliano maxence maxine massimo maksim maxim maximin maximo
 la|Venu de Maurétanie, au teint sombre|From Mauretania, dark-skinned|De Mauritania, de tez oscura|maurice mauricette mauricio moritz morris maurizio
@@ -232,9 +232,9 @@ la|Douleurs, celles de la Vierge|Sorrows, those of the Virgin|Los dolores de la 
 la|Espérance|Hope|Esperanza|esperanza esperance hope
 la|Colombe|Dove|Paloma|colombe paloma colomba columba
 la|Admirable|Admirable|Admirable|mireille mireia miranda mirella
-ge|Homme libre|Free man|Hombre libre|charles charlotte charline charlene carole caroline carolina carla carlos carlo karl carl karla carol charly charlie carlota karolina carolane charley carolyn
+ge|Homme libre|Free man|Hombre libre|charles charlotte charline charlene carole caroline carolina carla carlos carlo karl carl karla carol charly charlie carlota karolina carolane charley carolyn charlyne charlize charlette charleen charlye
 ge|Franc, homme libre|Frank, free man|Franco, hombre libre|francois francoise francis francine franck frank francisco francesco francesca france francette franca soizic frances paco franz frantz francisque francelin franciane francelise
-ge|Illustre au combat|Famous in battle|Ilustre en el combate|louis louise louisa lou loic luis luisa ludovic luigi ludwig lewis clovis aloys louison loick luiz ludo louisette louisiane
+ge|Illustre au combat|Famous in battle|Ilustre en el combate|louis louise louisa lou loic luis luisa ludovic luigi ludwig lewis clovis aloys louison loick luiz ludo louisette louisiane loise loisel
 ge|Lou et Anne réunies|Lou and Anne together|Lou y Ana juntas|louane louann louanne
 ge|Aigle qui gouverne|Ruling eagle|Águila que gobierna|arnaud arnold arnaude arnaldo
 ge|Blanche, éclatante|White, shining|Blanca, resplandeciente|blanche bianca blanca
@@ -255,12 +255,12 @@ ge|Gloire éclatante|Bright fame|Gloria resplandeciente|robert roberte roberto r
 ge|Lance glorieuse|Famous spear|Lanza gloriosa|roger rogelio
 ge|Loup glorieux|Famous wolf|Lobo glorioso|rodolphe rudolf rudy rodolfo
 ge|Loup de bon conseil|Wise wolf|Lobo de buen consejo|raoul raul ralph
-ge|Gloire du pays|Fame of the land|Gloria del país|roland rolande orlando rolando
+ge|Gloire du pays|Fame of the land|Gloria del país|roland rolande orlando rolando rolland rollande
 ge|Glorieux et puissant|Famous and powerful|Glorioso y poderoso|rodrigue rodrigo roderick
 ge|Protecteur de bon conseil|Wise protector|Protector de buen consejo|raymond raymonde ramon ramona
-ge|Celui qui gouverne avec sagesse|He who rules wisely|El que gobierna con sabiduría|renaud reynald reginald ronald reynaldo renaude
+ge|Celui qui gouverne avec sagesse|He who rules wisely|El que gobierna con sabiduría|renaud reynald reginald ronald reynaldo renaude raynald renald reynaud
 ge|Puissant et hardi|Powerful and bold|Poderoso y audaz|richard ricardo riccardo rick ricky
-ge|Puissant parmi le peuple|Mighty among the people|Poderoso entre el pueblo|thierry dietrich derek dirk
+ge|Puissant parmi le peuple|Mighty among the people|Poderoso entre el pueblo|thierry dietrich derek dirk terry
 ge|Hardi parmi le peuple|Bold among the people|Audaz entre el pueblo|thibault thibaut thibaud theobald thibauld leopold leopoldine leopoldo
 ge|Fort comme un ours|Strong as a bear|Fuerte como un oso|bernard bernadette bernardo bernardin bernhard bernardette
 ge|Corbeau éclatant|Bright raven|Cuervo resplandeciente|bertrand bertram beltran
@@ -268,20 +268,20 @@ ge|Brillante, illustre|Bright, famous|Brillante, ilustre|berthe bertha berta
 ge|Brun|Brown|Moreno|bruno brune
 ge|D'une noblesse éclatante|Bright through nobility|De nobleza resplandeciente|albert alberte alberto alberta albertine aubert
 en|Conseillé par les elfes|Counselled by elves|Aconsejado por los elfos|alfred alfredo alfreda
-ge|Noble|Noble|Noble|adele adeline adelaide alice alicia alison aline alix heidi adelina adela alisson alyson alina alyssa allison alycia alyxia alisa alizon alicya
+ge|Noble|Noble|Noble|adele adeline adelaide alice alicia alison aline alix heidi adelina adela alisson alyson alina alyssa allison alycia alyxia alisa alizon alicya alyssia aliette alissia alisia alyssya elyssia adelie adelia adella
 ge|Noble et prêt au combat|Noble and ready|Noble y preparado|alphonse alfonso alphonsine alonso
 ge|Homme d'armes|Man of the army|Hombre de armas|armand armande armando armandine herman hermann
 no|Beauté divine|Divine beauty|Belleza divina|astrid astride
 no|Celui qui règne toujours|He who rules forever|El que reina siempre|eric erik erika erica erick
-ge|Celui qui règne en paix|Peaceful ruler|El que reina en paz|frederic frederique federico frederick friedrich fred freddy frederica fritz frida frederik
+ge|Celui qui règne en paix|Peaceful ruler|El que reina en paz|frederic frederique federico frederick friedrich fred freddy frederica fritz frida frederik fredy fredo
 ge|Voyageur audacieux|Bold traveller|Viajero audaz|ferdinand fernand fernande fernando hernan
 ?ge|Paix de Dieu|Peace of God|Paz de Dios|geoffroy geoffrey jeffrey jeff godefroy geoffroi joffrey jeoffrey joffroy geoffray
 ge|Gage éclatant|Bright pledge|Prenda resplandeciente|gilbert gilberte gilberto
-ge|Gage, serment|Pledge|Prenda, promesa|gisele gisela giselle ghislain ghislaine gislaine
+ge|Gage, serment|Pledge|Prenda, promesa|gisele gisela giselle ghislain ghislaine gislaine guylaine guylene guilaine ghyslaine ghyslain guislaine
 ?ge|Femme de la lignée|Woman of the kin|Mujer del linaje|genevieve genoveva
 ge|Travail, ardeur|Work, zeal|Trabajo, ardor|ida
 no|Belle comme le dieu Ing|Beautiful as the god Ing|Bella como el dios Ing|ingrid
-ge|Hardi comme un lion|Bold as a lion|Audaz como un león|leonard leonardo leonhard lenny
+ge|Hardi comme un lion|Bold as a lion|Audaz como un león|leonard leonardo leonhard lenny leny leni lennie lenni lenn
 ge|Éclat du Nord|Brightness of the North|Resplandor del Norte|norbert norberto
 ge|Richesse, patrimoine|Wealth, heritage|Riqueza, patrimonio|odile odette otto odilon
 ?no|Lance des dieux|Spear of the gods|Lanza de los dioses|oscar oskar
@@ -327,7 +327,7 @@ no|Sainte, bénie|Holy, blessed|Santa, bendita|olga helga oleg
 ?ce|Ours|Bear|Oso|arthur arturo artur
 ?ce|Tacheté, moucheté|Speckled|Moteado|brice bryce
 ce|Élevée, puissante|High, mighty|Elevada, poderosa|brigitte bridget brigida birgit britt brigit
-ce|Prince|Prince|Príncipe|brendan mael maelle maelys maelie maelyne maely maeline maelya maelia maelan maelane maellie maella maelynn maelly maellys maelo maelyss
+ce|Prince|Prince|Príncipe|brendan mael maelle maelys maelie maelyne maely maeline maelya maelia maelan maelane maellie maella maelynn maelly maellys maelo maelyss maela maello
 ?ce|Colline, ou noble|Hill, or noble|Colina, o noble|brian bryan briana brianna brayan
 ?ce|Petit roi|Little king|Pequeño rey|ryan
 ?ce|Saint breton ; sens discuté|Breton saint; meaning debated|Santo bretón; sentido discutido|corentin corentine
@@ -338,28 +338,28 @@ ce|Beau de naissance|Handsome by birth|Hermoso de nacimiento|kevin kevyn
 ce|Gage lumineux|Bright pledge|Prenda luminosa|malo
 ce|Née de la mer|Sea-born|Nacida del mar|morgane morgan morgana
 ce|Champion|Champion|Campeón|nolan nolann
-ce|Petit phoque|Little seal|Foca pequeña|ronan
+ce|Petit phoque|Little seal|Foca pequeña|ronan renan
 ce|Chien de feu, le guerrier ardent|Fire hound, the fiery warrior|Perro de fuego, el guerrero ardiente|tanguy tangi
 ?ce|Tumulte|Tumult|Tumulto|tristan
 ?ce|Né de l'if, ou bien né|Born of the yew, or well born|Nacido del tejo, o bien nacido|ewen ewan owen euan
-ce|Lumière|Light|Luz|elouan elowan elouane
+ce|Lumière|Light|Luz|elouan elowan elouane loann loanne lohan lohann eloan eloane loanna elwan louan
 ce|Blanche, claire|White, fair|Blanca, clara|fiona finn finley
-ce|Blanche et douce, Guenièvre|White and smooth, Guinevere|Blanca y suave, Ginebra|jennifer jenifer jenna jenny guenievre ginevra yennifer
+ce|Blanche et douce, Guenièvre|White and smooth, Guinevere|Blanca y suave, Ginebra|jennifer jenifer jenna jenny guenievre ginevra yennifer jennyfer jenniffer jenyfer
 ce|Fils de la vague|Son of the wave|Hijo de la ola|dylan
 ce|Petit creux, un lieu d'Écosse|Little hollow, a place in Scotland|Pequeña hondonada, un lugar de Escocia|logan
 ce|Détroit|Strait|Estrecho|kyle
 ce|Brun, sombre|Brown, dark|Moreno, oscuro|donovan duncan
 ce|Ami des chiens|Lover of hounds|Amigo de los perros|connor conor
-ce|Petit feu|Little fire|Pequeño fuego|aidan aiden ayden aydan
+ce|Petit feu|Little fire|Pequeño fuego|aidan aiden ayden aydan eyden aedan eidan aydenn haydan
 ce|Brune|Dark-haired|Morena|keira kiera ciara
-?ce|Claire comme Chiara, ou brune comme Ciara|Bright like Chiara, or dark like Ciara|Clara como Chiara, o morena como Ciara|kiara
+?ce|Claire comme Chiara, ou brune comme Ciara|Bright like Chiara, or dark like Ciara|Clara como Chiara, o morena como Ciara|kiara kyara kyarah
 ce|Beau|Handsome|Hermoso|kenneth kenny
 ?ce|Souveraine, princesse|Ruler, princess|Soberana, princesa|gladys gwladys
-ce|Mer brillante|Bright sea|Mar brillante|muriel murielle
+ce|Mer brillante|Bright sea|Mar brillante|muriel murielle meryl
 ce|Sainte de Noyal, en Bretagne|Holy one of Noyal, in Brittany|Santa de Noyal, en Bretaña|nolwenn
 ce|Ours et prince|Bear and prince|Oso y príncipe|armel armelle
 ce|Ardent au combat|Eager for battle|Ardiente en el combate|herve
-ce|Marie la blanche|Mary the fair|María la blanca|maiwenn
+ce|Marie la blanche|Mary the fair|María la blanca|maiwenn maewenn maywenn
 ce|La Severn, une rivière de légende|The Severn, a river of legend|El Severn, un río de leyenda|sabrina
 ?ce|Guerrière|Warrior|Guerrera|kelly
 en|Clairière, prairie|Clearing, meadow|Claro, pradera|kimberly kimberley ashley shirley hailey haley bradley
@@ -400,7 +400,7 @@ es|Montagne dentelée|Serrated mountain|Montaña dentada|montserrat montse
 ge|Prêt au combat|Ready for battle|Preparado para el combate|gonzalo
 ?ge|Gardien de tous|Guardian of all|Guardián de todos|alvaro
 ?la|Ardent, comme le feu|Fiery|Ardiente como el fuego|ignace ignacio inigo inaki
-sl|Chère, aimée|Dear, beloved|Querida, amada|mila milena milan ludmila ludmilla milica mylan milann mylann millan mylane milane
+sl|Chère, aimée|Dear, beloved|Querida, amada|mila milena milan ludmila ludmilla milica mylan milann mylann millan mylane milane milla mileymilla
 sl|Espérance|Hope|Esperanza|nadege nadine nadejda
 ?sl|Espérance en slave, ou celle qui appelle en arabe|Hope in Slavic, or she who calls in Arabic|Esperanza en eslavo, o la que llama en árabe|nadia nadya
 sl|Celui qui règne avec gloire|He who rules with glory|El que reina con gloria|vladimir wladimir vlad
@@ -413,14 +413,14 @@ sl|Lumineuse|Shining|Luminosa|svetlana
 ar|Digne de louange|Worthy of praise|Digno de alabanza|mohamed mohammed muhammad mehmet mamadou mohammad ahmed ahmad mahmoud amadou ahmet mohamad mouhamed mouhamadou muhammed mohamadou mahamadou mohamadi
 ar|Élevé, noble|High, noble|Elevado, noble|ali aaliyah alya aliya aliyah sami samy samia alia alyah alyaa
 ar|Digne de confiance|Trustworthy|Digno de confianza|amine amina amin aminata emna aminah aminta emina ameena
-ar|Prince|Prince|Príncipe|amir amira emir
+ar|Prince|Prince|Príncipe|amir amira emir ameera
 ar|Compagnon agréable|Pleasant companion|Compañero agradable|anis anissa
 ar|Le Job de la Bible|The Job of the Bible|El Job de la Biblia|ayoub ayub
 ?ar|Eau, fraîcheur|Water, freshness|Agua, frescura|bilal
 ar|Unique|Unique|Único|farid farida wahid
-ar|Celle qui sèvre l'enfant|She who weans the child|La que desteta al niño|fatima fatma fatou fatoumata fatimata fatimah fatoumatou
+ar|Celle qui sèvre l'enfant|She who weans the child|La que desteta al niño|fatima fatma fatou fatoumata fatimata fatimah fatoumatou fanta
 ar|Beau, bon|Handsome, good|Hermoso, bueno|hassan hassane hocine hussein houcine hasan husayn
-ar|Sage|Wise|Sabio|hakim
+ar|Sage|Wise|Sabio|hakim akim hakima
 ?ar|Fort, comme un lion|Strong, like a lion|Fuerte como un león|hamza
 ?ar|Prophète du Coran ; sens discuté|Prophet of the Quran; meaning debated|Profeta del Corán; sentido discutido|idris driss idriss
 ar|Foi|Faith|Fe|imane iman
@@ -428,8 +428,8 @@ ar|Sollicitude|Care|Atención, cuidado|inaya
 ar|Beauté|Beauty|Belleza|jamal djamel jamel jamila djamila
 pe|Fleur de jasmin|Jasmine flower|Flor de jazmín|jasmine yasmine yasmina jasmin jazmin yasmin jasmina yassmine
 ar|Parfait|Perfect|Perfecto|kamel kamal kamil kamila
-ar|Généreux|Generous|Generoso|karim karima
-ar|Née avant terme|Born early|Nacida antes de tiempo|khadija khadidja kadija
+ar|Généreux|Generous|Generoso|karim karima karym
+ar|Née avant terme|Born early|Nacida antes de tiempo|khadija khadidja kadija kadiatou khadidiatou kadidia kadidja kadidiatou
 ar|Éternel|Eternal|Eterno|khaled khalid
 ar|Nuit|Night|Noche|leila layla leyla laila laylah leilah leylah
 ?ar|Tendre, ou jeune palmier|Tender, or young palm|Tierna, o palmera joven|lina lyna
@@ -438,14 +438,14 @@ ar|Bien guidé|Rightly guided|Bien guiado|mehdi mahdi medhi rachid rachida
 ar|Lumineux|Luminous|Luminoso|mounir mounira
 ar|L'élu|The chosen one|El elegido|mustapha mustafa moustapha
 ar|Noble|Noble|Noble|nabil nabila cherif
-ar|Celui qui obtient|He who attains|El que logra|nael
+ar|Celui qui obtient|He who attains|El que logra|nael naelle naela
 ?ar|Celui qui étanche sa soif|He who quenches his thirst|El que sacia su sed|nahel nahil
 ar|Bonheur, douceur|Bliss|Dicha, dulzura|naim naima
 ar|Celui qui donne la victoire|He who grants victory|El que da la victoria|nasser nacer nasr
 ar|Lumière|Light|Luz|nour noor noura nur nora norah
 ar|Longue vie|Long life|Larga vida|omar oumar umar
 ar|Celle qui contemple|She who gazes|La que contempla|rania ranya
-ar|Désaltéré, verdoyant|Well-watered, lush|Saciado, frondoso|rayan rayane rayanne rayyan
+ar|Désaltéré, verdoyant|Well-watered, lush|Saciado, frondoso|rayan rayane rayanne rayyan rayen
 ar|Gazelle blanche|White gazelle|Gacela blanca|rim rym
 ar|Heureux|Happy|Feliz|said saida
 ar|Droiture|Righteousness|Rectitud|salah
@@ -458,7 +458,7 @@ ar|Deux lettres qui ouvrent une sourate du Coran|Two letters that open a sura of
 ar|Croissance, abondance|Growth, abundance|Crecimiento, abundancia|zaid ziad zyad zied
 ?ar|Une fleur parfumée|A fragrant flower|Una flor perfumada|zineb zeineb zaynab zeynep zeyneb zayneb zainab
 ar|Éclatante, en fleur|Radiant, in bloom|Resplandeciente, en flor|zohra zahra
-ar|Vivante|Alive|Viva|aicha aisha aïssatou aissata aichata
+ar|Vivante|Alive|Viva|aicha aisha aïssatou aissata aichata ayse aysha ayesha
 ar|Signe, verset|Sign, verse|Signo, versículo|aya
 ar|Le monde|The world|El mundo|dounia dunia
 ar|Bien-aimé|Beloved|Amado|habib habiba
@@ -474,7 +474,7 @@ ar|Pure|Pure|Pura|safia safiya safa
 ar|Beau de visage|Handsome|De rostro hermoso|wassim wassila wasim
 ar|Les Pléiades|The Pleiades|Las Pléyades|soraya
 ar|Serviteur de Dieu|Servant of God|Siervo de Dios|abdallah abdoulaye abdullah abdel
-pe|Douce|Sweet|Dulce|sirine cyrine shirine syrine
+pe|Douce|Sweet|Dulce|sirine cyrine shirine syrine sherine sherin chirine
 pe|Celui qui maintient le bien|He who upholds the good|El que mantiene el bien|darius dario daria
 pe|Lumineuse, aurore|Bright, dawn|Luminosa, aurora|roxane roxanne roxana
 tu|Première lettre de l'alphabet, svelte comme elle|First letter of the alphabet, slender like it|Primera letra del alfabeto, esbelta como ella|elif
@@ -490,25 +490,25 @@ fr|La Lorraine|Lorraine|Lorena, la región francesa|lorena lorraine
 ?ce|Champion, ou nuage|Champion, or cloud|Campeón, o nube|neil neal niall
 ?la|Nourricière en latin, âme en espagnol|Nourishing in Latin, soul in Spanish|Nutricia en latín; alma|alma
 en|Un nom moderne, apparu aux États-Unis|A modern name, coined in the United States|Un nombre moderno, surgido en Estados Unidos|jayden
-ar|Ferme|Firm|Firme|kais qais
+ar|Ferme|Firm|Firme|kais qais kays kaiss
 fr|Un lieu de Bourgogne, sans doute une terre de pierres|A place in Burgundy, probably stony land|Un lugar de Borgoña, quizá tierra de piedras|chantal chantale
-?ge|Du peuple des Goths|Of the Gothic people|Del pueblo de los godos|jocelyne jocelyn joscelin josselin joselyne
+?ge|Du peuple des Goths|Of the Gothic people|Del pueblo de los godos|jocelyne jocelyn joscelin josselin joselyne josseline joseline josselyne josselyn joceline
 la|Joie|Joy|Alegría|laetitia leticia letizia letitia loetitia laeticia
 en|Un nom d'Ivanhoé, le roman de Walter Scott|A name from Ivanhoe, Walter Scott's novel|Un nombre de Ivanhoe, la novela de Walter Scott|cedric cedrick
 gr|Celui qui baptise|He who baptises|El que bautiza|baptiste battista bautista baptistine
 ?es|Souvent rattaché à saint Jacques ; sens discuté|Often linked to Saint James; meaning debated|A menudo ligado a Santiago; sentido discutido|diego
 ?gr|Des Doriens, peuple grec|Of the Dorians, a Greek people|De los dorios, pueblo griego|dorian doriane dorine doria
-he|Arbre|Tree|Árbol|ilan ilana
+he|Arbre|Tree|Árbol|ilan ilana ylan ylann illan ylane
 ?it|La fin de noms comme Giovannino ; petit garçon en espagnol|The end of names like Giovannino; little boy in Spanish|El final de nombres como Giovannino; niño|nino
 ja|Le sens change avec les caractères japonais choisis|The meaning changes with the Japanese characters chosen|El sentido cambia con los caracteres japoneses elegidos|kenzo
 la|De Gaète, en Italie|From Gaeta, in Italy|De Gaeta, en Italia|gaetan gaetane gaetano
-?gr|Un nom grec ancien ; sens discuté|An ancient Greek name; meaning debated|Un antiguo nombre griego; sentido discutido|thais
+?gr|Un nom grec ancien ; sens discuté|An ancient Greek name; meaning debated|Un antiguo nombre griego; sentido discutido|thais thays
 ?he|Léa et Anne réunies|Leah and Anne together|Lea y Ana juntas|leana leane leanne
 ?he|Une forme récente d'Anne, la grâce|A recent form of Anne, grace|Una forma reciente de Ana, la gracia|anaelle annaelle
 ?he|Une variante de Léa|A variant of Leah|Una variante de Lea|lia lya
 ?ce|Une forme bretonne, proche d'Élouan, la lumière|A Breton form, close to Elouan, light|Una forma bretona, cercana a Elouan, la luz|loan loane
 ?fr|La fin de Georginette ou de Geneviève|The end of Georginette or Geneviève|El final de Georginette o de Geneviève|ginette
-?gr|Violette|Violet|Violeta|yolande yolanda
+?gr|Violette|Violet|Violeta|yolande yolanda yolaine
 ?ge|Un vieux nom normand ; sens discuté|An old Norman name; meaning debated|Un antiguo nombre normando; sentido discutido|arlette
 fr|Marie et Hélène réunies|Mary and Helen together|María y Elena juntas|marylene marilene mylene maryleine
 la|De Chypre|From Cyprus|De Chipre|cyprien cipriano
@@ -517,9 +517,9 @@ gr|Le levant, l'orient|The sunrise, the east|El levante, el oriente|anatole
 ?en|Sens discuté|Meaning debated|Sentido discutido|melvin melvyn
 ?ar|Silex, pierre à feu|Flint, firestone|Sílex, piedra de fuego|marwan marouane marwane
 ?ar|Le père de Marie dans le Coran|The father of Mary in the Quran|El padre de María en el Corán|imran imrane
-ar|Amitié, compagnie|Friendliness, company|Amistad, compañía|anas anass
+ar|Amitié, compagnie|Friendliness, company|Amistad, compañía|anas anass enes anes
 ar|Juste|Just|Justo|adel adil
-ar|Beauté, grâce|Beauty, grace|Belleza, gracia|zayn zain
+ar|Beauté, grâce|Beauty, grace|Belleza, gracia|zayn zain zayan zeyn
 ar|La pleine lune|The full moon|La luna llena|badr
 ar|Le croissant de lune|The crescent moon|La luna creciente|hilal
 ar|Celle qui apaise|She who comforts|La que consuela|assia assya assiya asya
@@ -571,7 +571,7 @@ ar|Espoir|Hope|Esperanza|amel amal amale amelle
 gr|Gloire|Glory|Gloria|cleo clea clio kleo
 la|Une jeune Romaine qui s'échappa en traversant le Tibre à la nage|A young Roman woman who escaped by swimming across the Tiber|Una joven romana que escapó cruzando el Tíber a nado|clelia clelie
 ?fr|La fleur de camélia, ou « parfaite » en arabe|The camellia flower, or “perfect” in Arabic|La flor de la camelia, o «perfecta» en árabe|camelia kamelia camellia
-?ar|Douceur, tendresse|Gentleness, tenderness|Dulzura, ternura|lyana liyana lyanna liana lyanah lianna
+?fr|Léa et Anne réunies ; en arabe, la douceur|Léa and Anne together; in Arabic, gentleness|Léa y Ana juntas; en árabe, la dulzura|lyana liyana lyanna liana lyanah lianna
 ?ar|La nuit, ou le lilas|Night, or the lilac|La noche, o la lila|lila lilla
 ?ge|Tout entière|All, whole|Toda, entera|ella
 ?la|Reine|Queen|Reina|rejane
@@ -586,7 +586,7 @@ he|Justice, jugement|Justice, judgment|Justicia, juicio|dina dinah dan
 la|Sereine|Serene|Serena|serena sereine serene
 ar|Joie|Joy|Alegría|farah farrah
 ar|Le cavalier, le chevalier|The horseman, the knight|El jinete, el caballero|fares faris fahres
-ce|Serviteur de saint Jean|Servant of Saint John|Servidor de san Juan|malone malonn
+ce|Serviteur de saint Jean|Servant of Saint John|Servidor de san Juan|malone malonn maloni
 ?ar|Éclat, splendeur|Radiance, splendour|Resplandor, esplendor|sana sanaa sanae
 ar|Celle qui ouvre|She who opens|La que abre|fatiha fathia
 ?en|D'un lieu d'Angleterre, le comté de Lindsey|From a place in England, the district of Lindsey|De un lugar de Inglaterra, el distrito de Lindsey|lindsay lindsey
@@ -597,7 +597,7 @@ ar|Une colline de La Mecque ; le mot désigne aussi le silex|A hill in Mecca; th
 ar|Au grain de beauté|With a beauty mark|La del lunar|chaima chaimaa shaima chayma chaimae
 ?ge|Le nom du général Kléber|The name of General Kléber|El apellido del general Kléber|kleber
 gr|Le meilleur|The best|El mejor|aristide aristides
-ar|Désiré, voulu|Desired, wished for|Deseado, querido|mourad murat murad
+ar|Désiré, voulu|Desired, wished for|Deseado, querido|mourad murat murad morad mouradi
 en|Fils de Neil|Son of Neil|Hijo de Neil|nelson
 ?ja|Fleur en japonais, ou bonheur en arabe|Flower in Japanese, or happiness in Arabic|Flor en japonés, o felicidad en árabe|hanae
 ce|Petite Marie|Little Mary|Pequeña María|maureen maurine
@@ -612,7 +612,7 @@ ce|Champion|Champion|Campeón|nolhan nolane
 ar|Celui qui bâtit, qui vit longtemps|He who builds, who lives long|El que construye, el que vive mucho|amar ammar
 ?ce|Noble|Noble|Noble|mona
 fr|Le muguet|Lily of the valley|El lirio de los valles|muguette
-?ar|Celui qui cherche refuge|He who seeks shelter|El que busca refugio|wael ouael
+?ar|Celui qui cherche refuge|He who seeks shelter|El que busca refugio|wael ouael wail
 it|La fin de Luigino ou de Giorgino, devenue un prénom|The ending of Luigino or Giorgino, now a name of its own|El final de Luigino o Giorgino, convertido en nombre|gino
 it|La fin de Luigina ou de Giorgina, devenue un prénom|The ending of Luigina or Giorgina, now a name of its own|El final de Luigina o Giorgina, convertido en nombre|gina
 it|La fin de Martino ou de Valentino, devenue un prénom|The ending of Martino or Valentino, now a name of its own|El final de Martino o Valentino, convertido en nombre|tino
@@ -757,7 +757,114 @@ fr|Gracieuse|Graceful|Graciosa|gracieuse
 ?ge|Repos|Rest|Descanso|roch rocco
 ge|Très brillant|Very bright|Muy brillante|philibert
 ge|L'ours et le bouclier|Bear and shield|Oso y escudo|berard
-gr|Pure|Pure|Pura|ketty`;
+gr|Pure|Pure|Pura|ketty
+?en|Peut-être un féminin de Samuel, avec le mot grec de la fleur|Perhaps a feminine of Samuel, with the Greek word for flower|Quizá un femenino de Samuel, con la palabra griega de la flor|samantha
+?ce|D'un vieux nom gallois où l'on entend la mer|From an old Welsh name with the sea in it|De un viejo nombre galés donde suena el mar|marvin mervyn marvyn
+?oc|Forme occitane de Louis ; ou Loïs, une femme de la Bible|Occitan form of Louis; or Lois, a woman in the Bible|Forma occitana de Luis; o Loida, una mujer de la Biblia|lois
+?ge|Peut-être un féminin de Roland, par l'italien Orlando|Perhaps a feminine of Roland, through Italian Orlando|Quizá un femenino de Roldán, por el italiano Orlando|orlane
+?ge|D'un vieux nom, Humbelin, de la famille d'Humbert|From an old name, Humbelin, akin to Humbert|De un viejo nombre, Humbelin, de la familia de Humberto|ombeline ombelline
+yi|Belle|Beautiful|Hermosa|shaina shayna shana shanna
+?gr|Le lin ; un musicien de la légende, fils d'une Muse|Flax; a musician of legend, son of a Muse|El lino; un músico de leyenda, hijo de una Musa|lino linus
+?ge|La fin de Wilhelmina ; en persan, l'émail bleu|The ending of Wilhelmina; in Persian, blue enamel|El final de Wilhelmina; en persa, el esmalte azul|mina
+?ge|Le gardien, ou la garenne|The guard, or the game park|El guardián, o el coto|warren
+?en|Forme courte de Kimberly, un nom de lieu|Short for Kimberly, a place name|Forma corta de Kimberly, un nombre de lugar|kim
+?en|Création récente, dans la famille d'Aidan et de Hayden|A recent creation, in the family of Aidan and Hayden|Creación reciente, de la familia de Aidan y Hayden|kayden jaden cayden kaiden kaden keyden braden brayden
+?en|Création moderne, à partir de Kay|A modern creation, built on Kay|Creación moderna, a partir de Kay|kayla keyla kaylee kaylie
+?en|Création moderne, peut-être un féminin de Miles|A modern creation, perhaps a feminine of Miles|Creación moderna, quizá un femenino de Miles|myla
+?en|Sens inconnu ; rendu célèbre par l'acteur Marlon Brando|Meaning unknown; made famous by the actor Marlon Brando|Sentido desconocido; lo hizo famoso el actor Marlon Brando|marlon
+?en|Sens inconnu, peut-être un prénom inventé|Meaning unknown, perhaps an invented name|Sentido desconocido, quizá un nombre inventado|kelya kelia
+?fr|Création récente, proche de Malone|A recent creation, close to Malone|Creación reciente, cercana a Malone|maylone maylon
+?gr|Le frêne ; une nymphe des arbres|The ash tree; a tree nymph|El fresno; una ninfa de los árboles|melia
+?he|Possession, disent les commentateurs de la Bible|Possession, say Bible commentators|Posesión, dicen los comentaristas de la Biblia|kenan
+?ba|La vague, l'écume|The wave, the foam|La ola, la espuma|naia
+?gr|Une naïade ; ou une forme provençale d'Anaïs|A naiad; or a Provençal form of Anaïs|Una náyade; o una forma provenzal de Anaïs|nais
+it|Diminutif de Lorenzo|Short for Lorenzo|Diminutivo de Lorenzo|lenzo
+?sl|Diminutif polonais d'Isabelle|Polish diminutive of Isabelle|Diminutivo polaco de Isabel|izia
+?la|La fin de Tatiana ou de Christiana, devenue un prénom|The ending of Tatiana or Christiana, now a name of its own|El final de Tatiana o Cristiana, convertido en nombre|tiana tianna
+?no|L'épée, ou la torche|The sword, or the torch|La espada, o la antorcha|brenda
+ar|Le guide|The guide|El guía|hedi hadi
+fr|D'un village de Normandie, Tracy|From a village in Normandy, Tracy|De un pueblo de Normandía, Tracy|tracy tracie
+?ar|Aux belles lèvres sombres|With beautiful dark lips|De hermosos labios oscuros|lamia lamya
+?ce|Au front lisse ; un nom de poème|Smooth brow; a name from a poem|De frente lisa; un nombre de poema|malvina
+la|De la famille romaine des Domitii ; le mot voulait dire dompté|From the Roman family of the Domitii; the word meant tamed|De la familia romana de los Domicios; la palabra significaba domado|domitille domitilla
+?sl|Peut-être la Wende, d'un ancien peuple slave|Perhaps the Wend, of an old Slavic people|Quizá la venda, de un antiguo pueblo eslavo|wanda vanda
+he|L'oiseau|The bird|El pájaro|sephora zipporah tsipora sefora
+?ar|Une étoile brillante des Gémeaux|A bright star in Gemini|Una estrella brillante de Géminis|maissane mayssane maysane mayssan
+?ar|L'intelligence, la sagesse|Intelligence, wisdom|La inteligencia, la sabiduría|noha nouha
+?ar|Grand, imposant|Great, imposing|Grande, imponente|jessim jasim
+gr|La force|Strength|La fuerza|alcide alcides
+pe|Le monde|The world|El mundo|jihane jihan jihene
+?ar|Celui qui tranche, le juge|He who decides, the judge|El que decide, el juez|faycal faisal fayssal faysal
+?ce|La colline des rois d'Irlande|The hill of the kings of Ireland|La colina de los reyes de Irlanda|tara
+ar|Le souhait|The wish|El deseo|monia mounia mouna mouniya
+?fr|Malheureux, un ancien surnom|Unlucky, an old nickname|Desdichado, un antiguo apodo|mallory malory malorie mallaury malaury mallorie
+la|De la famille romaine des Terentii ; sens perdu|From the Roman family of the Terentii; meaning lost|De la familia romana de los Terencios; sentido perdido|terence terrence
+ar|Bonne, généreuse|Good, generous|Buena, generosa|kheira khayra
+ar|Le monde d'ici-bas|This world|El mundo terrenal|donia dunya dounya
+eg|Le faucon, ou l'aigle|The falcon, or the eagle|El halcón, o el águila|pacome
+?la|Le nom d'un saint, qui a donné Saint-Servan|The name of a saint, as in Saint-Servan|El nombre de un santo, como en Saint-Servan|servane servan
+?ge|Puissant et fort|Powerful and strong|Poderoso y fuerte|mederic
+ge|Paix|Peace|Paz|frieda friede
+ar|La médaille, l'insigne d'honneur|The medal, the badge of honour|La medalla, la insignia de honor|wissem wissam wisem
+ar|Fille|Daughter|Hija|bintou binta
+en|La clairière aux pierres|The stony clearing|El claro de las piedras|stanley
+en|Du château de Clare, en Angleterre|Of the castle of Clare, in England|Del castillo de Clare, en Inglaterra|clarence
+ar|Mère|Mother|Madre|oumou
+ar|Le lion|The lion|El león|oussama osama
+?ar|Calme, sérénité|Calm, serenity|Calma, serenidad|soukaina soukayna
+?tu|Noisette, la couleur des yeux|Hazel, the colour of eyes|Avellana, el color de los ojos|ela
+he|La descente|The descent|El descenso|jarod jared jarrod
+?ar|L'ornement, la beauté|Adornment, beauty|El adorno, la belleza|zina zaina zeina
+pe|Le faucon royal|The royal falcon|El halcón real|chahine shahin chahin
+?tu|L'ami, l'amoureux|The friend, the lover|El amigo, el enamorado|emre
+en|Fils de Will|Son of Will|Hijo de Will|wilson
+fr|La chance|Fortune|La fortuna|fortune fortunee
+?ge|L'ami de l'armée|Friend of the army|El amigo del ejército|erwin
+?la|Celui du mois de mai|He of the month of May|El del mes de mayo|mayeul
+?ce|Noble, digne|Noble, worthy|Noble, digno|brieuc
+tu|Le saint homme|The holy man|El hombre santo|eren
+?la|Merveilleuse ; aussi une étoile de la Baleine|Wonderful; also a star in Cetus|Maravillosa; también una estrella de la Ballena|mira
+ge|Sérieuse|Earnest|Seria|erna
+ar|Le contentement|Contentment|El contento|redouane redwane ridwan redouan radouane
+ar|Le plus généreux|The most generous|El más generoso|akram
+en|Le peuple cheyenne|The Cheyenne people|El pueblo cheyene|cheyenne
+en|Un quartier de Londres, l'ancien port à la craie|A district of London, once a landing place for chalk|Un barrio de Londres, antiguo puerto de la tiza|chelsea
+?fr|D'un village de Normandie, sans doute Brix|From a village in Normandy, probably Brix|De un pueblo de Normandía, quizá Brix|bruce
+ar|La beauté de la religion|The beauty of the faith|La belleza de la religión|zinedine zineddine
+?ar|La vigne|The grapevine|La vid|dalia
+ar|Celui ou celle qui aide à vaincre|One who helps to victory|Quien ayuda a vencer|nassera nacera nassira
+fr|L'harmonie|Harmony|La armonía|harmonie harmony
+ar|Le porteur de bonnes nouvelles|The bringer of good news|El portador de buenas noticias|bachir bashir
+?gr|Celui qui rentre chez lui|He who comes home|El que vuelve a casa|nestor
+as|Que le dieu protège le roi|May the god protect the king|Que el dios proteja al rey|balthazar baltazar balthasar
+ge|Le prix, le sacrifice|Worth, sacrifice|El valor, el sacrificio|gilda
+fr|Courtois|Courteous|Cortés|curtis
+la|Plein de vie|Full of life|Lleno de vida|vital vitale vitalie
+gr|Du Seigneur|Of the Lord|Del Señor|cyriaque
+ar|Le plus noble|The most noble|El más noble|achraf ashraf
+he|Le troupeau de Dieu|God's flock|El rebaño de Dios|adriel
+ar|La ville de Médine|The city of Medina|La ciudad de Medina|medine medina
+ar|Le plus glorieux|The most glorious|El más glorioso|amjad
+en|La clairière de seigle|The rye clearing|El claro del centeno|riley
+ar|Le rocher|The rock|La roca|safwan safouane
+he|La cannelle|Cassia, the spice|La canela|keziah
+?la|De la forêt|Of the forest|Del bosque|silas
+gr|Le dernier roi de Troie|The last king of Troy|El último rey de Troya|priam
+ar|L'ancien, le sage|The elder, the wise man|El anciano, el sabio|cheikh sekou cheick cheikhou
+ar|Habile|Skilful|Hábil|maher
+en|La clairière du roi|The king's clearing|El claro del rey|kingsley
+ar|Miséricordieux|Merciful|Misericordioso|rahim
+tu|L'ange|The angel|El ángel|melek
+ar|Sain et sauf|Safe and sound|Sano y salvo|salman selman
+gr|La reine changée en constellation|The queen turned into a constellation|La reina convertida en constelación|cassiopee cassiopeia
+ce|Le pays d'Eoghan, en Irlande|The land of Eoghan, in Ireland|La tierra de Eoghan, en Irlanda|tyron tyrone tayron
+ar|Le petit soldat|The little soldier|El soldadito|junayd jounayd jounaid
+ce|Immortel|Immortal|Inmortal|emrys
+he|Celui qu'on a demandé|The one asked for|El que fue pedido|saul
+?ce|Désirée, ou une forme d'Hélène|Wished for, or a form of Helen|Deseada, o una forma de Elena|eileen aileen
+?gr|Facile à vivre|Easy-going|De trato fácil|raissa
+?sa|Nouvelle, en hindi|New, in Hindi|Nueva, en hindi|naya
+?ar|Le compagnon, l'ami|The companion, the friend|El compañero, el amigo|aniss`;
 const nu = s => s.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '');
 const LIVRE = new Map();
 for (const l of RACINES.split('\n')) { const [o, fr, en, es, noms] = l.split('|'), f = { origine: o.replace('?', ''), discute: o[0] === '?', fr, en, es }; for (const n of noms.split(' ')) LIVRE.set(nu(n), f) }

@@ -116,6 +116,7 @@ h2{font:400 24px/1.2 Metamorphous,Georgia,serif;margin:0 0 10px}
 #shot{display:block;width:100%;max-height:56dvh;object-fit:contain;margin:12px 0}
 .acts{display:flex;flex-wrap:wrap;gap:8px}.acts a{display:flex;align-items:center;text-decoration:none}
 .social{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin-top:8px;font-size:16px}.social a{color:var(--moss);min-height:44px;display:flex;align-items:center}
+#opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 10px;margin:10px 0 4px;padding:0;border:0}#opts legend{padding:0;color:var(--soft);font-size:16px}
 .check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:22px;height:22px;accent-color:var(--moss)}
 #zlist .links{justify-content:flex-start;margin:0 0 6px}#zlist .links .plain{padding-inline:0;margin-inline-end:14px}
 #plc .go,#plc .field{margin:0 0 4px}#plc label{display:block;margin-top:16px}#plc label span{display:block;margin-bottom:3px}#plc p{min-height:1.4em}
@@ -182,12 +183,18 @@ details[open] summary::before{content:"\2212"}
   <h2 id="ct"></h2>
   <label for="word" data-t="carteMot">Un petit mot (facultatif)</label>
   <input class="field" id="word" maxlength="60" autocomplete="off" placeholder="Pour toi" data-ph="carteExemple">
-  <label id="datebox" class="check" hidden><input type="checkbox" id="showdate" checked> <span data-t="carteDate">Écrire la date et le lieu</span></label>
+  <fieldset id="opts"><legend data-t="cMontrer">Ce que l'image montre</legend>
+    <label class="check"><input type="checkbox" id="oname" checked> <span data-t="cNom">Le prénom</span></label>
+    <label class="check"><input type="checkbox" id="osense" checked> <span data-t="cSens">Son sens</span></label>
+    <label class="check"><input type="checkbox" id="osign" checked> <span data-t="cSignes">Les signes</span></label>
+    <label class="check"><input type="checkbox" id="ostar" checked> <span id="ostart"></span></label>
+    <label class="check"><input type="checkbox" id="showdate" checked> <span data-t="carteDate">La date et le lieu</span></label>
+  </fieldset>
   <div class="tabs" id="cfmt" role="group" data-al="cFormat"></div>
   <img id="shot" alt="">
   <div class="acts"><a class="go" id="save" download="etoile.png" data-t="enregistrer">Enregistrer</a><button class="go" id="give" data-t="cPartager" hidden>Partager l'image</button><button class="plain" id="shut" data-t="fermer">Fermer</button></div>
   <p id="chelp"></p>
-  <div class="social"><span data-t="cLien">Publier un lien vers le puits :</span> <a id="fb" target="_blank" rel="noopener">Facebook</a> <a id="tw" target="_blank" rel="noopener">X</a></div>
+  <div class="social"><span data-t="cLien">Publier l'adresse du puits, sans l'image :</span> <a id="fb" target="_blank" rel="noopener">Facebook</a> <a id="tw" target="_blank" rel="noopener">X</a></div>
   <p data-t="carteAide">Si le bouton ne fait rien, appuie longuement sur l'image pour l'enregistrer.</p>
 </dialog>
 <dialog id="plc" aria-labelledby="pt">
@@ -234,10 +241,10 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=5"></script>
-<script src="textes.js?v=14"></script>
+<script src="textes.js?v=15"></script>
 <script src="sons.js?v=2"></script>
 <script src="zodiaque.js?v=2"></script>
-<script src="prenoms.js?v=2"></script>
+<script src="prenoms.js?v=3"></script>
 <script>
 {
 /* Les lieux : copie de lieux.js, dans « Le ciel de Narbonne » (MIT ; coordonnées en partie de GeoNames, CC BY 4.0).
@@ -1008,7 +1015,11 @@ function openZodiac(){
   $('zp').value=birth&&birth.place.id!=='ici'?birth.place.id:here.id==='ici'?nearestPlace().id:here.id;readZodiac();if(!$('zlist').open)$('zlist').showModal();$('zlist').scrollTop=0;
 }
 $('zodiac').addEventListener('click',openZodiac);
-$('zod2').addEventListener('submit',e=>{
+let zfresh=false;
+$('zod2').addEventListener('input',()=>{zfresh=true});
+function takeZodiac(){if(!zfresh)return;zfresh=false;const v=$('zd').value,y=+v.slice(0,4);who=$('zn').value.trim();if(v&&y>=1800&&y<=2050)birth=newBirth(v,$('zh').value,known($('zp').value))}
+for(const id of ['zgo','zcard','zshare'])$(id).addEventListener('click',takeZodiac);
+$('zod2').addEventListener('submit',e=>{zfresh=false;
   e.preventDefault();const v=$('zd').value,y=+v.slice(0,4); who=$('zn').value.trim(); if(v?y<1800||y>2050:!who)return $('zd').focus();
   if(v)birth=newBirth(v,$('zh').value,known($('zp').value));readZodiac();$('zlist').scrollTo({top:0,behavior:still?'auto':'smooth'});
 });
@@ -1167,45 +1178,77 @@ let cardKind='star', cardSky=null, cardShape=memory.get('format')||'story';
 const SHAPES={story:{w:1080,h:1920,cx:540,cy:715,Rc:345,tx:540,max:900,a:1240,b:1595,f:[1632,1668]},post:{w:1080,h:1350,cx:540,cy:470,Rc:322,tx:540,max:960,a:935,b:1245,f:[1285,1322]},wide:{w:1600,h:900,cx:460,cy:450,Rc:300,tx:1235,max:630,a:110,b:760,f:[806,848]}};
 if(!SHAPES[cardShape])cardShape='story';
 const cardFoot=(p,d,hour)=>(p.id==='ici'?'':p[lang]+', ')+first(d.toLocaleDateString(X.locale,{timeZone:p.tz,day:'numeric',month:'long',year:'numeric'}))+(hour?', '+d.toLocaleTimeString(X.locale,{timeZone:p.tz,hour:'2-digit',minute:'2-digit'}).replace(':',lang==='fr'?'\u00a0h\u00a0':':'):'');
+/* la carte reprend ce qu'on a donné au puits : prénom, naissance, astre touché ; chaque case retire ce qu'on ne veut pas montrer */
+const checked=id=>$(id).checked;
 function cardWords(){
-  const k=cardSky, o=sel||{}, here1={...here,tz:ZONE};
-  if(cardKind==='sky'){
-    const suns=span(k.d,'Soleil',k.exact), sun=X.soleilEn(signNames(suns)), rest=typo(X.zTrio('',signNames(span(k.d,'Lune',k.exact)),k.a?X.signes[Zodiaque.signe(k.a.asc)[0]]:'')), sense=who?nameSense()[0]:'';
-    return {title:who||sun,runes:who?Prenoms.runes(who):[],lines:[sense&&[sense,32,'soft'],who&&[sun,46,'ink','Metamorphous'],[rest,40,'ink'],suns.length<2&&[typo(X.zSigne(X.elements[Zodiaque.element(suns[0])],X.traits[suns[0]])),32,'soft'],suns.length<2&&!who&&[typo(X.zVrai(skyConst(k.list[0].lon,0,k.d))),30,'soft']],foot:$('showdate').checked?cardFoot(k.p,k.d):'',text:`${sun}, ${rest}.`};
+  const k=cardSky, o=sel, here1={...here,tz:ZONE}, name=who&&checked('oname'), signs=k&&checked('osign'), body=o&&(checked('ostar')||!(who||k)), L=[], T=[];
+  let title='', runes=null, hash='';
+  if(name){title=who;runes=Prenoms.runes(who)}
+  if(who&&checked('osense'))for(const t of nameSense().slice(0,3))L.push([t,34,'soft']);
+  if(signs){
+    const suns=span(k.d,'Soleil',k.exact), sun=X.soleilEn(signNames(suns)), rest=typo(X.zTrio('',signNames(span(k.d,'Lune',k.exact)),k.a?X.signes[Zodiaque.signe(k.a.asc)[0]]:''));
+    if(title)L.push([sun,46,'ink','Metamorphous']);else title=sun;
+    L.push([rest,40,'ink']);if(suns.length<2&&!body)L.push([typo(X.zSigne(X.elements[Zodiaque.element(suns[0])],X.traits[suns[0]])),32,'soft']);
+    if(suns.length<2&&!body&&!name)L.push([typo(X.zVrai(skyConst(k.list[0].lon,0,k.d))),30,'soft']);
+    T.push(`${sun}, ${rest}.`);
   }
-  if(cardKind==='star'){
-    const far=o.ly>=100, a=o.wanted&&left(o.ly)===o.wanted?o.wanted:left(o.ly), t=label(o)||X.sansNom;
-    return {title:t,lines:[[X.carteAnnee(a,far,a<1),42,'ink'],[X.carteArrive,42,'ink'],[typo(X.carteDans(cname(o))),30,'soft']],foot:cardFoot(here1,date()),text:`${t}. ${X.carteAnnee(a,far,a<1)} ${X.carteArrive}`,hash:o.wanted?'#annee-'+o.wanted:''};
+  if(body&&o.ly){
+    const far=o.ly>=100, a=o.wanted&&left(o.ly)===o.wanted?o.wanted:left(o.ly), t=label(o)||X.sansNom, gone=X.carteAnnee(a,far,a<1), z=title?34:42;
+    if(title)L.push([t,42,'moss','Metamorphous']);else title=t;
+    L.push([gone,z,'ink'],[X.carteArrive,z,'ink']);if(!name&&!signs)L.push([typo(X.carteDans(cname(o))),30,'soft']);
+    T.push(`${t}. ${gone} ${X.carteArrive}`);if(o.wanted&&!birth)hash='#annee-'+o.wanted;
+  }else if(body){
+    const [b,t]=[$('say').children[0].textContent,$('say').children[1].textContent], sub=(/^.*?[.!?](?=\s|$)/.exec(t)||[t])[0];
+    if(title)L.push([b,42,'moss','Metamorphous']);else title=b;
+    L.push([sub,title===b?38:32,'ink']);T.push(`${b}. ${sub}`);
   }
-  const [b,t]=[$('say').children[0].textContent,$('say').children[1].textContent], own=!!sel, sub=own?(/^.*?[.!?](?=\s|$)/.exec(t)||[t])[0]:zod?typo(trio(date(),here1,true))+'.':'';
-  return {title:own?b:X.titre,lines:[sub&&[sub,38,'ink']],foot:cardFoot(here1,date(),true),text:own?`${b}. ${sub}`:X.description};
+  if(!title){title=X.titre;if(zod&&!k&&!L.length)L.push([typo(trio(date(),here1,true))+'.',38,'ink'])}
+  /* la date de naissance ne s'écrit qu'à côté du prénom ou des signes ; sinon, c'est celle du ciel affiché */
+  const own=k&&(name||signs), foot=!checked('showdate')?'':own?cardFoot(k.p,k.d):cardFoot(here1,date(),!(body&&o.ly));
+  return {title,runes,lines:L,foot,hash,text:T.join(' ')||X.description,alt:[title,...L.map(l=>l[0]),foot].filter(Boolean).join('. ').replace(/([.?!])\. /g,'$1 ').replace('. '+X.carteArrive,' '+X.carteArrive)};
 }
 function drawCard(){
   const turn=++cardAsked;clearTimeout(typing);
-  const {w,h:hh,cx,cy,Rc,tx,max,a:top,b:low,f}=SHAPES[cardShape], c=document.createElement('canvas');c.width=w;c.height=hh;const x=c.getContext('2d'), k=Rc/R, S=Rc*1.415, W0=cardWords();
+  const {w,h:hh,cx,cy:cy0,Rc:Rc0,tx,max,a:top0,b:low,f}=SHAPES[cardShape], c=document.createElement('canvas');c.width=w;c.height=hh;const x=c.getContext('2d'), W0=cardWords();
+  /* le texte s'empile et se centre dans la place qui lui revient ; s'il en manque, le puits rapetisse un peu */
+  const word=$('word').value.trim(), stack=[word&&[word,54,'moss','Metamorphous'],[W0.title,word?54:64,'ink','Metamorphous'],W0.runes?.length&&[W0.runes,60,'moss'],...W0.lines].filter(Boolean);
+  const tall=([,z])=>z*1.32, need=stack.reduce((n,l)=>n+tall(l),0), cut=cardShape==='wide'?0:clamp(need-(low-top0),0,Rc0*.85), Rc=Rc0-cut/2.83, cy=cy0-cut/2, top=top0-cut, k=Rc/R, S=Rc*1.415;
   x.fillStyle=rgb(teinte.bg);x.fillRect(0,0,w,hh);x.save();x.beginPath();x.rect(cx-S,cy-S,2*S,2*S);x.clip();x.drawImage(stone,cx-W/2*k,cy-H/2*k,W*k,H*k);x.restore();
   x.save();x.beginPath();x.arc(cx,cy,Rc,0,7);x.clip();x.drawImage(sky,cx-Rc,cy-Rc,2*Rc,2*Rc);
   const q=x.createRadialGradient(cx,cy,Rc*.86,cx,cy,Rc);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.6)');x.fillStyle=q;x.fillRect(cx-Rc,cy-Rc,2*Rc,2*Rc);x.restore();
   if(runeNight()>0){x.save();x.translate(cx,cy);paintRunes(x,Rc,()=>.8*runeNight());x.restore()}
   x.textAlign='center';
   const size=(t,z,font)=>{do{x.font=`${z}px ${font},Alegreya,Georgia,serif`;z-=2}while(x.measureText(t).width>max&&z>18);return z+2}, line=(t,y,z,color,font='Alegreya')=>{size(t,z,font);x.fillStyle=color;x.fillText(t,tx,y)};
-  /* le texte s'empile et se centre dans la place qui lui revient */
-  const word=$('word').value.trim(), stack=[word&&[word,54,'moss','Metamorphous'],[W0.title,word?54:64,'ink','Metamorphous'],W0.runes?.length&&[W0.runes,60,'moss'],...W0.lines].filter(Boolean);
-  const tall=([,z])=>z*1.32, k1=Math.min(1,(low-top)/stack.reduce((n,l)=>n+tall(l),0)); let y=top+((low-top)-stack.reduce((n,l)=>n+tall(l),0)*k1)/2;
+  const k1=Math.min(1,(low-top)/need); let y=top+((low-top)-need*k1)/2;
   for(const [t,z0,color,font] of stack){const z=z0*k1, high=z*1.32;
     if(Array.isArray(t)){const u=Math.min(z*.5,max/t.length/1.32);x.save();x.strokeStyle=rgb(teinte[color]);x.lineWidth=u*.17;x.lineCap=x.lineJoin='round';t.forEach((r,i)=>{const mx=tx+(i-(t.length-1)/2)*u*1.32,my=y+high/2;x.beginPath();for(const [a,b,d,e] of Prenoms.TRACES[r]){x.moveTo(mx+a*u*.92,my-b*u);x.lineTo(mx+d*u*.92,my-e*u)}x.stroke()});x.restore()}
     else line(t,y+z*1.02,z,rgb(teinte[color]),font); y+=high}
   if(W0.foot) line(W0.foot,f[0],30,rgb(teinte.soft)); line('torvast.github.io/puits-de-mimir',f[1],24,rgb(teinte.soft));
-  const alt=W0.text, site='https://torvast.github.io/puits-de-mimir/'+(lang==='fr'?'':'?lang='+lang)+(W0.hash||'');
+  const alt=W0.alt, site='https://torvast.github.io/puits-de-mimir/'+(lang==='fr'?'':'?lang='+lang)+(W0.hash||'');
   $('fb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(site); $('tw').href='https://x.com/intent/tweet?text='+encodeURIComponent(W0.text)+'&url='+encodeURIComponent(site);
   $('cfmt').replaceChildren(...Object.keys(SHAPES).map(n=>{const b=tag('button',{textContent:X.cFormats[n],onclick(){cardShape=n;memory.set('format',n);cardStale=true;drawCard()}});b.setAttribute('aria-pressed',n===cardShape);return b}));
   $('save').download=`puits-de-mimir-${cardShape}.png`; $('chelp').textContent=typo(X.cAide[cardShape]);
   c.toBlob(b=>{if(!b||turn!==cardAsked)return;cardBlob=b;cardStale=false;URL.revokeObjectURL(cardUrl);cardUrl=URL.createObjectURL(b);$('shot').src=$('save').href=cardUrl;$('shot').alt=alt;
     let ok=false;try{ok=!!navigator.canShare?.({files:[new File([b],'etoile.png',{type:'image/png'})]})}catch{}$('give').hidden=!ok;const go=afterCard;afterCard=null;go?.click()},'image/png');
 }
-function openCard(kind,r){cardKind=kind;cardSky=r;$('ct').textContent={star:X.carteTitre,sky:X.carteCiel,well:X.partageImage}[kind];$('datebox').hidden=kind!=='sky';paint();drawCard();$('card').showModal()}
-$('share').addEventListener('click',()=>openCard(sel?.ly?'star':'well'));
-$('showdate').addEventListener('change',()=>{cardStale=true;drawCard()});
+function openCard(kind,r){
+  cardKind=kind;cardSky=birth?reading():who?null:r||null;$('ct').textContent=who||birth?X.partageImage:{star:X.carteTitre,sky:X.carteCiel,well:X.partageImage}[kind];
+  const show=(id,on)=>$(id).closest('label').hidden=!on; show('oname',who);show('osense',who&&nameSense().length);show('osign',cardSky);show('ostar',sel&&(who||cardSky));
+  /* la Lune ou une planète de ce soir ne vont pas d'elles-mêmes avec une naissance : à cocher si on le veut */
+  if(sel){if(who||cardSky)$('ostar').checked=!!sel.ly;$('ostart').textContent=sel.ly?label(sel)||X.sansNom:$('say').children[0].textContent}
+  /* l'image d'avant disparaît tout de suite : on ne doit jamais pouvoir partager celle de quelqu'un d'autre */
+  cardStale=true;cardBlob=null;$('shot').removeAttribute('src');$('shot').alt='';paint();drawCard();$('card').showModal();
+}
+/* un formulaire rempli mais pas encore validé compte aussi : on le lit avant de faire l'image */
+let fresh=false;
+$('year').addEventListener('input',()=>{fresh=true});
+$('year').addEventListener('submit',()=>{fresh=false},true);
+function takeForm(){
+  if(!fresh)return;fresh=false;who=$('yn').value.trim();
+  const [d,m,y]=[+$('yd').value,+$('ym').value,+$('y').value];if(d&&m&&y>=1800&&y<=2050&&real(y,m,d))birth=newBirth(`${y}-${two(m)}-${two(d)}`,$('yh').value,here);else if(!d&&!m&&!y)birth=null;
+}
+$('share').addEventListener('click',()=>{takeForm();openCard(sel?.ly?'star':'well')});
+for(const id of ['oname','osense','osign','ostar','showdate'])$(id).addEventListener('change',()=>{cardStale=true;drawCard()});
 /* un mot tout juste écrit : attendre sa carte avant d'enregistrer ou de partager */
 for(const id of ['save','give'])$(id).addEventListener('click',e=>{if(!cardStale)return;e.preventDefault();e.stopImmediatePropagation();afterCard=e.currentTarget;drawCard()},true);
 let typing=0;$('word').addEventListener('input',()=>{cardStale=true;clearTimeout(typing);typing=setTimeout(drawCard,250)});

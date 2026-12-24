@@ -17,8 +17,8 @@ En los relatos nórdicos, Odín quiso beber de este pozo, y Mímir, que lo guard
 - **Hacer una tarjeta**, con unas palabras, para guardarla o compartirla.
 - **Alzar la vista**: el mismo cielo, en el mismo instante, en [El cielo de Narbona](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.es.md), y volver.
 - Ir al próximo eclipse de Luna visible desde aquí, por ejemplo [el del 31 de diciembre de 2028](https://torvast.github.io/puits-de-mimir/?lang=es#narbonne-2028-12-31-1752).
-- **Leer un nombre**: su sentido y su origen, para 3038 nombres (los del 94 % de los niños nacidos en Francia desde 1900), su escritura en runas, y cuántos niños lo han recibido en Francia. Cuando los especialistas dudan, el pozo lo dice; cuando no sabe, calla.
-- **Compartir como imagen** la estrella, la luna o el cielo que se ve: una historia (1080 × 1920), una publicación (1080 × 1350) o un formato horizontal (1600 × 900), para Instagram, Facebook o X.
+- **Leer un nombre**: su sentido y su origen, para 3397 nombres (los del 95 % de los niños nacidos en Francia desde 1900), su escritura en runas, y cuántos niños lo han recibido en Francia. Cuando los especialistas dudan, el pozo lo dice; cuando no sabe, calla.
+- **Compartir como imagen** la estrella, la luna o el cielo que se ve, con el nombre, su sentido y los signos si se los has dado al pozo, cada uno con su casilla: una historia (1080 × 1920), una publicación (1080 × 1350) o un formato horizontal (1600 × 900), para Instagram, Facebook o X.
 - **Encontrar las lunas llenas**, de 1800 a 2050: lunas rojas, superlunas, lunas azules y algunas memorables. Un toque, y el pozo va hasta allí.
 - **Abrir el zodiaco**: la rueda, los signos, los astros, el ascendente, el descendente, el medio cielo y las casas, para el momento presente o para un nacimiento (día, mes, hora y lugar), junto a las constelaciones reales. El zodiaco se dibuja en el agua, y ese cielo se comparte con un enlace o una tarjeta. La astrología se cuenta aquí como una tradición, no como una ciencia.
 - Enturbiar el agua, varias veces, hacia el centro.
