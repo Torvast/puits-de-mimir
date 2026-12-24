@@ -113,7 +113,7 @@ details .plain,.tale .plain{padding-inline:0}.tale small+small{margin-top:.8em}
 dialog{width:min(440px,calc(100% - 24px));max-height:94dvh;overflow-y:auto;padding:18px 18px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#050807d9}
 h2{font:400 24px/1.2 Metamorphous,Georgia,serif;margin:0 0 10px}
-#stc{display:block;width:100%;margin:4px 0}#stp{padding-inline:0}#stm{display:block;margin:4px 0 10px}#stm input{width:100%;height:44px;accent-color:var(--moss)}#say .links a{display:inline-flex;align-items:center}#twf fieldset{margin:14px 0 0;padding:0;border:0}#twf legend{padding:0 0 4px;font:400 19px/1.25 Metamorphous,Georgia,serif}#twf .zform>:nth-child(3){grid-column:auto}#twf .zform>*{min-width:0}#twf .go{margin-top:14px}#twl{margin:14px 0 0;padding:0;list-style:none;line-height:1.4}#twl li{padding:9px 0;border-top:1px solid var(--line)}#twl b{display:block;font-weight:600}
+#stc{display:block;width:100%;margin:4px 0}#stp{padding-inline:0}#stm{display:grid;grid-template-columns:1fr 48px 48px;gap:4px 8px;align-items:center;margin:4px 0 10px}#stm span{grid-column:1/-1}#stm input{width:100%;height:44px;accent-color:var(--moss)}#stm button{height:44px;border:1px solid var(--line);border-radius:22px;background:var(--field);font-size:22px}#say .links a{display:inline-flex;align-items:center}#twf fieldset{margin:14px 0 0;padding:0;border:0}#twf legend{padding:0 0 4px;font:400 19px/1.25 Metamorphous,Georgia,serif}#twf .zform>:nth-child(3){grid-column:auto}#twf .zform>*{min-width:0}#twf .go{margin-top:14px}#twl{margin:14px 0 0;padding:0;list-style:none;line-height:1.4}#twl li{padding:9px 0;border-top:1px solid var(--line)}#twl b{display:block;font-weight:600}
 #shot,#tws{display:block;width:100%;max-height:56dvh;object-fit:contain;margin:12px 0}
 .acts{display:flex;flex-wrap:wrap;gap:8px}.acts a{display:flex;align-items:center;text-decoration:none}
 .social{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin-top:8px;font-size:16px}.social a{color:var(--moss);min-height:44px;display:flex;align-items:center}
@@ -296,7 +296,7 @@ details[open] summary::before{content:"\2212"}
   <div class="tabs" id="stw" role="group" data-al="cadranOu" hidden></div>
   <div class="tabs" id="stt" role="group" data-al="stlForme"></div>
   <canvas id="stc" width="800" height="430" role="img"></canvas>
-  <label id="stm" hidden><span></span><input type="range" min="0" max="355" step="5"></label>
+  <div id="stm" hidden><span id="stmt"></span><input type="range" min="0" max="359" step="1" aria-labelledby="stmt"><button type="button" data-al="degreMoins">−</button><button type="button" data-al="degrePlus">+</button></div>
   <p id="sti" role="status"></p>
   <p id="sth"></p>
   <button class="plain" id="stp" data-t="changerLieu" hidden>Changer de lieu</button>
@@ -304,7 +304,7 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=7"></script>
-<script src="textes.js?v=21"></script>
+<script src="textes.js?v=22"></script>
 <script src="sons.js?v=2"></script>
 <script src="zodiaque.js?v=2"></script>
 <script src="prenoms.js?v=4"></script>
@@ -1360,6 +1360,7 @@ function openDial(){
 $('dialb').addEventListener('click',openDial);
 $('stm').children[1].addEventListener('input',e=>{dialAz=+e.target.value;$('stm').children[0].textContent=wallText();e.target.setAttribute('aria-valuetext',wallText())});
 $('stm').children[1].addEventListener('change',()=>openDial());
+for(const [i,d] of [[2,-1],[3,1]])$('stm').children[i].addEventListener('click',()=>{dialAz=(dialAz+d+360)%360;openDial()});
 $('stp').addEventListener('click',()=>openPlace(p=>{useSpot(p);openDial()}));
 
 /* ---------- ce soir dans le puits : ce qu'une nuit donne à voir d'ici, de midi à midi ---------- */
