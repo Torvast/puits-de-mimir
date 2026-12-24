@@ -55,12 +55,22 @@ Psc0 Peg2.2 Psc2.5 Ari31.8 Tau56.8 Aur72.7 Gem98.6 Cnc118 Leo135.5 Vir172.5 Lib2
 Psc0 Peg1 Psc2.7 Ari32 Tau56.9 Aur72.3 Gem98.6 Cnc117.9 Leo135.4 Vir173.7 Lib221.4 Sco240.8 Oph246.1 Se2259.5 Sct275.4 Sgr284.5 Aql300.7 Cap301.4 Aqr309.5 Psc344.9
 Peg0 Psc3 Ari32.2 Tau57 Per70.6 Aur72.3 Gem98.6 Cnc117.8 Leo135.2 Vir174.8 Lib221.3 Sco240.7 Oph246 Se2259.5 Sct275.4 Sgr284.5 Aql298.1 Cap301.5 Aqr309.7 Psc345.1 Peg359.9`;
 const RANGS = VRAI.split('\n').map(l => l.split(' ').map(x => [x.slice(0, 3), +x.slice(3)]));
+/* les astres et les quatre angles, dessinés dans le même carré */
+const ASTRES = {
+  Soleil: 'M12 4a8 8 0 1 0 .01 0M12 11.2a.8 .8 0 1 0 .01 0', Lune: 'M15.5 3.5a9 9 0 1 0 0 17a10.5 10.5 0 0 1 0-17',
+  Mercure: 'M7.5 2.5c.5 2.8 2.2 3.5 4.5 3.5s4-.7 4.5-3.5M12 6a4.2 4.2 0 1 0 .01 0M12 14.4V22M8.5 18.5h7', Vénus: 'M12 3a5 5 0 1 0 .01 0M12 13v8.5M8 17.5h8',
+  Mars: 'M10 9a5.5 5.5 0 1 0 .01 0M14 10.5L20 4.5M14.5 4h6v6', Jupiter: 'M5 6.5C6.5 3 12 3 12 7.5c0 4-4 7-7.5 8H20M16 4v17',
+  Saturne: 'M8 3v14M4.5 6.5h7.5M8 11c2-3.5 8.5-3 8.5 1.5 0 3-3 4-3 6.5 0 2 2 2.5 3.5 1.2', Uranus: 'M5.5 3v9.5M18.5 3v9.5M5.5 8h13M12 3v11.5M12 14.5a3.2 3.2 0 1 0 .01 0',
+  Neptune: 'M5 4c0 7 2 9 7 9s7-2 7-9M12 3v18M8.5 17.5h7', Pluton: 'M12 2.5a3.2 3.2 0 1 0 .01 0M6 5c0 6 2 8 6 8s6-2 6-8M12 13v8.5M8.5 17.5h7',
+};
 window.Zodiaque = {
-  TRAITS,
+  TRAITS, ASTRES,
   /* signe et degré dans le signe */
   signe: lon => [Math.floor(lon / 30) % 12, lon % 30],
   /* la vraie constellation : longitude J2000 et latitude en degrés */
   vraie(lon, lat = 0) { const l = (lon % 360 + 360) % 360, r = RANGS[Math.min(36, Math.max(0, Math.round((lat + 9) * 2)))]; return r.filter(x => x[1] <= l).pop()[0] },
+  /* les aspects majeurs, à 6° près : accord (60°, 120°) ou tension (90°, 180°) */
+  aspect(a, b) { const d = Math.abs((a - b + 540) % 360 - 180); for (const k of [60, 90, 120, 180]) if (Math.abs(d - k) <= 6) return k % 120 && k !== 60 ? 'tension' : 'accord'; return null },
   /* feu, terre, air, eau reviennent tous les quatre signes */
   element: i => i % 4,
 };

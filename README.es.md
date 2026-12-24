@@ -13,12 +13,12 @@ En los relatos nórdicos, Odín quiso beber de este pozo, y Mímir, que lo guard
 ## Qué se puede hacer
 
 - Tocar una estrella: la página da su distancia y el año en que partió su luz.
-- **Darle un año al pozo**, el de un nacimiento o el de un encuentro: muestra una estrella cuya luz partió ese año y no llega hasta ahora. Si hace falta, hace girar la noche hasta encontrarla. Para los años recientes busca estrellas cercanas que el ojo no ve, y lo dice. Un botón copia el enlace, por ejemplo [1969](https://torvast.github.io/puits-de-mimir/?lang=es#annee-1969).
+- **Darle una fecha al pozo**, la de un nacimiento o la de un encuentro. Basta el año: muestra una estrella cuya luz partió ese año y no llega hasta ahora. Si hace falta, hace girar la noche hasta encontrarla. Para los años recientes busca estrellas cercanas que el ojo no ve, y lo dice. Un botón copia el enlace, por ejemplo [1969](https://torvast.github.io/puits-de-mimir/?lang=es#annee-1969).
 - **Hacer una tarjeta**, con unas palabras, para guardarla o compartirla.
 - **Alzar la vista**: el mismo cielo, en el mismo instante, en [El cielo de Narbona](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.es.md), y volver.
 - Ir al próximo eclipse de Luna visible desde aquí, por ejemplo [el del 31 de diciembre de 2028](https://torvast.github.io/puits-de-mimir/?lang=es#narbonne-2028-12-31-1752).
 - **Encontrar las lunas llenas**, de 1800 a 2050: lunas rojas, superlunas, lunas azules y algunas memorables. Un toque, y el pozo va hasta allí.
-- **Abrir el zodiaco**: los signos y los astros del momento o de un cielo natal, junto a las constelaciones reales, y el zodiaco dibujado en el agua. La astrología se cuenta aquí como una tradición, no como una ciencia.
+- **Abrir el zodiaco**: la rueda, los signos, los astros, el ascendente, el descendente, el medio cielo y las casas, para el momento presente o para un nacimiento (día, mes, hora y lugar), junto a las constelaciones reales. El zodiaco se dibuja en el agua, y ese cielo se comparte con un enlace o una tarjeta. La astrología se cuenta aquí como una tradición, no como una ciencia.
 - Enturbiar el agua, varias veces, hacia el centro.
 - Despertar las runas: grabadas en el brocal, apagadas de día, respiran de noche y se encienden cuando una onda alcanza la piedra. Al tocar una, se lee la palabra que escribe.
 - **Escuchar el pozo**: un botón despierta gotas, viento, pájaros al alba, grillos en las noches cálidas, cigarras en las tardes del verano mediterráneo y un búho, sobre una música de fondo que se quita aparte. El ambiente empieza con el primer toque en la página. «Canto de las runas», apagado al principio, añade la lira y hace sonar las estrellas.
@@ -37,7 +37,7 @@ La página sigue el idioma de tu navegador; dos botones, al final, permiten pasa
 | Fase de la Luna | Calculada |
 | Eclipses de Luna | Calculados: 2,5 minutos de diferencia como máximo con [Astronomy Engine](https://github.com/cosinekitty/astronomy) en 343 eclipses, de 1900 a 2050. Color de la sombra estilizado |
 | Lunas llenas | Calculadas: 3,4 minutos y 30 km de diferencia como máximo con la Swiss Ephemeris en 3105 lunas llenas. Superlunas según la definición de Fred Espenak |
-| Signos del zodiaco | Calculados: 0,23° de diferencia como máximo para los astros, 0,34° para el ascendente. Se avisa cuando un astro está muy cerca de un límite |
+| Signos del zodiaco | Calculados: 0,23° de diferencia como máximo para los astros, 0,34° para el ascendente, 0,02° para el medio cielo. Casas por signos enteros. Se avisa cuando un astro está muy cerca de un límite |
 | Rasgos de carácter | Tradición astrológica. Ninguna prueba sólida los ha confirmado |
 | Eclipses de Sol | No se tienen en cuenta |
 | Tiempo meteorológico | No se tiene en cuenta |
@@ -65,7 +65,7 @@ Después, abre <http://localhost:8000>. Los archivos y las herramientas se descr
 
 ## Privacidad
 
-Sin cuenta, sin rastreadores, sin nada cargado desde otro sitio. Tu ubicación, si la das, se redondea a la décima de grado y se queda en tu navegador. El año que buscas solo se escribe en el enlace, si lo copias. La tarjeta se dibuja en tu dispositivo. Una fecha de nacimiento no se guarda ni se envía. Solo se recuerdan el lugar, el idioma y las opciones de sonido y de zodiaco, en tu navegador. «Alzar la vista» no se lleva tu ubicación: solo la ciudad más cercana de la lista.
+Sin cuenta, sin rastreadores, sin nada cargado desde otro sitio. Tu ubicación, si la das, se redondea a la décima de grado y se queda en tu navegador. El año que buscas solo se escribe en el enlace, si lo copias. La tarjeta se dibuja en tu dispositivo. Una fecha de nacimiento no se guarda; solo sale de la página si compartes el enlace o la tarjeta de ese cielo, y el enlace la pone después de `#`, que los servidores no reciben. Solo se recuerdan el lugar, el idioma y las opciones de sonido y de zodiaco, en tu navegador. «Alzar la vista» no se lleva tu ubicación: solo la ciudad más cercana de la lista.
 
 ## Licencia y créditos
 

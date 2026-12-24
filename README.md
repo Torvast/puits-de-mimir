@@ -13,12 +13,12 @@ Dans les récits nordiques, Odin voulut boire à ce puits, et Mímir, qui le gar
 ## Ce qu'on peut y faire
 
 - Toucher une étoile : la page donne sa distance et l'année où sa lumière est partie.
-- **Donner une année au puits**, celle d'une naissance ou d'une rencontre : il montre une étoile dont la lumière est partie cette année-là et n'arrive que maintenant. S'il le faut, il fait tourner la nuit jusqu'à elle. Pour les années récentes, il va chercher des étoiles proches que l'œil ne voit pas, et le dit. Un bouton copie le lien, par exemple [1969](https://torvast.github.io/puits-de-mimir/#annee-1969).
+- **Donner une date au puits**, celle d'une naissance ou d'une rencontre. L'année suffit : il montre une étoile dont la lumière est partie cette année-là et n'arrive que maintenant. S'il le faut, il fait tourner la nuit jusqu'à elle. Pour les années récentes, il va chercher des étoiles proches que l'œil ne voit pas, et le dit. Un bouton copie le lien, par exemple [1969](https://torvast.github.io/puits-de-mimir/#annee-1969).
 - **En faire une carte**, avec un petit mot, à enregistrer ou à partager.
 - **Lever les yeux** : le même ciel, au même instant, dans [Le ciel de Narbonne](https://github.com/Torvast/ciel-de-narbonne), et retour.
 - Aller à la prochaine éclipse de Lune visible d'ici, par exemple [celle du 31 décembre 2028](https://torvast.github.io/puits-de-mimir/#narbonne-2028-12-31-1752).
 - **Retrouver les pleines lunes**, de 1800 à 2050 : lunes rouges, super-lunes, lunes bleues, lune rousse, et quelques-unes restées mémorables. Un appui, et le puits y va.
-- **Ouvrir le zodiaque** : les signes et les astres du moment ou d'un ciel de naissance, à côté des vraies constellations, et le zodiaque dessiné sur l'eau. L'astrologie y est racontée comme une tradition, pas comme une science.
+- **Ouvrir le zodiaque** : la roue, les signes, les astres, l'ascendant, le descendant, le milieu du ciel et les maisons, pour l'instant présent ou pour une naissance (jour, mois, heure et lieu), à côté des vraies constellations. Le zodiaque se dessine sur l'eau, et ce ciel se partage par un lien ou une carte. L'astrologie y est racontée comme une tradition, pas comme une science.
 - Troubler l'eau, plusieurs fois, vers le centre.
 - Réveiller les runes : gravées dans la margelle, éteintes le jour, elles respirent la nuit et s'embrasent quand une onde atteint la pierre. En toucher une dit le mot qu'elle écrit.
 - **Écouter le puits** : un bouton réveille des gouttes, du vent, des oiseaux à l'aube, des grillons les nuits chaudes, des cigales aux après-midi d'été méditerranéens, une chouette, sur une musique de fond qui se coupe à part. L'ambiance commence au premier geste sur la page. « Chant des runes », éteint au départ, ajoute la lyre et fait sonner les étoiles.
@@ -37,7 +37,7 @@ La page suit la langue de ton navigateur ; deux boutons, en bas, passent du fran
 | Phase de la Lune | Calculée |
 | Éclipses de Lune | Calculées : 2,5 minutes d'écart au plus avec [Astronomy Engine](https://github.com/cosinekitty/astronomy) sur 343 éclipses, de 1900 à 2050. Couleur de l'ombre stylisée |
 | Pleines lunes | Calculées : 3,4 minutes et 30 km d'écart au plus avec la Swiss Ephemeris sur 3 105 pleines lunes. Super-lune selon la définition de Fred Espenak |
-| Signes du zodiaque | Calculés : 0,23° d'écart au plus pour les astres, 0,34° pour l'ascendant. Un astre tout près d'une limite est signalé |
+| Signes du zodiaque | Calculés : 0,23° d'écart au plus pour les astres, 0,34° pour l'ascendant, 0,02° pour le milieu du ciel. Maisons par signes entiers. Un astre tout près d'une limite est signalé |
 | Traits de caractère | Tradition astrologique. Aucun test solide ne les a confirmés |
 | Éclipses de Soleil | Ignorées |
 | Météo | Ignorée |
@@ -86,7 +86,7 @@ Après une modification de `astro.js`, `textes.js`, `sons.js`, `zodiaque.js`, `c
 
 ## Vie privée
 
-Ni compte, ni traceur, ni ressource chargée depuis un autre site. Ta position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur. L'année que tu cherches n'est écrite que dans le lien, si tu le copies. La carte est dessinée sur ton appareil. Une date de naissance n'est ni gardée ni envoyée. Seuls la ville, la langue et les choix du son et du zodiaque sont retenus, dans ton navigateur. « Lever les yeux » n'emporte pas ta position : seulement la ville la plus proche de la liste.
+Ni compte, ni traceur, ni ressource chargée depuis un autre site. Ta position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur. L'année que tu cherches n'est écrite que dans le lien, si tu le copies. La carte est dessinée sur ton appareil. Une date de naissance n'est pas gardée ; elle ne quitte la page que si tu partages le lien ou la carte de ce ciel, et le lien la place après le `#`, que les serveurs ne reçoivent pas. Seuls la ville, la langue et les choix du son et du zodiaque sont retenus, dans ton navigateur. « Lever les yeux » n'emporte pas ta position : seulement la ville la plus proche de la liste.
 
 ## Licence et crédits
 

@@ -13,12 +13,12 @@ In the Norse stories, Odin wanted to drink from this well, and Mímir, who guard
 ## What you can do
 
 - Touch a star: the page gives its distance and the year its light left.
-- **Give the well a year**, that of a birth or a meeting: it shows a star whose light left that year and is only arriving now. If need be, it turns the night to reach it. For recent years, it looks for nearby stars that the eye cannot see, and says so. A button copies the link, for example [1969](https://torvast.github.io/puits-de-mimir/?lang=en#annee-1969).
+- **Give the well a date**, that of a birth or a meeting. The year is enough: it shows a star whose light left that year and is only arriving now. If need be, it turns the night to reach it. For recent years, it looks for nearby stars that the eye cannot see, and says so. A button copies the link, for example [1969](https://torvast.github.io/puits-de-mimir/?lang=en#annee-1969).
 - **Make a card**, with a few words, to save or share.
 - **Look up**: the same sky, at the same moment, in [The sky over Narbonne](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.en.md), and back.
 - Go to the next lunar eclipse visible from here, for example [that of 31 December 2028](https://torvast.github.io/puits-de-mimir/?lang=en#narbonne-2028-12-31-1752).
 - **Find the full moons**, from 1800 to 2050: red moons, supermoons, blue moons, and a few memorable ones. One touch and the well goes there.
-- **Open the zodiac**: the signs and planets of the moment or of a birth sky, beside the real constellations, and the zodiac drawn on the water. Astrology is told here as a tradition, not as a science.
+- **Open the zodiac**: the wheel, signs, planets, ascendant, descendant, midheaven and houses, for the present moment or for a birth (day, month, time and place), beside the real constellations. The zodiac can be drawn on the water, and the sky shared as a link or a card. Astrology is told here as a tradition, not as a science.
 - Disturb the water, several times, near the centre.
 - Wake the runes: carved into the rim, dark by day, they breathe at night and flare when a ripple reaches the stone. Touch one to learn the word it spells.
 - **Listen to the well**: a button wakes drops, wind, birds at dawn, crickets on warm nights, cicadas on Mediterranean summer afternoons, an owl, over background music that can be turned off separately. The ambience begins with your first touch on the page. “Rune song”, off at first, adds the lyre and makes the stars ring.
@@ -37,7 +37,7 @@ The page follows your browser's language; two buttons at the bottom switch betwe
 | Phase of the Moon | Computed |
 | Lunar eclipses | Computed: within 2.5 minutes of [Astronomy Engine](https://github.com/cosinekitty/astronomy) over 343 eclipses, from 1900 to 2050. Shadow colour stylised |
 | Full moons | Computed: within 3.4 minutes and 30 km of the Swiss Ephemeris over 3,105 full moons. Supermoons follow Fred Espenak's definition |
-| Zodiac signs | Computed: within 0.23° for the planets, 0.34° for the ascendant. A body close to a boundary is flagged |
+| Zodiac signs | Computed: within 0.23° for the planets, 0.34° for the ascendant, 0.02° for the midheaven. Whole-sign houses. A body close to a boundary is flagged |
 | Character traits | Astrological tradition. No solid test has confirmed them |
 | Solar eclipses | Ignored |
 | Weather | Ignored |
@@ -82,7 +82,7 @@ After changing `astro.js`, `textes.js`, `sons.js`, `zodiaque.js`, `ciel.json` or
 
 ## Privacy
 
-No account, no tracker, nothing loaded from another site. Your location, if you give it, is rounded to a tenth of a degree and stays in your browser. The year you look for is only written in the link, if you copy it. The card is drawn on your device. A birth date is neither kept nor sent. Only the chosen place, language, sound and zodiac settings are remembered, in your browser. "Look up" does not carry your location: only the nearest place on the list.
+No account, no tracker, nothing loaded from another site. Your location, if you give it, is rounded to a tenth of a degree and stays in your browser. The year you look for is only written in the link, if you copy it. The card is drawn on your device. A birth date is not kept; it only leaves the page if you share the link or card of that sky, and the link puts it after the `#`, which servers do not receive. Only the chosen place, language, sound and zodiac settings are remembered, in your browser. "Look up" does not carry your location: only the nearest place on the list.
 
 ## Licence and credits
 
