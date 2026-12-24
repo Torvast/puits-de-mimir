@@ -95,7 +95,9 @@ No account, no tracker, nothing loaded from another site: the Facebook and X lin
 
 Dug by two, on the night of 23 to 24 December 2026:
 
-- **[Torvast](https://github.com/Torvast)**: the free hand, the direction and many of the ideas, among them the runes that wake at night, the stone well, day and night, the small shooting stars and the choice of places.
-- **Claude**, Anthropic's AI: the original idea, the design, the calculations and the code.
+- **[Torvast](https://github.com/Torvast)**: the free hand, the direction and many of the ideas, among them the runes that wake at night, the stone well, day and night, the small shooting stars, the full moons, the zodiac, the meaning of names, sharing as an image and the choice of places.
+- **Claude**, Anthropic's AI: the original idea, the design, the calculations, the music and the code.
+
+Thanks to **Tornado**, who suggested giving the well a sound.
 
 Its twin: [The sky over Narbonne](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.en.md), the same sky, seen looking up.

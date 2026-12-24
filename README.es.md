@@ -77,7 +77,9 @@ Sin cuenta, sin rastreadores, sin nada cargado desde otro sitio: los enlaces a F
 
 Excavado a dos, la noche del 23 al 24 de diciembre de 2026:
 
-- **[Torvast](https://github.com/Torvast)**: la carta blanca, la dirección y muchas de las ideas, entre ellas las runas que despiertan de noche, el pozo de piedra, el día y la noche, las pequeñas estrellas fugaces y la elección de los lugares.
-- **Claude**, la IA de Anthropic: la idea inicial, el dibujo, los cálculos y el código.
+- **[Torvast](https://github.com/Torvast)**: la carta blanca, la dirección y muchas de las ideas, entre ellas las runas que despiertan de noche, el pozo de piedra, el día y la noche, las pequeñas estrellas fugaces, las lunas llenas, el zodiaco, el sentido de los nombres, compartir como imagen y la elección de los lugares.
+- **Claude**, la IA de Anthropic: la idea inicial, el dibujo, los cálculos, la música y el código.
+
+Gracias a **Tornado**, que sugirió darle un sonido al pozo.
 
 Su gemelo: [El cielo de Narbona](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.es.md), el mismo cielo, mirado hacia arriba.

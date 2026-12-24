@@ -3,7 +3,7 @@ const TEXTES = (() => {
   const lunePhase = { fr: ['pleine ou presque', 'croissante', 'décroissante'], en: ['full or nearly', 'waxing', 'waning'], es: ['llena o casi', 'creciente', 'menguante'] };
   return {
     fr: {
-      titre: 'Le puits de Mímir', locale: 'fr-FR', credit: 'Creusé à deux, la nuit du 23 au 24 décembre 2026, par', et: 'et',
+      titre: 'Le puits de Mímir', locale: 'fr-FR', credit: 'Creusé à deux, la nuit du 23 au 24 décembre 2026, par', et: 'et', merci: "Merci à Tornado, qui a soufflé l'idée du son.",
       description: "Un puits de pierre dont l'eau reflète le vrai ciel, calculé en direct.",
       eau: "L'eau du puits, où se reflète le ciel. Touchez-la pour faire des ondes et nommer une étoile.",
       astres: 'Astres visibles', annee: 'Donne une date au puits', jourN: 'Jour', mois: 'Mois', anneeN: 'Année', chercher: 'Chercher',
@@ -84,7 +84,7 @@ const TEXTES = (() => {
       carteAnnee: (a, loin, ancien) => ancien ? 'Sa lumière est partie avant notre ère' : `Sa lumière est partie ${loin ? 'vers' : 'en'} ${a}`, carteArrive: "et n'arrive que maintenant.", carteDans: c => `Constellation : ${c}`
     },
     en: {
-      titre: "Mímir's well", locale: 'en-GB', credit: 'Dug by two, on the night of 23 to 24 December 2026, by', et: 'and',
+      titre: "Mímir's well", locale: 'en-GB', credit: 'Dug by two, on the night of 23 to 24 December 2026, by', et: 'and', merci: 'Thanks to Tornado, who suggested the sound.',
       description: 'A stone well whose water reflects the real sky, computed live.',
       eau: 'The water of the well, reflecting the sky. Touch it to make ripples and name a star.',
       astres: 'Visible now', annee: 'Give the well a date', jourN: 'Day', mois: 'Month', anneeN: 'Year', chercher: 'Search',
@@ -165,7 +165,7 @@ const TEXTES = (() => {
       carteAnnee: (a, loin, ancien) => ancien ? 'Its light left before the Common Era' : `Its light left ${loin ? 'around' : 'in'} ${a}`, carteArrive: 'and is only arriving now.', carteDans: c => `Constellation: ${c}`
     },
     es: {
-      titre: 'El pozo de Mímir', locale: 'es-ES', credit: 'Excavado a dos, la noche del 23 al 24 de diciembre de 2026, por', et: 'y',
+      titre: 'El pozo de Mímir', locale: 'es-ES', credit: 'Excavado a dos, la noche del 23 al 24 de diciembre de 2026, por', et: 'y', merci: 'Gracias a Tornado, que sugirió el sonido.',
       description: 'Un pozo de piedra cuya agua refleja el cielo real, calculado en directo.',
       eau: 'El agua del pozo, donde se refleja el cielo. Tócala para hacer ondas y nombrar una estrella.',
       astres: 'Astros visibles', annee: 'Dale una fecha al pozo', jourN: 'Día', mois: 'Mes', anneeN: 'Año', chercher: 'Buscar',

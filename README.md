@@ -99,7 +99,9 @@ Ni compte, ni traceur, ni ressource chargée depuis un autre site : les liens Fa
 
 Creusé à deux, la nuit du 23 au 24 décembre 2026 :
 
-- **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction et bien des idées, dont les runes qui s'éveillent la nuit, le puits de pierre, le jour et la nuit, les petites étoiles filantes et le choix des lieux.
-- **Claude**, l'IA d'Anthropic : l'idée de départ, le dessin, les calculs et le code.
+- **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction et bien des idées, dont les runes qui s'éveillent la nuit, le puits de pierre, le jour et la nuit, les petites étoiles filantes, les pleines lunes, le zodiaque, le sens des prénoms, le partage en image et le choix des lieux.
+- **Claude**, l'IA d'Anthropic : l'idée de départ, le dessin, les calculs, la musique et le code.
+
+Merci à **Tornado**, qui a soufflé l'idée de donner un son au puits.
 
 Son jumeau : [Le ciel de Narbonne](https://github.com/Torvast/ciel-de-narbonne), le même ciel, regardé vers le haut.
