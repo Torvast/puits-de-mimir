@@ -427,6 +427,21 @@ with sync_playwright() as p:
     q.wait_for_selector('#zheure', state='visible', timeout=30000)
     verifie('zone libre gardée dans le lien', 'zone libre, une heure de moins' in q.inner_text('#zheure'), q.inner_text('#zheure'))
     c.close()
+    # avant l'heure nationale : l'horloge suit le Soleil de la ville, et le cadran solaire jusqu'en 1839 ; attendu = temps universel, à une minute près
+    c, q = ouvre('?lang=fr#ciel-1885-06-01-0300-brest')
+    faux = q.evaluate('''() => { const L = { brest: ['Europe/Paris', -4.486], strasbourg: ['Europe/Paris', 7.752], paris: ['Europe/Paris', 2.352], sevilla: ['Europe/Madrid', -5.984], 'new-york': ['America/New_York', -74.006] };
+      return [['brest', '1885-06-01', '12:18'], ['strasbourg', '1885-06-01', '11:29'], ['paris', '1885-06-01', '11:51'], ['brest', '1891-03-15', '12:18'], ['brest', '1891-03-17', '11:51'], ['strasbourg', '1838-11-03', '11:13'], ['strasbourg', '1839-11-03', '11:29'], ['paris', '1820-02-11', '12:06'], ['paris', '1830-02-11', '11:51'], ['sevilla', '1899-05-01', '12:24'], ['sevilla', '1901-05-01', '12:00'], ['new-york', '1880-05-01', '16:56'], ['new-york', '1884-05-01', '17:00'], ['brest', '1905-05-01', '11:51'], ['brest', '2026-12-25', '11:00']]
+        .map(([id, j, u]) => { const p = { id, tz: L[id][0], lo: L[id][1], la: 45, fr: id }, b = newBirth(j, '12:00', p), e = (b.date - Date.parse(j + 'T' + u + 'Z')) / 6e4; return Math.abs(e) <= 1 && wall(b.date, p) === j + ' 12:00' ? '' : [id, j, b.date.toISOString(), wall(b.date, p)].join(' ') }).filter(Boolean) }''')
+    verifie('heure du Soleil de chaque ville', not faux, str(faux))
+    asc = 'reading().a.asc'
+    avant, dit = q.evaluate(asc), q.inner_text('#zheure')
+    verifie("l'heure du Soleil, dite", '27 minutes de retard sur Paris' in dit and '03' in q.inner_text('#sign') and q.get_attribute('#zheure a', 'href').startswith('https://journals.openedition.org/'), dit)
+    q.click('#zheure button')
+    verifie("l'heure de Paris, au choix", "l'heure de Paris" in q.inner_text('#zheure') and 2 < (avant - q.evaluate(asc)) % 360 < 20 and q.evaluate("document.querySelector('#zlist').scrollWidth <= document.querySelector('#zlist').clientWidth"), q.inner_text('#zheure'))
+    c.close()
+    c, q = ouvre('?lang=en#ciel-1885-06-01-0300-brest-paris')
+    verifie("l'heure de Paris gardée dans le lien", 'the well reads Paris time' in q.inner_text('#zheure'), q.inner_text('#zheure'))
+    c.close()
     c, q = ouvre('#ciel-1984-07-22-2315-sevilla')
     verifie('lien d\'un ciel', q.is_visible('#zlist') and '1984' in q.inner_text('#sign') and q.input_value('#place') == 'sevilla')
     c.close()
