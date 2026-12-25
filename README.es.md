@@ -97,7 +97,7 @@ Tres pequeños robots, una tarea cada uno. Funcionan en GitHub, nunca en la pág
 
 Ningún robot escribe el sentido de un nombre: hace falta una fuente, y alguien que la lea. GitHub adormece los robots de un repositorio tras sesenta días sin cambios; el botón «Run workflow», en su página, los despierta.
 
-¿Falta un nombre? [Propónlo](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml). ¿Una ciudad fuera de Francia? [Propónla](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml). ¿Sin cuenta de GitHub? Escribe a <torvast@t-core.fr>, o desde el final de la página («Proponer un nombre, un lugar, una idea»): el mensaje se abre ya preparado.
+¿Falta un nombre? [Propónlo](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml). ¿Una ciudad fuera de Francia? [Propónla](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml). ¿Sin cuenta de GitHub? Se ha añadido una dirección de correo al final de la página («Proponer un nombre, un lugar, una idea»): el mensaje se abre ya preparado.
 
 ## Privacidad
 

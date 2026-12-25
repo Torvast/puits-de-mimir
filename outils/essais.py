@@ -385,7 +385,7 @@ with sync_playwright() as p:
         git = [a.get_attribute('href') for a in q.locator('.sug[data-g]').all()]
         verifie('proposer sur GitHub', [h.split('issues/new')[1] for h in git] == ['?template=prenom.yml', '?template=lieu.yml', ''], str(git))
         mails = [urllib.parse.unquote(a.get_attribute('href')) for a in q.locator('.sug[data-m]').all()]
-        verifie('proposer par courriel', len(mails) == 3 and all(m.startswith('mailto:torvast@t-core.fr?subject=') and '&body=' in m and '\r\n' in m and 'undefined' not in m and 'null' not in m for m in mails), str(mails))
+        verifie('proposer par courriel', len(mails) == 3 and all(re.match(r'mailto:[^@?\s]+@[^@?\s]+\.[a-z]+\?subject=', m) and '&body=' in m and '\r\n' in m and 'undefined' not in m and 'null' not in m for m in mails), str(mails))
         q.click('#zodiac')
         q.fill('#zn', 'Kevin')
         q.click('#zod2 .go')

@@ -126,7 +126,7 @@ Trois petits robots, une tâche chacun. Ils tournent chez GitHub, jamais dans la
 
 Aucun robot n'écrit le sens d'un prénom : il faut une source et quelqu'un pour la lire. Les machines de GitHub mettent en sommeil les robots d'un dépôt resté soixante jours sans modification ; le bouton « Run workflow », sur leur page, les relance.
 
-Pour aider, tout est dans [CONTRIBUTING.md](CONTRIBUTING.md). Il manque un prénom ? [Propose-le](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml). Une ville hors de France ? [Propose-la](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml). Pas de compte GitHub ? Écris par courriel à <torvast@t-core.fr>, ou depuis le bas de la page (« Proposer un prénom, un lieu, une idée ») : le message s'y ouvre déjà préparé.
+Pour aider, tout est dans [CONTRIBUTING.md](CONTRIBUTING.md). Il manque un prénom ? [Propose-le](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml). Une ville hors de France ? [Propose-la](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml). Pas de compte GitHub ? Une adresse mail a été ajoutée en bas de la page (« Proposer un prénom, un lieu, une idée ») : le message s'y ouvre déjà préparé.
 
 Après une modification de `astro.js`, `textes.js`, `recits.js`, `sons.js`, `zodiaque.js`, `prenoms.js`, `relief.js`, `ciel.json` ou `pierre/`, augmenter leur numéro `?v=` dans `index.html` et dans `sw.js`, ainsi que le nom du cache.
 

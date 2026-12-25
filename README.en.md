@@ -119,7 +119,7 @@ Three small robots, one task each. They run on GitHub, never in the page, and **
 
 No robot writes the meaning of a name: that takes a source, and someone to read it. GitHub puts the robots of a repository to sleep after sixty days without a change; the “Run workflow” button on their page wakes them.
 
-A name is missing? [Suggest it](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml). A city outside France? [Suggest it](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml). No GitHub account? Write to <torvast@t-core.fr>, or from the bottom of the page (“Suggest a name, a place, an idea”): the message opens already prepared.
+A name is missing? [Suggest it](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml). A city outside France? [Suggest it](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml). No GitHub account? An email address has been added at the bottom of the page (“Suggest a name, a place, an idea”): the message opens already prepared.
 
 ## Privacy
 
