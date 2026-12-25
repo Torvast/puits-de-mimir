@@ -260,16 +260,25 @@ with sync_playwright() as p:
         verifie('textes à déplier', q.evaluate("['mnoms', 'vieux', 'ztests'].map(i => document.querySelectorAll('#' + i + ' > p:not(.n)').length).join()") == '16,6,3' and not q.evaluate("['mnoms', 'vieux', 'ztests'].some(i => /undefined|null/.test(document.getElementById(i).textContent))"), l)
         # zodiaque : 22 juillet 1984, le Soleil passe du Cancer au Lion dans la journée
         q.click('#zodiac')
+        # le lieu de naissance est obligatoire : la liste s'ouvre vide, et rien ne se lit sans lui
+        verifie('naissance en premier, lieu à choisir', q.is_visible('#zd') and q.input_value('#zp') == '' and q.evaluate("document.querySelector('#znee').compareDocumentPosition(document.querySelector('#sign')) & 4"), l)
         q.fill('#zd', '1984-07-22')
+        for bouton in ('#zod2 .go', '#zgo'):
+            q.click(bouton)
+            verifie('lieu de naissance manquant ' + bouton, q.is_visible('#zlist') and q.is_visible('#zmanque') and q.evaluate("document.activeElement.id") == 'zp' and '1984' not in q.inner_text('#sign'), l)
+        q.select_option('#zp', 'sevilla')
         q.click('#zod2 .go')
+        verifie('le lieu de naissance se lit', q.evaluate("document.querySelector('#zp').selectedOptions[0].textContent") in q.inner_text('#sign') and not q.is_visible('#zd') and q.input_value('#place') != 'sevilla', q.inner_text('#sign'))
         verifie('deux signes sans l\'heure', q.locator('#sign svg').count() == 2 and q.locator('#zrows .row').count() == 10, l)
         faux = q.evaluate(QUESTIONS)
         verifie('à toi de lire, sans l\'heure', not faux, f'{l} {faux[:3]}')
+        q.click('#zns')
+        verifie('le lieu reste choisi', q.input_value('#zp') == 'sevilla', l)
         q.fill('#zh', '23:15')
         q.click('#zod2 .go')
         verifie('un signe et l\'ascendant avec l\'heure', q.locator('#sign svg').count() == 1 and q.locator('#zrows .row').count() == 14, l)
         # l'onglet pour débuter : trois mots, cinq étapes, une planète au choix ; il s'ouvre en premier
-        verifie('zodiaque pour débuter', q.is_visible('#zlearn') and not q.is_visible('#wheel') and q.locator('.mot').count() == 3 and 'undefined' not in q.inner_text('#zlearn'), l)
+        verifie('zodiaque pour débuter', q.is_visible('#zlearn') and not q.is_visible('#wheel') and q.locator('.mot').count() == 3 and 'undefined' not in q.inner_text('#zlearn') and q.evaluate("TEXTES[document.documentElement.lang].signes[(Zodiaque.signe(reading().a.asc)[0] + 6) % 12]") in q.locator('.mot').last.inner_text(), l)
         for _ in range(4):
             q.locator('#zstep .when button').last.click()
         verifie('la roue en cinq étapes', '5' in q.inner_text('#zstep .when') and q.locator('#zstep .when button').last.is_disabled() and q.locator('#zstep path[stroke-dasharray]').count() > 0, q.inner_text('#zstep'))
@@ -387,6 +396,8 @@ with sync_playwright() as p:
         mails = [urllib.parse.unquote(a.get_attribute('href')) for a in q.locator('.sug[data-m]').all()]
         verifie('proposer par courriel', len(mails) == 3 and all(re.match(r'mailto:[^@?\s]+@[^@?\s]+\.[a-z]+\?subject=', m) and '&body=' in m and '\r\n' in m and 'undefined' not in m and 'null' not in m for m in mails), str(mails))
         q.click('#zodiac')
+        # une naissance donnée sur l'accueil : le lieu de l'accueil est proposé, et la page le dit
+        verifie('lieu repris de l\'accueil', q.is_visible('#zd') and q.input_value('#zp') == q.evaluate('reading().p.id') and q.evaluate("document.querySelector('#zp').selectedOptions[0].textContent") in q.inner_text('#zaide'), q.inner_text('#zaide'))
         q.fill('#zn', 'Kevin')
         q.click('#zod2 .go')
         q.wait_for_function("document.querySelector('#who .n').textContent.includes('1991')", timeout=30000)
@@ -520,9 +531,26 @@ with sync_playwright() as p:
     q.fill('#p1h', '04:20')
     q.fill('#p2d', '1991-10-02')
     q.click('#twf .go')
+    verifie('deux ciels, lieu manquant', q.evaluate("document.activeElement.id") == 'p1p' and not q.is_visible('#twr'))
+    q.select_option('#p1p', 'narbonne')
+    q.select_option('#p2p', 'sevilla')
+    q.fill('#p1n', 'Léa')
+    q.fill('#p2n', 'Tom')
+    pierre = '''() => { const s = document.querySelector('#stone'), c = document.createElement('canvas'); c.width = c.height = 60; const x = c.getContext('2d'); x.drawImage(s, 0, 0, 60, 60); return [...x.getImageData(0, 0, 60, 60).data] }'''
+    avant_pierre, avant_fond = q.evaluate(pierre), q.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--bg')")
+    q.click('#twf .go')
     q.wait_for_function("document.querySelector('#tws').naturalWidth===1080", timeout=20000)
     verifie('deux ciels, écart', '3 ans, 6 mois et 18 jours' in q.inner_text('#twl'), q.inner_text('#twl'))
     verifie('deux ciels, le puits ne bouge pas', q.is_disabled('#now') and q.inner_text('#when')[:-7] == avant[:-7] and '1988' not in q.url, avant + ' | ' + q.inner_text('#when'))
+    # le huit de pierre : l'image est de nuit, le ruban passe au milieu, les deux margelles ne sont pas la même image, et la page garde sa lumière
+    huit = q.evaluate('''async () => { const i = document.querySelector('#tws'), c = document.createElement('canvas'); await i.decode(); c.width = i.naturalWidth; c.height = i.naturalHeight; const x = c.getContext('2d'); x.drawImage(i, 0, 0);
+      const F = { x: [270, 810], y: 345, R: 136 }, m = (a, b, r) => { const d = x.getImageData(a - r, b - r, 2 * r, 2 * r).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += (d[i] + d[i + 1] + d[i + 2]) / 3; return s / (d.length / 4) };
+      const anneau = k => Array.from({ length: 48 }, (_, i) => m(F.x[k] + 1.19 * F.R * Math.cos(i * Math.PI / 24), F.y + 1.19 * F.R * Math.sin(i * Math.PI / 24), 3)), [a, b] = [anneau(0), anneau(1)];
+      return { coin: m(20, 20, 8), noeud: m(540, F.y, 14), ecart: a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0) / 48 } }''')
+    verifie('deux puits reliés, jamais la même pierre', huit['coin'] < 40 and huit['noeud'] > 70 and huit['ecart'] > 6, str(huit))
+    apres = q.evaluate(pierre)
+    ecart = sum(abs(a - b) for a, b in zip(avant_pierre, apres)) / len(apres)
+    verifie('la page garde sa lumière et sa margelle', ecart < 2 and avant_fond == q.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--bg')"), str(ecart))
     q.fill('#p2d', '2020-05-05')
     q.click('#twf .go')
     q.wait_for_timeout(500)
