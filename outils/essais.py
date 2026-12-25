@@ -664,8 +664,9 @@ with sync_playwright() as p:
     verifie('mois viking, calendrier', not r['faux'] and not r['trous'] and r['bornes'] == '04-19 04-25, 05-19 05-25, 06-18 06-24, 07-23 07-30, 08-22 08-29, 09-21 09-28, 10-21 10-28, 11-20 11-27, 12-20 12-27, 01-19 01-26, 02-18 02-25, 03-20 03-26, 07-18 07-24', str(r))
     q.click('#vikb')
     verifie('mois viking, fenêtre', 'Mörsugur' in q.inner_text('#viks') and q.locator('#vikr text[data-i]').count() == 12 and q.locator('#vikc a').count() == 5 and 'undefined' not in q.inner_text('#vik'), q.inner_text('#vik'))
-    q.locator('#vikr text[data-i="0"]').click()
-    verifie('mois viking, un mois touché', 'Harpa' in q.inner_text('#viks') and q.evaluate("document.querySelector('#vik').scrollWidth <= document.querySelector('#vik').clientWidth"), q.inner_text('#viks'))
+    # un vrai appui au milieu du nom : sous WebKit, Playwright vise à côté des textes d'un SVG mis à l'échelle
+    q.mouse.click(*q.evaluate('''() => { const e = document.querySelector('#vikr text[data-i="0"]'); e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] }'''))
+    verifie('mois viking, un mois touché', 'Harpa' in q.inner_text('#viks') and q.evaluate("(() => { const s = document.querySelector('#vikr svg').getBoundingClientRect(); return [...document.querySelectorAll('#vikr text')].every(e => { const r = e.getBoundingClientRect(); return r.left >= s.left - 1 && r.right <= s.right + 1 && r.top >= s.top - 1 && r.bottom <= s.bottom + 1 }) })()") and q.evaluate("document.querySelector('#vik').scrollWidth <= document.querySelector('#vik').clientWidth"), q.inner_text('#viks'))
     q.click('#vik [data-close]')
     # la mélodie d'un ciel : la même à chaque fois, dans la gamme, ni muette ni trop forte ; le fichier se garde ; fermer arrête tout
     r = q.evaluate('''async () => { const o = (iso, la, lo, nom) => ({ d: new Date(iso), p: { la, lo, tz: 'Europe/Paris' }, nom, exact: true }), L = o('1988-07-14T20:30:00Z', 43.611, 3.877, 'Léa'), T = o('1986-02-03T21:00:00Z', 43.605, 1.444, 'Tom');
