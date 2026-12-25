@@ -96,6 +96,17 @@ with sync_playwright() as p:
         q.locator('#mrows .row').nth(6).click()
         q.wait_for_timeout(300)
         verifie('éclipse de 2018', '2018' in q.inner_text('#when') and '406' in q.inner_text('#say'), q.inner_text('#say'))
+        # la Lune et nous : l'état des marées ce jour-là, sept sujets avec leur avis, et des liens vers les études
+        q.goto(ADRESSE + f'?lang={l}#narbonne-2026-12-25-2300')
+        q.wait_for_timeout(800)
+        q.click('#nousb')
+        q.wait_for_timeout(300)
+        verifie('marées du 25 décembre 2026', q.evaluate("document.querySelector('#maree').innerText.replaceAll('\u00a0', ' ').includes(TEXTES[document.documentElement.lang].nous.eau[0])") and q.locator('#maree .onde').count() == 1, q.inner_text('#maree'))
+        verifie('sept sujets, chacun son avis', q.locator('#sujets details').count() == 7 and q.locator('#sujets .avis').count() == 7, l)
+        for i in range(7):
+            q.locator('#sujets summary').nth(i).click()
+        verifie('la Lune et nous, les textes', q.locator('#sujets a[href^="https://"][rel=noopener]').count() == 18 and 'undefined' not in q.inner_text('#nous') and q.evaluate("document.querySelector('#nous').scrollWidth <= document.querySelector('#nous').clientWidth"), l)
+        q.click('#nous [data-close]')
         # zodiaque : 22 juillet 1984, le Soleil passe du Cancer au Lion dans la journée
         q.click('#zodiac')
         q.fill('#zd', '1984-07-22')
@@ -123,6 +134,10 @@ with sync_playwright() as p:
         n = q.locator('#zrows .row').first.locator('.def').count()
         mots.first.click()
         verifie('un mot souligné s\'ouvre et se ferme', mots.count() > 25 and n + q.locator('#zrows .row').first.locator('.def').count() == 1, l + ' ' + str(mots.count()))
+        # la liste des aspects : les mêmes que les traits de la roue, du plus précis au plus large
+        verifie('les aspects de la roue', q.evaluate('''() => { const L = Astro.zodiac(reading().d), n = k => document.querySelectorAll(`#zasp .row[data-k=${k}]`).length, v = { accord: 0, tension: 0 };
+          L.forEach((x, i) => L.slice(0, i).forEach(y => { const k = Zodiaque.aspect(x.lon, y.lon); if (k) v[k]++ }));
+          return v.accord + v.tension > 5 && n('accord') === v.accord && n('tension') === v.tension && n('tension') === document.querySelectorAll('#wheel path[stroke-dasharray]').length }''') and 'undefined' not in q.inner_text('#zasp'), l)
         verifie('le zodiaque ne déborde pas', q.evaluate("document.querySelector('#zlist').scrollWidth <= document.querySelector('#zlist').clientWidth"), l)
         q.click('#zgo')
         verifie('ciel de naissance', '1984' in q.inner_text('#when'), q.inner_text('#when'))

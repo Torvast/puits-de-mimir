@@ -91,6 +91,11 @@ main{max-width:620px;margin:0 auto;padding:0 18px 48px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:0 auto 22px}
 .duo button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--field);line-height:1.25;text-align:center}
 .duo svg{margin-bottom:4px;color:var(--moss)}.duo b{font:400 18px/1.25 Metamorphous,Georgia,serif}.duo span{font-size:15px;color:var(--soft)}
+.duo .large{grid-column:1/-1}
+#maree{margin:0 0 14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--field)}#maree .row{border:0;padding:0 0 8px}#maree small{display:block;color:var(--soft);font-size:15px;line-height:1.35;text-align:center}.onde{display:block;width:100%;margin:0 0 6px}
+#nous>p{margin:0 0 12px}#sujets summary{padding:8px 0;box-sizing:border-box}#sujets details{margin:0}#sujets details:last-child{border-bottom:1px solid var(--line)}#sujets summary b{flex:1 1 auto;font:400 18px/1.25 Metamorphous,Georgia,serif}#sujets p{margin:0 0 10px;font-size:17px;line-height:1.45;color:var(--ink)}#sujets .n{font-size:15px;color:var(--soft)}#sujets a{color:var(--moss)}
+.avis{flex:none;padding:2px 9px;border:1px solid var(--line);border-radius:11px;color:var(--soft);font-size:14px;line-height:1.3}.avis.certain{border-color:var(--moss);background:var(--moss);color:var(--on)}.avis.discute{border-color:var(--moss);color:var(--moss)}
+#nous h3,#zasp h3{font:400 20px/1.25 Metamorphous,Georgia,serif;margin:20px 0 6px}#zasp details{margin:0}#zasp .rows{margin:0}
 .tabs{display:flex;gap:6px;margin:0 0 12px}
 .tabs button{flex:1 1 auto;min-height:44px;padding:4px 8px;font-size:17px;border:1px solid var(--line);border-radius:22px;background:none;line-height:1.15}
 .tabs [aria-pressed=true]{background:var(--moss);border-color:var(--moss);color:var(--on);font-weight:600}
@@ -151,6 +156,7 @@ details[open] summary::before{content:"\2212"}
   <div class="duo">
     <button id="eveb"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 2.6 0 0 0 16 0a8 2.6 0 0 0-16 0v5c0 1.5 3.6 2.7 8 2.7s8-1.2 8-2.7v-5M12 2.5l.9 2.3 2.3.9-2.3.9L12 8.9l-.9-2.3-2.3-.9 2.3-.9zM5 5.5v.01M19 4v.01M18 8.5v.01"/></svg><b data-t="soir">Ce soir dans le puits</b><span data-t="soirAide">Lune, planètes, étoiles filantes</span></button>
     <button id="moons"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e9e4d2"/><path d="M12 2a10 10 0 0 0 0 20 13 13 0 0 1 0-20" fill="#b4502f"/></svg><b data-t="lunes">Les pleines lunes</b><span id="nextmoon"></span></button>
+    <button id="nousb" class="large"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2.5a5.6 5.6 0 1 0 0 9.8 6.6 6.6 0 0 1 0-9.8M2.5 17c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.7 0 3.2-1.6 4.7 0 3.2 1.6 4.8 0M5 21c1.5-1.3 3-1.3 4.6 0s3.2 1.3 4.8 0 3.1-1.3 4.6 0"/></svg><b data-t="nous.titre">La Lune et nous</b><span data-t="nous.aide">Marées, sommeil, cycles : le vrai et le conte</span></button>
     <button id="zodiac"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path id="zicon"/></svg><b data-t="zodiaque">Le zodiaque</b><span data-t="zodiaqueAide">Signes, planètes, ciel de naissance</span></button>
     <button id="dialb"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M12 19V8l6.5 11M4.5 14.5l2 1M7 10l1.5 1.6M12 3v2M19.5 14.5l-1 .6"/></svg><b data-t="cadran">Un cadran solaire à imprimer</b><span data-t="cadranAide">Réglé pour ton lieu, en 3D</span></button>
     <button id="share"><b data-t="partageImage">Partager en image</b><span data-t="partageAide">Story ou post : Instagram, Facebook, X</span></button>
@@ -232,6 +238,17 @@ details[open] summary::before{content:"\2212"}
   </div>
   <div class="rows" id="mrows"></div>
   <p data-t="lunesNotes"></p>
+  <div class="links"><button class="plain" id="nousm" data-t="nous.titre">La Lune et nous</button></div>
+  <div class="acts end"><button class="go" data-close data-t="fermer">Fermer</button></div>
+</dialog>
+<dialog id="nous" aria-labelledby="nt">
+  <h2 id="nt" data-t="nous.titre">La Lune et nous</h2>
+  <p data-t="nous.intro"></p>
+  <div id="maree"></div>
+  <div id="sujets"></div>
+  <h3 data-t="nous.conte">Le conte</h3>
+  <p data-t="nous.thor"></p>
+  <p class="care" data-t="nous.sante"></p>
   <div class="acts end"><button class="go" data-close data-t="fermer">Fermer</button></div>
 </dialog>
 <dialog id="zlist" aria-labelledby="zt">
@@ -246,6 +263,7 @@ details[open] summary::before{content:"\2212"}
   <div class="links"><button class="plain" id="zdraw"></button><button class="plain" id="zback" data-t="zRetour" hidden>Revenir au ciel du puits</button></div>
   <p id="zhint"></p>
   <div class="rows" id="zrows"></div>
+  <div id="zasp"></div>
   <form id="zod2" novalidate>
     <h2 data-t="zNaissance">Un ciel de naissance</h2>
     <div class="zform">
@@ -314,7 +332,7 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=7"></script>
-<script src="textes.js?v=23"></script>
+<script src="textes.js?v=24"></script>
 <script src="sons.js?v=2"></script>
 <script src="zodiaque.js?v=2"></script>
 <script src="prenoms.js?v=4"></script>
@@ -1012,7 +1030,7 @@ if(Sons.possible&&memory.get('son')!=='non') setTimeout(()=>Sons.allume(),900);
 
 /* ---------- pleines lunes ---------- */
 for(const b of document.querySelectorAll('[data-close]'))b.addEventListener('click',()=>b.closest('dialog').close());
-for(const id of ['mlist','zlist'])$(id).addEventListener('click',e=>{if(e.target===$(id))$(id).close()});
+for(const id of ['mlist','zlist','nous'])$(id).addEventListener('click',e=>{if(e.target===$(id))$(id).close()});
 const tag=(n,o={},...k)=>{const e=Object.assign(document.createElement(n),o);e.append(...k);return e};
 const icon=html=>{const t=document.createElement('template');t.innerHTML=html;return t.content.firstChild};
 const local=d=>wall(d).split(/[- :]/).map(Number);
@@ -1061,6 +1079,36 @@ for(const [id,d] of [['mprev',-1],['mnext',1]])$(id).addEventListener('click',()
 let hintKey='';
 function moonHint(){const n=new Date(),k=[here.id,lang,ZONE,civil(n)].join();if(k===hintKey)return;hintKey=k;const f=Astro.fullMoons(new Date(n-36e5),new Date(+n+31*864e5))[0];$('nextmoon').textContent=X.prochaineLune(first(f.date.toLocaleDateString(X.locale,{timeZone:ZONE,day:'numeric',month:'long'})).replace(' ','\u00a0'))}
 
+/* ---------- la Lune et nous : chaque sujet dit s'il est certain, discuté ou introuvable, et mène aux études lues ---------- */
+const DOI='https://doi.org/', ETUDES={
+  marees:['certain',['Shom','https://refmar.shom.fr/sites/default/files/2024-01/TIPE_generalite.pdf'],['NOAA','https://oceanservice.noaa.gov/facts/perigean-spring-tide.html']],
+  sommeil:['discute',['Cajochen 2013','https://pubmed.ncbi.nlm.nih.gov/23891110/'],['Casiraghi 2021',DOI+'10.1126/sciadv.abe0465'],['Haba-Rubio 2015','https://pubmed.ncbi.nlm.nih.gov/26498230/'],['Chaput 2016','https://pmc.ncbi.nlm.nih.gov/articles/PMC4805596/'],['Rodríguez Ferrante 2026',DOI+'10.1073/pnas.2612981123']],
+  cycle:['discute',['Helfrich-Förster 2025',DOI+'10.1126/sciadv.adw4096'],['Ecochard 2024',DOI+'10.1126/sciadv.adg9646'],['Komada 2021','https://pmc.ncbi.nlm.nih.gov/articles/PMC8003924/'],['Bull 2019',DOI+'10.1038/s41746-019-0152-7']],
+  naissances:['infime',['Chambat 2021',DOI+'10.5802/crmath.223'],['Arliss 2005','https://pubmed.ncbi.nlm.nih.gov/15902138/']],
+  humeur:['rien',['Laprérie 2026','https://pubmed.ncbi.nlm.nih.gov/41845243/']],
+  jardin:['rien',['Mayoral 2020',DOI+'10.3390/agronomy10070955'],['Tumajer 2023','https://pmc.ncbi.nlm.nih.gov/articles/PMC10645754/']],
+  coraux:['certain',['Lin 2021',DOI+'10.1073/pnas.2101985118'],['Harrison 1984','https://pubmed.ncbi.nlm.nih.gov/17742935/']]};
+/* l'écart entre la Lune et le Soleil, de 0 à 360° : 0 à la nouvelle lune, 180 à la pleine */
+const ecartLune=d=>{const l=Astro.zodiac(d),o=n=>l.find(b=>b.name===n).lon;return (o('Lune')-o('Soleil')+360)%360};
+/* 0 vives-eaux, 1 elles diminuent, 2 mortes-eaux, 3 elles grandissent ; la mer suit la Lune avec un jour et demi de retard */
+const RETARD=1.5, etatMaree=e=>Math.floor((((e-RETARD*12.19)%180+180+22.5)%180)/45);
+/* la vraie rencontre des deux ondes : celle de la Lune, toutes les 12 h 25, et celle du Soleil, toutes les 12 h, 2,2 fois plus faible */
+function onde(e){
+  const M=29.53, x=t=>12+t/M*316, h=t=>Math.cos(2*Math.PI*(t-RETARD)*2*(1-1/M))+Math.cos(2*Math.PI*(t-RETARD)*2)/2.2;
+  let p=''; for(let t=0;t<=M;t+=.04)p+=`${p?'L':'M'}${x(t).toFixed(1)} ${(52-h(t)*26).toFixed(1)}`;
+  const lune=(t,k)=>`<g transform="translate(${x(t).toFixed(1)} 108)"><circle r="8" fill="${k===2?'#e9e4d2':'#3a4048'}" stroke="#8a8a7a"/>${k%2?`<path d="M0-8a8 8 0 0 ${(k===1)===(LAT>=0)?1:0} 0 16" fill="#e9e4d2"/>`:''}</g>`, a=x(e/360*M).toFixed(1);
+  return icon(`<svg class="onde" viewBox="0 0 340 122" role="img" aria-label="${X.nous.dessin}"><path d="${p}" fill="none" stroke="var(--moss)" stroke-width="1.3" stroke-linejoin="round"/><path d="M${a} 4V98" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>${[0,1,2,3,4].map(k=>lune(k*M/4,k%4)).join('')}</svg>`);
+}
+function openNous(){
+  const N=X.nous, d=date(), M=Astro.at(d,LAT,LON).moon, e=ecartLune(d), m=etatMaree(e);
+  $('maree').replaceChildren(tag('div',{className:'row'},phaseIcon(M.lit,M.waxing),tag('b',{textContent:dayName(d,true)}),tag('span',{textContent:typo(X.soirLune(Math.round(M.lit*100),M.lit>.985||M.lit<.015?0:M.waxing?1:2)+' '+N.eau[m]+(!m&&M.dist<365e3?' '+N.proche:''))})),onde(e),tag('small',{textContent:typo(N.legende)}));
+  $('sujets').replaceChildren(...Object.entries(ETUDES).map(([k,[avis,...l]])=>{const [titre,...t]=N.sujets[k];
+    return tag('details',{},tag('summary',{},tag('b',{textContent:titre}),tag('span',{className:'avis '+avis,textContent:N.avis[avis]})),...t.map(x=>tag('p',{textContent:typo(x)})),
+      tag('p',{className:'n'},typo(N.etudes),...l.flatMap(([n,h],i)=>[i?', ':'',tag('a',{textContent:n,href:h,target:'_blank',rel:'noopener'})]),'.'))}));
+  $('mlist').close();$('nous').showModal();$('nous').scrollTop=0;
+}
+for(const id of ['nousb','nousm'])$(id).addEventListener('click',openNous);
+
 /* ---------- zodiaque : rien de ce qu'on y écrit n'est gardé ni envoyé ---------- */
 const glyph=i=>icon(`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${Zodiaque.TRAITS[i]}"/></svg>`);
 $('zicon').setAttribute('d',Zodiaque.TRAITS[9]);
@@ -1093,7 +1141,7 @@ function wheel({list,a},couche){
 let vue=memory.get('zodiaque-vue')==='expert'?1:0, lecon=0, planete='Soleil';
 function zodiacTabs(){
   $('ztabs').replaceChildren(...X.ecole.onglets.map((t,i)=>{const e=tag('button',{type:'button',textContent:t,onclick(){vue=i;memory.set('zodiaque-vue',i?'expert':'debut');zodiacTabs()}});e.setAttribute('aria-pressed',i===vue);return e}));
-  $('zlearn').hidden=!!vue; $('zhint').textContent=typo(X.ecole.touche); for(const id of ['wheel','zhint','zrows','znotes'])$(id).hidden=!vue;
+  $('zlearn').hidden=!!vue; $('zhint').textContent=typo(X.ecole.touche); for(const id of ['wheel','zhint','zrows','zasp','znotes'])$(id).hidden=!vue;
 }
 function learn(){
   const r=reading(), {d,exact,list,a}=r, E=X.ecole, T=(n,t,o={})=>tag(n,{textContent:typo(t),...o}), mid=t=>E.liste(t.split(', ')), colon=lang==='fr'?'\u00a0: ':': ';
@@ -1143,6 +1191,12 @@ function readZodiac(){
   const letters=k=>icon(`<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">${X.anglesCourts[k]}</text></svg>`);
   if(a) rows.splice(2,0,...['asc','desc','mc','fc'].map(k=>row(letters(k),sens(X.angles[k][0],E.angles[k]),place(a[k],k==='asc'||k==='desc'?.4:.04),X.angles[k][1]+' · '+X.traits[Zodiaque.signe(a[k])[0]])));
   $('zrows').replaceChildren(...rows);
+  /* les aspects : les traits de la roue, plus les astres réunis, du plus précis au plus large */
+  const A=E.aspects, nom=o=>X.noms[o.name]||o.name, lents=['Uranus','Neptune','Pluton'], TRAIT={accord:'M3 12h18',tension:'M3 12h3.5M10.2 12h3.6M17.5 12H21',union:'M8.5 8a4 4 0 1 0 .01 0M15.5 8a4 4 0 1 0 .01 0'};
+  const paires=list.flatMap((p,i)=>list.slice(i+1).map(q=>{const g=Math.abs((p.lon-q.lon+540)%360-180),n=[0,60,90,120,180].find(v=>Math.abs(g-v)<=6);return {p,q,n,e:Math.abs(g-n),k:n?Zodiaque.aspect(p.lon,q.lon):'union'}})).filter(o=>o.n!==undefined).sort((x,y)=>x.e-y.e);
+  const lignes=paires.map(({p,q,n,e,k})=>{const r=tag('div',{className:'row'},SVG(TRAIT[k]),tag('b',{},SVG(Zodiaque.ASTRES[p.name]),SVG(Zodiaque.ASTRES[q.name]),`${nom(p)}, ${nom(q)}`),tag('span',{},...suite([sens(A.noms[n]+(n?` (${n}°)`:''),A.sens[n]),A.genre[k],A.ecart(Math.round(e)),!exact&&p.name==='Lune'||!exact&&q.name==='Lune'?A.heure:'',lents.includes(p.name)&&lents.includes(q.name)?A.generation:''])));r.dataset.k=k;return r});
+  const T=(n,t)=>tag(n,{textContent:typo(t)}), reste=lignes.slice(5);
+  $('zasp').replaceChildren(T('h3',A.titre),T('p',lignes.length?A.aide:A.vide),tag('div',{className:'rows'},...lignes.slice(0,5)),reste.length?tag('details',{},T('summary',A.autres(reste.length)),tag('div',{className:'rows'},...reste)):'');
   zodiacTabs();learn();
   $('zdraw').textContent=zod?X.zEfface:X.zDessine; $('zback').hidden=!birth&&!who;
 }
@@ -1304,7 +1358,7 @@ addEventListener('hashchange',follow);
 const typo=t=>lang==='fr'?t.replace(/ ([:;?!»%])/g,'\u00a0$1').replace(/« /g,'«\u00a0'):t; /* espaces insécables */
 function speak(){
   X=TEXTES[lang];document.documentElement.lang=lang;document.title=X.titre;document.querySelector('meta[name=description]').content=X.description;
-  for(const e of document.querySelectorAll('[data-t]'))e.textContent=typo(X[e.dataset.t]);
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=typo(e.dataset.t.split('.').reduce((o,k)=>o[k],X));
   for(const e of document.querySelectorAll('[data-al]'))e.setAttribute('aria-label',X[e.dataset.al]);
   for(const e of document.querySelectorAll('[data-ph]'))e.placeholder=X[e.dataset.ph];
   water.setAttribute('aria-label',X.eau);$('langs').replaceChildren(...Object.keys(LANGS).filter(l=>l!==lang).map(l=>{const b=document.createElement('button');b.className='plain';b.lang=l;b.textContent=LANGS[l];b.onclick=()=>choose(l);return b}));
