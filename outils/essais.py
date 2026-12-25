@@ -667,6 +667,16 @@ with sync_playwright() as p:
     # un vrai appui au milieu du nom : sous WebKit, Playwright vise à côté des textes d'un SVG mis à l'échelle
     q.mouse.click(*q.evaluate('''() => { const e = document.querySelector('#vikr text[data-i="0"]'); e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] }'''))
     verifie('mois viking, un mois touché', 'Harpa' in q.inner_text('#viks') and q.evaluate("(() => { const s = document.querySelector('#vikr svg').getBoundingClientRect(); return [...document.querySelectorAll('#vikr text')].every(e => { const r = e.getBoundingClientRect(); return r.left >= s.left - 1 && r.right <= s.right + 1 && r.top >= s.top - 1 && r.bottom <= s.bottom + 1 }) })()") and q.evaluate("document.querySelector('#vik').scrollWidth <= document.querySelector('#vik').clientWidth"), q.inner_text('#viks'))
+    # le calendrier à imprimer : les lunes de 2027 à deux minutes de la table de Fred Espenak (astropixels.com), l'éclipse du 2 août vue de Narbonne, treize pages, et toutes les années sans erreur
+    r = q.evaluate('''() => { const T = 'N01-07T20:24 P01-22T12:17 N02-06T15:56 P02-20T23:24 N03-08T09:29 P03-22T10:44 N04-06T23:51 P04-20T22:27 N05-06T10:59 P05-20T10:59 N06-04T19:40 P06-19T00:44 N07-04T03:02 P07-18T15:45 N08-02T10:05 P08-17T07:29 N08-31T17:41 P09-15T23:04 N09-30T02:36 P10-15T13:47 N10-29T13:36 P11-14T03:26 N11-28T03:24 P12-13T16:09 N12-27T20:12'.split(' ');
+      const l = [...phasesDe(2027).values()].sort((a, b) => a.date - b.date), vides = []; for (let y = 1800; y <= 2050; y += 10) { const n = phasesDe(y).size; if (n < 24 || n > 26) vides.push(y + ' ' + n) }
+      return { lunes: l.length === 25 && l.every((p, i) => T[i][0] === (p.pleine ? 'P' : 'N') && Math.abs(p.date - Date.parse('2027-' + T[i].slice(1) + 'Z')) <= 12e4), vides, ecl: eclipsesDe(2027).map(e => [e.lune, e.jour, e.part, e.total].join()).join(' '), ecl2: eclipsesDe(2028).length, pages: feuillesCalendrier(2027).length,
+        dessine: [1800, 2027, 2050].every(y => { const c = feuillesCalendrier(y)[7](); return c.width === 1654 && c.height === 2339 }) } }''')
+    verifie('calendrier viking, calculs', r['lunes'] and not r['vides'] and r['ecl'] == 'false,2027-08-02,74,false' and r['ecl2'] == 3 and r['pages'] == 13 and r['dessine'], str(r))
+    with q.expect_download(timeout=60000) as d:
+        q.click('#vikp')
+    f = open(d.value.path(), 'rb').read()
+    verifie('calendrier viking, fichier', re.fullmatch(r'viking-calendar-20\d\d\.pdf', d.value.suggested_filename) and f.startswith(b'%PDF-1.4') and f.count(b'/MediaBox[0 0 595.28 841.89]') == 13 and 'ready' in q.inner_text('#vikf'), d.value.suggested_filename + ' ' + str(len(f)))
     q.click('#vik [data-close]')
     # la mélodie d'un ciel : la même à chaque fois, dans la gamme, ni muette ni trop forte ; le fichier se garde ; fermer arrête tout
     r = q.evaluate('''async () => { const o = (iso, la, lo, nom) => ({ d: new Date(iso), p: { la, lo, tz: 'Europe/Paris' }, nom, exact: true }), L = o('1988-07-14T20:30:00Z', 43.611, 3.877, 'Léa'), T = o('1986-02-03T21:00:00Z', 43.605, 1.444, 'Tom');
@@ -682,6 +692,17 @@ with sync_playwright() as p:
     with q.expect_download(timeout=60000) as d:
         q.click('#airs')
     verifie('garder la mélodie', d.value.suggested_filename == 'melody-lea.wav' and '10' in q.inner_text('#airi'), d.value.suggested_filename + q.inner_text('#airi'))
+    # la bande à perforer : quinze lignes, huit millimètres entre deux trous d'une même dent, jamais de trou à cheval sur une coupe, le nom des notes gardé, une rune par trou
+    r = q.evaluate('''() => { const D = 'CDEFGAB', nom = f => ['C', 0, 'D', 0, 'E', 'F', 0, 'G', 0, 'A', 0, 'B'][((Math.round(69 + 12 * Math.log2(f / 440)) % 12) + 12) % 12]; let faux = 0, muettes = 0, trous = 0;
+      for (let i = 0; i < 60; i++) { const p = { la: -50 + i * 1.9, lo: i * 5.7 - 170, tz: 'Europe/Paris' }, c = cielSonore({ d: new Date(Date.UTC(1870 + i * 3, i % 12, 1 + i % 28, i % 24)), p, nom: ['Léa', 'Zoé Ada', 'Éléonore', 'Tom'][i % 4], exact: true }), P = Sons.partition([c]), B = Sons.bande(P), noms = new Set(P.notes.map(n => nom(n.f)));
+        for (const [k, t] of B.trous.entries()) if (!(t.dent >= 0 && t.dent < 15) || t.x < B.debut || t.x > B.long - 10 || t.x % 4 || !noms.has(D[t.dent % 7]) || B.trous.some((u, j) => j !== k && u.dent === t.dent && Math.abs(u.x - t.x) < 8)) faux++;
+        if (B.trous.filter(t => t.rune !== undefined).length !== c.runes.filter(r => r !== ' ').length) faux++; muettes = Math.max(muettes, B.muettes); trous += B.trous.length }
+      return { faux, muettes, trous } }''')
+    verifie('bande à perforer, mesures', r['faux'] == 0 and r['muettes'] < 9 and r['trous'] > 2000, str(r))
+    q.locator('#air details').nth(1).locator('summary').click()
+    with q.expect_download(timeout=60000) as d:
+        q.click('#airp')
+    verifie('bande à perforer, fichier', d.value.suggested_filename == 'strip-lea.pdf' and open(d.value.path(), 'rb').read(8) == b'%PDF-1.4' and 'holes' in q.inner_text('#airb') and q.locator('#airq a').count() == 2 and q.evaluate("(a => a.scrollWidth <= a.clientWidth)(document.querySelector('#air'))"), d.value.suggested_filename + q.inner_text('#airb'))
     q.click('#air [data-close]')
     q.wait_for_function("document.querySelector('#airg').textContent === 'Listen'", timeout=5000)
     verifie('fermer arrête la mélodie', not q.is_visible('#air') and q.evaluate("document.querySelector('#airg').textContent") == 'Listen', q.evaluate("document.querySelector('#airg').textContent"))

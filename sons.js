@@ -2,7 +2,7 @@
    La mélodie, ce sont les runes de la margelle : huit runes différentes, huit notes. Les trois mots gravés se chantent donc.
    L'ambiance démarre au premier geste sur la page : les navigateurs refusent plus tôt. Le chant des runes et des étoiles attend qu'on le demande.
    Sons.possible, .allume(), .eteint(), .sonne, .musique(oui), .runes(oui), .baisse(oui), .scene({…}), .goutte(x, k), .etoile(ci), .mot(n), .surChant(f), .surEtat(f)
-   La mélodie d'un ciel : .partition(ciels), .compose(partition), .joue(son, fini), .wav(son)
+   La mélodie d'un ciel : .partition(ciels), .compose(partition), .joue(son, fini), .wav(son), .bande(partition)
    © 2026 Torvast. SPDX-License-Identifier: CC-BY-SA-4.0 */
 {
 const Contexte = window.AudioContext || window.webkitAudioContext;
@@ -41,6 +41,26 @@ function partition(ciels) {
   ciels.forEach((c, k) => { if (k) chante(['a', 'u', 'k'], 'auk', 0, .42); chante(c.runes, k, deux ? (k ? .55 : -.55) : 0, c.runes.length > 9 ? .3 : .44) });
   notes.push(...(fond.every(j => j) ? [87.31, 174.61, 261.63] : [73.42, 146.83, 220]).map((f, i) => ({ t: u + i * .06, f, v: .34, pan: 0, son: 'corde' })), { t: u + .2, f: 587.33, v: .1, pan: 0, son: 'cloche' });
   return { notes: notes.sort((a, b) => a.t - b.t), fond, debut: DEBUT, tour: TOUR * PAS, fin: u, duree: u + 5 };
+}
+
+/* ---------- la même mélodie sur une bande à perforer ----------
+   Pour les petites boîtes à musique à manivelle de quinze notes, de do à do sur deux octaves : bande de 41 mm, un trou tous les 2 mm en travers, un temps tous les 8 mm.
+   La mélodie n'emploie que des touches blanches : aucune note ne change de nom, certaines changent d'octave. Un pas de l'aiguille prend 4 mm.
+   Une même dent a besoin de 8 mm pour se reposer : une note trop proche passe à l'autre octave, sinon elle se tait, et la plus faible cède. */
+const BANDE = { large: 41, bord: 6.5, ecart: 2, temps: 8, debut: 36, dents: 15 };
+function bande({ notes, debut, tour, fin }) {
+  const B = BANDE, trous = [], blanches = { 0: 0, 2: 1, 4: 2, 5: 3, 7: 4, 9: 5, 11: 6 };
+  const perce = (x, n, plus) => { // la dent la plus proche de la vraie hauteur, puis les autres octaves
+    const m = Math.round(69 + 12 * Math.log2(n.f / 440)), vraie = 7 * (Math.floor(m / 12) - 5) + blanches[(m % 12 + 12) % 12];
+    const dent = [0, 7, 14].map(o => (vraie % 7 + 7) % 7 + o).filter(d => d < B.dents).sort((a, b) => Math.abs(a - vraie) - Math.abs(b - vraie)).find(d => !trous.some(t => t.dent === d && Math.abs(t.x - x) < B.temps));
+    if (dent === undefined) return 0; trous.push({ x, dent, ...plus }); return 1;
+  };
+  const ciel = notes.filter(n => n.t < debut + tour + .5).sort((a, b) => b.v - a.v), pas = tour / TOUR; let muettes = 0;
+  for (const n of ciel) if (!perce(B.debut + 4 * Math.round((n.t - debut) / pas), n, n.vent === undefined ? {} : { vent: n.vent })) muettes++;
+  let x = B.debut + 4 * TOUR + 4, avant = null;
+  for (const n of notes.filter(n => n.rune !== undefined)) { x += avant && (avant.ciel !== n.ciel || n.rune > avant.rune + 1) ? 16 : 8; perce(x, n, { rune: n.rune, ciel: n.ciel }); avant = n } // le prénom, une rune par temps
+  x += 16; for (const n of notes.filter(n => n.t >= fin && n.son === 'corde')) perce(x, n, {});
+  return { ...B, trous: trous.sort((a, b) => a.x - b.x || a.dent - b.dent), long: x + 14, muettes };
 }
 
 /* Un instrument branché sur un contexte audio : en direct, ou hors ligne pour outils/verifier-sons.py */
@@ -254,7 +274,7 @@ window.Sons = {
   eteint() { voulu = false; if (jeu) sommeil(.25); surEtat() },
   musique(oui) { avecMusique = oui; jeu?.musique(oui) },
   runes(oui) { avecRunes = oui; jeu?.runes(oui) },
-  partition, compose, wav,
+  partition, compose, wav, bande,
   /* à appeler dans le geste, avant de composer : les navigateurs n'ouvrent le son que là */
   salle() { if (!salle) { try { if (navigator.audioSession) navigator.audioSession.type = 'ambient' } catch {} salle = new Contexte() } salle.resume()?.catch?.(() => {}) },
   joue(son, fini = () => {}) {

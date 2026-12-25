@@ -84,10 +84,12 @@ gr|Disciple du Christ|Follower of Christ|Discípulo de Cristo|christian christia
 gr|Consacré à Dionysos|Devoted to Dionysus|Consagrado a Dioniso|denis denise dennis dionisio denys
 gr|Couronne|Crown|Corona|etienne stephane stephanie stephen steven steve esteban estefania stefan stefano stefania steeve stephan stefanie fanny stevie etiennette stephania stevens estevan steeven stephany steffi
 gr|Don de Dieu|Gift of God|Regalo de Dios|theodore theodora theo teo teodoro fedor dorothee dorothea dorothy theodor dora theodoros
+gr|De Dora, « don » ; un nom inventé pour le théâtre, au XVIIe siècle|From Dora, “gift”; a name made up for the stage in the 17th century|De Dora, «don»; un nombre inventado para el teatro en el siglo XVII|dorinda
+gr|Invincible|Unconquerable|Invencible|anicet aniceto
 gr|Qui honore Dieu|Honouring God|Que honra a Dios|timothee timothy tim timothe timoteo timote timothey timoty
 gr|Honoré, estimé|Honoured|Honrado, estimado|timeo tymeo timmeo tymeho timotei thimeo thymeo timotheo timaeo
-?gr|Éclat, torche|Brightness, torch|Brillo, antorcha|helene helena elena ellen helen ilona elaine yelena eleni nelly nell elina helaine nelli eline elyne elyna heleen elene hellen leyna leena
-?gr|Pure, selon la tradition|Pure, according to tradition|Pura, según la tradición|catherine katherine kathleen karine karen caterina catalina katia cathy kate katarina ekaterina caitlin kathy katell katy carine katie katrin karin catarina kaitlyn katja katrina
+?gr|Éclat, torche ; ou peut-être la Lune|Brightness, torch; or perhaps the Moon|Brillo, antorcha; o quizá la Luna|helene helena elena ellen helen ilona elaine yelena eleni nelly nell elina helaine nelli eline elyne elyna heleen elene hellen leyna leena
+?gr|Pure, selon la tradition|Pure, according to tradition|Pura, según la tradición|catherine katherine kathleen karine karen caterina catalina katia cathy kate katarina ekaterina caitlin kathy katell katy carine katie katrin karin catarina kaitlyn katja katrina karina
 gr|Paix|Peace|Paz|irene irena irina irenee
 gr|Sagesse|Wisdom|Sabiduría|sophie sofia sophia sonia sofie sonja sonya
 gr|Vie|Life|Vida|zoe zoey
@@ -153,12 +155,13 @@ la|Lumière|Light|Luz|lucie lucia lucien lucienne lucy lucile lucille luciana lu
 la|Claire, illustre|Bright, famous|Clara, ilustre|claire clara clarisse chiara clair clarissa clarice
 la|De la famille romaine des Claudii ; le mot voulait dire boiteux|Of the Roman family of the Claudii; the word meant lame|De la familia romana de los Claudios; la palabra significaba cojo|claude claudine claudia claudie claudette claudio claudius
 la|Petit, humble|Small, humble|Pequeño, humilde|paul paule pauline paulette pablo paolo paola paula pavel paulo polina pol paulin paulina pau
-la|Couronné de laurier|Crowned with laurel|Coronado de laurel|laurent laurence lorenzo laura laure laurie lauren laurene laury lauryn lawrence laurine loris lars lorette lorie laurette laureline laurane laurena laurianne lauriane laureen lauryne lorenza lauryna lorene laurentine lorine loryne lorane
+la|Laurier, l'arbre des vainqueurs|Laurel, the tree of victors|Laurel, el árbol de los vencedores|laura laure laurie lauren laurene laury lauryn laurine lorette lorie laurette laureline laurane laurena laurianne lauriane laureen lauryne lauryna lorene lorine loryne lorane
+la|Venu de Laurentum, une ville dont le nom rappelle le laurier|From Laurentum, a town whose name recalls the laurel|De Laurentum, una ciudad cuyo nombre recuerda al laurel|laurent laurence lorenzo lawrence loris lars laurentine lorenza
 la|Vainqueur|Victor, conqueror|Vencedor|vincent vincente vicente vincenzo vince victor victoire victoria victorine victorien vittorio vittoria vicky viktor viktoria
 la|Fort, en bonne santé|Strong, healthy|Fuerte, sano|valerie valeria valery valerian valentin valentine valentina valentino valeriane valerio valere valentyn
 la|En fleur|In bloom|En flor|florence florent florian florentin florentine floriane flore flora florine florie fleur flor
 la|Blond, doré|Golden-haired|Rubio, dorado|flavie flavien flavia flavio flavienne
-la|De la famille romaine des Fabii|Of the Roman family of the Fabii|De la familia romana de los Fabios|fabien fabienne fabio fabian fabiola fabiana
+la|De la famille romaine des Fabii, un nom tiré de la fève|Of the Roman family of the Fabii, a name drawn from the broad bean|De la familia romana de los Fabios, nombre sacado del haba|fabien fabienne fabio fabian fabiola fabiana
 la|Artisan|Craftsman|Artesano|fabrice fabrizio fabricio
 la|Du Seigneur, du dimanche|Of the Lord, of Sunday|Del Señor, del domingo|dominique dominic domingo domenico dominik dominica
 la|Béni|Blessed|Bendito|benoit benoite benedict benedicte benito benedetta benedetto benedikt
@@ -173,7 +176,7 @@ la|Vénérable|Venerable|Venerable|auguste augustin augustine austin agustin aug
 la|D'Hadria, qui a donné son nom à l'Adriatique|From Hadria, which gave the Adriatic its name|De Hadria, que dio nombre al Adriático|adrien adrienne adrian adriana adriano adriane hadrien
 la|Celle qui rend heureux|She who brings happiness|La que hace feliz|beatrice beatriz beatrix bea
 la|Qui bégaie|One who stammers|El que tartamudea|blaise blas
-?la|Jeune servant des cérémonies|Young attendant at ceremonies|Joven servidor de las ceremonias|camille camila camilla camilo camilia camil camile
+?la|Peut-être un nom étrusque ; ou jeune servant des cérémonies|Perhaps an Etruscan name; or young attendant at ceremonies|Quizá un nombre etrusco; o joven servidor de las ceremonias|camille camila camilla camilo camilia camil camile
 la|Doux, bienveillant|Gentle, merciful|Dulce, clemente|clement clemence clementine clemente
 la|Constant, fidèle|Steadfast|Constante, fiel|constance constant constantin constantine constanza konstantin
 la|Désiré|Desired|Deseado|desire desiree didier desiderio
@@ -185,14 +188,14 @@ la|Gloire|Glory|Gloria|gloria
 la|Honneur|Honour|Honor|honore honorine honorin enora
 la|Joyeux|Cheerful|Alegre|hilaire hilary hillary hilario
 la|Juste|Just|Justo|justin justine juste justina justo
-la|Lys|Lily|Lirio|lily lilian liliane lili liliana lilia lylia lilly lillian lys lilya lylou lilie lylie lilyane lyliane lilliane
+?la|Lys ; à l'origine, peut-être un petit nom d'Élisabeth|Lily; perhaps at first a pet form of Elizabeth|Lirio; al principio, quizá un diminutivo de Isabel|lily lilian liliane lili liliana lilia lylia lilly lillian lys lilya lylou lilie lylie lilyane lyliane lilliane
 la|De la mer|Of the sea|Del mar|marin marine marina marinette marino
 la|Le plus grand|The greatest|El más grande|maxime maximilien max maximilian maximus maximiliano maxence maxine massimo maksim maxim maximin maximo
 la|Venu de Maurétanie, au teint sombre|From Mauretania, dark-skinned|De Mauritania, de tez oscura|maurice mauricette mauricio moritz morris maurizio
 ?la|Sens perdu, peut-être d'origine berbère|Meaning lost, perhaps of Berber origin|Sentido perdido, quizá de origen bereber|monique monica monika
 la|Jour de naissance, Noël|Day of birth, Christmas|Día del nacimiento, Navidad|nathalie natalia natacha natasha noel noelle natalie noelie noella nathaly noeline natale noele noelia
 la|Huitième|Eighth|Octavo|octave octavie octavia octavio
-la|Olivier, arbre de paix|Olive tree, tree of peace|Olivo, árbol de paz|olivier olivia oliver olive
+?la|L'olivier ; ou un vieux nom germanique qui a pris sa forme|The olive tree; or an old Germanic name reshaped after it|El olivo; o un viejo nombre germánico que tomó su forma|olivier olivia oliver olive
 la|Né à Pâques|Born at Easter|Nacido en Pascua|pascal pascale pascaline pasquale pascual
 la|Noble, patricien|Noble, patrician|Noble, patricio|patrick patrice patricia patricio patrizia
 la|Ancienne, vénérable|Ancient, venerable|Antigua, venerable|priscilla priscille priscillia prescillia prisca prescilla precillia prescylia
@@ -202,7 +205,8 @@ la|Reine, royal|Queen, royal|Reina, real|regine regis regina reine reina
 la|Né à nouveau|Born again|Nacido de nuevo|rene renee renato renata
 la|De Rome|From Rome|De Roma|romain romane roman romana romaine
 la|Pèlerin de Rome|Pilgrim to Rome|Peregrino de Roma|romeo
-la|Rose|Rose|Rosa|rose rosa rosalie rosy roseline rosine rosie rosita roselyne rosalia rozenn rosette roselie rosalina rosemay rosana
+la|Rose|Rose|Rosa|rosalie rosy roseline rosine rosie rosita roselyne rosalia rozenn rosette roselie rosalina rosemay rosana
+?la|La rose ; au Moyen Âge, c'était aussi un nom germanique, lié à la renommée|The rose; in the Middle Ages, also a Germanic name linked to fame|La rosa; en la Edad Media, también un nombre germánico ligado a la fama|rose rosa
 la|Du peuple des Sabins|Of the Sabine people|Del pueblo de los sabinos|sabine sabina sabin savina
 la|De la famille romaine des Sergii|Of the Roman family of the Sergii|De la familia romana de los Sergios|serge sergio sergei serguei sergine
 la|Grave, sérieux|Stern, serious|Severo, serio|severine severin severino severo soren sorenn
@@ -265,7 +269,7 @@ ge|Hardi parmi le peuple|Bold among the people|Audaz entre el pueblo|thibault th
 ge|Fort comme un ours|Strong as a bear|Fuerte como un oso|bernard bernadette bernardo bernardin bernhard bernardette
 ge|Corbeau éclatant|Bright raven|Cuervo resplandeciente|bertrand bertram beltran
 ge|Brillante, illustre|Bright, famous|Brillante, ilustre|berthe bertha berta
-ge|Brun|Brown|Moreno|bruno brune
+?ge|Brun ; ou peut-être armure|Brown; or perhaps armour|Moreno; o quizá armadura|bruno brune
 ge|D'une noblesse éclatante|Bright through nobility|De nobleza resplandeciente|albert alberte alberto alberta albertine aubert
 en|Conseillé par les elfes|Counselled by elves|Aconsejado por los elfos|alfred alfredo alfreda
 ge|Noble|Noble|Noble|adele adeline adelaide alice alicia alison aline alix heidi adelina adela alisson alyson alina alyssa allison alycia alyxia alisa alizon alicya alyssia aliette alissia alisia alyssya elyssia adelie adelia adella
@@ -274,7 +278,7 @@ ge|Homme d'armes|Man of the army|Hombre de armas|armand armande armando armandin
 no|Beauté divine|Divine beauty|Belleza divina|astrid astride
 no|Celui qui règne toujours|He who rules forever|El que reina siempre|eric erik erika erica erick
 ge|Celui qui règne en paix|Peaceful ruler|El que reina en paz|frederic frederique federico frederick friedrich fred freddy frederica fritz frida frederik fredy fredo
-ge|Voyageur audacieux|Bold traveller|Viajero audaz|ferdinand fernand fernande fernando hernan
+?ge|Audacieux voyageur ; ou audacieux et pacifique|Bold traveller; or bold and peaceful|Viajero audaz; o audaz y pacífico|ferdinand fernand fernande fernando hernan
 ?ge|Paix de Dieu|Peace of God|Paz de Dios|geoffroy geoffrey jeffrey jeff godefroy geoffroi joffrey jeoffrey joffroy geoffray
 ge|Gage éclatant|Bright pledge|Prenda resplandeciente|gilbert gilberte gilberto
 ge|Gage, serment|Pledge|Prenda, promesa|gisele gisela giselle ghislain ghislaine gislaine guylaine guylene guilaine ghyslaine ghyslain guislaine
@@ -291,7 +295,7 @@ en|Protecteur des richesses|Protector of wealth|Protector de la riqueza|edmond e
 en|Riche et combative|Rich in battle|Rica en el combate|edith
 en|Ami prospère|Prosperous friend|Amigo próspero|edwin
 ge|Sérieux, résolu|Earnest|Serio, decidido|ernest ernestine ernesto ernst
-?ge|Du nom ancien Ava ; en français, c'est aussi une noisette|From the old name Ava; in French it is also a hazelnut|Del antiguo nombre Ava; en francés es también una avellana|aveline
+?ge|Du vieux nom Ava, au sens perdu ; en français, une aveline est aussi une noisette|From the old name Ava, its meaning lost; in French it is also a hazelnut|Del antiguo nombre Ava, de sentido perdido; en francés es también una avellana|aveline
 ?ge|Sans doute du nom ancien Ava ; sens discuté|Probably from the old name Ava; meaning debated|Quizá del antiguo nombre Ava; sentido discutido|evelyne eveline evelyn ava avelina evelina
 ?oc|Nom des cours d'Aquitaine ; sens discuté|A name from the courts of Aquitaine; meaning debated|Nombre de las cortes de Aquitania; sentido discutido|eleonore eleanor leonor leonore elinor eleonora lenor eleanore ellie elea eleonor alinor
 ?ge|Saine et généreuse|Hale and wide|Sana y generosa|heloise eloise eloisa
@@ -323,7 +327,7 @@ no|Vie, protection|Life, protection|Vida, protección|liv
 ?no|Force de la maison|Strength of the house|Fuerza de la casa|solveig
 no|Guerrier du dieu Ing|Warrior of the god Ing|Guerrero del dios Ing|igor
 no|Sainte, bénie|Holy, blessed|Santa, bendita|olga helga oleg
-?ce|Rocher, ou beau|Rock, or handsome|Roca, o hermoso|alain alan allan alana allen alaine allain
+?ce|Petit rocher, beau ou cerf ; ou le nom du peuple des Alains|Little rock, handsome or deer; or the name of the Alans, a people|Pequeña roca, hermoso o ciervo; o el nombre del pueblo de los alanos|alain alan allan alana allen alaine allain
 ?ce|Ours|Bear|Oso|arthur arturo artur
 ?ce|Tacheté, moucheté|Speckled|Moteado|brice bryce
 ce|Élevée, puissante|High, mighty|Elevada, poderosa|brigitte bridget brigida birgit britt brigit
@@ -333,7 +337,10 @@ ce|Prince|Prince|Príncipe|brendan mael maelle maelys maelie maelyne maely maeli
 ?ce|Saint breton ; sens discuté|Breton saint; meaning debated|Santo bretón; sentido discutido|corentin corentine
 ce|Blanche, bénie|White, blessed|Blanca, bendita|gwenael gwenaelle gwendoline gwendolyn gwen gwenola gwenn gwendal
 ce|Gaélique|Gael|Gaélico|gael gaelle
-ce|Beau de naissance|Handsome by birth|Hermoso de nacimiento|kevin kevyn
+ce|Naissance aimée, ou noble naissance|Beloved birth, or noble birth|Nacimiento amado, o noble nacimiento|kevin kevyn
+?en|Sens inconnu : un nom de famille anglais, ou celui d'un saint irlandais, Ailbe|Unknown: an English surname, or the name of an Irish saint, Ailbe|Desconocido: un apellido inglés, o el nombre de un santo irlandés, Ailbe|elvis
+en|Fiston|Little son, lad|Hijito|sonny
+?en|Un nom créé en Amérique, connu par une pièce de 1912 qui se passe à Hawaï|Coined in America, made known by a 1912 play set in Hawaii|Creado en América, conocido por una obra de 1912 ambientada en Hawái|luana
 ?ce|Petit guerrier|Little warrior|Pequeño guerrero|killian kylian kilian kilyan kelian kyllian killyan kyliann kylliann killiann
 ce|Gage lumineux|Bright pledge|Prenda luminosa|malo
 ce|Née de la mer|Sea-born|Nacida del mar|morgane morgan morgana
@@ -412,7 +419,7 @@ sl|Lumineuse|Shining|Luminosa|svetlana
 ?sl|Cher, aimé|Dear, beloved|Querido, amado|milo milos
 ar|Digne de louange|Worthy of praise|Digno de alabanza|mohamed mohammed muhammad mehmet mamadou mohammad ahmed ahmad mahmoud amadou ahmet mohamad mouhamed mouhamadou muhammed mohamadou mahamadou mohamadi
 ar|Élevé, noble|High, noble|Elevado, noble|ali aaliyah alya aliya aliyah sami samy samia alia alyah alyaa
-ar|Digne de confiance|Trustworthy|Digno de confianza|amine amina amin aminata emna aminah aminta emina ameena
+ar|Digne de confiance|Trustworthy|Digno de confianza|amine amina amin aminata emna aminah aminta emina ameena lamine
 ar|Prince|Prince|Príncipe|amir amira emir ameera
 ar|Compagnon agréable|Pleasant companion|Compañero agradable|anis anissa
 ar|Le Job de la Bible|The Job of the Bible|El Job de la Biblia|ayoub ayub

@@ -407,14 +407,16 @@ details[open] summary::before{content:"\2212"}
   <div id="vikr"></div>
   <p id="viks" role="status"></p>
   <p id="vikn"></p>
+  <p id="vikf" role="status"></p>
   <details><summary data-t="vik.regleT">Comment on compte</summary><div id="vikc"></div></details>
-  <div class="acts end"><button class="go" data-close data-t="fermer">Fermer</button></div>
+  <div class="acts end"><button class="plain" id="vikp"></button><button class="go" data-close data-t="fermer">Fermer</button></div>
 </dialog>
 <dialog id="air" aria-labelledby="air0">
   <h2 id="air0">La mélodie d'un ciel</h2>
   <canvas id="airc" width="720" height="720" role="img"></canvas>
   <p id="airi" role="status"></p>
   <details><summary data-t="air.comment">Comment le ciel devient musique</summary><p data-t="air.regle"></p></details>
+  <details><summary data-t="boite.titre">Sur une vraie boîte à musique</summary><p data-t="boite.quoi"></p><div class="acts"><button class="plain" id="airp" data-t="boite.bouton">La bande à perforer</button></div><p id="airb" role="status"></p><div id="airq"></div></details>
   <div class="acts end"><button class="go" id="airg" data-t="air.ecouter">Écouter</button><button class="plain" id="airs" data-t="air.garder">Garder le son</button><button class="plain" data-close data-t="fermer">Fermer</button></div>
 </dialog>
 <dialog id="stl" aria-labelledby="st0">
@@ -430,11 +432,11 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=7"></script>
-<script src="textes.js?v=38"></script>
-<script src="recits.js?v=6"></script>
-<script src="sons.js?v=4"></script>
+<script src="textes.js?v=39"></script>
+<script src="recits.js?v=7"></script>
+<script src="sons.js?v=5"></script>
 <script src="zodiaque.js?v=2"></script>
-<script src="prenoms.js?v=5"></script>
+<script src="prenoms.js?v=6"></script>
 <script>
 {
 /* Les lieux : copie de lieux.js, dans « Le ciel de Narbonne » (MIT ; coordonnées en partie de GeoNames, CC BY 4.0).
@@ -1584,7 +1586,7 @@ function deplier(){
   const k=LANGUES.indexOf(lang), P=(t,...a)=>tag('p',{},...a,typo(t)), B=t=>tag('b',{textContent:typo(t)+(lang==='fr'?'\u00a0: ':': ')}), pose=(id,l,...fin)=>$(id).replaceChildren(voix(X.ecoute.lire,()=>l),...l,...fin);
   const [intro,mois,autres]=RECITS.lunes[lang];pose('mnoms',[P(intro),...mois.map(([t],i)=>P(t,B(X.nomsLunes[i]))),...autres.map(([n,t])=>P(t,B(n)))],sources(RECITS.lunes.sources));
   const vieux=RECITS.vieux.map(v=>P(v[1+k]));$('vieux').replaceChildren(voix(X.ecoute.lire,()=>vieux),...vieux.flatMap((p,i)=>[p,sources(RECITS.vieux[i][0])]));
-  const tests=RECITS.tests.map(t=>P(t[2+k]));$('ztests').replaceChildren(voix(X.ecoute.lire,()=>tests),...tests.flatMap((p,i)=>[p,sources([RECITS.tests[i]],X.nous.etudes)]));
+  const tests=RECITS.tests.map(t=>P(t[2+k]));$('ztests').replaceChildren(voix(X.ecoute.lire,()=>tests),...tests.flatMap((p,i)=>[p,sources([RECITS.tests[i],...RECITS.tests[i][5]||[]],X.nous.etudes)]));
   for(const d of document.querySelectorAll('details.lire'))d.ontoggle??=()=>{if(!d.open&&enLecture&&d.contains(enLecture))taire()};
 }
 
@@ -1901,15 +1903,77 @@ function feuilleEclipse(e){
     o.mot(F.sources,105,284.5,3,{align:'center',max:180})});
 }
 async function ficheEclipse(e,b){const F=X.fiche;b.disabled=true;try{await Promise.all(['600 30px Alegreya','30px Metamorphous'].map(f=>document.fonts?.load(f))).catch(()=>{});saveFile(await pdf([feuilleEclipse(e)]),`${F.fichier}-${civil(e.max)}.pdf`);b.textContent=F.prete}catch{b.textContent=X.nous.nuits.rate}b.disabled=false}
-/* un PDF tout simple : une image A4 par page */
+/* le calendrier viking d'une année : la roue de l'année, puis un mois par page. Chaque page n'est dessinée qu'au moment d'entrer dans le fichier : quatorze à la fois, ce serait trop pour un téléphone */
+const anneeCalendrier=()=>clamp(+dayPlus(civil(date()),60).slice(0,4),1800,2050);
+function phasesDe(y){ // les pleines et les nouvelles lunes, au jour et à l'heure d'ici
+  const l=new Map(), k0=Math.floor((Date.UTC(y,0,1)-Date.UTC(2000,0,6,18))/2551442877)-1;
+  for(let k=k0;k<k0+16;k++)for(const [q,pleine] of [[k,false],[k+.5,true]]){const d=Astro.phase(q), j=civil(d);if(j.startsWith(y+'-'))l.set(j,{date:d,pleine})}
+  return l;
+}
+function eclipsesDe(y){
+  const l=[], fin=+unwall(`${y}-12-31`,23,59), tout=(f,lune)=>{for(let d=unwall(`${y}-01-01`,0,0),e;(e=f(d,LAT,LON))&&+(lune?e.date:e.max)<=fin;d=new Date(+e.date+864e6)){const h=lune?e.date:e.date;l.push({lune,jour:civil(h),date:h,part:lune?Math.min(e.total?100:99,Math.max(1,Math.round(e.mag*100))):Math.min(e.total?100:99,Math.max(1,Math.round(e.obsc*100))),total:e.total&&(lune?e.mag>=1:true)})}};
+  tout(Astro.nextEclipse,true);tout(Astro.nextSolar,false);return l.sort((a,b)=>a.date-b.date);
+}
+const FONDS_MOIS={ete:'#e6edd3',hiver:'#e6ebf0',plus:'#f3ead0'};
+function feuillesCalendrier(y){
+  const K=X.calendrier, V=X.vik, lieu=here.id==='ici'?K.ici:here[lang], phases=phasesDe(y), ecl=eclipsesDe(y), jours=[], tau=2*Math.PI;
+  for(let j=`${y}-01-01`;j.startsWith(y+'-');j=dayPlus(j,1))jours.push({j,v:moisNordique(j)});
+  const nomMois=m=>first(new Date(Date.UTC(y,m,15)).toLocaleDateString(X.locale,{timeZone:'UTC',month:'long'})), le=j=>new Date(j+'T12:00Z').toLocaleDateString(X.locale,{timeZone:'UTC',day:'numeric',month:'long'}).replace(/^1 /,lang==='fr'?'1er ':'1 ');
+  const teinte=v=>v.i===12?FONDS_MOIS.plus:v.hiver?FONDS_MOIS.hiver:FONDS_MOIS.ete, dit=e=>(e.lune?K.lune:K.soleil)(le(e.jour),hourOf(e.date),e.part,e.total);
+  const roue=()=>page(o=>{const {x}=o, N=jours.length, cx=105, cy=127, A=q=>tau*(q-203)/N-Math.PI/2, xy=(q,R)=>[cx+R*Math.cos(A(q)),cy+R*Math.sin(A(q))];
+    const part=(a,b,r,R,f)=>{x.beginPath();x.arc(cx*MM,cy*MM,R*MM,A(a),A(b));x.arc(cx*MM,cy*MM,r*MM,A(b),A(a),true);x.closePath();x.fillStyle=f;x.fill();x.strokeStyle='#777';x.lineWidth=.25*MM;x.stroke()};
+    const surArc=(t,q,R,z,opt)=>{const [a,b]=xy(q,R), g=A(q)+Math.PI/2, bas=Math.sin(A(q))>.02;x.save();x.translate(a*MM,b*MM);x.rotate(bas?g+Math.PI:g);o.mot(t,0,z*.32,z,{align:'center',...opt});x.restore()};
+    o.mot(K.titre(y),105,24,11,{align:'center',font:'Metamorphous',max:180});
+    for(let i=0;i<N;){let k=i;while(k<N&&jours[k].v.i===jours[i].v.i)k++;part(i,k,58,72,teinte(jours[i].v));if(k-i>13)surArc(V.mois[jours[i].v.i][0],(i+k)/2,65,5,{gras:'600',max:(k-i)*.98});i=k}
+    for(let m=0,i=0;m<12;m++){const n=new Date(Date.UTC(y,m+1,0)).getUTCDate();part(i,i+n,47,57,'#fff');surArc(nomMois(m),i+n/2,52,4,{max:23});i+=n}
+    jours.forEach(({j},i)=>{const p=phases.get(j), e=ecl.find(e=>e.jour===j);if(p){const [a,b]=xy(i+.5,79);lunePapier(x,a,b,3.7,{lit:p.pleine?1:0,waxing:true});const [c,d]=xy(i+.5,86.5);o.mot(String(+j.slice(8)),c,d+1.3,3.9,{align:'center'})}
+      if(e){const [a,b]=xy(i+.5,79);x.beginPath();x.arc(a*MM,b*MM,5.2*MM,0,tau);x.strokeStyle='#b8860b';x.lineWidth=.9*MM;x.stroke()}});
+    o.mot(V.ete,cx,cy-24,5.4,{align:'center'});o.mot(String(y),cx,cy+4,19,{align:'center',font:'Metamorphous'});o.mot(K.vu(lieu),cx,cy+13,4.6,{align:'center',max:76});o.mot(V.hiver,cx,cy+28,5.4,{align:'center'});
+    let b=227;o.mot(K.eclipses,15,b,5.2,{gras:'600'});b+=6.2;for(const t of ecl.length?ecl.map(dit):[K.aucune])b=o.bloc(t,15,b,180,4.1)+.6;if(ecl.length&&!ecl.some(e=>e.lune))b=o.bloc(K.sansLune,15,b,180,4.1)+.6;
+    o.bloc(K.comment,15,b+2.4,180,3.8)});
+  const mois=m=>()=>page(o=>{const {x}=o, l=jours.filter(d=>+d.j.slice(5,7)===m+1), vu=[...new Set(l.map(d=>d.v.i))], w=180/7, col=j=>(new Date(j+'T12:00Z').getUTCDay()+6)%7, c0=col(l[0].j), rangs=Math.ceil((c0+l.length)/7), H=rangs>5?30:36, Y=53;
+    o.mot(`${nomMois(m).replace(/^./,c=>c.toUpperCase())} ${y}`,105,25,12,{align:'center',font:'Metamorphous',max:180});
+    o.mot(vu.map((i,k)=>{const d=l.find(d=>d.v.i===i);return k?K.puis(V.mois[i][0],le(d.j)):V.mois[i][0]}).join(', '),105,36,5.6,{align:'center',max:180});
+    for(let k=0;k<7;k++)o.mot(first(new Date(Date.UTC(2027,0,4+k)).toLocaleDateString(X.locale,{timeZone:'UTC',weekday:'long'})),15+(k+.5)*w,Y-2.6,4.2,{align:'center',max:w-2,gras:'600'});
+    l.forEach(({j,v},k)=>{const a=15+(c0+k)%7*w, b=Y+((c0+k)/7|0)*H, p=phases.get(j), e=ecl.find(e=>e.jour===j), M=Astro.at(unwall(j,21,0),LAT,LON).moon;
+      o.fond(a,b,w,H,teinte(v));if(v.jour===1)o.fond(a,b+H-6.4,w,6.4,v.i===12?'#e2cf95':v.hiver?'#bccbd8':'#bccd90');x.strokeStyle='#777';x.lineWidth=.25*MM;x.strokeRect(a*MM,b*MM,w*MM,H*MM);
+      o.mot(String(k+1),a+2,b+7.6,8,{gras:'600'});lunePapier(x,a+w-7.6,b+7.6,4.9,M);if(p){o.mot(p.pleine?K.pleine:K.nouvelle,a+w/2,b+H-12.4,3.5,{align:'center',max:w-2});o.mot(hourOf(p.date),a+w/2,b+H-8.2,3.5,{align:'center',max:w-2})}
+      if(e){x.strokeStyle='#b8860b';x.lineWidth=1.1*MM;x.strokeRect((a+.7)*MM,(b+.7)*MM,(w-1.4)*MM,(H-1.4)*MM)}
+      o.mot(`${v.jour} ${V.mois[v.i][0]}`,a+w/2,b+H-2,3.5,{align:'center',max:w-2,gras:v.jour===1?'600':''})});
+    let b=Y+rangs*H+7;for(const e of ecl.filter(e=>+e.jour.slice(5,7)===m+1))b=o.bloc(dit(e),15,b,180,4.2)+1;
+    for(const i of vu){if(b>276)break;b=o.bloc(`${V.mois[i][0]} : `.replace(' :',lang==='fr'?' :':':')+V.mois[i][1]+(i===12&&l.some(d=>d.v.i===12&&d.v.total>364)?' '+V.semaineEnPlus:''),15,b,180,4.2)+1}});
+  return [roue,...Array.from({length:12},(_,m)=>mois(m))];
+}
+/* la bande à perforer d'une boîte à musique, à l'échelle : 41 mm de large, découpée en morceaux, toujours entre deux colonnes de trous */
+function feuillesBande(a){
+  const B=X.boite, L=a.bande||=Sons.bande(a.partition), bouts=[]; for(let d=0,f=178;d<L.long;d=f,f+=176)bouts.push([d,Math.min(f,L.long)]);
+  /* pas de morceau trop court à la fin : le dernier prend au moins 40 mm de papier */
+  const der=bouts.at(-1);if(der[1]-der[0]<40)der[1]=der[0]+40;
+  const morceau=(o,k,Y)=>{const {x}=o,[d,f]=bouts[k],X0=15-d,ligne=n=>Y+L.large-L.bord-n*L.ecart,q=15+f-d;
+    for(let n=0;n<L.dents;n++)o.trait(15,ligne(n),q,ligne(n),n%7?.12:.3,n%7?'#aaa':'#777');for(let t=L.debut;t<f;t+=L.temps)if(t>d)o.trait(X0+t,ligne(14),X0+t,ligne(0),.12,'#aaa');
+    x.strokeStyle='#222';x.lineWidth=.3*MM;x.strokeRect(15*MM,Y*MM,(f-d)*MM,L.large*MM);
+    if(!k){x.save();x.setLineDash([2*MM,1.4*MM]);o.trait(15,Y+12,24,Y,.35,'#222');x.restore();B.notes.forEach((n,i)=>o.mot(n,i%2?30:36,ligne(i)+.75,2.5));o.mot(typo(a.titre),44,Y+4.4,3.4,{max:120});o.mot('← '+B.entree,17,Y+L.large-1.9,3.2,{max:31})}
+    o.mot(`${k+1} / ${bouts.length}`,q-2,Y+L.large-1.9,3.2,{align:'right'});
+    for(const t of L.trous.filter(t=>t.x>d&&t.x<f)){x.beginPath();x.arc((X0+t.x)*MM,ligne(t.dent)*MM,MM,0,7);x.fillStyle='#222';x.fill();
+      if(t.vent!==undefined)o.mot(['N','E','S',X.ouest,'N'][Math.round((t.x-L.debut)/64)],X0+t.x,Y+L.large-1.9,3.4,{align:'center'});
+      if(t.rune!==undefined){const r=t.ciel==='auk'?['a','u','k'][t.rune]:a.ciels[t.ciel].runes[t.rune];x.save();x.translate((X0+t.x)*MM,(Y+4.9)*MM);x.scale(3.5*MM,-3.5*MM);x.lineCap='round';x.lineWidth=.12;x.strokeStyle='#222';x.beginPath();for(const [m,n,g,h] of r==='R'?RUNE_YR:Prenoms.TRACES[r]||[]){x.moveTo(m*.92,n);x.lineTo(g*.92,h)}x.stroke();x.restore()}}};
+  const pages=[];let k=0;
+  while(k<bouts.length){const k0=k, un=!k0, n=un?3:5;k+=n;pages.push(()=>page(o=>{let y=20;
+    if(un){o.mot(typo(a.titre),15,21,8,{font:'Metamorphous',max:180});y=o.bloc(B.aide(L.trous.length),15,29,180,4.1)+2;for(const s of B.etapes){o.fond(16,y-2,1.6,1.6,'#222');y=o.bloc(s,20,y,175,4.1)+.8}
+      y+=3;o.trait(15,y,115,y,.4,'#222');for(const e of [15,115])o.trait(e,y-2,e,y+2,.4,'#222');o.mot(B.regle,118,y+1.3,3.8,{max:77});y+=8}
+    bouts.slice(k0,k0+n).forEach((_,i)=>morceau(o,k0+i,y+i*49))}))}
+  return pages;
+}
+/* un PDF tout simple : une image A4 par page ; une page peut être donnée toute faite, ou par la fonction qui la dessine */
 async function pdf(pages){
   const code=new TextEncoder(), bouts=[], ou=[]; let n=0;
   const met=t=>{const b=typeof t==='string'?code.encode(t):t;bouts.push(b);n+=b.length}, objet=(k,t,flux)=>{ou[k]=n;met(`${k} 0 obj\n${t}\n`);if(flux){met('stream\n');met(flux);met('\nendstream\n')}met('endobj\n')};
   met('%PDF-1.4\n');objet(1,'<</Type/Catalog/Pages 2 0 R>>');objet(2,`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_,i)=>`${3+3*i} 0 R`).join(' ')}]>>`);
-  for(const [i,c] of pages.entries()){
-    const b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.88)), image=new Uint8Array(await b.arrayBuffer()), pose=code.encode('q 595.28 0 0 841.89 0 0 cm /I Do Q'), k=3+3*i;
+  for(const [i,q] of pages.entries()){
+    const c=typeof q==='function'?q():q, b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.88)), image=new Uint8Array(await b.arrayBuffer()), pose=code.encode('q 595.28 0 0 841.89 0 0 cm /I Do Q'), k=3+3*i;
     objet(k,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${k+1} 0 R>>>>/Contents ${k+2} 0 R>>`);
     objet(k+1,`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${image.length}>>`,image);objet(k+2,`<</Length ${pose.length}>>`,pose);
+    if(c!==q)c.width=c.height=0; // la mémoire se rend tout de suite
   }
   const t=n;met(`xref\n0 ${ou.length}\n0000000000 65535 f \n${ou.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${ou.length}/Root 1 0 R>>\nstartxref\n${t}\n%%EOF`);
   return new Blob(bouts,{type:'application/pdf'});
@@ -2433,10 +2497,13 @@ function openVik(){
   const l=[V.semaine(v.semaine,v.hiver)]; if(birth&&birth.date<date()){const n=civil(birth.date,birth.place);let h=0;for(let a=+n.slice(0,4);a<=+jour.slice(0,4);a++){const w=dayPlus('1970-01-01',premierEte(a+1)-180);if(w>n&&w<=jour)h++}const m=moisNordique(n);if(m)l.push(V.naissance(who,V.mois[m.i][0],m.jour,h))}
   $('vikn').textContent=typo(l.join(' '));
   $('vikc').replaceChildren(...V.regle.map(p=>tag('p',{textContent:typo(p)})),sources(SOURCES_MOIS));
+  $('vikp').textContent=X.calendrier.bouton(anneeCalendrier());$('vikf').textContent='';
   const D=$('vik');if(!D.open){D.showModal();D.scrollTop=0}
 }
 const SOURCES_MOIS=[['Almanak Háskóla Íslands','http://www.almanak.hi.is/rim.html'],['Svante Janson, The Icelandic calendar','https://halo.internet.is/calendar.pdf'],['Vísindavefurinn','https://www.visindavefur.is/svar.php?id=1132'],['Gömlu mánuðirnir','https://vefir.mms.is/komdu/thjodhaetti/frodl_thjodhaetti/manudir_dagar.html'],['Skáldskaparmál','https://www.sacred-texts.com/neu/pre/pre05.htm']];
 $('vikb').addEventListener('click',openVik);
+$('vikp').addEventListener('click',async()=>{const K=X.calendrier,b=$('vikp'),y=anneeCalendrier(),dit=t=>{$('vikf').textContent=typo(t)};b.disabled=true;dit(X.patience);
+  try{await Promise.all(['600 30px Alegreya','30px Alegreya','30px Metamorphous'].map(f=>document.fonts?.load(f))).catch(()=>{});await new Promise(ok=>setTimeout(ok,40));saveFile(await pdf(feuillesCalendrier(y)),`${K.fichier}-${y}.pdf`);dit(K.pret)}catch{dit(X.nous.nuits.rate)}b.disabled=false});
 
 /* ---------- le rappel : un fichier d'agenda écrit ici, ou un lien vers Google Agenda qui ne contient que l'événement ---------- */
 /* ne garder que le temps où l'astre est levé ici */
@@ -2611,10 +2678,14 @@ async function joueAir(){
 function openAir(l){
   const A=X.air, deux=l.length>1, noms=l.map(o=>o.nom).filter(Boolean), ciels=l.map(cielSonore), c=$('airc');c.height=deux?440:720;c.classList.toggle('deux',deux);
   air={ciels,partition:Sons.partition(ciels),en:null,dit:typo([l.some(o=>!o.exact)?A.sansHeure:'',A.compte(ciels.map(k=>k.astres.length))].filter(Boolean).join(' ')),fichier:[A.fichier,...noms.map(n=>plainName(n).replace(/ /g,'-'))].join('-')};
+  air.titre=deux?A.titreDeux+(noms.length>1?` : ${noms.join(', ')}`:''):noms.length?A.titreNom(noms[0]):A.titre;$('airb').textContent='';$('airq').replaceChildren(sources(SOURCES_BOITE));
   $('air0').textContent=typo(deux?A.titreDeux:noms.length?A.titreNom(noms[0]):A.titre);$('airi').textContent=air.dit;c.setAttribute('aria-label',typo(A.image));arreteAir();if(!$('air').open)$('air').showModal();$('air').scrollTop=0;joueAir();
 }
 $('airg').addEventListener('click',joueAir);
 $('airs').addEventListener('click',async()=>{const a=air;try{saveFile(Sons.wav(await sonAir()),a.fichier+'.wav')}catch{$('airi').textContent=typo(X.air.non)}});
+const SOURCES_BOITE=[['music-box-paper','https://github.com/dse/music-box-paper'],['Music Box Guide, Hanneke Debie','https://musicboxmaniacs.com/news/music_box_guide']];
+$('airp').addEventListener('click',async()=>{const a=air,B=X.boite,dit=t=>{$('airb').textContent=typo(t)};
+  try{await Promise.all(['30px Alegreya','30px Metamorphous'].map(f=>document.fonts?.load(f))).catch(()=>{});saveFile(await pdf(feuillesBande(a)),[B.fichier,...a.ciels.map(c=>c.nom).filter(Boolean).map(n=>plainName(n).replace(/ /g,'-'))].join('-')+'.pdf');dit(B.prete(a.bande.trous.length,a.bande.muettes))}catch{dit(X.nous.nuits.rate)}});
 $('air').addEventListener('close',arreteAir);
 for(const id of ['zair','twair'])$(id).hidden=!Sons.possible||!(window.OfflineAudioContext||window.webkitOfflineAudioContext);
 $('zair').addEventListener('click',()=>{const {d,p,exact}=reading();openAir([{d,p,exact,nom:who}])});
