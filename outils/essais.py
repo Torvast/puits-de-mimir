@@ -537,6 +537,9 @@ with sync_playwright() as p:
     q.fill('#p1n', 'Léa')
     q.fill('#p2n', 'Tom')
     pierre = '''() => { const s = document.querySelector('#stone'), c = document.createElement('canvas'); c.width = c.height = 60; const x = c.getContext('2d'); x.drawImage(s, 0, 0, 60, 60); return [...x.getImageData(0, 0, 60, 60).data] }'''
+    # une fenêtre ouverte juste après « Maintenant » peut laisser à l'écran la pierre de l'instant d'avant : on la redessine pour comparer deux états à jour
+    vieille = q.evaluate(pierre)
+    q.evaluate('stones()')
     avant_pierre, avant_fond = q.evaluate(pierre), q.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--bg')")
     q.click('#twf .go')
     q.wait_for_function("document.querySelector('#tws').naturalWidth===1080", timeout=20000)
@@ -550,7 +553,7 @@ with sync_playwright() as p:
     verifie('deux puits reliés, jamais la même pierre', huit['coin'] < 40 and huit['noeud'] > 70 and huit['ecart'] > 6, str(huit))
     apres = q.evaluate(pierre)
     ecart = sum(abs(a - b) for a, b in zip(avant_pierre, apres)) / len(apres)
-    verifie('la page garde sa lumière et sa margelle', ecart < 2 and avant_fond == q.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--bg')"), str(ecart))
+    verifie('la page garde sa lumière et sa margelle', ecart < 2 and avant_fond == q.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--bg')"), f'{ecart:.1f} ; avant de redessiner : {sum(abs(a - b) for a, b in zip(vieille, apres)) / len(apres):.1f}')
     q.fill('#p2d', '2020-05-05')
     q.click('#twf .go')
     q.wait_for_timeout(500)
