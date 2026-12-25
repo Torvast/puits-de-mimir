@@ -149,7 +149,7 @@ h2{font:400 24px/1.2 Metamorphous,Georgia,serif;margin:0 0 10px}
 #stele{position:relative;max-width:400px;margin:0 auto}#stele::before{content:'';position:absolute;inset:16px 10px 60px;border-radius:46% 46% 0 0/34% 34% 0 0;box-shadow:0 0 46px 22px rgba(255,100,56,.6);opacity:calc(var(--nuit,0)*.5);animation:lueur 7s ease-in-out infinite alternate}@keyframes lueur{to{opacity:calc(var(--nuit,0)*.95)}}@media(prefers-reduced-motion:reduce){#stele::before{animation:none}}#stele canvas{position:absolute;inset:0;width:100%;height:100%}#stele p{position:relative;margin:0;padding:0;font-size:19px;line-height:1.42;text-align:center;text-wrap:pretty}
 #stele.gravee p{padding:108px 17% 104px;color:#12140f;text-shadow:0 1px 0 rgba(255,255,255,.34)}#dalle{max-width:480px;margin:0 auto 22px!important}#dalle summary{justify-content:center}.tale .lire{border:0}
 #opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 10px;margin:10px 0 4px;padding:0;border:0}#opts legend{padding:0;color:var(--soft);font-size:16px}
-.check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:22px;height:22px;accent-color:var(--moss)}
+.deux{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:auto auto;gap:3px 12px}.check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:22px;height:22px;accent-color:var(--moss)}
 #zlist .links{justify-content:flex-start;margin:0 0 6px}#zlist .links .plain{padding-inline:0;margin-inline-end:14px}
 #plc .go,#plc .field{margin:0 0 4px}#plc label{display:block;margin-top:16px}#plc label span{display:block;margin-bottom:3px}#plc p{min-height:1.4em}
 #hits{display:grid}#hits button{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 12px;min-height:46px;padding:6px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:start;line-height:1.25}#hits span{color:var(--soft);font-size:16px}
@@ -380,9 +380,15 @@ details[open] summary::before{content:"\2212"}
   <input class="field" id="gnom2" maxlength="32" autocomplete="off">
   <div class="tabs" id="gcoul" role="group" data-al="graver.couleur"></div>
   <p id="gdit" role="status"></p>
+  <div class="tabs" id="gciel" role="group" data-al="graver.ciel.quoi"></div>
+  <div id="gquand" hidden>
+    <div class="deux"><label for="gjour" data-t="graver.ciel.jour">Le jour</label><input class="field" id="gjour" type="date" min="1800-01-01" max="2050-12-31"><label for="gheure" data-t="graver.ciel.heure">L'heure</label><input class="field" id="gheure" type="time"></div>
+    <p id="gou"></p><button class="plain" type="button" id="glieu" data-t="changerLieu">Changer de lieu</button>
+    <label class="check"><input type="checkbox" id="gecrit" checked> <span data-t="graver.ciel.ecrire">Écrire la date et le lieu sous la pierre</span></label>
+  </div>
   <label class="check" id="gsigne" hidden><input type="checkbox" id="gs"> <span data-t="graver.signe">Ajouter le signe du zodiaque</span></label>
   <img id="gimg" alt="" hidden>
-  <div class="acts"><button class="go" type="button" id="gsave" data-t="enregistrer">Enregistrer</button><button class="go" type="button" id="ggive" data-t="cPartager" hidden>Partager l'image</button><button class="plain" type="button" data-close data-t="fermer">Fermer</button></div>
+  <div class="acts"><button class="go" type="button" id="gsave" data-t="enregistrer">Enregistrer</button><button class="go" type="button" id="ggive" data-t="cPartager" hidden>Partager l'image</button><button class="go" type="button" id="g3d" data-t="graver.trois.bouton">L'imprimer en 3D</button><button class="plain" type="button" data-close data-t="fermer">Fermer</button></div>
   <div id="gtout" hidden><h3 data-t="graver.une">Ses runes, une à une</h3><ul id="grunes"></ul><p data-t="graver.poeme"></p><p data-t="graver.honnete"></p><p id="gdeux" data-t="graver.honnete2" hidden></p><div id="gsrc"></div></div>
   <p data-t="graver.prive"></p>
 </dialog>
@@ -399,7 +405,7 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=7"></script>
-<script src="textes.js?v=31"></script>
+<script src="textes.js?v=32"></script>
 <script src="recits.js?v=5"></script>
 <script src="sons.js?v=3"></script>
 <script src="zodiaque.js?v=2"></script>
@@ -786,7 +792,7 @@ function tell(o){
 const hourOf=d=>d.toLocaleTimeString(X.locale,{timeZone:ZONE,hour:'2-digit',minute:'2-digit'}).replace(/^0/,'').replace(':',lang==='fr'?'\u00a0h\u00a0':':');
 function tellPlain(o){
   if(o.name==='Soleil'){const s=o.eclipse,e=Astro.nextSolar(new Date(+date()-6*36e5),LAT,LON),now=X.soleilCache(s.total?2:s.ring?1:0,Math.min(99,Math.max(1,Math.round(s.obsc*100))),where(o));
-    return say(X.leSoleil,[now,e?X.soleilHeures(e.upBegin?hourOf(e.begin):'',hourOf(e.date),e.upEnd?hourOf(e.end):'',Math.abs(e.date-date())<3e5?0:Math.min(e.total?100:99,Math.max(1,Math.round(e.obsc*100)))):'',X.soleilPrudence,X.soleilLoup].filter(Boolean).join(' ')),e&&remind(X.leSoleil,...risen(+e.begin,+e.end,'sun'),X.soleilPrudence.replace(/^[^.]*\. /,''))}
+    return say(X.leSoleil,[now,e?X.soleilHeures(e.upBegin?hourOf(e.begin):'',hourOf(e.date),e.upEnd?hourOf(e.end):'',Math.abs(e.date-date())<3e5?0:Math.min(e.total?100:99,Math.max(1,Math.round(e.obsc*100)))):'',X.soleilPrudence,X.soleilLoup].filter(Boolean).join(' ')),e&&remind(X.leSoleil,...risen(+e.begin,+e.end,'sun'),X.soleilPrudence.replace(/^[^.]*\. /,'')),e&&$('say').querySelector('.links')?.append(link(X.fiche.bouton,b=>ficheEclipse(e,b)))}
   if(o.name==='Lune'){const m=o.shadow?.mag||0;
     if(m>.01){ /* début et fin du passage dans l'ombre, à cinq minutes près */
       say(X.laLune,X.luneEclipse(m>=1,Math.max(1,Math.round(m*100)),where(o)));let a=+date(),b=a;while(Astro.shadow(new Date(a-3e5)).mag>0&&b-a<18e6)a-=3e5;while(Astro.shadow(new Date(b+3e5)).mag>0&&b-a<18e6)b+=3e5;
@@ -1339,10 +1345,10 @@ function stele(){
   steleJour=teinte.day||0;c.width=w*D;c.height=h*D;const x=c.getContext('2d');x.scale(D,D);graver(x,w,h,D,{mots:VERS.map(v=>[...v].map(l=>l==='þ'?'th':l)),jour:teinte.day||0,halo:(teinte.day||0)<.5?'255,104,62':null});
 }
 /* la même main grave les vers d'Odin et un prénom : des mots en runes, une couleur par mot, une bande peinte ou non, un motif sous l'arche */
-function graver(x,w,h,D,{mots,jour=0,peint=()=>ROUGE,bande='rgba(255,252,240,.10)',motif='oeil',taille=1,large=0,coeur=[],halo=null,aura=null,deux=false}){
+function graver(x,w,h,D,{mots,jour=0,peint=()=>ROUGE,bande='rgba(255,252,240,.10)',motif='oeil',taille=1,large=0,coeur=[],halo=null,aura=null,deux=false,corps=0,note=null}){
   const encreCoeur=peint(0);
   x.lineJoin=x.lineCap='round';
-  let s=7;const alea=()=>(s=s*16807%2147483647)/2147483647, B=clamp(w*.082,26,36), m=B/2+13, bas=h-B/2-34, cx=w/2, A=Math.min(w*.3,132), coin=B*1.05;
+  let s=7;const alea=()=>(s=s*16807%2147483647)/2147483647, B=corps||clamp(w*.082,26,36), m=B/2+13, bas=h-B/2-34, cx=w/2, A=Math.min(w*.3,132), coin=B*1.05;
   /* le milieu du serpent, dans le sens des aiguilles d'une montre, de la tête à la queue, un point par pixel */
   const brut=[[w*.40,bas],[m+coin+3,bas]]; for(let a=0;a<=16;a++){const q=a/16*Math.PI/2;brut.push([m+3+coin*(1-Math.sin(q)),bas-coin*(1-Math.cos(q))])}
   for(let a=0;a<=60;a++){const q=Math.PI-a/60*Math.PI,k=Math.cos(q);brut.push([cx+(cx-m-8)*Math.sign(k)*Math.abs(k)**.82,m+A*(1-Math.sin(q)**.82)])}
@@ -1351,8 +1357,9 @@ function graver(x,w,h,D,{mots,jour=0,peint=()=>ROUGE,bande='rgba(255,252,240,.10
   const n=P.length, T=P.map((_,i)=>{const a=P[Math.max(0,i-4)],b=P[Math.min(n-1,i+4)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return [(b[0]-a[0])/l,(b[1]-a[1])/l]}), bord=(i,d)=>[P[i][0]+T[i][1]*d,P[i][1]-T[i][0]*d];
   /* le bloc : plus large que le serpent, taillé à la main ; sa face est cernée d'un éclat plus ou moins large, éclairé de biais */
   const cassure=(pas,k)=>{const g=Array.from({length:Math.ceil(n/pas)+2},()=>(alea()-.5)*k);return i=>{const u=i/pas,f=u-(u|0);return g[u|0]*(1-f)+g[(u|0)+1]*f}}, e1=cassure(23,5.5), e2=cassure(9,2.2), e3=cassure(17,4.4), e4=cassure(6,1.6);
-  const tour=[], face=[];for(let i=Math.ceil(n*.09);i<n*.91;i+=3){const p=bord(i,B/2+8.5+Math.sin(i*.021+1)*2.2+e1(i)+e2(i));if(p[1]<bas-coin){tour.push(p);face.push(bord(i,B/2+3.6+e3(i)*.5+e4(i)*.6))}}
+  const tour=[], face=[];for(let i=Math.ceil(n*.09);i<n*.91;i+=3){const p=bord(i,B/2+(note?12:8.5)+Math.sin(i*.021+1)*2.2+e1(i)+e2(i));if(p[1]<bas-coin){tour.push(p);face.push(bord(i,B/2+(note?6.4:3.6)+e3(i)*.5+e4(i)*.6))}}
   for(const [L,k] of [[tour,4],[face,1]]){const [a,b]=L[0],[u,v]=L.at(-1);for(let j=1;j<=9;j++){const y=b+(h+4-b)*j/9,z=v+(h+4-v)*j/9;L.unshift([a-k*j/9*1.4+(alea()-.5)*1.8,y]);L.push([u+k*j/9*1.4+(alea()-.5)*1.8,z])}}
+  if(note)note.bloc(tour,face);
   const ferme=L=>{const p=new Path2D();L.forEach(q=>p.lineTo(...q));p.closePath();return p}, bloc=ferme(tour), plat=ferme(face);
   const gris=mix([140,146,141],[170,172,163],jour);
   if(aura)for(const [r,k] of [[70,.5],[30,.42]]){x.save();x.shadowColor=`rgba(${aura},${k})`;x.shadowBlur=r*D;x.fillStyle=rgb(gris);x.fill(bloc);x.restore()}
@@ -1375,14 +1382,14 @@ function graver(x,w,h,D,{mots,jour=0,peint=()=>ROUGE,bande='rgba(255,252,240,.10
   for(let i=0;i<620;i++){const v=alea()**2.2,a=alea()*w,r=.6+alea()*1.7;x.fillStyle=`rgba(${mix([58,78,36],[112,132,62],alea())},${(.16+alea()*.34).toFixed(2)})`;x.beginPath();x.arc(a,h-6-v*46*(.5+.5*Math.sin(a*.05+1)**2),r,0,7);x.fill()}
   x.restore();
   /* un trait gravé : creux sombre, arête claire, puis la peinture */
-  const grave=(f,l,peint)=>{if(halo&&peint)for(const [r,k] of [[9,.75],[3.5,.6]]){x.save();x.shadowColor=`rgba(${halo},${k})`;x.shadowBlur=r*D;x.strokeStyle=peint;x.lineWidth=l*.8;x.beginPath();f();x.stroke();x.restore()}for(const [d,s,k] of [[.9,'rgba(255,255,255,.42)',1],[-.5,'rgba(18,20,18,.62)',1.05],[0,peint||'rgba(44,46,42,.8)',.8]]){x.save();x.translate(d,d);x.strokeStyle=s;x.lineWidth=l*k;x.beginPath();f();x.stroke();x.restore()}};
+  const grave=(f,l,peint)=>{if(note)return note.trait(f,l);if(halo&&peint)for(const [r,k] of [[9,.75],[3.5,.6]]){x.save();x.shadowColor=`rgba(${halo},${k})`;x.shadowBlur=r*D;x.strokeStyle=peint;x.lineWidth=l*.8;x.beginPath();f();x.stroke();x.restore()}for(const [d,s,k] of [[.9,'rgba(255,255,255,.42)',1],[-.5,'rgba(18,20,18,.62)',1.05],[0,peint||'rgba(44,46,42,.8)',.8]]){x.save();x.translate(d,d);x.strokeStyle=s;x.lineWidth=l*k;x.beginPath();f();x.stroke();x.restore()}};
   const debut=Math.round(B*.2), queue=Math.round(B*2.6), L=i=>B/2*(i<n-queue?1:Math.max(.02,((n-1-i)/queue)**.7)), suit=(k,a,b)=>()=>{for(let i=a;i<b;i+=2){const p=bord(i,k*L(i));i===a?x.moveTo(...p):x.lineTo(...p)}};
   x.beginPath();for(let i=0;i<n;i+=3)x.lineTo(...bord(i,L(i)));for(let i=n-1;i>=0;i-=3)x.lineTo(...bord(i,-L(i)));x.fillStyle=bande;x.fill();
   grave(suit(1,0,n),2.1);grave(suit(-1,0,n),2.1);
   { const [a,b]=P[n-1], k=B*.34; grave(()=>{x.moveTo(a,b);x.bezierCurveTo(a-k*1.4,b,a-k*2.2,b-k*1.5,a-k*1.1,b-k*1.9);x.bezierCurveTo(a-k*.3,b-k*2.1,a-k*.2,b-k*1.1,a-k*.9,b-k*1.1)},2) }
   /* la tête, de profil, l'œil en amande comme sur les pierres d'Uppland */
   x.save();x.translate(...P[0]);x.scale(B,B);
-  { const trait=(f,l,p)=>{for(const [d,s,k] of [[.9/B,'rgba(255,255,255,.42)',1],[-.5/B,'rgba(18,20,18,.62)',1.05],[0,p||'rgba(44,46,42,.8)',.8]]){x.save();x.translate(d,d);x.strokeStyle=s;x.lineWidth=l/B*k;x.beginPath();f();x.stroke();x.restore()}};
+  { const trait=(f,l,p)=>{if(note)return note.trait(f,l);for(const [d,s,k] of [[.9/B,'rgba(255,255,255,.42)',1],[-.5/B,'rgba(18,20,18,.62)',1.05],[0,p||'rgba(44,46,42,.8)',.8]]){x.save();x.translate(d,d);x.strokeStyle=s;x.lineWidth=l/B*k;x.beginPath();f();x.stroke();x.restore()}};
     trait(()=>{x.moveTo(0,-.5);x.bezierCurveTo(.3,-.78,.72,-.62,.95,-.34);x.bezierCurveTo(1.15,-.14,1.42,-.22,1.4,-.42);x.bezierCurveTo(1.38,-.58,1.18,-.52,1.22,-.4)},2.1);
     trait(()=>{x.moveTo(1.36,-.2);x.bezierCurveTo(1.3,.02,.95,.06,.62,.1);x.bezierCurveTo(.95,.16,1.1,.24,1.22,.36);x.bezierCurveTo(.9,.5,.4,.52,0,.5)},2.1);
     trait(()=>{x.moveTo(.2,-.2);x.quadraticCurveTo(.46,-.5,.76,-.14);x.quadraticCurveTo(.46,-.02,.2,-.2)},1.7,'#8c2a1c');trait(()=>{x.arc(.48,-.21,.045,0,7)},1.8);
@@ -1400,13 +1407,24 @@ function graver(x,w,h,D,{mots,jour=0,peint=()=>ROUGE,bande='rgba(255,252,240,.10
   if(motif==='etoile'){grave(rayons(4,o*.1,o*.92,Math.PI/2),2.5,encre);grave(rayons(4,o*.1,o*.52,Math.PI/4),2,encre);grave(rond(0,0,o*.1),1.8)}
   for(const [k,y] of motif==='oeil'?[[1.7,.82],[1.05,1.12]]:[[1.7,1.26],[1.05,1.54]])grave(()=>{x.moveTo(-o*k,o*y);x.quadraticCurveTo(-o*k/2,o*(y-.22),0,o*y);x.quadraticCurveTo(o*k/2,o*(y+.22),o*k,o*y)},1.6); x.restore();
   /* le prénom en grand, un mot par ligne, au milieu de la pierre ; deux prénoms ont chacun leur ligne, avec deux anneaux liés entre eux */
-  if(coeur.length){const place=w*.62, vide=deux?.62:0, N=coeur.length+vide, haut=Math.min(deux?72:88,(deux?172:134)/N), y0=h*(deux?.605:.565)-(N-1)*haut/2, tient=coeur.map(m=>place/m.length/1.32*1.05), petit=Math.min(haut*.38,...tient);
+  if(coeur.length){const place=w*.62, vide=deux?.62:0, N=coeur.length+vide, haut=Math.min(deux?72:88,(deux?172:134)/N), y0=h*(deux?note?.575:.605:.565)-(N-1)*haut/2, tient=coeur.map(m=>place/m.length/1.32*1.05), petit=Math.min(haut*.38,...tient);
     coeur.forEach((m,i)=>{const H=deux?Math.min(haut*.38,tient[i],petit*1.5):petit, p=Math.min(H*1.42,place/m.length), b=y0+(i+(i?vide:0))*haut;m.forEach((k,j)=>{if(k===' ')return;const a=cx+(j-(m.length-1)/2)*p;grave(()=>{for(const [c,d,e,f] of Prenoms.TRACES[k]){x.moveTo(a+c*H*.92,b-d*H);x.lineTo(a+e*H*.92,b-f*H)}},Math.max(deux?2.6:3.2,H*.17),encreCoeur)})});
     if(deux){const b=y0+(1+vide)/2*haut;for(const d of [-1,1])grave(()=>{x.moveTo(cx+d*5.5+9,b);x.arc(cx+d*5.5,b,9,0,7)},2.1,encreCoeur)}}
   /* l'herbe au pied : un talus sombre, puis les brins */
   if(!large){const sol=a=>h-3-13*Math.sin(clamp(a/w)*Math.PI)**.45-1.6*Math.sin(a*.07);x.fillStyle=rgb(mix([15,24,14],[74,94,44],jour));x.beginPath();x.moveTo(0,h);for(let a=0;a<=w;a+=5)x.lineTo(a,sol(a)+1);x.lineTo(w,h);x.fill();herbe(x,{x0:3,x1:w-3,sol:a=>sol(a)-1,haut:31,rangs:4,jour,alea,bord:36});
     /* le bas s'efface : pas de dalle nette sous la pierre */
     x.save();x.globalCompositeOperation='destination-out';const fin=x.createLinearGradient(0,h-18,0,h-1);fin.addColorStop(0,'rgba(0,0,0,0)');fin.addColorStop(.6,'rgba(0,0,0,.6)');fin.addColorStop(1,'rgba(0,0,0,1)');x.fillStyle=fin;x.fillRect(0,h-18,w,18);x.restore()}
+}
+/* la même pierre, mais ses traits notés au lieu d'être peints : une fausse toile qui suit les déplacements et découpe les courbes en segments ; pour l'imprimer en volume */
+function tracer(w,h,o){
+  let M=[1,0,0,1,0,0], fin=null, S=[]; const pile=[], traits=[], bords=[], P=(a,b)=>[M[0]*a+M[2]*b+M[4],M[1]*a+M[3]*b+M[5]];
+  const vers=(a,b)=>{if(fin&&Math.hypot(a-fin[0],b-fin[1])>1e-6)S.push([...P(...fin),...P(a,b)]);fin=[a,b]}, courbe=(n,f)=>{for(let i=1;i<=n;i++)vers(...f(i/n))}, degrade={addColorStop(){}};
+  const x=new Proxy({save(){pile.push(M)},restore(){M=pile.pop()},translate(a,b){M=[M[0],M[1],M[2],M[3],...P(a,b)]},scale(a,b){M=[M[0]*a,M[1]*a,M[2]*b,M[3]*b,M[4],M[5]]},
+    moveTo(a,b){fin=[a,b]},lineTo:vers,arc(a,b,r,d,f,envers){let t=f-d;if(envers){if(t>0)t-=2*Math.PI}else t=Math.min(t,2*Math.PI);const p=q=>[a+r*Math.cos(d+t*q),b+r*Math.sin(d+t*q)];vers(...p(0));courbe(20,p)},
+    quadraticCurveTo(a,b,u,v){const [p,q]=fin;courbe(10,t=>[(1-t)**2*p+2*t*(1-t)*a+t*t*u,(1-t)**2*q+2*t*(1-t)*b+t*t*v])},bezierCurveTo(a,b,c,d,u,v){const [p,q]=fin,z=(t,...k)=>(1-t)**3*k[0]+3*t*(1-t)**2*k[1]+3*t*t*(1-t)*k[2]+t**3*k[3];courbe(12,t=>[z(t,p,a,c,u),z(t,q,b,d,v)])},
+    createRadialGradient:()=>degrade,createLinearGradient:()=>degrade,createPattern:()=>null},{get:(o,k)=>o[k]||(()=>{}),set:()=>true});
+  graver(x,w,h,1,{...o,large:1,note:{bloc:(t,f)=>bords.push(t.map(p=>[...p]),f.map(p=>[...p])),trait(f,l){S=[];fin=null;f();for(const s of S)traits.push([...s,l])}}});
+  return {traits,bords};
 }
 /* la pierre ne se dessine qu'à son approche : la page s'ouvre sans l'attendre ; quand le jour ou la nuit vient, elle change de lumière */
 function steleTard(){if(Math.abs((teinte.day||0)-steleJour)<.04)return;clearTimeout(steleAttente);steleAttente=setTimeout(()=>{if(steleVue)stele()},200)}
@@ -1420,25 +1438,58 @@ let teintePierre='rouge', pierreBlob=null, tourPierre=0, attente=0;
 const ensemble=l=>l.length>1?X.graver.et(l[0],l[1]):l[0]||'';
 const lesNoms=()=>['gnom','gnom2'].map(k=>$(k).value.trim().replace(/\s+/g,' ')).filter(Boolean);
 function motsDe(nom){return nom.split(/[^\p{L}\p{M}'’]+/u).map(m=>Prenoms.runes(m)).filter(m=>m.length)}
+const FIN=[['r','i','s','t'],['r','u','n','a','R']], FIN2=[['i','u','k','u'],['r','u','n','a','r']];
+/* ce que dit la pierre : les prénoms, puis la formule ; et ce qu'elle porte en grand, un prénom par ligne */
+function gravure(noms){const tous=noms.map(motsDe), deux=tous.length>1, ligne=v=>v.flatMap((m,i)=>i?[' ',...m]:m);return {mots:deux?[...tous[0],['a','u','k'],...tous[1],...FIN2]:[...tous[0],...FIN],coeur:deux?tous.map(ligne):tous[0],deux}}
 /* un ou deux prénoms ; à deux, la formule de la pierre U 948 : « … auk … iuku runar » */
-function imagePierre(noms,couleur,signe){
+/* le vrai ciel derrière la pierre : on regarde vers l'horizon, de face, zénith en haut ; projection stéréographique, qui garde la forme des constellations */
+const DEVANT={x0:236,x1:844,y0:392,sol:1040}; /* ce que cache la pierre, en pixels de l'image */
+function regard(az0){const F=579, h0=35*Math.PI/180, a0=az0*Math.PI/180;return h=>{const b=h.alt*Math.PI/180, a=h.az*Math.PI/180-a0, k=1+Math.sin(h0)*Math.sin(b)+Math.cos(h0)*Math.cos(b)*Math.cos(a);if(k<.35)return null;
+  return [540+2*F/k*Math.cos(b)*Math.sin(a),672-2*F/k*(Math.cos(h0)*Math.sin(b)-Math.sin(h0)*Math.cos(b)*Math.cos(a))]}}
+const libre=(p,m=0)=>p&&p[0]>m&&p[0]<1080-m&&p[1]>m&&p[1]<DEVANT.sol-m*.6&&!(p[0]>DEVANT.x0-m&&p[0]<DEVANT.x1+m&&p[1]>DEVANT.y0-m);
+/* la direction où il y a le plus à voir autour de la pierre : la Lune, les planètes, les étoiles vives, les constellations entières */
+function direction(A,brillantes,figures){
+  let mieux=[-1,180];for(let az=0;az<360;az+=15){const v=regard(az), vu=(h,m)=>h.alt>4&&libre(v(h),m)?1:0;
+    const n=vu(A.moon,34)*(A.moon.lit>.03?7:0)+A.planets.reduce((s,p)=>s+3*vu(p,20),0)+brillantes.reduce((s,e)=>s+(3-e.mag)*vu(e.h,14),0)+figures.reduce((s,f)=>s+(f.pts.filter(h=>vu(h,6)).length>f.pts.length*.85?f.poids:0),0);if(n>mieux[0])mieux=[n,az]}
+  return mieux[1];
+}
+function vraiCiel(x,d){
+  const A=Astro.at(d,LAT,LON), M=A.moon, haut=S.map(s=>({...s,h:A.altaz(s.ra,s.dec)})).filter(s=>s.h.alt>-1);
+  const figures=Object.entries(L).map(([k,l])=>{const t=l.map(q=>q.map(([a,b])=>A.altaz(a,b))), vives=haut.filter(s=>s.con===k&&s.mag<3.2);return {k,t,pts:t.flat(),poids:Math.min(4,vives.length*.7)}}).filter(f=>f.pts.some(h=>h.alt>0));
+  const az=direction(A,haut.filter(s=>s.mag<2),figures), v=regard(az), ml=clamp(M.alt/40)*M.lit;
+  x.save();x.globalCompositeOperation='lighter';
+  for(let l=0;l<360;l+=4){const [ra,dec]=galactic(l), h=A.altaz(ra,dec), p=h.alt>-12&&v(h);if(!p||p[0]<-260||p[0]>1340||p[1]<-260)continue;const core=Math.exp(-((((l+180)%360-180)/55)**2)), G=110+70*core, k=(.07+.09*core)*(1-.8*ml), q=x.createRadialGradient(...p,0,...p,G);q.addColorStop(0,`rgba(165,175,205,${k})`);q.addColorStop(1,'rgba(110,125,165,0)');x.fillStyle=q;x.fillRect(p[0]-G,p[1]-G,2*G,2*G)}
+  x.globalCompositeOperation='source-over';x.lineWidth=1.6;x.lineCap='round';
+  for(const f of figures)for(const q of f.t)for(let i=1;i<q.length;i++){if(Math.max(q[i-1].alt,q[i].alt)<0)continue;const a=v(q[i-1]),b=v(q[i]);if(!a||!b||Math.hypot(a[0]-b[0],a[1]-b[1])>700)continue;x.strokeStyle='rgba(183,203,150,.30)';x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke()}
+  for(const s of haut){const p=v(s.h);if(!p||p[0]<-9||p[0]>1089||p[1]<-9)continue;const r=Math.max(.75,4.6-s.mag*.85), k=clamp((6-s.mag)/3,.2)*clamp((s.h.alt+3)/12,.25), c=tint(s.ci);x.fillStyle=rgb(c,k);x.beginPath();x.arc(...p,r,0,7);x.fill();
+    if(s.mag<2){const q=x.createRadialGradient(...p,r*.4,...p,r*5);q.addColorStop(0,rgb(c,.4*k));q.addColorStop(1,rgb(c,0));x.fillStyle=q;x.fillRect(p[0]-r*5,p[1]-r*5,r*10,r*10)}}
+  const pris=[], ecrit=(t,a,b,z,k,al='center')=>{x.font=`${z}px Alegreya,Georgia,serif`;const w=x.measureText(t).width, g=al==='center'?a-w/2:a, R=[g-6,b-z,g+w+6,b+7];if(!libre([R[0],R[1]],2)||!libre([R[2],R[3]],2)||pris.some(q=>q[0]<R[2]&&q[2]>R[0]&&q[1]<R[3]&&q[3]>R[1]))return false;pris.push(R);x.fillStyle=k;x.textAlign=al;x.fillText(t,a,b);return true}, cote=(t,p,r,z,k)=>ecrit(t,p[0],p[1]+r+z,z,k)||ecrit(t,p[0]+r+9,p[1]+7,z,k,'left')||ecrit(t,p[0]-r-9-(x.measureText(t).width),p[1]+7,z,k,'left');
+  const m=M.alt>-1&&v(M);if(m&&libre(m,-30)){const s=v({alt:Math.max(A.sun.alt,-60),az:A.sun.az})||[m[0]+(((A.sun.az-M.az+540)%360-180)>0?90:-90),m[1]+60], r=27, q=x.createRadialGradient(...m,r,...m,230);q.addColorStop(0,`rgba(170,190,220,${.42*M.lit})`);q.addColorStop(1,'rgba(60,85,120,0)');x.fillStyle=q;x.fillRect(m[0]-230,m[1]-230,460,460);
+    x.save();x.translate(...m);x.rotate(Math.atan2(s[1]-m[1],s[0]-m[0]));x.fillStyle='#28323f';x.beginPath();x.arc(0,0,r,0,7);x.fill();x.fillStyle=rgb(BC.Lune);x.beginPath();x.arc(0,0,r,-Math.PI/2,Math.PI/2);const k=2*M.lit-1;x.ellipse(0,0,r*Math.abs(k),r,0,Math.PI/2,-Math.PI/2,k<0);x.fill();x.clip();x.fillStyle='rgba(140,150,156,.4)';for(const [a,b,c] of [[-7,-8,8],[3,-10,5],[-10,3,6],[6,2,6],[12,-3,4],[-2,10,3]]){x.beginPath();x.arc(a,b,c,0,7);x.fill()}x.restore();
+    pris.push([m[0]-r-4,m[1]-r-4,m[0]+r+4,m[1]+r+4]);cote(X.laLune,m,r+5,23,'#e6e2cf')}
+  for(const b of A.planets){const p=b.alt>0&&v(b);if(!p||!libre(p,4))continue;const r=b.name==='Vénus'?7.5:b.name==='Jupiter'?6.8:5;x.fillStyle=rgb(BC[b.name]);x.beginPath();x.arc(...p,r,0,7);x.fill();const q=x.createRadialGradient(...p,r,...p,r*4.5);q.addColorStop(0,rgb(BC[b.name],.35));q.addColorStop(1,rgb(BC[b.name],0));x.fillStyle=q;x.beginPath();x.arc(...p,r*4.5,0,7);x.fill();cote(X.noms[b.name]||b.name,p,r+2,23,'#f0dfb4')}
+  for(const s of haut.filter(s=>s.name&&s.mag<1.3).sort((a,b)=>a.mag-b.mag)){const p=v(s.h);if(p&&s.h.alt>2&&libre(p,3))ecrit(X.noms[s.name]||s.name,p[0]+11,p[1]-8,21,'rgba(226,232,244,.92)','left')}
+  for(const f of figures.filter(f=>f.poids>1).sort((a,b)=>b.poids-a.poids)){const q=f.pts.map(v).filter(p=>libre(p));if(q.length>f.pts.length*.7)ecrit((CON[lang]?.[f.k]||f.k).toUpperCase(),q.reduce((s,p)=>s+p[0],0)/q.length,q.reduce((s,p)=>s+p[1],0)/q.length,17,'rgba(183,203,150,.75)')}
+  x.restore();return {az,jour:A.sun.alt>-6};
+}
+function imagePierre(noms,couleur,signe,quand=null){
   const P=PIERRES[couleur], tous=noms.map(motsDe), deux=tous.length>1, mots=tous[0], nom=ensemble(noms), dit=deux?X.graver.dit2:X.graver.dit, c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
   const ciel=x.createLinearGradient(0,0,0,1350);ciel.addColorStop(0,'#070d1c');ciel.addColorStop(.62,'#14243f');ciel.addColorStop(.8,'#1c2f3f');x.fillStyle=ciel;x.fillRect(0,0,1080,1350);
-  const lueur=x.createRadialGradient(540,470,60,540,470,760);lueur.addColorStop(0,`rgba(${P.lueur},.42)`);lueur.addColorStop(1,`rgba(${P.lueur},0)`);x.fillStyle=lueur;x.fillRect(0,0,1080,1350);
-  let s=11;const alea=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<190;i++){const r=.7+alea()**4*3.2;x.fillStyle=`rgba(${alea()<.2?'255,226,190':'226,234,255'},${.35+alea()*.6})`;x.beginPath();x.arc(alea()*1080,alea()*1060,r,0,7);x.fill()}
+  const lueur=x.createRadialGradient(540,470,60,540,470,760);lueur.addColorStop(0,`rgba(${P.lueur},${quand?.13:.42})`);lueur.addColorStop(1,`rgba(${P.lueur},0)`);x.fillStyle=lueur;x.fillRect(0,0,1080,1350);
+  const vu=quand&&S.length?vraiCiel(x,quand.d):null;let s=11;const alea=()=>(s=s*16807%2147483647)/2147483647;if(!vu)for(let i=0;i<190;i++){const r=.7+alea()**4*3.2;x.fillStyle=`rgba(${alea()<.2?'255,226,190':'226,234,255'},${.35+alea()*.6})`;x.beginPath();x.arc(alea()*1080,alea()*1060,r,0,7);x.fill()}
   const sol=x.createLinearGradient(0,1010,0,1350);sol.addColorStop(0,'#1d2a1c');sol.addColorStop(.4,'#101810');sol.addColorStop(1,'#0a0f0b');const plaine=d=>{x.fillStyle=sol;x.beginPath();x.moveTo(0,1062+d);x.quadraticCurveTo(540,1010+d,1080,1062+d);x.lineTo(1080,1350);x.lineTo(0,1350);x.fill()};plaine(0);
-  const K=2.3, w=400, h=440, terre=a=>{const t=a/1080;return 1062-104*t*(1-t)}, pre=(dy,haut,seme)=>{x.save();x.scale(K,K);herbe(x,{x0:-6,x1:1080/K+6,sol:a=>(terre(a*K)+dy)/K,haut,rangs:3,jour:.3,alea,seme});x.restore()};
-  pre(2,15,.8);x.save();x.translate(540-w/2*K,42);x.scale(K,K);
-  const fin=deux?[['a','u','k'],...tous[1],['i','u','k','u'],['r','u','n','a','r']]:[['r','i','s','t'],['r','u','n','a','R']], n1=mots.length, n2=deux?tous[1].length:0, ligne=v=>v.flatMap((m,i)=>i?[' ',...m]:m);
-  graver(x,w,h,K,{mots:[...mots,...fin],peint:i=>i>=0&&(i<n1||deux&&i>n1&&i<=n1+n2)?P.encre:P.autre,bande:P.bande,motif:P.motif,taille:deux?1.45:1.75,coeur:deux?tous.map(ligne):mots,deux,large:40,jour:.45,halo:P.halo,aura:P.halo});
+  const K=vu?1.42:2.3, w=400, h=440, terre=a=>{const t=a/1080;return 1062-104*t*(1-t)}, Z=2.3, pre=(dy,haut,seme)=>{x.save();x.scale(Z,Z);herbe(x,{x0:-6,x1:1080/Z+6,sol:a=>(terre(a*Z)+dy)/Z,haut,rangs:3,jour:.3,alea,seme});x.restore()};
+  pre(2,15,.8);x.save();x.translate(540-w/2*K,1054-h*K);x.scale(K,K);
+  const n1=mots.length, n2=deux?tous[1].length:0;
+  graver(x,w,h,K,{...gravure(noms),peint:i=>i>=0&&(i<n1||deux&&i>n1&&i<=n1+n2)?P.encre:P.autre,bande:P.bande,motif:P.motif,taille:deux?1.45:1.75,large:1,jour:.45,halo:P.halo,aura:P.halo});
   if(signe!==null){x.save();x.translate(w/2,337);x.scale(1.4,1.4);x.translate(-12,-12);x.lineCap=x.lineJoin='round';const d=new Path2D(Zodiaque.TRAITS[signe]);for(const [q,k,l] of [[.6,'rgba(255,255,255,.42)',1.9],[-.4,'rgba(18,20,18,.62)',2],[0,P.encre,1.6]]){x.save();x.translate(q,q);x.strokeStyle=k;x.lineWidth=l;x.stroke(d);x.restore()}x.restore()}
   x.restore();
   /* l'ombre de la pierre, le pré devant elle, puis la nuit qui reprend le bas de l'image */
-  plaine(12);const pose=x.createRadialGradient(540,0,120,540,0,540);pose.addColorStop(0,'rgba(4,8,5,.7)');pose.addColorStop(1,'rgba(4,8,5,0)');x.save();x.translate(0,1062);x.scale(1,.075);x.fillStyle=pose;x.beginPath();x.arc(540,0,540,0,7);x.fill();x.restore();
+  plaine(12);const large=vu?350:540, pose=x.createRadialGradient(540,0,large/4.5,540,0,large);pose.addColorStop(0,'rgba(4,8,5,.7)');pose.addColorStop(1,'rgba(4,8,5,0)');x.save();x.translate(0,1062);x.scale(1,.075);x.fillStyle=pose;x.beginPath();x.arc(540,0,large,0,7);x.fill();x.restore();
   pre(8,21,.9);pre(30,25,.85);const nuit=x.createLinearGradient(0,1062,0,1142);nuit.addColorStop(0,'rgba(11,17,12,0)');nuit.addColorStop(1,'rgba(11,17,12,1)');x.fillStyle=nuit;x.fillRect(0,1062,1080,288);
-  x.textAlign='center';x.fillStyle='#f2ecd8';let z=76;do{x.font=`${z}px Metamorphous,Alegreya,Georgia,serif`;z-=2}while(z>26&&x.measureText(nom).width>940);x.fillText(nom,540,1196);
-  x.fillStyle='#c9cfc0';z=36;do{x.font=`${z}px Alegreya,Georgia,serif`;z-=1}while(z>20&&x.measureText(typo(dit)).width>940);x.fillText(typo(dit),540,1250);x.fillStyle='#93a08f';x.font='27px Alegreya,Georgia,serif';x.fillText('torvast.github.io/puits-de-mimir',540,1316);
-  return c;
+  x.textAlign='center';x.fillStyle='#f2ecd8';let z=76;do{x.font=`${z}px Metamorphous,Alegreya,Georgia,serif`;z-=2}while(z>26&&x.measureText(nom).width>940);const bas=vu&&quand.ecrit?18:0;x.fillText(nom,540,1196-bas);
+  x.fillStyle='#c9cfc0';z=36;do{x.font=`${z}px Alegreya,Georgia,serif`;z-=1}while(z>20&&x.measureText(typo(dit)).width>940);x.fillText(typo(dit),540,1250-bas);x.fillStyle='#93a08f';if(bas){const t=typo(X.graver.ciel.vers(X.dirs[Math.round(vu.az/45)%8],dayName(quand.d,true).toLowerCase(),hourOf(quand.d),here.id==='ici'?'':here[lang]));z=28;do{x.font=`${z}px Alegreya,Georgia,serif`;z-=1}while(z>16&&x.measureText(t).width>1000);x.fillText(t,540,1280)}x.font='27px Alegreya,Georgia,serif';x.fillText('torvast.github.io/puits-de-mimir',540,1322);
+  return Object.assign(c,{vu});
 }
 /* chaque rune du prénom, une fois, avec son nom et ce qu'il veut dire */
 function runesDites(nom){
@@ -1447,26 +1498,37 @@ function runesDites(nom){
 async function drawPierre(){
   const G=X.graver, noms=lesNoms(), nom=noms.join(' '), deux=noms.length>1, ok=nom&&noms.every(v=>motsDe(v).length), tour=++tourPierre;pierreBlob=null;clearTimeout(attente);
   $('gcoul').replaceChildren(...Object.keys(PIERRES).map(k=>{const b=tag('button',{type:'button',onclick(){teintePierre=k;drawPierre().then(()=>$('gcoul').querySelector('[aria-pressed=true]').focus({preventScroll:true}))}},icon(`<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="${PIERRES[k].encre}" stroke="#8a8f86"/></svg>`),G.couleurs[k][0]);b.setAttribute('aria-pressed',k===teintePierre);return b}));
-  $('gdit').textContent=typo(ok?G.couleurs[teintePierre][1]:nom?G.vide:G.aide);$('gimg').hidden=$('gtout').hidden=!ok;$('gdeux').hidden=!deux;$('gsave').disabled=true;$('ggive').hidden=true;/* un signe seulement s'il est sûr */
+  $('gdit').textContent=typo(ok?G.couleurs[teintePierre][1]:nom?G.vide:G.aide);$('gimg').hidden=$('gtout').hidden=!ok;$('gdeux').hidden=!deux;$('g3d').hidden=!ok;$('gsave').disabled=true;$('ggive').hidden=true;/* un signe seulement s'il est sûr */
   const signe=birth&&!deux?span(birth.date,'Soleil',birth.timed):[];$('gsigne').hidden=signe.length!==1;
   if(!ok){$('gimg').removeAttribute('src');return}
   $('grunes').replaceChildren(...runesDites(nom));
+  const quand=cielPierre==='vrai'?{d:momentPierre(),ecrit:$('gecrit').checked}:null;
   await document.fonts?.load('30px Metamorphous').catch(()=>{});if(tour!==tourPierre)return;
-  const c=imagePierre(noms,teintePierre,signe.length===1&&$('gs').checked?signe[0]:null), b=await new Promise(f=>c.toBlob(f,'image/png'));if(tour!==tourPierre||!b)return;
-  pierreBlob=b;const i=$('gimg');if(i.src)URL.revokeObjectURL(i.src);i.src=URL.createObjectURL(b);i.alt=typo(G.alt(ensemble(noms),G.couleurs[teintePierre][0].toLowerCase(),deux));$('gsave').disabled=false;
+  const c=imagePierre(noms,teintePierre,signe.length===1&&$('gs').checked?signe[0]:null,quand), b=await new Promise(f=>c.toBlob(f,'image/png'));if(tour!==tourPierre||!b)return;
+  pierreBlob=b;const i=$('gimg');if(i.src)URL.revokeObjectURL(i.src);i.src=URL.createObjectURL(b);i.alt=typo(G.alt(ensemble(noms),G.couleurs[teintePierre][0].toLowerCase(),deux));direPierre(c.vu);$('gsave').disabled=false;
   try{$('ggive').hidden=!navigator.canShare?.({files:[new File([b],'pierre.png',{type:'image/png'})]})}catch{}
 }
 const fichierPierre=()=>`${X.graver.fichier}-${plainName(ensemble(lesNoms())).replace(/ /g,'-')||'viking'}.png`;
-function openPierre(){$('gnom').value=who;$('gnom2').value='';$('gs').checked=false;drawPierre();if(!$('graver').open)$('graver').showModal();$('graver').scrollTop=0}
+/* le ciel derrière : celui d'un moment et d'un lieu, ou imaginé ; au départ, le moment affiché au puits, ou la nuit qui vient s'il fait jour */
+let cielPierre='vrai';
+function momentPierre(){const j=$('gjour').value, [h,m]=($('gheure').value||'22:00').split(':').map(Number);return /^\d{4}-/.test(j)&&+j.slice(0,4)>=1800&&+j.slice(0,4)<=2050?unwall(j,h,m):date()}
+function ongletsCiel(){const Q=X.graver.ciel;$('gciel').replaceChildren(...['vrai','reve'].map(k=>{const b=tag('button',{type:'button',textContent:Q[k],onclick(){cielPierre=k;ongletsCiel();drawPierre();$('gciel').querySelector('[aria-pressed=true]').focus({preventScroll:true})}});b.setAttribute('aria-pressed',k===cielPierre);return b}));$('gquand').hidden=cielPierre!=='vrai';direPierre()}
+function direPierre(vu){const Q=X.graver.ciel, lieu=here.id==='ici'?X.maPosition:here[lang], a=(Date.now()-momentPierre())/864e5;$('gou').textContent=typo([Q.lieu(lieu),vu?.jour?Q.plein:'',a>2&&a<18*365.25?Q.enfant:''].filter(Boolean).join(' '))}
+function initCiel(){let d=date();const nuit=t=>Astro.at(t,LAT,LON).sun.alt<-12;if(!nuit(d))for(let i=1;i<72;i++){const t=new Date(+d+i*12e5);if(nuit(t)){d=t;break}}const w=wall(d);$('gjour').value=w.slice(0,10);$('gheure').value=w.slice(11,16);prudent()}
+/* un jour de naissance récent : la date et le lieu ne s'écrivent que si on le demande */
+function prudent(){const a=(Date.now()-momentPierre())/864e5;$('gecrit').checked=!(a>2&&a<18*365.25)}
+function openPierre(){initCiel();ongletsCiel();$('gnom').value=who;$('gnom2').value='';$('gs').checked=false;drawPierre();if(!$('graver').open)$('graver').showModal();$('graver').scrollTop=0}
 $('gravb').addEventListener('click',openPierre);
 for(const k of ['gnom','gnom2'])$(k).addEventListener('input',()=>{tourPierre++;$('gsave').disabled=true;clearTimeout(attente);attente=setTimeout(drawPierre,300)});
-$('gs').addEventListener('change',drawPierre);
+$('gs').addEventListener('change',drawPierre);$('gecrit').addEventListener('change',drawPierre);
+for(const k of ['gjour','gheure'])$(k).addEventListener('change',()=>{if(k==='gjour')prudent();drawPierre()});
+$('glieu').addEventListener('click',()=>openPlace(p=>{useSpot(p);drawPierre()}));
 $('gsave').addEventListener('click',()=>{if(pierreBlob)saveFile(pierreBlob,fichierPierre())});
 $('ggive').addEventListener('click',()=>{if(pierreBlob)navigator.share({files:[new File([pierreBlob],fichierPierre(),{type:'image/png'})]}).catch(()=>{})});
 $('graver').addEventListener('click',e=>{if(e.target===$('graver'))$('graver').close()});
 function deplier(){
   const Q=X.pierre;$('gravure').replaceChildren(...[Q.vers,Q.sens,Q.regle].map((s,i)=>tag('p',i?{textContent:typo(s)}:{textContent:s,lang:'non'})),sources([['Völuspá, 28','https://heimskringla.no/wiki/V%C3%B6lusp%C3%A1'],['The Rune Blog','https://www.runforum.nordiska.uu.se/blog/bite-me-runestones/'],['The Viking Rune','https://www.vikingrune.com/write-in-futhark-runes-old-norse-guide/'],['Wikipedia','https://en.wikipedia.org/wiki/Runestone']]));
-  $('gsrc').replaceChildren(sources([['Nord et al., Fornvännen 2022','https://www.diva-portal.org/smash/get/diva2:1663401/FULLTEXT01.pdf'],['The Rune Blog','https://www.runforum.nordiska.uu.se/blog/bite-me-runestones/'],['Rune poem','https://en.wikipedia.org/wiki/Rune_poem'],['Ög 81','https://runic.is/en/rista/%C3%96g_81'],['U 948','https://runic.is/en/rista/U_948']]));if($('graver').open)drawPierre();
+  $('gsrc').replaceChildren(sources([['Nord et al., Fornvännen 2022','https://www.diva-portal.org/smash/get/diva2:1663401/FULLTEXT01.pdf'],['The Rune Blog','https://www.runforum.nordiska.uu.se/blog/bite-me-runestones/'],['Rune poem','https://en.wikipedia.org/wiki/Rune_poem'],['Ög 81','https://runic.is/en/rista/%C3%96g_81'],['U 948','https://runic.is/en/rista/U_948']]));if($('graver').open){ongletsCiel();drawPierre()}
   $('ncsrc').replaceChildren(sources([['Gylfaginning, 12','https://openedda.is/gylfaginning/12/'],['Skáldskaparmál','https://www.sacred-texts.com/neu/pre/pre05.htm'],['Rune poem','https://en.wikipedia.org/wiki/Rune_poem']]));
   const k=LANGUES.indexOf(lang), P=(t,...a)=>tag('p',{},...a,typo(t)), B=t=>tag('b',{textContent:typo(t)+(lang==='fr'?'\u00a0: ':': ')}), pose=(id,l,...fin)=>$(id).replaceChildren(voix(X.ecoute.lire,()=>l),...l,...fin);
   const [intro,mois,autres]=RECITS.lunes[lang];pose('mnoms',[P(intro),...mois.map(([t],i)=>P(t,B(X.nomsLunes[i]))),...autres.map(([n,t])=>P(t,B(n)))],sources(RECITS.lunes.sources));
@@ -1771,6 +1833,23 @@ function feuillesContes(){
   });
   return [loup,thor,pierre];
 }
+/* la fiche d'une éclipse de Soleil : ses heures et son dessin pour ce lieu, de quoi protéger ses yeux, et des lignes à remplir */
+function feuilleEclipse(e){
+  const F=X.fiche, lieu=here.id==='ici'?F.ici:here[lang], t0=+e.begin, t1=+e.end, vu=t=>Astro.solar(new Date(t),LAT,LON);
+  return page(o=>{const x=o.x;
+    o.mot(F.titre,105,24,10.5,{align:'center',font:'Metamorphous',max:180});o.mot(`${dayName(e.max,true)}, ${lieu}`,105,34,6.4,{align:'center',max:180});o.mot(F.part(Math.min(e.total?100:99,Math.max(1,Math.round(vu(e.max).obsc*100))),e.total),105,42,5,{align:'center',max:180,gras:'600'});
+    [[F.debut,e.begin,e.upBegin],[F.max,e.max,vu(e.max).sun.alt>0],[F.fin,e.end,e.upEnd]].forEach(([n,d,leve],i)=>{const a=15+60*i, s=vu(d).sun;o.fond(a+1,48,58,25,'#eef1e6');o.mot(n,a+30,54,4.4,{align:'center'});o.mot(hourOf(d),a+30,62.5,8.4,{align:'center',gras:'600'});o.mot(leve?F.ou(Math.round(s.alt),X.dirs[Math.round(s.az/45)%8]):F.couche,a+30,69.5,3.7,{align:'center',max:55})});
+    /* sept moments, de face, le zénith en haut */
+    for(let i=0;i<7;i++){const t=t0+(t1-t0)*(i===0?.03:i===6?.97:i/6), q=vu(t), a=(15+(i+.5)*180/7)*MM, b=87*MM, k=9.2*MM/q.rs, u=((q.moon.az-q.sun.az+540)%360-180)*Math.cos(q.sun.alt*Math.PI/180), v=q.moon.alt-q.sun.alt;
+      x.save();x.beginPath();x.arc(a,b,9.2*MM,0,7);x.fillStyle='#ffd75a';x.fill();x.clip();x.fillStyle='#3a4048';x.beginPath();x.arc(a+u*k,b-v*k,q.rm*k,0,7);x.fill();x.restore();x.strokeStyle='#555';x.lineWidth=.35*MM;x.beginPath();x.arc(a,b,9.2*MM,0,7);x.stroke();o.mot(hourOf(new Date(t)),a/MM,101.5,4,{align:'center'})}
+    o.mot(F.dessin,105,107.5,3.4,{align:'center',max:180});
+    const liste=(l,y,z=4.1)=>{for(const s of l){o.fond(20,y-2,1.6,1.6,'#222');y=o.bloc(s,24,y,164,z)+1.1}return y};
+    x.strokeStyle='#222';x.lineWidth=.7*MM;const haut=112;o.mot(F.yeux,20,haut+8,6,{gras:'600'});let y=liste([...F.regles,...e.total?[F.totale]:[]],haut+15.5);x.strokeRect(15*MM,haut*MM,180*MM,(y-haut)*MM);
+    o.mot(F.passoire,15,y+8.5,5.4,{gras:'600'});y=o.bloc(F.comment,15,y+15,180,4.1);
+    o.mot(F.notes,15,y+5.5,5.4,{gras:'600'});y+=13.5;for(const s of F.lignes){if(y>279)break;o.mot(s,15,y,4.1);x.font=`${4.1*MM}px Alegreya,Georgia,serif`;o.trait(17+x.measureText(typo(s)).width/MM,y+.8,195,y+.8,.2);y+=7.6}
+    o.mot(F.sources,105,284.5,3,{align:'center',max:180})});
+}
+async function ficheEclipse(e,b){const F=X.fiche;b.disabled=true;try{await Promise.all(['600 30px Alegreya','30px Metamorphous'].map(f=>document.fonts?.load(f))).catch(()=>{});saveFile(await pdf([feuilleEclipse(e)]),`${F.fichier}-${civil(e.max)}.pdf`);b.textContent=F.prete}catch{b.textContent=X.nous.nuits.rate}b.disabled=false}
 /* un PDF tout simple : une image A4 par page */
 async function pdf(pages){
   const code=new TextEncoder(), bouts=[], ou=[]; let n=0;
@@ -2159,22 +2238,31 @@ function drawCard(){
 /* ---------- un prénom en runes, à imprimer en 3D : le fichier se calcule ici, à la demande ---------- */
 let stlKind='cle', tools=null;
 const script=u=>new Promise((ok,no)=>document.head.append(tag('script',{src:u,onload:ok,onerror:no})));
-const loadRelief=()=>tools||=Promise.all([script('earcut.js?v=1'),script('relief.js?v=3')]).catch(e=>{tools=null;throw e});
+const loadRelief=()=>tools||=Promise.all([script('earcut.js?v=1'),script('relief.js?v=4')]).catch(e=>{tools=null;throw e});
 /* les onglets, l'attente, l'aperçu et l'enregistrement servent aux deux objets : le prénom et le cadran */
 let stlTurn=0;
-async function openStl({titre,aide,formes,forme,choisir,fabrique,cotes,fichier,lieu,poses}){
+async function openStl({titre,aide,formes,forme,choisir,fabrique,cotes,fichier,lieu,poses,non}){
   const turn=++stlTurn;$('st0').textContent=titre;$('sth').textContent=typo(aide);$('stp').hidden=!lieu;$('stw').hidden=!poses;$('stm').hidden=!poses||!dialWall;
   $('stt').replaceChildren(...Object.keys(formes).map(k=>{const b=tag('button',{type:'button',textContent:formes[k],onclick(){choisir(k)}});b.setAttribute('aria-pressed',k===forme);return b}));
   $('stg').disabled=true;$('sti').textContent=X.patience;$('stc').getContext('2d').clearRect(0,0,800,$('stc').height);if(!$('stl').open)$('stl').showModal();
-  let P;try{await loadRelief();await new Promise(ok=>setTimeout(ok,30));if(turn!==stlTurn)return;P=fabrique()}catch{if(turn===stlTurn)$('sti').textContent=X.stlNon;return}
+  let P;try{await loadRelief();await new Promise(ok=>setTimeout(ok,30));if(turn!==stlTurn)return;P=fabrique()}catch{if(turn===stlTurn)$('sti').textContent=typo(non||X.stlNon);return}
   if(P.lignes?.length<3){$('sti').textContent=X.murOmbre;return}
-  $('stc').height=P.tourne?560:430;Relief.apercu($('stc'),P,[206,202,190],[150,176,84]);$('stc').setAttribute('aria-label',titre);
+  $('stc').height=P.dalle?860:P.tourne?560:430;Relief.apercu($('stc'),P,[206,202,190],[150,176,84]);$('stc').setAttribute('aria-label',titre);
   $('sti').textContent=typo(cotes(P));$('stg').disabled=false;$('stg').onclick=()=>saveFile(Relief.stl(P.tri),fichier+'.stl');
 }
 const mm=v=>(Math.round(v*10)/10).toLocaleString(X.locale);
 function saveFile(blob,name){const u=URL.createObjectURL(blob),a=tag('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
 function openName(){openStl({titre:X.stlTitre,aide:X.stlAide,formes:X.stlFormes,forme:stlKind,choisir(k){stlKind=k;openName()},fabrique:()=>Relief.piece(Prenoms.runes(who),stlKind),
   cotes:P=>X.stlCotes(mm(P.long),mm(P.haut),mm(P.epais),mm(P.socle)),fichier:`runes-${Prenoms.cle(who).replace(/[^a-z0-9]+/g,'-')||'prenom'}-${X.stlFichier[stlKind]}`})}
+/* la pierre à prénom, en deux tailles, avec son socle à part ; un nom trop long pour être lisible en grand ne reste que sur le serpent */
+const LARGES={petite:96,grande:140}; let taille3d='petite', piece3d='petite';
+function openStone(){
+  const Q=X.graver.trois, noms=lesNoms(), g=gravure(noms), large=LARGES[taille3d], runes=g.mots.reduce((s,m)=>s+m.length+1,0), court=(g.deux?g.coeur:[g.coeur.flat()]).every(m=>248/m.length*large/400>=3.4);
+  openStl({titre:Q.titre,aide:Q.aide,formes:{petite:Q.petite,grande:Q.grande,socle:Q.socle[taille3d]},forme:piece3d,choisir(k){piece3d=k;if(LARGES[k])taille3d=k;openStone()},
+    fabrique(){const o=tracer(400,440,{...g,coeur:court?g.coeur:[],motif:PIERRES[teintePierre].motif,taille:g.deux?1.3:1.6,corps:48});if(piece3d==='socle')return Relief.socle(o.bords,large);if(runes*3.8>large*2.4)throw Error('trop long');return Relief.pierre({...o,large})},
+    cotes:P=>(P.dalle?X.stlCotes:Q.cotes)(mm(P.long),mm(P.haut),mm(P.epais),mm(P.socle)),non:taille3d==='petite'&&runes*3.8>large*2.4?Q.long:'',fichier:`${X.graver.fichier}-3d-${piece3d==='socle'?Q.fichierSocle+'-'+taille3d:plainName(ensemble(noms)).replace(/ /g,'-')+'-'+taille3d}`});
+}
+$('g3d').addEventListener('click',()=>{if(lesNoms().length)openStone()});
 /* le cadran, au sol ou au mur, réglé pour la latitude du lieu ; ses lignes tiennent compte de la longitude et du fuseau, sauf en heure solaire */
 let dialKind='legale', dialWall=false, dialAz=null;
 const wallText=()=>X.murVers(X.dirs[Math.round(dialAz/45)%8],dialAz);

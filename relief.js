@@ -7,15 +7,15 @@ const Relief = (() => {
     plaque: { u: 18, marge: 9, epais: 4, relief: 1.6, coin: 9, chanfrein: 1, trou: 0, max: 200 },
   };
   /* bord des traits élargis, par la distance au trait le plus proche : des boucles fermées qui ne se croisent jamais */
-  function contours(traits, r, pas) {
-    const X = traits.flatMap(t => [t[0], t[2]]), Y = traits.flatMap(t => [t[1], t[3]]), m = r + 2 * pas;
+  function contours(traits, r, pas) { /* un trait peut avoir sa propre demi-largeur, en cinquième */
+    const X = traits.flatMap(t => [t[0], t[2]]), Y = traits.flatMap(t => [t[1], t[3]]), m = traits.reduce((s, t) => Math.max(s, t[4] || r), 0) + 2 * pas;
     const x0 = Math.min(...X) - m + 1e-4, y0 = Math.min(...Y) - m + 1.3e-4, nx = Math.ceil((Math.max(...X) + m - x0) / pas) + 1, ny = Math.ceil((Math.max(...Y) + m - y0) / pas) + 1;
     const V = new Float64Array(nx * ny).fill(-9); /* positif dans la matière ; chaque trait ne touche que les cases voisines */
-    for (const [a, b, c, e] of traits) {
-      const vx = c - a, vy = e - b, vv = vx * vx + vy * vy || 1, bout = (v, o, n) => Math.max(0, Math.min(n - 1, Math.round((v - o) / pas))), k3 = r + 2 * pas;
+    for (const [a, b, c, e, q = r] of traits) {
+      const vx = c - a, vy = e - b, vv = vx * vx + vy * vy || 1, bout = (v, o, n) => Math.max(0, Math.min(n - 1, Math.round((v - o) / pas))), k3 = q + 2 * pas;
       const i0 = bout(Math.min(a, c) - k3, x0, nx), i1 = bout(Math.max(a, c) + k3, x0, nx), j0 = bout(Math.min(b, e) - k3, y0, ny), j1 = bout(Math.max(b, e) + k3, y0, ny);
       for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
-        const px = x0 + i * pas, py = y0 + j * pas, k = Math.max(0, Math.min(1, ((px - a) * vx + (py - b) * vy) / vv)), d = r - Math.hypot(px - a - k * vx, py - b - k * vy) || 1e-9;
+        const px = x0 + i * pas, py = y0 + j * pas, k = Math.max(0, Math.min(1, ((px - a) * vx + (py - b) * vy) / vv)), d = q - Math.hypot(px - a - k * vx, py - b - k * vy) || 1e-9;
         if (d > V[j * nx + i]) V[j * nx + i] = d;
       }
     }
@@ -201,6 +201,26 @@ const Relief = (() => {
     return { tri: A.tri, part: A.part, long: 2 * R, haut: 2 * R, epais: T + Math.max(...profil.map(q => q[1])), socle: T, relief: Z, trait: 2 * r, mur, plat, lignes, heures: lignes.length, tourne: true, debout: true };
   }
   const cadran = essaie((o, pas) => o.mur === undefined ? tailler(o, pas) : taillerMur(o, pas));
+  /* ---------- la pierre runique ----------
+     traits et bords viennent du dessin de la page, en points ; « large » : la largeur voulue en millimètres. Le pied, sans relief, s'enfonce dans un socle à part. */
+  const PIERRE = { epais: 6, relief: 1.2, biseau: 1.6, jeu: .35, socle: 10 };
+  function assise(L) { /* le socle : un galet plat, percé d'une fente à la mesure du pied */
+    const F = PIERRE, l = L + 2 * F.jeu, e = F.epais + 2 * F.jeu, W = l + 22, H = e + 26, x = (W - l) / 2, y = (H - e) / 2, A = atelier(), c = 2, r = H / 2 - .1;
+    A.piece({ pied: cadre(W, H, r, .4), plein: cadre(W, H, r, 0), fin: cadre(W, H, r, c), trous: [[[x, y], [x, y + e], [x + l, y + e], [x + l, y]]], T: F.socle, c, Z: F.socle, boucles: [] });
+    return { tri: A.tri, part: A.part, long: W, haut: H, epais: F.socle, socle: F.socle, trait: 9, tourne: true };
+  }
+  function tailleDe(bords, large) { const X = bords[0].map(p => p[0]), Y = bords[0].map(p => p[1]), x0 = Math.min(...X), y1 = Math.max(...Y), k = large / (Math.max(...X) - x0); return { k, x0, y1, haut: (y1 - Math.min(...Y)) * k }; }
+  const etanche = f => (...o) => { for (const pas of [.2, .19, .21, .17, .23]) { const P = f(pas, ...o); if (ferme(P.tri)) return P; } throw Error('pièce ouverte'); };
+  const pierre = etanche((pas, { traits, bords, large }) => {
+    const F = PIERRE, T = F.epais, { k, x0, y1, haut } = tailleDe(bords, large), lieu = (x, y) => [(x - x0) * k, (y1 - y) * k], A = atelier();
+    const boucle = l => l.map(p => lieu(...p)), tourne = l => aire(l) < 0 ? l.map((_, i) => l[l.length - 1 - i]) : l, plein = tourne(boucle(bords[0])), fin = tourne(boucle(bords[1]));
+    const pied = plein.map(([x, y], i) => { const [a, b] = fin[i], d = Math.hypot(a - x, b - y) || 1; return [x + (a - x) / d * .4, y + (b - y) / d * .4]; });
+    /* un trait imprimé fait au moins 1,1 mm : deux passages d'une buse de 0,4 */
+    const l = traits.map(([a, b, c, d, e], i) => { const [p, q] = lieu(a, b), [s, t] = lieu(c, d), z = (i % 7) * 1e-4; return [p + z, q + z, s + z, t + z, Math.max(.55, e * k * .62)]; });
+    A.piece({ pied, plein, fin, trous: [], T, c: F.biseau, Z: T + F.relief, boucles: contours(l, .55, pas) });
+    return { tri: A.tri, part: A.part, long: large, haut, epais: T + F.relief, socle: T, trait: 2 * Math.min(...l.map(t => t[4])), tourne: false, debout: false, dalle: true };
+  });
+  const socle = (bords, large) => { const { k } = tailleDe(bords, large), Y = Math.max(...bords[0].map(p => p[1])), bas = bords[0].filter(p => p[1] > Y - 34).map(p => p[0]); return assise((Math.max(...bas) - Math.min(...bas)) * k); };
   /* STL binaire, en millimètres */
   function stl(tri) {
     const v = new DataView(new ArrayBuffer(84 + 50 * tri.length)); [..."Le puits de Mimir, runes a imprimer (mm)"].forEach((c, i) => v.setUint8(i, c.charCodeAt(0)));
@@ -213,7 +233,7 @@ const Relief = (() => {
   }
   /* aperçu : vue de trois quarts, éclairée d'en haut à gauche ; deux teintes, celles du socle et du relief */
   function apercu(toile, P, socle, relief) {
-    const x = toile.getContext('2d'), a = P.tourne ? .62 : 0, ca = Math.cos(a), sa = Math.sin(a), ky = P.tourne ? .62 : .72, kz = P.tourne ? .78 : 1.25, tour = ([p, q, z]) => [p * ca - q * sa, p * sa + q * ca, z], vue = P.debout ? ([q, s, z]) => [q + z * .55, -s + z * .4] : p => { const [q, s, z] = tour(p); return [q, -s * ky - z * kz]; };
+    const x = toile.getContext('2d'), a = P.tourne ? .62 : 0, ca = Math.cos(a), sa = Math.sin(a), ky = P.tourne ? .62 : P.dalle ? .94 : .72, kz = P.tourne ? .78 : P.dalle ? .8 : 1.25, tour = ([p, q, z]) => [p * ca - q * sa, p * sa + q * ca, z], vue = P.debout ? ([q, s, z]) => [q + z * .55, -s + z * .4] : p => { const [q, s, z] = tour(p); return [q, -s * ky - z * kz]; };
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const t of P.tri) for (const p of t) { const [u, v] = vue(p); x0 = Math.min(x0, u); x1 = Math.max(x1, u); y0 = Math.min(y0, v); y1 = Math.max(y1, v); }
     const m = 26, e = Math.min((toile.width - 2 * m) / (x1 - x0), (toile.height - 2 * m) / (y1 - y0)), dx = toile.width / 2 - (x0 + x1) / 2 * e, dy = toile.height / 2 - (y0 + y1) / 2 * e;
     x.clearRect(0, 0, toile.width, toile.height); x.lineJoin = 'round';
@@ -225,6 +245,6 @@ const Relief = (() => {
       x.beginPath(); f.t.forEach((p, i) => { const [a, b] = vue(p); x[i ? 'lineTo' : 'moveTo'](dx + a * e, dy + b * e); }); x.closePath(); x.fill(); x.stroke();
     }
   }
-  return { FORMES, piece, cadran, ferme, stl, apercu };
+  return { FORMES, piece, cadran, pierre, socle, ferme, stl, apercu };
 })();
 if (typeof module !== 'undefined') module.exports = Relief;

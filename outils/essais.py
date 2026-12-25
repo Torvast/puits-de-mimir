@@ -432,6 +432,12 @@ with sync_playwright() as p:
     dit = q.inner_text('#say')
     verifie('éclipse de Soleil, date', '2 août 2027' in q.inner_text('#when') and '74' in dit, q.inner_text('#when') + dit)
     verifie('éclipse de Soleil, prudence', 'ISO 12312-2' in dit and 'reflet' in dit)
+    # la fiche à imprimer, et ses heures : comparées, pour Montpellier, à celles que publie timeanddate.com (11 h 01 min 13 s, fin 12 h 12 min 05 s, lues le 25 décembre 2026)
+    with q.expect_download() as f:
+        q.get_by_role('button', name='La fiche à imprimer').click()
+    verifie("fiche de l'éclipse", f.value.suggested_filename == 'eclipse-2027-08-02.pdf' and pathlib.Path(f.value.path()).read_bytes()[:5] == b'%PDF-' and pathlib.Path(f.value.path()).stat().st_size > 60000, f.value.suggested_filename)
+    ecarts = q.evaluate("(() => { const e = Astro.nextSolar(new Date('2027-07-20'), 43.61, 3.877); return [(+e.max - Date.parse('2027-08-02T09:01:13Z')) / 1e3, (+e.end - Date.parse('2027-08-02T10:12:05Z')) / 1e3, Astro.solar(e.max, 43.61, 3.877).obsc] })()")
+    verifie("heures de l'éclipse", abs(ecarts[0]) < 60 and abs(ecarts[1]) < 60 and abs(ecarts[2] - .7186) < .005, str(ecarts))
     clair = q.evaluate("getComputedStyle(document.documentElement).colorScheme")
     q.evaluate("location.hash='#reims-1999-08-11-1226'")
     q.wait_for_timeout(600)
@@ -673,6 +679,37 @@ with sync_playwright() as p:
         with q.expect_download() as f:
             q.click('#gsave')
         verifie('pierre à deux', pathlib.Path(f.value.path()).stat().st_size > 200000 and all(m in f.value.suggested_filename for m in ('-michael-', '-ines.png')), f.value.suggested_filename)
+        # le vrai ciel : une date, une heure ; une naissance récente ne s'écrit pas toute seule ; en plein jour, on le dit
+        verifie('vrai ciel au départ', q.is_visible('#gquand') and q.locator('#gciel [aria-pressed=true]').count() == 1 and q.input_value('#gjour') == '2026-07-01' and not q.is_checked('#gecrit'), q.input_value('#gjour'))
+        avant = q.get_attribute('#gimg', 'src')
+        q.fill('#gheure', '13:00')
+        q.fill('#gjour', '2015-06-21')
+        q.dispatch_event('#gjour', 'change')
+        q.wait_for_function("s => document.querySelector('#gimg').src !== s && !document.querySelector('#gsave').disabled", arg=avant)
+        verifie('ciel de plein jour et prudence', not q.is_checked('#gecrit') and len(q.inner_text('#gou')) > 200 and 'undefined' not in q.inner_text('#gou'), q.inner_text('#gou'))
+        # la direction choisie montre la Lune de Noël 2026, presque pleine près de Pollux ; et la projection garde l'est à gauche quand on regarde le sud
+        verifie('projection du ciel', q.evaluate("(() => { const v = regard(180), a = v({alt: 30, az: 120}), b = v({alt: 30, az: 240}), z = v({alt: 60, az: 180}), h = v({alt: 0, az: 180}); return a[0] < 540 && b[0] > 540 && Math.abs(a[0] + b[0] - 1080) < 1e-6 && z[1] < a[1] && h[1] > 1000 && h[1] < 1062 })()"), l)
+        q.locator('#gciel button').nth(1).click()
+        verifie('ciel imaginé', not q.is_visible('#gquand'), l)
+        # la pierre en volume : deux tailles, un socle, un fichier STL
+        q.click('#g3d')
+        q.wait_for_function("!document.querySelector('#stg').disabled", timeout=30000)
+        verifie('pierre en 3D', q.inner_text('#sti').startswith('96 ×') and q.locator('#stt button').count() == 3 and 'undefined' not in q.inner_text('#stl') and q.evaluate("document.querySelector('#stl').scrollWidth <= document.querySelector('#stl').clientWidth"), q.inner_text('#sti'))
+        with q.expect_download() as f:
+            q.click('#stg')
+        octets = pathlib.Path(f.value.path()).read_bytes()
+        verifie('STL de la pierre', f.value.suggested_filename.endswith('.stl') and len(octets) == 84 + 50 * struct.unpack('<I', octets[80:84])[0] > 200000, f'{f.value.suggested_filename} {len(octets)}')
+        q.locator('#stt button').nth(2).click()
+        q.wait_for_function("!document.querySelector('#stg').disabled && !document.querySelector('#sti').textContent.startsWith('96')")
+        verifie('socle', q.inner_text('#sti').replace(',', '.').startswith('118.7 ×'), q.inner_text('#sti'))
+        if l == 'fr':  # des dizaines de pierres : pierre() refuse d'elle-même une pièce ouverte
+            rates = q.evaluate('''() => { const rates = [], N = ['Io', 'Léa', 'Tom', 'Michaël', 'Marguerite', 'Maximilien', 'Zoé', 'Marie-Antoinette', 'Jean-Baptiste', 'Hugo', 'Fatoumata', 'Björk'];
+              N.forEach((n, i) => { for (const noms of [[n], [n, N[(i + 5) % N.length]]]) for (const large of [96, 140]) for (const motif of i % 2 ? ['oeil', 'soleil'] : ['lune', 'etoile']) {
+                try { const P = Relief.pierre({ ...tracer(400, 440, { ...gravure(noms), motif, taille: noms.length > 1 ? 1.3 : 1.6, corps: 48 }), large });
+                  let v = 0; for (const [a, b, c] of P.tri) v += (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6;
+                  if (!Relief.ferme(P.tri) || v < large * large * 5 || P.trait < 1.09) rates.push([noms.join('+'), large, motif, Math.round(v)].join(' ')) } catch (e) { rates.push([noms.join('+'), large, motif, e.message].join(' ')) } } }); return rates }''')
+            verifie('pierres fermées', not rates, str(rates[:5]))
+        q.click('#stl [data-close]')
         q.fill('#gnom2', '')
         q.wait_for_function("document.querySelector('#gdeux').hidden")
         verifie('lettres prêtes sans rien de saisi', q.evaluate("['prenom', 'lieu', 'idee'].every(k => !/micha|in[eè]s/i.test(decodeURIComponent(lettre(k))))"), l)
