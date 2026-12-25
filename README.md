@@ -64,7 +64,7 @@ La page suit la langue de ton navigateur ; deux boutons, en bas, passent du fran
 | Communes de France | Centre arrondi au dixième de degré, rangées par nombre de naissances sur dix ans ([Insee, état civil](https://www.insee.fr/fr/statistiques/1893255)) |
 | Prénoms en runes | Transcription à l'oreille vers les seize runes du futhark récent : une approximation, pas une graphie attestée |
 | Éclipses de Soleil | Calculées pour le lieu : 73 secondes d'écart au plus sur le maximum, 111 sur le début ou la fin, 0,7 point sur la part cachée, avec Astronomy Engine sur 353 éclipses vues de 6 lieux, de 1900 à 2050. Tout près du bord d'une bande de totalité, le puits peut se tromper de nature. Couronne et crépuscule stylisés |
-| Prénoms en 3D | Maillage fermé et orienté, vérifié sur 4 730 pièces, 480 pierres, 12 huit et la veilleuse en deux tailles ; une impression réelle n'a pas encore été faite |
+| Prénoms en 3D | Maillage fermé et orienté, vérifié sur 4 290 pièces, 480 pierres, 12 huit et la veilleuse en deux tailles ; une impression réelle n'a pas encore été faite |
 | Cadran solaire | Vérifié en faisant passer de vrais rayons de Soleil (Astronomy Engine) par l'aiguille du fichier : 3 691 heures lues sur l'ombre, de 77° sud à 89° nord, 0,06 minute d'écart au plus, une fois retirée l'équation du temps. La pose, l'épaisseur de l'ombre et l'imprimante ajoutent la leur ; aucun n'a encore été imprimé |
 | Deux ciels | Écart, Lune et étoiles calculés ; le reste est une tradition, et c'est écrit. Sans prénom, le ruban porte les seize runes dans l'ordre de la [pierre de Gørlev](https://journals.lub.lu.se/anf/sv/article/download/11745/10424/26920) (Danemark, IXe siècle) |
 | Météo | Ignorée |
