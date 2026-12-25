@@ -19,6 +19,16 @@ threading.Thread(target=serveur.serve_forever, daemon=True).start()
 ADRESSE = f'http://127.0.0.1:{serveur.server_address[1]}/'
 
 
+# le rayon d'une étoile, refait d'après ciel.json : éclat, distance et température tirée de la couleur (Ballesteros 2012, corrections de Flower 1996).
+# À la louche seulement : une erreur d'étoile, d'unité ou de virgule se voit, un désaccord entre deux études non
+def rayon(mag, ci, al):
+    t = 4600 * (1 / (.92 * ci + 1.7) + 1 / (.92 * ci + .62))
+    x = math.log10(t)
+    c = (-19053.7291496456, 15514.4866764412, -4212.78819301717, 381.476328422343) if x < 3.7 else (-37051.0203809015, 38567.2629965804, -15065.1486316025, 2617.24637119416, -170.623810323864) if x < 3.9 else (-118115.450538963, 137145.973583929, -63623.3812100225, 14741.2923562646, -1705.87278406872, 78.873172180499)
+    lum = 10 ** (.4 * (4.74 - (mag - 5 * math.log10(al / 32.616) + sum(k * x ** i for i, k in enumerate(c)))))
+    return math.sqrt(lum) / (t / 5772) ** 2
+
+
 def verifie(nom, vrai, detail=''):
     global bons
     if vrai:
@@ -469,10 +479,10 @@ with sync_playwright() as p:
     q.wait_for_timeout(500)
     q.click('#eveb')
     dit = q.inner_text('#evr').replace('\u00a0', ' ')
-    verifie('ce soir, horaires', '17 h 13' in dit and '8 h 13' in dit and 'Géminides' in dit and q.inner_text('#evd') == 'lundi 14 décembre', dit)
+    verifie('ce soir, horaires', '17 h 13' in dit and '8 h 13' in dit and 'Géminides' in dit and q.inner_text('#evd') == 'Du lundi 14 au mardi 15 décembre', dit)
     verifie('ce soir, planètes', all(x in dit for x in ('Saturne', 'Jupiter', 'Mars', 'Vénus')) and 'Mercure' in q.inner_text('#evno'))
     q.click('#evn')
-    verifie('ce soir, nuit suivante', q.inner_text('#evd') == 'mardi 15 décembre')
+    verifie('ce soir, nuit suivante', q.inner_text('#evd') == 'Du mardi 15 au mercredi 16 décembre')
     q.click('#evp')
     q.locator('#evr .row', has_text='Jupiter').click()
     q.wait_for_timeout(400)
@@ -535,6 +545,13 @@ with sync_playwright() as p:
         ...RECITS.jeu.filter(([v, s, ...t]) => ![0, 1].includes(v) || t.length !== 3 || !t.every(x => x.length === 2 && x[0] && x[1]) || !(typeof s === 'string' ? TEXTES.fr.nous.sujets[s] : page(s))).map(q => q[2][0]), ...RECITS.essaims.length === TEXTES.fr.essaims.length && RECITS.essaims.every(e => e.length === 3) ? [] : ['essaims'],
         ...d.stars.find(s => s[7] === 'β Phe')[4] === 184.9 ? [] : ['β Phe']] }''')
     verifie('récits complets', faux == [], str(faux))
+    # « Face au Soleil » : chaque étoile de la promenade a sa taille, plausible, et la page où elle a été lue
+    tailles, etoiles, marche = q.evaluate("(async () => [RECITS.tailles, (await (await fetch('ciel.json')).json()).stars, [...new Set(RECITS.chemins.flatMap(c => c.etapes.map(e => e[0])))]])()")
+    par = {s[6]: s for s in etoiles if s[6]}
+    faux = [n for n in marche if n not in tailles or not tailles[n][1][1].startswith('https://') or not 1 / 2.6 < rayon(*par[n][2:5]) / tailles[n][0] < 2.6]
+    verifie('taille des étoiles', faux == [] and len(marche) == len(tailles) - 1, str(faux))
+    dit = q.evaluate("['fr', 'en', 'es'].map(l => { const B = TEXTES[l].balade; return ['Lune', 'Mercure', 'Vénus', 'Mars', 'Jupiter', 'Saturne'].every(n => B.tailles[n]) })")
+    verifie('taille des planètes', dit == [True] * 3 and 'Mercury, Venus, Earth and Mars' in q.evaluate("tailleDe('Antarès')") and '2.7 times' in q.evaluate("tailleDe('Véga')"), q.evaluate("tailleDe('Antarès')"))
     noms = q.evaluate("['Marie','Jean','Louise','Gabriel','Mohamed','Lucía','Emily'].filter(n=>!Prenoms.cherche(n)[0].fr)")
     verifie('prénoms courants', noms == [], str(noms))
     c.close()
@@ -549,6 +566,14 @@ with sync_playwright() as p:
     verifie("d'abord à sa place", q.is_visible('#loupeb') and q.evaluate(zoom) == 1 and "char de l'homme" in q.inner_text('#bou em') and 'Torekarl' in q.inner_text('#brecit'), q.inner_text('#bcorps'))
     q.wait_for_function(f'{zoom} > 8', timeout=20000)
     verifie("on s'approche tout seul", q.evaluate("document.querySelector('#loupeb').title === TEXTES.fr.balade.loin"))
+    # face au Soleil : les deux globes à la même échelle, puis l'étoile reprend toute la place
+    verifie('pas encore de Soleil', q.is_visible('#soleilb') and not q.is_visible('#csol') and 'Soleil' in q.inner_text('#btaille'), q.inner_text('#btaille'))
+    q.click('#soleilb')
+    q.wait_for_selector('#csol', state='visible', timeout=20000)
+    verifie('face au Soleil', q.get_attribute('#soleilb', 'aria-pressed') == 'true' and q.inner_text('#csol') == 'Soleil')
+    q.click('#soleilb')
+    q.wait_for_selector('#csol', state='hidden', timeout=20000)
+    verifie("l'étoile seule", q.get_attribute('#soleilb', 'aria-pressed') == 'false' and q.evaluate(zoom) > 8)
     q.locator('#bacts .go').click()
     q.wait_for_function(f'{zoom} === 1', timeout=20000)
     q.click('#loupeb')
@@ -571,8 +596,45 @@ with sync_playwright() as p:
     q.evaluate("while (!/^(Luna)$/.test(document.querySelector('#bou b')?.textContent)) document.querySelector('#bacts .go').click()")
     q.click('#loupeb')
     q.wait_for_function(f'{zoom} > 5', timeout=20000)
-    verifie('la Lune de près', 'images.nasa.gov' in q.locator('#bsources').inner_html(), q.locator('#bsources').inner_html())
+    verifie('la Lune de près', not q.is_visible('#soleilb') and 'Tierra' in q.inner_text('#btaille') and 'images.nasa.gov' in q.locator('#bsources').inner_html(), q.locator('#bsources').inner_html())
     c.close()
+    # les bonnes dates, à une horloge choisie : en soirée, après minuit, au Nouvel An, un soir de pleine lune
+    c, q = ouvre('?lang=fr#narbonne-2026-12-24-2300')
+    q.evaluate("window.__a = t => { const D = window.__D ||= Date, o = +new D(t) - D.now(); window.Date = class extends D { constructor(...a) { a.length ? super(...a) : super(D.now() + o) } static now() { return D.now() + o } }; document.querySelector('#now').disabled = false; document.querySelector('#now').click() }")
+    champ = lambda: q.evaluate("document.querySelector('#d').value")
+    lisible = lambda s: q.inner_text(s).replace('\u00a0', ' ')
+    for heure, titre, nuit, jour, ici in (('2026-12-25T18:30+01:00', 'Ce soir', 'Du vendredi 25 au samedi 26 décembre', '2026-12-25', 'vendredi 25 décembre, 20 h'), ('2026-12-26T02:00+01:00', 'Cette nuit', 'Du vendredi 25 au samedi 26 décembre', '2026-12-26', 'samedi 26 décembre, 02 h 00'), ('2026-12-31T18:00+01:00', 'Ce soir', 'Du jeudi 31 décembre au vendredi 1er janvier', '2027-01-01', '1er janvier 2027, 03 h')):
+        q.evaluate('t => __a(t)', heure)
+        verifie('champ de la date, au présent', champ() == heure[:10], heure + ' ' + champ())
+        q.click('#eveb')
+        lune = q.locator('#evr .row', has_text='La Lune').first
+        verifie('la nuit et ses dates', q.inner_text('#ev0') == titre + ' dans le puits' and q.inner_text('#evd') == nuit, q.inner_text('#eve')[:200])
+        verifie('un coucher de Lune avant la nuit ne compte pas', heure[:10] != '2026-12-31' or 'se couche' not in lune.inner_text(), lune.inner_text())
+        lune.click()
+        verifie('la Lune du soir', champ() == jour and ici in lisible('#when') and 'La Lune' in q.inner_text('#say'), lisible('#when') + ' | ' + champ())
+        q.evaluate("document.querySelector('#now').click()")
+        q.click('#moons')
+        verifie('la prochaine pleine lune, même au bout de l\'année', q.locator('#mrows .next').count() == 1 and '22 janvier' in q.inner_text('#mrows .next'), q.inner_text('#mspan'))
+        q.keyboard.press('Escape')
+    q.locator('summary[data-t=ailleurs]').click()
+    q.fill('#d', '2027-03-20')
+    q.locator('#d').dispatch_event('change')
+    verifie('choisir une date', champ() == '2027-03-20' and '20 mars 2027, 18 h 00' in lisible('#when'), lisible('#when'))
+    for heure, dit in (('2027-01-22T18:30+01:00', 'cette nuit'), ('2027-01-23T03:00+01:00', 'cette nuit'), ('2027-01-23T10:00+01:00', 'février')):
+        q.evaluate('t => __a(t)', heure)
+        verifie('annonce de la pleine lune', dit in q.inner_text('#nextmoon'), heure + ' ' + q.inner_text('#nextmoon'))
+    c.close()
+    # le bas de page : la pierre et les noms restent en vue, le reste est replié ; chaque rune du serpent a son tracé
+    for l, theme in (('fr', '2300'), ('en', '2300'), ('es', '2300')):
+        c, q = ouvre(f'?lang={l}#narbonne-2026-12-24-{theme}')
+        q.locator('#stele').scroll_into_view_if_needed()
+        verifie('la pierre et les noms', q.is_visible('#stele p') and 'Odin' in q.inner_text('#stele p').replace('í', 'i') and 'Torvast' in q.inner_text('.tale small') and 'Claude' in q.inner_text('.tale small') and q.locator('.tale small').count() == 1, l)
+        verifie('le reste replié', q.locator('.tale details').count() == 5 and q.locator('.tale details[open]').count() == 0 and not q.is_visible('[data-t=notes]'), l)
+        verifie('la pierre est gravée', q.evaluate("(() => { const c = document.querySelector('#stele canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let rouge = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 110 && d[i] - d[i + 1] > 60) rouge++; return rouge })()") > 800, l)
+        for i in range(5):
+            q.locator('.tale summary').nth(i).click()
+        verifie('replis lisibles', q.evaluate("[...document.querySelectorAll('.tale details')].every(d => d.innerText.length > 80 && !/undefined/.test(d.innerText)) && document.documentElement.scrollWidth <= innerWidth"), l)
+        c.close()
     # la promenade de jour, au sud, puis sous le soleil de minuit
     c, q = ouvre('?lang=fr#narbonne-2026-12-24-2300')
     q.evaluate("goTo(new Date('2026-12-25T11:00Z')); moved()")

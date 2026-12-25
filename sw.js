@@ -1,6 +1,6 @@
 /* Hors-ligne : le réseau d'abord, pour avoir toujours la dernière version, et la copie gardée s'il manque ou traîne. */
-const CACHE = 'puits-30';
-const FICHIERS = ['./', 'astro.js?v=7', 'textes.js?v=28', 'recits.js?v=3', 'sons.js?v=3', 'zodiaque.js?v=2', 'prenoms.js?v=4', 'earcut.js?v=1', 'relief.js?v=3', 'ciel.json?v=5', 'manifest.webmanifest', 'icone.svg', 'icone-192.png', 'pierre/relief.webp?v=1', 'pierre/couleur.webp?v=1', ...['lune', 'venus', 'mercure', 'mars', 'jupiter', 'saturne'].map(n => `astres/${n}.webp?v=1`),
+const CACHE = 'puits-31';
+const FICHIERS = ['./', 'astro.js?v=7', 'textes.js?v=29', 'recits.js?v=4', 'sons.js?v=3', 'zodiaque.js?v=2', 'prenoms.js?v=4', 'earcut.js?v=1', 'relief.js?v=3', 'ciel.json?v=5', 'manifest.webmanifest', 'icone.svg', 'icone-192.png', 'pierre/relief.webp?v=1', 'pierre/couleur.webp?v=1', ...['lune', 'venus', 'mercure', 'mars', 'jupiter', 'saturne'].map(n => `astres/${n}.webp?v=1`),
   ...['metamorphous-latin-400', 'alegreya-latin-400', 'alegreya-latin-600', 'alegreya-greek-400', 'alegreya-greek-600'].map(n => `polices/${n}-normal.woff2`)];
 
 self.addEventListener('install', e => e.waitUntil(

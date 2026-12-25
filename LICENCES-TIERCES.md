@@ -98,6 +98,9 @@ Les textes sont écrits pour le puits, dans ses trois langues, et partagés sous
 recopié : les pages citées sous chaque texte (Star Tales d'Ian Ridpath, NASA, l'Edda, musées, revues) ont servi à vérifier
 les faits, et gardent leurs propres droits.
 
+Les tailles des étoiles (« Face au Soleil ») sont des mesures publiées, lues dans les articles et les pages cités sous chaque étape ;
+les runes de la pierre du bas de page reprennent deux vers de la Völuspá (domaine public), translittérés et dessinés pour ce site.
+
 Les cinq chemins de la promenade guidée suivent des alignements connus de tous les observateurs. Ils sont dits ici avec nos
 mots, comparés à Constellation Guide, Star Facts, EarthSky, NASA Night Sky Network, Wikipédia et la société astronomique
 d'Afrique australe, puis recalculés d'après `ciel.json` par `outils/essais.py`.

@@ -623,6 +623,18 @@ const RECITS = (() => {
         ['Lokabrenna, la torche de Loki', 'Lokabrenna, the torch of Loki', 'Lokabrenna, la antorcha de Loki']]
     } });
 
-  return { astres, lunes, essaims, vieux, tests, jeu, chemins };
+  /* « Face au Soleil » : combien de fois une étoile est plus large que le Soleil, et la page où la mesure a été lue le 25 décembre 2026.
+     « true » : l'étoile est double ou triple, on parle de la principale. Étoiles aplaties par leur rotation : rayon moyen.
+     Contrôle : outils/essais.py recalcule chaque rayon d'après l'éclat, la couleur et la distance de ciel.json */
+  const X = 'https://arxiv.org/abs/', npoi = ['Baines 2025', X + '2506.02912'], w = p => ['Wikipedia', W + p];
+  const tailles = {
+    Pollux: [8.97, npoi], Procyon: [2.05, npoi], Dubhe: [27.3, npoi], 'Étoile Polaire': [46.8, npoi], 'Régulus': [4.2, npoi], 'Véga': [2.67, npoi], Deneb: [117, npoi], 'Altaïr': [1.8, npoi], Rasalhague: [2.8, npoi], Enif: [183, npoi], Hamal: [14.5, npoi], Mirfak: [53, npoi], Markab: [5, npoi],
+    Rigel: [74, ['Baines 2018', X + '1712.08109']], 'Bételgeuse': [764, ['Joyce 2020', X + '2006.09837']], Capella: [11.9, ['Torres 2009', X + '0906.0977'], true], 'Alpha du Centaure': [1.22, ['Kervella 2017', X + '1610.06185'], true], Canopus: [73, ['Domiciano de Souza 2021', X + '2109.07153']],
+    Sirius: [1.71, w('Sirius')], Arcturus: [25.4, w('Arcturus')], 'Aldébaran': [45, w('Aldebaran')], Spica: [7.5, w('Spica'), true], Thuban: [4.9, w('Thuban'), true], Alnilam: [30, w('Alnilam')], Eltanin: [52, w('Gamma_Draconis')], Mizar: [2.4, w('Mizar'), true], Alcyone: [9, w('Alcyone_(star)')], Algol: [2.7, w('Algol'), true], 'Antarès': [680, w('Antares')],
+    Albireo: [59, w('Albireo'), true], Fomalhaut: [1.84, w('Fomalhaut')], Acrux: [6.8, w('Acrux'), true], Achernar: [8, w('Achernar')], Kochab: [44, w('Beta_Ursae_Minoris')], Alpheratz: [3, w('Alpheratz')], Alphecca: [3.1, w('Alpha_Coronae_Borealis'), true], Diphda: [17.5, w('Beta_Ceti')],
+    errants: [0, ['NASA', 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/planet_table_ratio.html']],
+  };
+
+  return { astres, lunes, essaims, vieux, tests, jeu, chemins, tailles };
 })();
 if (typeof module !== 'undefined') module.exports = RECITS;

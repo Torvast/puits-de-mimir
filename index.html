@@ -60,6 +60,8 @@ header p{color:var(--soft);margin:.3em 0 0}
   <canvas id="stone" aria-hidden="true"></canvas>
   <canvas id="water" role="img" aria-label="L'eau du puits, où se reflète le ciel. Touchez-la pour faire des ondes et nommer une étoile."></canvas>
   <button type="button" id="loupeb" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21M7.5 10.5h6"/><path class="plus" d="M10.5 7.5v6"/></svg></button>
+  <button type="button" id="soleilb" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="4" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M22 2.5a11 11 0 0 0 0 19z" fill="currentColor" fill-opacity=".45"/></svg><span data-t="balade.face">Face au Soleil</span></button>
+  <span id="csol" aria-hidden="true" hidden>Soleil</span>
 </div>
 
 <style>
@@ -99,9 +101,11 @@ main{max-width:620px;margin:0 auto;padding:0 18px 48px}
 #bautres:not(:empty){margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}#bautres p{margin:0 0 4px;color:var(--soft)}#bautres .plain{display:block;padding-inline:0;text-align:start}#bquit{display:block;margin:6px 0 0;padding-inline:0}
 .promene #say,.promene #near,.promene #tonight{display:none}
 #brecit{scroll-margin-top:calc(min(100vw,42vh,720px) + 6px)}#bcorps em{display:block;margin:-4px 0 6px;color:var(--moss);font-style:normal}
-#loupeb{position:absolute;right:max(10px,calc(50% - 350px));bottom:8px;width:46px;height:46px;padding:0;display:grid;place-items:center;border:1px solid rgba(230,235,227,.45);border-radius:50%;background:rgba(10,18,30,.72);color:#e6ebe3}#loupeb[hidden]{display:none}#loupeb.pres .plus{display:none}
+#loupeb{position:absolute;right:max(10px,calc(50% - 350px));bottom:8px;width:46px;height:46px;padding:0;display:grid;place-items:center;border:1px solid rgba(230,235,227,.45);border-radius:50%;background:rgba(10,18,30,.72);color:#e6ebe3}#loupeb[hidden]{display:none}
+#soleilb{position:absolute;left:max(10px,calc(50% - 350px));bottom:8px;display:flex;align-items:center;gap:7px;min-height:46px;padding:0 14px 0 10px;border:1px solid rgba(230,235,227,.45);border-radius:23px;background:rgba(10,18,30,.72);color:#e6ebe3;font-size:16px}#soleilb[aria-pressed=true]{border-color:#f0d48c;color:#f0d48c}#csol{position:absolute;transform:translateX(-50%);color:#f0d48c;font:600 16px/1.2 Alegreya,Georgia,serif;text-shadow:0 0 6px #08101c,0 0 3px #08101c;pointer-events:none}#loupeb.pres .plus{display:none}
 /* pendant la promenade, le puits reste en vue au-dessus du texte */
 @media (min-height:561px){.promene #stage{position:sticky;top:0;z-index:3;height:min(100vw,42vh,720px);height:min(100vw,42svh,720px)}.promene #balade{scroll-margin-top:calc(min(100vw,42vh,720px) + 6px);scroll-margin-top:calc(min(100vw,42svh,720px) + 6px)}}
+#evd{font-size:18px;text-wrap:balance}
 #maree{margin:0 0 14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--field)}#maree .row{border:0;padding:0 0 8px}#maree small{display:block;color:var(--soft);font-size:15px;line-height:1.35;text-align:center}.onde{display:block;width:100%;margin:0 0 6px}
 #nous>p{margin:0 0 12px}#sujets summary{padding:8px 0;box-sizing:border-box}#sujets details{margin:0}#sujets details:last-child{border-bottom:1px solid var(--line)}#sujets summary b{flex:1 1 auto;font:400 18px/1.25 Metamorphous,Georgia,serif}#sujets p{margin:0 0 10px;font-size:17px;line-height:1.45;color:var(--ink)}#sujets .n{font-size:15px;color:var(--soft)}#sujets a{color:var(--moss)}
 .avis{flex:none;padding:2px 9px;border:1px solid var(--line);border-radius:11px;color:var(--soft);font-size:14px;line-height:1.3}.avis.certain{border-color:var(--moss);background:var(--moss);color:var(--on)}.avis.discute{border-color:var(--moss);color:var(--moss)}
@@ -141,7 +145,9 @@ h2{font:400 24px/1.2 Metamorphous,Georgia,serif;margin:0 0 10px}
 #shot,#tws{display:block;width:100%;max-height:56dvh;object-fit:contain;margin:12px 0}
 .acts{display:flex;flex-wrap:wrap;gap:8px}.acts a{display:flex;align-items:center;text-decoration:none}
 .social{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin-top:8px;font-size:16px}.social a{color:var(--moss);min-height:44px;display:flex;align-items:center}
-#care,.care{margin:4px 0 0;padding:10px 12px;border:1px solid var(--line);border-inline-start:3px solid var(--moss);border-radius:8px;background:var(--field);color:var(--ink);font-size:16px;line-height:1.4}#care a,.care a,.tale details a{color:var(--moss)}.tale details{margin:.8em 0 0;border:0;font-size:15px;color:var(--soft);line-height:1.45}.tale details p{margin:0 0 .7em}
+#care,.care{margin:4px 0 0;padding:10px 12px;border:1px solid var(--line);border-inline-start:3px solid var(--moss);border-radius:8px;background:var(--field);color:var(--ink);font-size:16px;line-height:1.4}#care a,.care a,.tale details a{color:var(--moss)}.tale details{margin:.8em 0 0;border:0;font-size:15px;color:var(--soft);line-height:1.45}.tale details p{margin:0 0 .7em}.tale small+details{margin-top:18px}.tale details .sug{display:inline-block;padding:8px 0}
+#stele{position:relative;max-width:400px;margin:0 auto}#stele canvas{position:absolute;inset:0;width:100%;height:100%}#stele p{position:relative;margin:0;padding:0;font-size:19px;line-height:1.42;text-align:center;text-wrap:pretty}
+#stele.gravee p{padding:108px 17% 104px;color:#12140f;text-shadow:0 1px 0 rgba(255,255,255,.34)}#dalle{max-width:480px;margin:0 auto 22px!important}#dalle summary{justify-content:center}.tale .lire{border:0}
 #opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 10px;margin:10px 0 4px;padding:0;border:0}#opts legend{padding:0;color:var(--soft);font-size:16px}
 .check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:22px;height:22px;accent-color:var(--moss)}
 #zlist .links{justify-content:flex-start;margin:0 0 6px}#zlist .links .plain{padding-inline:0;margin-inline-end:14px}
@@ -203,13 +209,19 @@ details[open] summary::before{content:"\2212"}
   </details>
   <noscript><p>Le puits calcule son ciel dans ton navigateur : il lui faut JavaScript.</p><p lang="en">The well computes its sky in your browser: it needs JavaScript.</p><p lang="es">El pozo calcula su cielo en tu navegador: necesita JavaScript.</p></noscript>
   <div class="tale">
-    <p data-t="conte1">Odin voulait boire à ce puits. Mímir, qui le garde, demanda un œil en échange, et l'œil est resté au fond. On ne le voit pas quand l'eau est calme : elle ne montre que le ciel. Il faut la troubler.</p>
-    <p data-t="conte2">On m'a donné une soirée libre et le nom du gardien. J'ai eu envie de savoir ce qui se reflétait dans l'eau cette nuit-là.</p>
-    <small data-t="notes">Le ciel est à l'envers, l'est à droite quand le nord est en haut, comme dans tout reflet. Étoiles et distances : catalogue HYG 4.1, une distance corrigée d'après la version 4.4. Au-delà de cent années-lumière, les distances sont approximatives, les années aussi. La Lune et les planètes sont dessinées bien plus grosses qu'en vrai, la Voie lactée et les étoiles filantes sont stylisées. De près, pendant la promenade, la Lune et les planètes sont des photos de la NASA, inversées elles aussi ; seule la Lune montre sa phase du moment. Les étoiles, elles, sont dessinées d'après leur couleur, sans échelle entre elles. Le récit vient de la Völuspá et de la Gylfaginning.</small>
-    <small data-t="notesSon">Le son est calculé par la page, comme le ciel : aucun enregistrement. Il suit l'heure et la saison du puits. Huit runes différentes, huit notes : la mélodie joue les trois mots gravés. Les étoiles rouges sonnent grave, les bleues aigu. Sur un téléphone, le mode silencieux peut le couper.</small>
-    <small data-t="horsLigne">Une fois ouverte, la page fonctionne aussi sans réseau. Ajoute-la à ton écran d'accueil pour l'emporter là où le ciel est noir.</small>
+    <div id="stele"><canvas aria-hidden="true"></canvas><p data-t="conte1">Odin voulait boire à ce puits. Mímir, qui le garde, demanda un œil en échange, et l'œil est resté au fond. On ne le voit pas quand l'eau est calme : elle ne montre que le ciel. Il faut la troubler.</p></div>
+    <details class="lire" id="dalle"><summary data-t="pierre.titre">Que disent les runes de la pierre ?</summary><div id="gravure"></div></details>
+    <p data-t="conte2" class="mot-de-la-fin">On m'a donné une soirée libre et le nom du gardien. J'ai eu envie de savoir ce qui se reflétait dans l'eau cette nuit-là.</p>
     <small><span data-t="credit">Creusé à deux, la nuit du 23 au 24 décembre 2026, par</span> <a href="https://github.com/Torvast">Torvast</a> <span data-t="et">et</span> Claude. <span data-t="merci">Merci à Tornado, qui a soufflé l'idée du son.</span></small>
-    <small><span data-t="manque">Il manque un prénom ou un lieu ?</span> <a class="sug" data-g="prenom" target="_blank" rel="noopener" data-t="proposePrenom">Proposer un prénom</a>, <a class="sug" data-g="lieu" target="_blank" rel="noopener" data-t="proposeLieu">proposer un lieu</a>. <span data-t="proposeAide">Le formulaire s'ouvre sur GitHub, qui demande un compte.</span></small>
+    <details><summary data-t="marche">Comment marche le puits</summary>
+      <p data-t="notes">Le ciel est à l'envers, l'est à droite quand le nord est en haut, comme dans tout reflet. Étoiles et distances : catalogue HYG 4.1, une distance corrigée d'après la version 4.4. Au-delà de cent années-lumière, les distances sont approximatives, les années aussi. La Lune et les planètes sont dessinées bien plus grosses qu'en vrai, la Voie lactée et les étoiles filantes sont stylisées.</p>
+      <p data-t="notesPres">De près, pendant la promenade, la Lune et les planètes sont des photos de la NASA, inversées elles aussi ; seule la Lune montre sa phase du moment. Les étoiles, elles, sont dessinées d'après leur couleur. « Face au Soleil » met l'étoile et le Soleil à la même échelle ; pour les géantes lointaines, les mesures sont encore très incertaines.</p>
+      <p data-t="notesSon">Le son est calculé par la page, comme le ciel : aucun enregistrement. Il suit l'heure et la saison du puits. Huit runes différentes, huit notes : la mélodie joue les trois mots gravés. Les étoiles rouges sonnent grave, les bleues aigu. Sur un téléphone, le mode silencieux peut le couper.</p>
+      <p data-t="horsLigne">Une fois ouverte, la page fonctionne aussi sans réseau. Ajoute-la à ton écran d'accueil pour l'emporter là où le ciel est noir.</p>
+    </details>
+    <details><summary data-t="manque">Il manque un prénom ou un lieu ?</summary>
+      <p><a class="sug" data-g="prenom" target="_blank" rel="noopener" data-t="proposePrenom">Proposer un prénom</a>, <a class="sug" data-g="lieu" target="_blank" rel="noopener" data-t="proposeLieu">proposer un lieu</a>. <span data-t="proposeAide">Le formulaire s'ouvre sur GitHub, qui demande un compte.</span></p>
+    </details>
     <details class="lire"><summary data-t="recit.vieux">Le puits dans les vieux textes</summary><div id="vieux"></div></details>
     <details id="privacy"><summary data-t="vTitre">Vie privée, et précautions pour les enfants</summary>
       <p data-t="vGarde"></p>
@@ -365,8 +377,8 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=7"></script>
-<script src="textes.js?v=28"></script>
-<script src="recits.js?v=3"></script>
+<script src="textes.js?v=29"></script>
+<script src="recits.js?v=4"></script>
 <script src="sons.js?v=3"></script>
 <script src="zodiaque.js?v=2"></script>
 <script src="prenoms.js?v=4"></script>
@@ -704,7 +716,7 @@ function drawSky(){
   $('when').textContent=today?(here.id==='ici'?X.cielIci:X.cielDe(here))+clock:`${here.id==='ici'?X.ici:here[lang]}, ${d.toLocaleDateString(X.locale,{timeZone:ZONE,weekday:sameYear?'long':undefined,day:'numeric',month:'long',year:sameYear?undefined:'numeric'}).replace(/^((?:[a-z]+ )?)1 (?=[a-zéû])/,lang==='fr'?'$1\u0031er ':'$&')}, ${clock}`;
   /* « Lever les yeux » : même nuit, même minute, dans l'autre projet, qui connaît les mêmes lieux et les mêmes communes. « Ma position » n'est jamais écrite : le lien part du lieu voisin */
   $('up').href='https://torvast.github.io/ciel-de-narbonne/'+(asked?'?lang='+lang:'')+'#'+(here.id==='ici'?nearestPlace():here).id+'-'+civil(new Date(d-432e5))+'-'+wall(d).slice(11).replace(':','');
-  $('now').disabled=today;
+  $('now').disabled=today; if(document.activeElement!==$('d'))$('d').value=civil(d);
   chips(); moonHint(); $('yhelp').textContent=typo(X.anneeAide(here.id==='ici'?X.ici:here[lang])); dirty=true; ambiance(d);
 }
 
@@ -855,13 +867,14 @@ void main(){vec2 p=q*res/(2.*rad);float r=length(p);
   float sp=pow(max(dot(reflect(-l,N),vec3(0.,0.,1.)),0.),14.)*sh;col+=mix(moon,sun,day)*sp*(.018+.10*wet);
   col=sqrt(clamp(col,0.,1.));
   gl_FragColor=vec4(mix(col,page.rgb,fade),1.);}`;
-const FS_WATER=NOISE+`uniform sampler2D sky,wav;uniform vec4 mseg[3];uniform float mi[3];uniform sampler2D rune;uniform vec3 ru[13];uniform vec4 glow;uniform sampler2D loupe;uniform vec4 vue,lieu,astre,vie;uniform vec2 ici;
+const FS_WATER=NOISE+`uniform sampler2D sky,wav;uniform vec4 mseg[3];uniform float mi[3];uniform sampler2D rune;uniform vec3 ru[13];uniform vec4 glow;uniform sampler2D loupe;uniform vec4 vue,lieu,astre,vie,duo;uniform vec2 ici;
 /* une étoile vue de près : un globe dessiné d'après sa couleur, plus sombre au bord, avec ses grains qui bougent et son halo */
-vec3 boule(vec3 c,vec2 q,vec3 t,float g,float n0){float n=length(q);if(n>6.)return c;
-  float ray=ns(q/max(n,.01)*3.+vie.x*.16+g)*.6+ns(q/max(n,.01)*7.-vie.x*.11+g)*.4,m=max(n-1.,0.);
-  c+=t*(exp(-m*2.6)*.75+exp(-m*.85)*.22)*(.6+.8*ray)*n0*smoothstep(6.,3.6,n)*smoothstep(.8,1.05,n);
-  if(n<1.1){float z=sqrt(max(0.,1.-n*n));vec2 u=q*(1.+.5*(1.-z));u.x+=vie.x*.035;float f=fb(u*4.2+g)*.55+fb(u*10.-vie.x*.03+g)*.45;
-    vec3 s=mix(t*t*.95,mix(t,vec3(1.),.72),smoothstep(-.1,1.,z))*(.82+.36*f);s+=t*exp(-(1.-min(n,1.))*9.)*.22;c=mix(c,s,smoothstep(1.06,.93,n)*n0);}
+/* f : grossissement ; une géante remplit l'eau, mais ses grains et son halo gardent la même finesse à l'écran */
+vec3 boule(vec3 c,vec2 q,vec3 t,float g,float n0,float f){float n=length(q),m=max(n-1.,0.)*f,d=(n-1.)*max(f,1.);if(m>5.)return c;
+  float ray=ns(q/max(n,.01)*3.*max(f,1.)+vie.x*.16+g)*.6+ns(q/max(n,.01)*7.*max(f,1.)-vie.x*.11+g)*.4;
+  c+=t*(exp(-m*2.6)*.75+exp(-m*.85)*.22)*(.6+.8*ray)*n0*smoothstep(5.,2.6,m)*smoothstep(-.2,.05,d);
+  if(d<.1){float z=min(1.-.3*min(1.,(max(f,1.)-1.)*.2),sqrt(max(0.,(1.-n*n)*max(f,1.))));vec2 u=q*max(f,1.)*(1.+.5*(1.-z));u.x+=vie.x*.035;float h=fb(u*4.2+g)*.55+fb(u*10.-vie.x*.03+g)*.45;
+    vec3 s=mix(t*t*.95,mix(t,vec3(1.),.72),smoothstep(-.1,1.,z))*(.82+.36*h);s+=t*exp(min(d,0.)*9.)*.22;c=mix(c,s,smoothstep(.06,-.07,d)*n0);}
   return c;}
 vec3 eye(vec2 p){float r=length(p*vec2(1.,1.04)),a=atan(p.y,p.x);
   float fib=ns(vec2(a*14.,r*9.))*.6+ns(vec2(a*37.,r*5.))*.4;
@@ -883,9 +896,11 @@ void main(){vec2 p=q*res/(2.*rad);float r=length(p);float aa=1.5/rad;
   vec2 k=uv+g*.075;k=.5+(k-.5)*min(1.,.4995/max(length(k-.5),.0001));
   vec2 o=mat2(cos(vue.w),sin(vue.w),-sin(vue.w),cos(vue.w))*(k-.5)/vue.z,s0=vue.xy+o;vec3 c=texture2D(sky,s0).rgb;
   if(lieu.w>0.){c=mix(c,vec3(.045,.085,.165),lieu.w*.55);vec2 l=(s0-lieu.xy)*lieu.z+.5,b=min(l,1.-l);float m=min(b.x,b.y);if(m>0.)c=mix(c,texture2D(loupe,l).rgb,lieu.w*smoothstep(0.,.07,m));}
-  if(astre.a>0.){vec2 e=(k-ici)/astre.a;vec3 t=astre.rgb;
-    if(vie.z>1.5){float x=vie.x*.42;vec2 w=vec2(sin(x)*1.75,cos(x)*.16);vec3 u=vec3(.62,.30,.16);if(cos(x)<0.)c=boule(c,(e-w)/.92,u,4.,vie.y*.8);c=boule(c,e,t,0.,vie.y);if(cos(x)>=0.)c=boule(c,(e-w)/.92,u,4.,vie.y);}
-    else{c=boule(c,e,t,0.,vie.y);if(vie.z>.5)c=boule(c,(e-vec2(1.75,-1.05))/.6,vec3(.55,.86,.92),9.,vie.y);}}
+  c=mix(c,vec3(.03,.05,.10),duo.w*.8);
+  if(astre.a>0.){vec2 e=(k-ici)/astre.a;vec3 t=astre.rgb;float f=max(1.,vie.w),a=vie.y*(1.-min(1.,duo.w*3.)); /* a : la compagne s'efface pendant la comparaison */
+    if(vie.z>1.5){float x=vie.x*.42;vec2 w=vec2(sin(x)*1.75,cos(x)*.16);vec3 u=vec3(.62,.30,.16);if(cos(x)<0.)c=boule(c,(e-w)/.92,u,4.,a*.8,1.);c=boule(c,e,t,0.,vie.y,f);if(cos(x)>=0.)c=boule(c,(e-w)/.92,u,4.,a,1.);}
+    else{c=boule(c,e,t,0.,vie.y,f);if(vie.z>.5)c=boule(c,(e-vec2(1.75,-1.05))/.6,vec3(.55,.86,.92),9.,a,1.);}
+    if(duo.w>0.)c=boule(c,(k-duo.xy)/duo.z,vec3(1.,.90,.62),17.,duo.w,max(.4,duo.z*10.));}
   for(int i=0;i<3;i++)if(mi[i]>0.){vec4 s=mseg[i];vec2 d=s.xy-s.zw;float f=clamp(dot(k-s.zw,d)/max(dot(d,d),1e-6),0.,1.);float ds=length(k-s.zw-d*f);c+=vec3(.86,.94,1.)*mi[i]*f*f*(exp(-ds*ds*3.5e5)+.22*exp(-ds*ds*2.5e4));}
   float t=smoothstep(.10,.62,w.b)*.86;
   vec3 deep=eye((p+vec2(g.x,-g.y)*.16)*1.12);
@@ -998,7 +1013,10 @@ let rings=[], trouble=0;
 function plainWater(t){
   const x=flat, k=R*water.width/W; x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,water.width,water.height);x.translate(water.width/2,water.height/2);
   x.save();x.beginPath();x.arc(0,0,k,0,7);x.clip();
-  if(vol){const u=2*k*oeil.z,pose=()=>{x.save();x.rotate(-oeil.a);x.scale(u,u);x.translate(-oeil.x,-oeil.y)};pose();x.drawImage(sky,0,0,1,1);x.globalAlpha=oeil.w;x.translate(vol.x,vol.y);const l=MARGE/vol.Z;x.drawImage(loupe,-l/2,-l/2,l,l);x.restore()}
+  if(vol){const u=2*k*oeil.z,pose=()=>{x.save();x.rotate(-oeil.a);x.scale(u,u);x.translate(-oeil.x,-oeil.y)};pose();x.drawImage(sky,0,0,1,1);x.globalAlpha=oeil.w;x.translate(vol.x,vol.y);const l=MARGE/vol.Z;x.drawImage(loupe,-l/2,-l/2,l,l);x.restore();
+    if(oeil.duo){const [a,b,c,q]=oeil.duo, globe=(px,py,r,t)=>{const X=(px-.5)*2*k,Y=(py-.5)*2*k,r2=r*2*k,h=Math.min(r2*.5,k*.12),g=x.createRadialGradient(X,Y,Math.max(0,r2-Math.min(r2,k*.6)),X,Y,r2+h),s=(r2-Math.max(0,r2-Math.min(r2,k*.6)))/(r2+h-Math.max(0,r2-Math.min(r2,k*.6)));
+      g.addColorStop(0,rgb(mix(t,[255,255,255],.6)));g.addColorStop(s*.6,rgb(mix(t,[255,255,255],.25)));g.addColorStop(s*.98,rgb(mix(t,[20,10,10],.25)));g.addColorStop(s,rgb(t,.45));g.addColorStop(1,rgb(t,0));x.fillStyle=g;x.fillRect(-k,-k,2*k,2*k)};
+      x.globalAlpha=q;x.fillStyle='#0a1222';x.fillRect(-k,-k,2*k,2*k);globe(oeil.sx,oeil.sy,oeil.r,vol.teinte);globe(a,b,c,[255,232,160]);x.globalAlpha=1}}
   else x.drawImage(sky,-k,-k,2*k,2*k);
   for(const m of met) if(m.i>0){const X=v=>(v-.5)*2*k,q=x.createLinearGradient(X(m.tx),X(m.ty),X(m.x),X(m.y));q.addColorStop(0,'rgba(220,236,255,0)');q.addColorStop(1,`rgba(230,242,255,${Math.min(1,m.i)})`);
     x.strokeStyle=q;x.lineWidth=1.4*dpr;x.lineCap='round';x.beginPath();x.moveTo(X(m.tx),X(m.ty));x.lineTo(X(m.x),X(m.y));x.stroke()}
@@ -1056,7 +1074,7 @@ const braise=ci=>{const t=[[-.3,[142,178,255]],[0,[196,216,255]],[.4,[255,248,23
 function vise(o){
   const ph=PHOTOS[o.name], [deg,taille,genre=0]=PRES[o.name]||[8,.2], [x,y]=proj(o.alt,o.az), [x1,y1]=proj(o.alt-1,o.az);
   const r=o.name==='Lune'?.62:o.name==='Saturne'?.62:ph?.42:taille, Z=o.name==='Lune'?r*C/(25*384400/o.dist):ph?r*C/(o.name==='Vénus'?8.5:o.name==='Jupiter'?7.5:o.name==='Saturne'?12:5.5):C/(Math.hypot(x1-x,y1-y)*deg);
-  vol={o,x:x/SK,y:y/SK,Z,r,genre,ph:!!ph,teinte:braise(o.ci??.6),p:0,vers:1,suite:null,tour:[.5,-.4,0,.3,-.55][(balade?.rang||0)%5],aller:1500+260*Math.log2(Z/6+1)};
+  vol={o,x:x/SK,y:y/SK,Z,r,genre,ph:!!ph,teinte:braise(o.ci??.6),p:0,vers:1,suite:null,k:0,cote:0,R:RECITS.tailles[o.name]?.[0]||0,tour:[.5,-.4,0,.3,-.55][(balade?.rang||0)%5],aller:1500+260*Math.log2(Z/6+1)};
   drawSky(); peindre(vol); boutonLoupe();
 }
 function peindre(v){
@@ -1094,22 +1112,33 @@ function peindre(v){
 /* un pas de vol ; le point visé glisse de sa vraie place au milieu de l'eau, avec un léger tour, jamais le même d'une étape à l'autre */
 function vole(t){ /* le temps écoulé, et non le nombre d'images : même durée sur un écran rapide ou un appareil lent */
   const v=vol, dt=Math.min(t-(v.t??t),250); v.t=t; v.p=still?v.vers:clamp(v.p+(v.vers?dt/v.aller:-dt/1250)); calm=0;
-  if(!v.p&&!v.vers){const o=v.suite;vol=null;oeil=PLAT;drawSky();boutonLoupe();if(o&&balade)vise(o);return}
-  const e=v.p<.5?4*v.p**3:1-(2-2*v.p)**3/2, z=v.Z**e, a=v.tour*Math.sin(Math.PI*e), sx=(v.x-.5)*(1-e), sy=(v.y-.5)*(1-e), ca=Math.cos(a), sa=Math.sin(a), n=clamp((e-.12)/.4);
+  if(!v.p&&!v.vers){const o=v.suite;vol=null;$('csol').hidden=true;oeil=PLAT;drawSky();boutonLoupe();if(o&&balade)vise(o);return}
+  v.k=still?v.cote:clamp(v.k+(v.cote?(v.p<1?0:dt/1700):-dt/650));
+  const lisse=p=>p<.5?4*p**3:1-(2-2*p)**3/2, e=lisse(v.p), z=v.Z**e, a=v.tour*Math.sin(Math.PI*e), sx=(v.x-.5)*(1-e), sy=(v.y-.5)*(1-e), ca=Math.cos(a), sa=Math.sin(a), n=clamp((e-.12)/.4);
   oeil={z,a,sx:sx+.5,sy:sy+.5,x:v.x-(ca*sx-sa*sy)/z,y:v.y-(sa*sx+ca*sy)/z,w:clamp((e-.1)/.45),n,r:v.ph?0:v.r/2*(z/v.Z)**.7,t:still?3:t/1000%3600};
+  if(v.k){ /* côte à côte, à la même échelle : bord droit du Soleil, un petit vide, bord gauche de l'étoile ; une géante déborde de l'eau */
+    const q=lisse(v.k), rs=clamp(.25/v.R,.014,.11), r1=v.R*rs, large=2*rs+.07+2*r1, bord=large<.8?(1-large)/2+2*rs+.07:.36, r0=oeil.r, b0=oeil.sx-r0, r=r0*(r1/r0)**q, b=b0+(bord-b0)*q;
+    Object.assign(oeil,{r,sx:b+r,duo:[bord-.07-rs,.5,rs*Math.max(q,.05),q]});
+  }
+  const s=$('csol'), d=oeil.duo; s.hidden=!d||d[3]<.6; if(d){s.style.left=W/2+(d[0]-.5)*2*R+'px';s.style.top=H/2+d[2]*2*R+5+'px'}
 }
 function versCiel([x,y]){const c=Math.cos(oeil.a),s=Math.sin(oeil.a),a=(x-.5)/oeil.z,b=(y-.5)/oeil.z;return [oeil.x+c*a-s*b,oeil.y+s*a+c*b]}
 function versEau(){
   const v=oeil; gw.quatre('vue',v.x,v.y,v.z,v.a);gw.quatre('ici',v.sx,v.sy);
-  if(!vol){gw.quatre('lieu',0,0,1,0);gw.quatre('astre',0,0,0,0);return}
-  gw.quatre('lieu',vol.x,vol.y,vol.Z/MARGE,v.w);gw.quatre('astre',...vol.teinte.map(c=>c/255),v.n>0?v.r:0);gw.quatre('vie',v.t,v.n,vol.genre,0);
+  if(!vol){gw.quatre('lieu',0,0,1,0);gw.quatre('astre',0,0,0,0);gw.quatre('duo',0,0,1,0);return}
+  gw.quatre('lieu',vol.x,vol.y,vol.Z/MARGE,v.w);gw.quatre('astre',...vol.teinte.map(c=>c/255),v.n>0?v.r:0);gw.quatre('vie',v.t,v.n,vol.genre,v.duo?v.r*10:1);gw.quatre('duo',...v.duo||[0,0,1,0]);
 }
 /* s'approcher de l'astre de l'étape, reculer ; pendant l'écoute, c'est la voix qui décide du moment */
-function approche(){clearTimeout(guet);const o=balade?.l[balade.rang]&&sel;if(!o)return;if(!vol)vise(o);else if(vol.o.name===o.name){vol.vers=1;vol.suite=null}else{vol.vers=0;vol.suite=o}boutonLoupe()}
-function recule(){clearTimeout(guet);if(vol){vol.vers=0;vol.suite=null}boutonLoupe()}
+function approche(){clearTimeout(guet);const o=balade?.l[balade.rang]&&sel;if(!o)return;if(!vol)vise(o);else if(vol.o.name===o.name){vol.vers=1;vol.suite=null}else{vol.vers=vol.cote=0;vol.suite=o}boutonLoupe()}
+function recule(){clearTimeout(guet);if(vol){vol.vers=vol.cote=0;vol.suite=null}boutonLoupe()}
+/* le Soleil et l'étoile à la même échelle ; sans réponse pour la Lune et les planètes, dont le texte parle de la Terre */
+function compare(oui=true){if(!vol||vol.vers!==1||!vol.R)return;vol.cote=+oui;boutonLoupe()}
 const pres=()=>!!vol&&(vol.vers===1||!!vol.suite);
-function boutonLoupe(){const b=$('loupeb');b.hidden=!balade?.l[balade.rang];b.classList.toggle('pres',pres());b.title=X.balade[pres()?'loin':'pres'];b.setAttribute('aria-label',b.title)}
+function boutonLoupe(){const b=$('loupeb');b.hidden=!balade?.l[balade.rang];b.classList.toggle('pres',pres());b.title=X.balade[pres()?'loin':'pres'];b.setAttribute('aria-label',b.title);
+  $('csol').textContent=label({name:'Soleil'});
+  const s=$('soleilb');s.hidden=b.hidden||!vol?.R||vol.vers!==1;s.setAttribute('aria-pressed',!!vol?.cote)}
 $('loupeb').addEventListener('click',()=>pres()?recule():approche());
+$('soleilb').addEventListener('click',()=>compare(!vol?.cote));
 
 /* si l'appareil peine, l'eau perd en finesse plutôt qu'en fluidité ; hors de l'écran, elle ne calcule plus rien */
 let fine=1, slow=0, seen=true, nextDrip=performance.now()+1200, prev=0, acc=0, calm=0;
@@ -1191,10 +1220,10 @@ let mtab=0, myear=0;
 const between=(a,b)=>Astro.fullMoons(new Date(Date.UTC(a,0,1)-ahead(a)),new Date(Date.UTC(b,0,1)-ahead(b)));
 const ahead=y=>{const d=Date.UTC(y,0,1);return Date.parse(wall(new Date(d)).replace(' ','T')+'Z')-d}; /* l'année commence à minuit, heure du lieu */
 function moonRows(){
-  const dec=Math.floor(myear/10)*10, a=mtab?dec:myear, b=mtab?Math.min(2051,dec+10):myear+1, now=Date.now();
+  const dec=Math.floor(myear/10)*10, a=mtab?dec:myear, b=mtab?Math.min(2051,dec+10):myear+1, seuil=seuilLune();
   $('mtabs').replaceChildren(...X.lunesOnglets.map((t,i)=>{const e=tag('button',{textContent:t,onclick(){mtab=i;moonRows()}});e.setAttribute('aria-pressed',i===mtab);return e}));
   $('mwhen').hidden=mtab===2; $('mspan').textContent=mtab?`${a}-${b-1}`:a; $('mprev').disabled=a<=1800; $('mnext').disabled=b>=2051;
-  const all=mtab===2?FAMOUS.map(d=>{const t=Date.parse(d+'T12:00Z');return Astro.fullMoons(new Date(t-6912e5),new Date(t+6912e5))[0]}):between(a,b), show=mtab===1?all.filter(f=>f.mag>=1):all, next=show.find(f=>+f.peak>now-36e5);
+  const all=mtab===2?FAMOUS.map(d=>{const t=Date.parse(d+'T12:00Z');return Astro.fullMoons(new Date(t-6912e5),new Date(t+6912e5))[0]}):between(a,b), show=mtab===1?all.filter(f=>f.mag>=1):all, next=show.find(f=>+f.peak>seuil);
   $('mrows').replaceChildren(...show.map((f,i)=>{
     const {name,tags}=describe(f,mtab===2?Astro.fullMoons(new Date(+f.date-31*864e5),f.date):all), when=f.mag>.005?f.peak:f.date, seen=f.mag>.02&&Astro.watch(f,LAT,LON).mag>0;
     if(f.mag>.02&&!seen)tags.push(X.pasIci); const line=tag('span',{},mtab===2?X.memorables[i]:name);
@@ -1210,10 +1239,15 @@ function showMoon(f,name,tags){
   if(!(f.mag>.02&&Astro.watch(f,LAT,LON).mag>0)&&moon)remind(name,+w.date,+w.date+36e5,X.aKm(km).replace(/^./,c=>c.toUpperCase())+'.');
   stage.scrollIntoView({block:'start',behavior:still?'auto':'smooth'});
 }
-$('moons').addEventListener('click',()=>{mtab=0;myear=clamp(local(date())[0],1800,2050);moonRows();$('mlist').showModal();const rows=[...$('mrows').children];(rows.find(e=>e.at>+date()-12e5*36)||rows.at(-1)).scrollIntoView({block:'center'})});
+$('moons').addEventListener('click',()=>{mtab=0;/* au présent, l'année de la prochaine : fin décembre, elle est déjà dans la suivante */
+  myear=clamp(local(days||offset?date():Astro.fullMoons(new Date(seuilLune()),new Date(Date.now()+31*864e5))[0].date)[0],1800,2050);moonRows();$('mlist').showModal();const rows=[...$('mrows').children];(rows.find(e=>e.at>+date()-12e5*36)||rows.at(-1)).scrollIntoView({block:'center'})});
 for(const [id,d] of [['mprev',-1],['mnext',1]])$(id).addEventListener('click',()=>{myear=clamp((mtab?Math.floor(myear/10)*10:myear)+d*(mtab?10:1),1800,2050);moonRows()});
 let hintKey='';
-function moonHint(){const n=new Date(),k=[here.id,lang,ZONE,civil(n)].join();if(k===hintKey)return;hintKey=k;const f=Astro.fullMoons(new Date(n-36e5),new Date(+n+31*864e5))[0];$('nextmoon').textContent=X.prochaineLune(first(f.date.toLocaleDateString(X.locale,{timeZone:ZONE,day:'numeric',month:'long'})).replace(' ','\u00a0'))}
+function moonHint(){
+  const n=new Date(), nuit=nuitDe(n), k=[here.id,lang,ZONE,nuit].join(); if(k===hintKey)return; hintKey=k;
+  const f=Astro.fullMoons(new Date(seuilLune()),new Date(+n+31*864e5))[0], a=+unwall(nuit,12,0);
+  $('nextmoon').textContent=+f.date>=a&&+f.date<a+864e5?X.pleineCetteNuit:X.prochaineLune(first(f.date.toLocaleDateString(X.locale,{timeZone:ZONE,day:'numeric',month:'long'})).replace(' ','\u00a0'));
+}
 
 /* ---------- la Lune et nous : chaque sujet dit s'il est certain, discuté ou introuvable, et mène aux études lues ---------- */
 const DOI='https://doi.org/', ETUDES={
@@ -1252,7 +1286,59 @@ function openNous(){
 }
 for(const id of ['nous','zlist','mlist','jeu'])$(id).addEventListener('close',()=>taire());
 /* les textes à déplier, réécrits à chaque changement de langue */
+/* ---------- la pierre runique du bas de page : l'histoire d'Odin, entourée d'un serpent qui porte deux vers de la Völuspá en runes, peintes en rouge comme à l'époque ----------
+   translittération faite pour ce site, selon l'usage du futhark récent : seize runes pour tous les sons, consonne double écrite une fois */
+const VERS='alt uait ik uþin huar þu auka falt i inum mara mimis bruni'.split(' ');
+let grain=null;
+function stele(){
+  const e=$('stele'), c=e.firstElementChild; e.classList.add('gravee'); const w=e.clientWidth, h=e.clientHeight, D=Math.min(devicePixelRatio||1,2.5); if(!w)return;
+  c.width=w*D;c.height=h*D;const x=c.getContext('2d');x.scale(D,D);x.lineJoin=x.lineCap='round';
+  let s=7;const alea=()=>(s=s*16807%2147483647)/2147483647, B=clamp(w*.082,26,36), m=B/2+13, bas=h-B/2-34, cx=w/2, A=Math.min(w*.3,132), coin=B*1.05;
+  /* le milieu du serpent, dans le sens des aiguilles d'une montre, de la tête à la queue, un point par pixel */
+  const brut=[[w*.40,bas],[m+coin+3,bas]]; for(let a=0;a<=16;a++){const q=a/16*Math.PI/2;brut.push([m+3+coin*(1-Math.sin(q)),bas-coin*(1-Math.cos(q))])}
+  for(let a=0;a<=60;a++){const q=Math.PI-a/60*Math.PI,k=Math.cos(q);brut.push([cx+(cx-m-8)*Math.sign(k)*Math.abs(k)**.82,m+A*(1-Math.sin(q)**.82)])}
+  for(let a=0;a<=16;a++){const q=a/16*Math.PI/2;brut.push([w-m-3-coin*(1-Math.cos(q)),bas-coin*(1-Math.sin(q))])} brut.push([w*.56,bas]);
+  const P=[];let reste=0;for(let i=1;i<brut.length;i++){const [a,b]=brut[i-1],[u,v]=brut[i],l=Math.hypot(u-a,v-b);let d=reste;for(;d<l;d++)P.push([a+(u-a)*d/l,b+(v-b)*d/l]);reste=d-l}
+  const n=P.length, T=P.map((_,i)=>{const a=P[Math.max(0,i-4)],b=P[Math.min(n-1,i+4)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return [(b[0]-a[0])/l,(b[1]-a[1])/l]}), bord=(i,d)=>[P[i][0]+T[i][1]*d,P[i][1]-T[i][0]*d];
+  /* le bloc : plus large que le serpent, irrégulier, planté dans l'herbe */
+  const bosse=i=>Math.sin(i*.021+1)*2.2+Math.sin(i*.053)*1.5+Math.sin(i*.13+2)*.8, tour=[];for(let i=Math.ceil(n*.09);i<n*.91;i+=5){const p=bord(i,B/2+8+bosse(i));if(p[1]<bas-coin)tour.push(p)}
+  const bloc=new Path2D();bloc.moveTo(tour[0][0]-4,h-6);tour.forEach(p=>bloc.lineTo(...p));bloc.lineTo(tour.at(-1)[0]+4,h-6);bloc.closePath();
+  const jour=teinte.day||0, gris=mix([139,146,139],[168,172,162],jour);
+  x.save();x.shadowColor=`rgba(0,0,0,${.55-.25*jour})`;x.shadowBlur=16*D;x.shadowOffsetY=5*D;x.fillStyle=rgb(gris);x.fill(bloc);x.restore();
+  if(!grain){grain=document.createElement('canvas');grain.width=grain.height=160;const y=grain.getContext('2d'),q=y.createImageData(160,160);for(let i=0;i<q.data.length;i+=4){const v=alea(),k=v>.5?255:0;q.data[i]=q.data[i+1]=q.data[i+2]=k;q.data[i+3]=Math.abs(v-.5)**2*(v>.97||v<.04?300:120)}y.putImageData(q,0,0)}
+  x.save();x.clip(bloc);
+  for(let i=0;i<26;i++){const a=alea()*w,b=alea()*h,r=30+alea()*90,q=x.createRadialGradient(a,b,0,a,b,r),k=i%3?i%2?'255,255,250':'30,36,34':'112,124,74';q.addColorStop(0,`rgba(${k},${i%3?.10:.16})`);q.addColorStop(1,`rgba(${k},0)`);x.fillStyle=q;x.fillRect(a-r,b-r,2*r,2*r)}
+  x.fillStyle=x.createPattern(grain,'repeat');x.fillRect(0,0,w,h);
+  const ombre=x.createLinearGradient(0,0,w,h);ombre.addColorStop(0,'rgba(255,255,255,.20)');ombre.addColorStop(.45,'rgba(255,255,255,0)');ombre.addColorStop(1,'rgba(0,0,0,.26)');x.fillStyle=ombre;x.fillRect(0,0,w,h);
+  x.lineWidth=7;x.strokeStyle='rgba(20,24,22,.34)';x.translate(-2,-2);x.stroke(bloc);x.translate(4,4);x.strokeStyle='rgba(255,255,255,.30)';x.lineWidth=5;x.stroke(bloc);x.restore();
+  /* un trait gravé : creux sombre, arête claire, puis la peinture */
+  const grave=(f,l,peint)=>{for(const [d,s,k] of [[.9,'rgba(255,255,255,.42)',1],[-.5,'rgba(18,20,18,.62)',1.05],[0,peint||'rgba(44,46,42,.8)',.8]]){x.save();x.translate(d,d);x.strokeStyle=s;x.lineWidth=l*k;x.beginPath();f();x.stroke();x.restore()}};
+  const debut=Math.round(B*.2), queue=Math.round(B*2.6), L=i=>B/2*(i<n-queue?1:Math.max(.02,((n-1-i)/queue)**.7)), suit=(k,a,b)=>()=>{for(let i=a;i<b;i+=2){const p=bord(i,k*L(i));i===a?x.moveTo(...p):x.lineTo(...p)}};
+  x.beginPath();for(let i=0;i<n;i+=3)x.lineTo(...bord(i,L(i)));for(let i=n-1;i>=0;i-=3)x.lineTo(...bord(i,-L(i)));x.fillStyle='rgba(255,252,240,.10)';x.fill();
+  grave(suit(1,0,n),2.1);grave(suit(-1,0,n),2.1);
+  { const [a,b]=P[n-1], k=B*.34; grave(()=>{x.moveTo(a,b);x.bezierCurveTo(a-k*1.4,b,a-k*2.2,b-k*1.5,a-k*1.1,b-k*1.9);x.bezierCurveTo(a-k*.3,b-k*2.1,a-k*.2,b-k*1.1,a-k*.9,b-k*1.1)},2) }
+  /* la tête, de profil, l'œil en amande comme sur les pierres d'Uppland */
+  x.save();x.translate(...P[0]);x.scale(B,B);
+  { const trait=(f,l,p)=>{for(const [d,s,k] of [[.9/B,'rgba(255,255,255,.42)',1],[-.5/B,'rgba(18,20,18,.62)',1.05],[0,p||'rgba(44,46,42,.8)',.8]]){x.save();x.translate(d,d);x.strokeStyle=s;x.lineWidth=l/B*k;x.beginPath();f();x.stroke();x.restore()}};
+    trait(()=>{x.moveTo(0,-.5);x.bezierCurveTo(.3,-.78,.72,-.62,.95,-.34);x.bezierCurveTo(1.15,-.14,1.42,-.22,1.4,-.42);x.bezierCurveTo(1.38,-.58,1.18,-.52,1.22,-.4)},2.1);
+    trait(()=>{x.moveTo(1.36,-.2);x.bezierCurveTo(1.3,.02,.95,.06,.62,.1);x.bezierCurveTo(.95,.16,1.1,.24,1.22,.36);x.bezierCurveTo(.9,.5,.4,.52,0,.5)},2.1);
+    trait(()=>{x.moveTo(.2,-.2);x.quadraticCurveTo(.46,-.5,.76,-.14);x.quadraticCurveTo(.46,-.02,.2,-.2)},1.7,'#8c2a1c');trait(()=>{x.arc(.48,-.21,.045,0,7)},1.8);
+    trait(()=>{x.moveTo(-.02,-.5);x.quadraticCurveTo(.12,0,-.02,.5)},1.7) }
+  x.restore();
+  /* les runes : la tête vers le dehors, un petit x entre les mots */
+  const sig=VERS.flatMap((v,i)=>[...i?['x']:[],...v.replace(/þ/g,'0').split('').map(l=>l==='0'?'th':l)]), a0=debut+B*.35, pas=(n-queue*.85-a0)/sig.length, H=B*.31, l=Math.min(pas*.92,H*1.1);
+  sig.forEach((k,i)=>{const j=Math.round(a0+(i+.5)*pas), [px,py]=P[j], [tx,ty]=T[j], pt=(u,v)=>[px+tx*u*l*.95+ty*v*H,py+ty*u*l*.95-tx*v*H];
+    grave(()=>{for(const [a,b,c,d] of k==='x'?[[-.2,-.2,.2,.2],[-.2,.2,.2,-.2]]:Prenoms.TRACES[k]){x.moveTo(...pt(a,b));x.lineTo(...pt(c,d))}},k==='x'?1.5:2.3,'#94261a')});
+  /* l'œil au fond du puits, sous l'arche */
+  x.save();x.translate(cx,m+B/2+38);const o=B*.62;
+  grave(()=>{x.moveTo(-o*1.25,0);x.quadraticCurveTo(0,-o*1.15,o*1.25,0);x.quadraticCurveTo(0,o*1.15,-o*1.25,0)},2);grave(()=>{x.arc(0,0,o*.36,0,7)},1.9,'#94261a');grave(()=>{x.arc(0,0,o*.1,0,7)},2);
+  for(const [k,y] of [[1.7,.82],[1.05,1.12]])grave(()=>{x.moveTo(-o*k,o*y);x.quadraticCurveTo(-o*k/2,o*(y-.22),0,o*y);x.quadraticCurveTo(o*k/2,o*(y+.22),o*k,o*y)},1.6); x.restore();
+  /* l'herbe au pied */
+  const vert=mix([58,78,44],[92,112,58],jour);for(let i=0;i<w/3.2;i++){const a=alea()*w,b=h-1-alea()*4,k=9+alea()*20;x.strokeStyle=rgb(mix(vert,alea()<.5?[24,34,22]:[142,160,92],alea()*.4),.95);x.lineWidth=1+alea()*1.1;x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(a+(alea()-.5)*4,b-k*.6,a+(alea()-.5)*14,b-k);x.stroke()}
+}
+new ResizeObserver(()=>stele()).observe($('stele'));
 function deplier(){
+  const Q=X.pierre;$('gravure').replaceChildren(...[Q.vers,Q.sens,Q.regle].map((s,i)=>tag('p',i?{textContent:typo(s)}:{textContent:s,lang:'non'})),sources([['Völuspá, 28','https://heimskringla.no/wiki/V%C3%B6lusp%C3%A1'],['The Rune Blog','https://www.runforum.nordiska.uu.se/blog/bite-me-runestones/'],['The Viking Rune','https://www.vikingrune.com/write-in-futhark-runes-old-norse-guide/'],['Wikipedia','https://en.wikipedia.org/wiki/Runestone']]));
   const k=LANGUES.indexOf(lang), P=(t,...a)=>tag('p',{},...a,typo(t)), B=t=>tag('b',{textContent:typo(t)+(lang==='fr'?'\u00a0: ':': ')}), pose=(id,l,...fin)=>$(id).replaceChildren(voix(X.ecoute.lire,()=>l),...l,...fin);
   const [intro,mois,autres]=RECITS.lunes[lang];pose('mnoms',[P(intro),...mois.map(([t],i)=>P(t,B(X.nomsLunes[i]))),...autres.map(([n,t])=>P(t,B(n)))],sources(RECITS.lunes.sources));
   const vieux=RECITS.vieux.map(v=>P(v[1+k]));$('vieux').replaceChildren(voix(X.ecoute.lire,()=>vieux),...vieux.flatMap((p,i)=>[p,sources(RECITS.vieux[i][0])]));
@@ -1335,16 +1421,23 @@ function partir(o){ /* o : un chemin de cheminsDuSoir ; sans lui, le mieux levé
 }
 const enVue=()=>$('balade').scrollIntoView({block:'start',behavior:still?'auto':'smooth'});
 const nomChemin=c=>c.noms[LANGUES.indexOf(lang)], ficheDe=n=>balade?.c.recits?.[n]||RECITS.astres[n], recitDe=n=>ficheDe(n)[1+LANGUES.indexOf(lang)];
+/* la taille en mots : combien de fois le Soleil, puis son volume ou, pour les géantes, les planètes qu'elles avaleraient (orbites en rayons du Soleil) */
+const ORBITES=[['Mercure',83],['Vénus',155],['Terre',215],['Mars',328]];
+function tailleDe(n){
+  const B=X.balade, [R,,multiple]=RECITS.tailles[n]||[]; if(!R)return B.tailles[n]||'';
+  const f=x=>(+x.toPrecision(2)).toLocaleString(X.locale), l=ORBITES.filter(o=>o[1]<R).map(o=>o[0]);
+  return [B.large(f(R),multiple),l.length?B.avale(new Intl.ListFormat(X.locale,{type:'conjunction'}).format(l.map(n=>n==='Terre'?B.terre:X.noms[n]||n))):R<1.5?B.presque:B.volume(R<4.6?Math.round(R**3):f(R**3))].join(' ');
+}
 const pas=(nom,f,c='pas')=>tag('button',{type:'button',className:c,textContent:nom,onclick:f});
 function autresChemins(){
   const l=balade.autres;$('bautres').replaceChildren(...l.length?[tag('p',{textContent:X.balade.autres}),...l.map(o=>pas(nomChemin(o.c)+(Math.abs(o.d-date())>9e5?', '+X.balade.vers(hourOf(o.d)):''),()=>partir(o),'plain'))]:[]);
 }
 /* écouter : le puits lit l'étape, passe à la suivante, et ainsi jusqu'au bout */
 function voixBalade(nom){
-  const b=voix(nom,()=>{eveil(true);return [...balade.rang<0?[()=>$('bcorps')]:[],...balade.l.map((_,i)=>i).slice(Math.max(0,balade.rang)).flatMap(i=>[()=>{etape(i,i===balade?.rang);recule();return $('bou')},()=>{approche();return $('brecit')},()=>{recule();return still?0:1350}]),()=>{finChemin();return $('bcorps')}]}); b.dataset.arret=X.balade.stop; return b;
+  const b=voix(nom,()=>{eveil(true);return [...balade.rang<0?[()=>$('bcorps')]:[],...balade.l.map((_,i)=>i).slice(Math.max(0,balade.rang)).flatMap(i=>[()=>{etape(i,i===balade?.rang);recule();return $('bou')},()=>{approche();return $('brecit')},()=>{compare();return $('btaille')},()=>{recule();return still?0:1350}]),()=>{finChemin();return $('bcorps')}]}); b.dataset.arret=X.balade.stop; return b;
 }
 function accueilBalade(){
-  const B=X.balade, b=balade, signes=b.l.reduce((n,e)=>n+recitDe(e.nom).length+(e.dit?e.dit[0].length:60)+140,300);
+  const B=X.balade, b=balade, signes=b.l.reduce((n,e)=>n+recitDe(e.nom).length+(e.dit?e.dit[0].length:60)+tailleDe(e.nom).length+140,300);
   $('btitre').textContent=B.titre;
   $('bcorps').replaceChildren(tag('b',{textContent:nomChemin(b.c)}),tag('p',{textContent:typo([b.note?B[b.note](hourOf(date())):'',B.intro(b.l.length,Math.max(1,Math.round(signes/840)))].filter(Boolean).join(' '))}),...b.c.mot?[tag('p',{textContent:typo(b.c.mot[LANGUES.indexOf(lang)])})]:[]);
   recule();$('bsources').replaceChildren(...b.c.lu?[sources(b.c.lu)]:[]);boutons(pas(B.depart,()=>{taire();etape(0)},'go'));autresChemins();
@@ -1364,10 +1457,10 @@ function etape(i,sur){ /* sur : la même étape, réécrite sans bouger */
       if(n)setTimeout(()=>{if(balade===b&&b.rang===i&&!pres())drop(o.x/SK,o.y/SK,1)},attend+960)}
     if(!enLecture)guet=setTimeout(approche,attend+3400)}
   o.wanted=undefined; if(sur)sel=o; pick(o,!sur&&!vol&&(still||!p&&!e.reperes?.length)); b.va=false; if(sur&&vol)peindre(vol);
-  const n=p?Math.max(1,Math.round(separation(p,o)/10)):0, repere=e.errant?B[e.errant]:e.dit?e.dit[LANGUES.indexOf(lang)]:'', lu=[...new Map([...e.lu,...ficheDe(e.nom)[0]].map(s=>[s[1],s])).values()];
+  const n=p?Math.max(1,Math.round(separation(p,o)/10)):0, repere=e.errant?B[e.errant]:e.dit?e.dit[LANGUES.indexOf(lang)]:'', lu=[...new Map([...e.lu,...ficheDe(e.nom)[0],...(RECITS.tailles[e.nom]||RECITS.tailles.errants).slice(1)].filter(s=>s[1]).map(s=>[s[1],s])).values()];
   $('btitre').textContent=nomChemin(b.c)+' · '+B.rang(i+1,b.l.length);
   const titres=b.c.recits?.[e.nom]?.[4];
-  $('bcorps').replaceChildren(tag('div',{id:'bou'},tag('b',{textContent:label(o)}),...titres?[tag('em',{textContent:typo(titres[LANGUES.indexOf(lang)])})]:[],tag('p',{textContent:typo([repere,n&&!e.errant?B.poings(n):'',B.ou(where(o))].filter(Boolean).join(' '))})),tag('p',{id:'brecit',textContent:typo(recitDe(e.nom))}));
+  $('bcorps').replaceChildren(tag('div',{id:'bou'},tag('b',{textContent:label(o)}),...titres?[tag('em',{textContent:typo(titres[LANGUES.indexOf(lang)])})]:[],tag('p',{textContent:typo([repere,n&&!e.errant?B.poings(n):'',B.ou(where(o))].filter(Boolean).join(' '))})),tag('p',{id:'brecit',textContent:typo(recitDe(e.nom))}),tag('p',{id:'btaille',textContent:typo(tailleDe(e.nom))}));
   $('bsources').replaceChildren(sources(lu)); $('bautres').replaceChildren(); if(!sur)enVue();
   const va=j=>()=>{const lisait=enLecture&&$('bacts').contains(enLecture);taire();j<0?(balade.rang=-1,sel=null,drawSky(),accueilBalade()):j<b.l.length?etape(j):finChemin();if(lisait&&j<b.l.length)$('bacts').querySelector('.voix')?.click()};
   const retour=pas('←',va(i-1)); retour.title=B.avant; retour.setAttribute('aria-label',B.avant);
@@ -1647,10 +1740,17 @@ function moved(){
 /* heure locale au puits, « AAAA-MM-JJ HH:MM », et l'inverse */
 function wall(d){return new Intl.DateTimeFormat('sv-SE',{timeZone:ZONE,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(d)}
 function unwall(day,h,min){const u=Date.parse(day+'T00:00Z')+(h*60+min)*6e4;let t=u;for(let i=0;i<2;i++)t=u-(Date.parse(wall(new Date(t)).replace(' ','T')+'Z')-Math.floor(t/6e4)*6e4);return new Date(t)}
+/* une nuit va de midi à midi et porte le nom de son soir : à 2 h du matin, c'est encore celle de la veille */
+const dayPlus=(day,n)=>new Date(Date.parse(day+'T00:00Z')+n*864e5).toISOString().slice(0,10);
+function nuitDe(d){const w=wall(d);return +w.slice(11,13)<12&&Astro.at(d,LAT,LON).sun.alt<-.83?dayPlus(w.slice(0,10),-1):w.slice(0,10)}
+const debutNuit=()=>+unwall(nuitDe(new Date()),12,0);
+/* la pleine lune de la nuit en cours compte encore ; le jour, celle de ce matin est passée */
+const seuilLune=()=>Math.min(Date.now()-36e5,debutNuit());
 function nearestPlace(){if(PLACES.includes(here))return here;const D=Math.PI/180,k=p=>Math.sin(p.la*D)*Math.sin(LAT*D)+Math.cos(p.la*D)*Math.cos(LAT*D)*Math.cos((p.lo-LON)*D);return PLACES.reduce((a,b)=>k(b)>k(a)?b:a)}
-function goTo(when){const m=(when-Date.now())/6e4;days=Math.round(m/1440);offset=m-days*1440;$('t').value=offset;$('d').value=civil(new Date(Date.now()+days*864e5))}
+function goTo(when){const m=(when-Date.now())/6e4;days=Math.round(m/1440);offset=m-days*1440;$('t').value=offset;$('d').value=civil(when)}
 $('t').addEventListener('input',e=>{offset=+e.target.value;cancelAnimationFrame(raf);raf=requestAnimationFrame(moved)});
-$('d').addEventListener('change',e=>{const v=e.target.value,y=+v.slice(0,4);if(v&&(y<1800||y>2050))return;days=v?Math.round((Date.parse(v)-Date.parse(civil(new Date())))/864e5):0;moved()});
+$('d').addEventListener('change',e=>{const v=e.target.value,y=+v.slice(0,4);if(v&&(y<1800||y>2050))return;/* même heure au puits, le jour demandé */
+  const [h,m]=wall(date()).slice(11).split(':').map(Number), w=v?unwall(v,h,m):new Date();if(Math.abs(w-Date.now())<9e4){days=offset=0;$('t').value=0}else goTo(w);moved()});
 $('now').addEventListener('click',()=>{$('t').value=0;offset=days=0;$('d').value=civil(new Date());moved();$('t').focus()});
 /* le premier moment de nuit noire dans les vingt-quatre heures, sinon le plus sombre */
 function nuitNoire(){let best=null; for(let m=0;m<=1440;m+=5){const d=new Date(+date()+m*6e4),a=Astro.at(d,LAT,LON).sun.alt;if(!best||a<best.a)best={d,a};if(a<-16)break}return best}
@@ -1869,7 +1969,6 @@ $('stp').addEventListener('click',()=>openPlace(p=>{useSpot(p);openDial()}));
 
 /* ---------- ce soir dans le puits : ce qu'une nuit donne à voir d'ici, de midi à midi ---------- */
 let eveDay='';
-const dayPlus=(day,n)=>new Date(Date.parse(day+'T00:00Z')+n*864e5).toISOString().slice(0,10);
 /* hauteur à partir de laquelle on voit une planète, et noirceur qu'il lui faut */
 const SEEN={Vénus:[5,-4],Jupiter:[6,-6],Mercure:[4,-7],Mars:[8,-9],Saturne:[8,-9]};
 function nightSky(day){
@@ -1878,7 +1977,8 @@ function nightSky(day){
   const passe=(f,h)=>S.slice(1).flatMap((q,i)=>{const p=S[i];if((f(p)>h)===(f(q)>h))return [];let u=p.t,v=q.t;for(let k=0;k<7;k++){const m=(u+v)/2;if((f(Astro.at(new Date(m),LAT,LON))>h)===(f(p)>h))u=m;else v=m}return [{t:v,up:f(q)>h}]});
   const haut=(l,f)=>l.reduce((m,q)=>!m||f(q)>f(m)?q:m,null), soleil=q=>q.sun.alt, lune=q=>q.moon.alt, bord=passe(soleil,-.83), noir=passe(soleil,-18), nuit=S.filter(q=>q.sun.alt<-6);
   const R={a,b,S,nuit,set:bord.find(x=>!x.up)?.t,rise:bord.findLast(x=>x.up)?.t,polaire:S.every(q=>q.sun.alt<-.83),dark:S.some(q=>q.sun.alt<-18)?[noir.find(x=>!x.up)?.t,noir.findLast(x=>x.up)?.t]:null};
-  const l=passe(lune,-.83), top=haut(nuit.length?nuit:S,lune);R.moon={up:l.find(x=>x.up)?.t,down:l.find(x=>!x.up)?.t,top:top.moon.alt>3?top:null,lit:top.moon.lit,waxing:top.moon.waxing};
+  const l=passe(lune,-.83), top=haut(nuit.length?nuit:S,lune);/* un coucher avant la nuit, un lever après elle : cela ne la regarde pas */
+  const montee=l.find(x=>x.up)?.t, descente=l.find(x=>!x.up&&!(x.t<R.set))?.t;R.moon={up:montee>R.rise?undefined:montee,down:descente,top:top.moon.alt>3?top:null,lit:top.moon.lit,waxing:top.moon.waxing};
   R.planets=Object.keys(SEEN).map(name=>{const f=q=>q.planets.find(p=>p.name===name),v=S.filter(q=>f(q).alt>SEEN[name][0]&&q.sun.alt<SEEN[name][1]),m=haut(v,q=>f(q).alt);return {name,ok:v.length>2,from:v[0]?.t,to:v.at(-1)?.t,top:m?.t,at:m&&f(m)}});
   /* l'essaim du moment, sinon le prochain */
   const y=+day.slice(0,4), mid=(a+b)/2, pics=[y,y+1].flatMap(y=>SHOWERS.map(s=>({i:s[0],t:Date.UTC(y,s[1]-1,s[2],23),ra:s[3],dec:s[4]}))), e=pics.find(s=>Math.abs(mid-s.t)<1.6*864e5);
@@ -1888,14 +1988,21 @@ function nightSky(day){
 const phaseIcon=(k,plus)=>icon(`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6" fill="#3a4048" stroke="#8a8a7a" stroke-width=".6"/><path transform="${plus===LAT<0?'rotate(180 12 12)':''}" d="M12 2.4a9.6 9.6 0 0 1 0 19.2a${Math.max(.01,9.6*Math.abs(1-2*k)).toFixed(2)} 9.6 0 0 ${k>.5?1:0} 0-19.2" fill="#e9e4d2"/></svg>`);
 const ball=c=>icon(`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="${c}" stroke="#8a8a7a" stroke-width=".6"/></svg>`);
 const TEINTES={Vénus:'#f4ecd0',Jupiter:'#e3c49c',Mercure:'#b9b2a6',Mars:'#d0663c',Saturne:'#e2cf94'};
+/* « du vendredi 25 au samedi 26 décembre » : le mois une seule fois en français et en espagnol, l'année si la nuit est lointaine */
+function nuitDuAu(a,b,loin){
+  const f=(d,o)=>{const s=d.toLocaleDateString(X.locale,{timeZone:ZONE,day:'numeric',weekday:loin?undefined:'long',...o});return lang==='fr'?s.replace(/(^| )1(?= |$)/,'$11er'):lang==='es'?s.replace(', ',' '):s}, m=local(a)[1]===local(b)[1], y=local(a)[0]===local(b)[0];
+  return X.soirNuit(f(a,m&&lang!=='en'?{}:{month:'long',year:loin&&!y?'numeric':undefined}),f(b,{month:'long',year:loin?'numeric':undefined}));
+}
 function openEve(){
   const R=nightSky(eveDay), go=(t,name)=>()=>{$('eve').close();goTo(new Date(t));moved();const o=name&&bodies.find(b=>b.name===name);if(o)pick(o,true);stage.scrollIntoView({block:'start',behavior:still?'auto':'smooth'})};
-  const row=(ic,b,s,f)=>{const e=tag('button',{className:'row',type:'button',onclick:f},ic,tag('b',{textContent:b}),tag('span',{textContent:typo(s)}));return e}, h=t=>hourOf(new Date(Math.round(t/6e4)*6e4)), noon=new Date(R.a), rows=[];
-  $('ev0').textContent=eveDay===civil(new Date())?X.soir:X.soirAutre;$('evd').textContent=dayName(noon,Math.abs(noon-Date.now())>3e10);
+  const row=(ic,b,s,f)=>{const e=tag('button',{className:'row',type:'button',onclick:f},ic,tag('b',{textContent:b}),tag('span',{textContent:typo(s)}));return e}, h=t=>hourOf(new Date(Math.round(t/6e4)*6e4)), noon=new Date(R.a), courante=eveDay===nuitDe(new Date()), rows=[], h2=t=>h(t)+(civil(new Date(t))===eveDay?'':X.lendemain);
+  $('ev0').textContent=!courante?X.soirAutre:Date.now()>+unwall(dayPlus(eveDay,1),0,0)?X.soirEnCours:X.soir;$('evd').textContent=nuitDuAu(noon,new Date(R.b),Math.abs(noon-Date.now())>3e10);
   $('evp').disabled=eveDay<='1800-01-01';$('evn').disabled=eveDay>='2050-12-30';
   const nuit=R.nuit.length>2;
   rows.push(row(SVG('M3 17h18M7 17a5 5 0 0 1 10 0M12 4v4m0 0l-2-2m2 2l2-2M4.5 11.5l1.4 1M19.5 11.5l-1.4 1'),X.soirSoleil,nuit||R.set?[R.set?X.soirCouche(h(R.set)):R.polaire?X.soirPolaire:'',R.dark?(R.dark[0]&&R.dark[1]?X.soirNoir(h(R.dark[0]),h(R.dark[1])):''):X.soirPasNoir,R.rise?X.soirLeve(h(R.rise)):''].filter(Boolean).join(' '):X.nuitNon[1],go(R.dark?.[0]||R.nuit[0]?.t||R.set||R.a)));
-  const M=R.moon;rows.push(row(phaseIcon(M.lit,M.waxing),X.laLune,[X.soirLune(Math.round(M.lit*100),M.lit>.985||M.lit<.015?0:M.waxing?1:2),M.up||M.down?X.soirLuneHeures(M.up&&h(M.up),M.down&&h(M.down),M.up<M.down):'',M.top?'':X.soirLuneBasse].filter(Boolean).join(' '),go(M.top?M.top.t:R.nuit[0]?.t||R.a,M.top&&'Lune')));
+  /* la Lune du soir : maintenant si elle éclaire déjà, sinon dès qu'elle est bien levée dans la nuit ; à défaut, à son plus haut */
+  const M=R.moon, t0=courante?Date.now():0, M0=t0&&Astro.at(new Date(t0),LAT,LON), Q=!M.top?R.nuit[0]||R.S[0]:M0&&M0.sun.alt<-6&&M0.moon.alt>5?{t:t0,...M0}:R.nuit.find(q=>q.t>=t0&&q.moon.alt>=10)||M.top, {lit,waxing}=Q.moon;
+  rows.push(row(phaseIcon(lit,waxing),X.laLune,[X.soirLune(Math.round(lit*100),lit>.985||lit<.015?0:waxing?1:2),M.up||M.down?X.soirLuneHeures(M.up&&h2(M.up),M.down&&h2(M.down),M.up<M.down):'',M.top?X.soirLuneHaut(h(M.top.t)):X.soirLuneBasse].filter(Boolean).join(' '),go(Q.t,M.top&&'Lune')));
   const vues=nuit?R.planets.filter(p=>p.ok).sort((a,b)=>a.from-b.from):[];
   for(const p of vues)rows.push(row(ball(TEINTES[p.name]),label(p),X.soirPlanete(h(p.from),h(p.to),h(p.top),where(p.at)),go(p.top,p.name)));
   const s=R.shower, nom=first(X.essaims[s.i]), parent=' '+RECITS.essaims[s.i][LANGUES.indexOf(lang)];
@@ -1905,7 +2012,7 @@ function openEve(){
   const non=R.planets.filter(p=>!vues.includes(p)).map(label);$('evno').textContent=nuit&&non.length?X.soirInvisibles(new Intl.ListFormat(X.locale,{type:'conjunction'}).format(non)):'';
   if(!$('eve').open){$('eve').showModal();$('eve').scrollTop=0}
 }
-$('eveb').addEventListener('click',()=>{const w=wall(date());eveDay=+w.slice(11,13)<12&&sunAlt<0?dayPlus(w.slice(0,10),-1):w.slice(0,10);openEve()});
+$('eveb').addEventListener('click',()=>{eveDay=nuitDe(date());openEve()});
 for(const [id,d] of [['evp',-1],['evn',1]])$(id).addEventListener('click',()=>{eveDay=dayPlus(eveDay,d);openEve()});
 
 /* ---------- le rappel : un fichier d'agenda écrit ici, ou un lien vers Google Agenda qui ne contient que l'événement ---------- */
@@ -1942,7 +2049,7 @@ $('twf').addEventListener('submit',e=>{
 function pairLook(){
   const keep=[here,days,offset,sel,zod];
   for(const b of pair){settle(b.place);sel=null;zod=false;goTo(new Date(+(b.timed?b.date:newBirth(b.day,'22:00',b.place).date)+2e3));drawSky();const c=document.createElement('canvas');c.width=c.height=600;c.getContext('2d').drawImage(sky,0,0,600,600);b.sky=c;const m=Astro.at(b.date,LAT,LON).moon;b.lit=Math.round(m.lit*100);b.wax=m.waxing}
-  settle(keep[0]);[,days,offset,sel,zod]=keep;$('t').value=offset;$('d').value=civil(new Date(Date.now()+days*864e5));drawSky();
+  settle(keep[0]);[,days,offset,sel,zod]=keep;$('t').value=offset;$('d').value=civil(date());drawSky();
 }
 /* ce que les deux ciels ont à se dire : des faits d'abord, la tradition ensuite, et c'est écrit */
 function pairFacts(){
@@ -2034,7 +2141,12 @@ speak(); $('d').value=civil(new Date());
 const ro=new ResizeObserver(resize); ro.observe(stage);
 document.fonts?.load('34px Metamorphous').then(()=>{stones();dirty=true}).catch(()=>{});
 document.fonts?.load('600 38px Alegreya','Aα').then(()=>drawSky()).catch(()=>{});
-setInterval(()=>{if(document.hidden)return;const n=night;drawSky();if(n!==night&&!sel)welcome()},20000);
+const redessine=()=>{const n=night;drawSky();if(n!==night&&!sel)welcome()};
+setInterval(()=>{if(!document.hidden)redessine()},20000);
+/* de retour sur la page : le ciel d'abord. Après une longue absence, un puits resté au soir même revient au présent */
+let parti=0; const auPresent=()=>{const long=parti&&Date.now()-parti>108e5;parti=0;if(long&&(days||offset)&&Math.abs(days)<2&&!balade&&!birth&&!document.querySelector('dialog[open]')){days=offset=0;$('t').value=0;sel=null;moved()}else redessine()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)parti=Date.now();else auPresent()});
+addEventListener('pageshow',e=>{if(e.persisted)auPresent()});
 drawSky(); welcome(); requestAnimationFrame(frame);
 fetch('ciel.json?v=5') /* changer v à chaque nouveau catalogue : les navigateurs gardent l'ancien */
   .then(r=>r.json()).then(d=>{
