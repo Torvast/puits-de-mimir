@@ -196,6 +196,13 @@ with sync_playwright() as p:
             q.click('#npetits')
         d = pathlib.Path(f.value.path()).read_bytes()
         verifie('feuille des petits', d.startswith(b'%PDF-1.4') and d.endswith(b'%%EOF') and b'/Count 3' in d and len(d) > 200000 and q.evaluate("TEXTES[document.documentElement.lang].nous.petits.fichier") in f.value.suggested_filename, f'{len(d)} {f.value.suggested_filename}')
+        # les contes à colorier : le loup, Thor, une pierre ; trois pages dessinées, sans texte trop long pour sa place
+        with q.expect_download() as f:
+            q.click('#ncontes')
+        d = pathlib.Path(f.value.path()).read_bytes()
+        verifie('contes à colorier', d.startswith(b'%PDF-1.4') and d.endswith(b'%%EOF') and b'/Count 3' in d and len(d) > 300000 and q.evaluate("TEXTES[document.documentElement.lang].nous.contes.fichier") in f.value.suggested_filename, f'{len(d)} {f.value.suggested_filename}')
+        # le cadre commence à 44 mm : au-dessus, la ligne 42 mm doit rester blanche
+        verifie('texte des contes à sa place', q.evaluate("feuillesContes().every(c => c.getContext('2d').getImageData(0, Math.round(42 * 1654 / 210), 1654, 8).data.every(v => v === 255))"), l)
         q.click('#nous [data-close]')
         # vrai ou conte ? : dix idées différentes, chacune avec sa réponse et sa source ; l'erreur montre la bonne réponse
         q.click('#jeub')
@@ -631,6 +638,29 @@ with sync_playwright() as p:
         verifie('la pierre et les noms', q.is_visible('#stele p') and 'Odin' in q.inner_text('#stele p').replace('í', 'i') and 'Torvast' in q.inner_text('.tale small') and 'Claude' in q.inner_text('.tale small') and q.locator('.tale small').count() == 1, l)
         verifie('le reste replié', q.locator('.tale details').count() == 5 and q.locator('.tale details[open]').count() == 0 and not q.is_visible('[data-t=notes]'), l)
         verifie('la pierre est gravée', q.evaluate("(() => { const c = document.querySelector('#stele canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let rouge = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 110 && d[i] - d[i + 1] > 60) rouge++; return rouge })()") > 800, l)
+        # graver un prénom : quatre couleurs, une image à enregistrer, chaque rune expliquée, rien de gardé
+        q.click('#gravb')
+        verifie('pierre sans prénom', q.is_visible('#gdit') and not q.is_visible('#gimg') and q.is_disabled('#gsave') and not q.is_visible('#gsigne'), l)
+        q.fill('#gnom', 'Michaël')
+        q.wait_for_function("!document.querySelector('#gsave').disabled")
+        verifie('runes du prénom', q.locator('#grunes li').count() == 5 and 'maðr' in q.inner_text('#grunes') and q.locator('#gsrc a').count() == 4 and 'undefined' not in q.inner_text('#graver'), q.inner_text('#grunes'))
+        images = set()
+        for i in range(4):
+            q.locator('#gcoul button').nth(i).click()
+            q.wait_for_function("!document.querySelector('#gsave').disabled")
+            images.add(q.get_attribute('#gimg', 'src'))
+            verifie('couleur choisie', q.locator('#gcoul button').nth(i).get_attribute('aria-pressed') == 'true' and q.locator('#gcoul [aria-pressed=true]').count() == 1 and len(q.inner_text('#gdit')) > 30, f'{l} {i}')
+        q.wait_for_function("document.querySelector('#gimg').naturalWidth === 1080")
+        with q.expect_download() as f:
+            q.click('#gsave')
+        d = pathlib.Path(f.value.path()).read_bytes()
+        verifie('pierre enregistrée', len(images) == 4 and d.startswith(b'\x89PNG') and len(d) > 200000 and f.value.suggested_filename.endswith('-michael.png'), f'{len(d)} {f.value.suggested_filename}')
+        q.fill('#gnom', '李')
+        q.wait_for_function("document.querySelector('#gimg').hidden")
+        verifie('nom sans rune', q.is_disabled('#gsave') and not q.is_visible('#gtout') and len(q.inner_text('#gdit')) > 30, q.inner_text('#gdit'))
+        verifie('prénoms composés', q.evaluate("[motsDe('Jean-Baptiste').length, motsDe('  Anne  Marie ').length, motsDe(\"D'Artagnan\").length, motsDe('12 !').length].join()") == '2,2,1,0' and q.evaluate("['rouge', 'bleu', 'ocre', 'blanc'].every(k => imagePierre('Anne-Marguerite Bartholoméa Zoé', k, 3).width === 1080)"), l)
+        verifie('prénom oublié', q.evaluate("!Object.values(localStorage).join().toLowerCase().includes('micha') && !location.href.toLowerCase().includes('micha')") and q.evaluate("document.querySelector('#graver').scrollWidth <= document.querySelector('#graver').clientWidth"), l)
+        q.click('#graver [data-close]')
         for i in range(5):
             q.locator('.tale summary').nth(i).click()
         verifie('replis lisibles', q.evaluate("[...document.querySelectorAll('.tale details')].every(d => d.innerText.length > 80 && !/undefined/.test(d.innerText)) && document.documentElement.scrollWidth <= innerWidth"), l)

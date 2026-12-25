@@ -99,7 +99,9 @@ recopié : les pages citées sous chaque texte (Star Tales d'Ian Ridpath, NASA, 
 les faits, et gardent leurs propres droits.
 
 Les tailles des étoiles (« Face au Soleil ») sont des mesures publiées, lues dans les articles et les pages cités sous chaque étape ;
-les runes de la pierre du bas de page reprennent deux vers de la Völuspá (domaine public), translittérés et dessinés pour ce site.
+les runes de la pierre du bas de page reprennent deux vers de la Völuspá (domaine public), translittérés et dessinés pour ce site. La pierre au prénom reprend la formule de la pierre de Högby (Ög 81) et les noms de runes
+du poème islandais (domaine public) ; ses couleurs suivent les analyses de Nord et al., *Fornvännen* 117 (2022), dont aucun texte n'est recopié. Les contes à colorier sont
+dessinés par la page, d'après la Gylfaginning et le Skáldskaparmál (domaine public).
 
 Les cinq chemins de la promenade guidée suivent des alignements connus de tous les observateurs. Ils sont dits ici avec nos
 mots, comparés à Constellation Guide, Star Facts, EarthSky, NASA Night Sky Network, Wikipédia et la société astronomique

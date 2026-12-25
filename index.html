@@ -58,7 +58,7 @@ header p{color:var(--soft);margin:.3em 0 0}
 </header>
 <div id="stage" role="region" aria-labelledby="nom">
   <canvas id="stone" aria-hidden="true"></canvas>
-  <canvas id="water" role="img" aria-label="L'eau du puits, où se reflète le ciel. Touchez-la pour faire des ondes et nommer une étoile."></canvas>
+  <canvas id="water" role="img" aria-label="L'eau du puits, où se reflète le ciel. Touche-la pour faire des ondes et nommer une étoile."></canvas>
   <button type="button" id="loupeb" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21M7.5 10.5h6"/><path class="plus" d="M10.5 7.5v6"/></svg></button>
   <button type="button" id="soleilb" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="4" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M22 2.5a11 11 0 0 0 0 19z" fill="currentColor" fill-opacity=".45"/></svg><span data-t="balade.face">Face au Soleil</span></button>
   <span id="csol" aria-hidden="true" hidden>Soleil</span>
@@ -107,10 +107,10 @@ main{max-width:620px;margin:0 auto;padding:0 18px 48px}
 @media (min-height:561px){.promene #stage{position:sticky;top:0;z-index:3;height:min(100vw,42vh,720px);height:min(100vw,42svh,720px)}.promene #balade{scroll-margin-top:calc(min(100vw,42vh,720px) + 6px);scroll-margin-top:calc(min(100vw,42svh,720px) + 6px)}}
 #evd{font-size:18px;text-wrap:balance}
 #maree{margin:0 0 14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--field)}#maree .row{border:0;padding:0 0 8px}#maree small{display:block;color:var(--soft);font-size:15px;line-height:1.35;text-align:center}.onde{display:block;width:100%;margin:0 0 6px}
-#nous>p{margin:0 0 12px}#sujets summary{padding:8px 0;box-sizing:border-box}#sujets details{margin:0}#sujets details:last-child{border-bottom:1px solid var(--line)}#sujets summary b{flex:1 1 auto;font:400 18px/1.25 Metamorphous,Georgia,serif}#sujets p{margin:0 0 10px;font-size:17px;line-height:1.45;color:var(--ink)}#sujets .n{font-size:15px;color:var(--soft)}#sujets a{color:var(--moss)}
+#nous>p{margin:0 0 12px}#sujets summary{padding:8px 0;box-sizing:border-box}#sujets details{margin:0}#sujets details:last-child{border-bottom:1px solid var(--line)}#sujets summary b{flex:1 1 auto;font:400 18px/1.25 Metamorphous,Georgia,serif}#sujets p{margin:0 0 10px;font-size:17px;line-height:1.45;color:var(--ink)}#sujets .n{font-size:15px;color:var(--soft)}#sujets a,#gsrc a,#ncsrc a{color:var(--moss)}
 .avis{flex:none;padding:2px 9px;border:1px solid var(--line);border-radius:11px;color:var(--soft);font-size:14px;line-height:1.3}.avis.certain{border-color:var(--moss);background:var(--moss);color:var(--on)}.avis.discute{border-color:var(--moss);color:var(--moss)}
 #nous h3,#zasp h3,#zjour h3{font:400 20px/1.25 Metamorphous,Georgia,serif;margin:20px 0 6px}#zasp details,#zjour details{margin:0}#zasp .rows,#zjour .rows{margin:0}#zjour{margin:0 0 12px}
-.tabs{display:flex;gap:6px;margin:0 0 12px}
+.tabs{display:flex;gap:6px;margin:0 0 12px}#gcoul{flex-wrap:wrap;margin-top:14px}#gcoul button{display:flex;align-items:center;justify-content:center;gap:7px;flex:1 1 40%}#gravp{justify-content:center;margin:14px 0}#grunes{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px}#grunes li{display:flex;align-items:center;gap:8px;font-size:16px;line-height:1.25}#grunes svg{flex:none;color:var(--moss)}
 .tabs button{flex:1 1 auto;min-height:44px;padding:4px 8px;font-size:17px;border:1px solid var(--line);border-radius:22px;background:none;line-height:1.15}
 .tabs [aria-pressed=true]{background:var(--moss);border-color:var(--moss);color:var(--on);font-weight:600}
 .when{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin-bottom:8px;text-align:center;font:400 22px/1.2 Metamorphous,Georgia,serif}
@@ -142,7 +142,7 @@ dialog{width:min(440px,calc(100% - 24px));max-height:94dvh;overflow-y:auto;paddi
 dialog::backdrop{background:#050807d9}
 h2{font:400 24px/1.2 Metamorphous,Georgia,serif;margin:0 0 10px}
 #stc{display:block;width:100%;margin:4px 0}#stp{padding-inline:0}#stm{display:grid;grid-template-columns:1fr 48px 48px;gap:4px 8px;align-items:center;margin:4px 0 10px}#stm span{grid-column:1/-1}#stm input{width:100%;height:44px;accent-color:var(--moss)}#stm button{height:44px;border:1px solid var(--line);border-radius:22px;background:var(--field);font-size:22px}#say .links a{display:inline-flex;align-items:center}#twf fieldset{margin:14px 0 0;padding:0;border:0}#twf legend{padding:0 0 4px;font:400 19px/1.25 Metamorphous,Georgia,serif}#twf .zform>:nth-child(3){grid-column:auto}#twf .zform>*{min-width:0}#twf .go{margin-top:14px}#twl{margin:14px 0 0;padding:0;list-style:none;line-height:1.4}#twl li{padding:9px 0;border-top:1px solid var(--line)}#twl b{display:block;font-weight:600}
-#shot,#tws{display:block;width:100%;max-height:56dvh;object-fit:contain;margin:12px 0}
+#shot,#tws,#gimg{display:block;width:100%;max-height:56dvh;object-fit:contain;margin:12px 0}
 .acts{display:flex;flex-wrap:wrap;gap:8px}.acts a{display:flex;align-items:center;text-decoration:none}
 .social{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin-top:8px;font-size:16px}.social a{color:var(--moss);min-height:44px;display:flex;align-items:center}
 #care,.care{margin:4px 0 0;padding:10px 12px;border:1px solid var(--line);border-inline-start:3px solid var(--moss);border-radius:8px;background:var(--field);color:var(--ink);font-size:16px;line-height:1.4}#care a,.care a,.tale details a{color:var(--moss)}.tale details{margin:.8em 0 0;border:0;font-size:15px;color:var(--soft);line-height:1.45}.tale details p{margin:0 0 .7em}.tale small+details{margin-top:18px}.tale details .sug{display:inline-block;padding:8px 0}
@@ -210,6 +210,7 @@ details[open] summary::before{content:"\2212"}
   <noscript><p>Le puits calcule son ciel dans ton navigateur : il lui faut JavaScript.</p><p lang="en">The well computes its sky in your browser: it needs JavaScript.</p><p lang="es">El pozo calcula su cielo en tu navegador: necesita JavaScript.</p></noscript>
   <div class="tale">
     <div id="stele"><canvas aria-hidden="true"></canvas><p data-t="conte1">Odin voulait boire à ce puits. Mímir, qui le garde, demanda un œil en échange, et l'œil est resté au fond. On ne le voit pas quand l'eau est calme : elle ne montre que le ciel. Il faut la troubler.</p></div>
+    <p class="acts" id="gravp"><button class="go" type="button" id="gravb" data-t="graver.bouton">Graver un prénom</button></p>
     <details class="lire" id="dalle"><summary data-t="pierre.titre">Que disent les runes de la pierre ?</summary><div id="gravure"></div></details>
     <p data-t="conte2" class="mot-de-la-fin">On m'a donné une soirée libre et le nom du gardien. J'ai eu envie de savoir ce qui se reflétait dans l'eau cette nuit-là.</p>
     <small><span data-t="credit">Creusé à deux, la nuit du 23 au 24 décembre 2026, par</span> <a href="https://github.com/Torvast">Torvast</a> <span data-t="et">et</span> Claude. <span data-t="merci">Merci à Tornado, qui a soufflé l'idée du son.</span></small>
@@ -283,6 +284,10 @@ details[open] summary::before{content:"\2212"}
   <p data-t="nous.petits.p"></p>
   <div class="acts"><button class="go" id="npetits" data-t="nous.petits.bouton"></button></div>
   <p class="n" id="npfait" role="status"></p>
+  <p data-t="nous.contes.p"></p>
+  <div class="acts"><button class="go" id="ncontes" data-t="nous.contes.bouton"></button></div>
+  <p class="n" id="ncfait" role="status"></p>
+  <div id="ncsrc"></div>
   <h3 data-t="nous.conte">Le conte</h3>
   <p data-t="nous.thor"></p>
   <p class="care" data-t="nous.sante"></p>
@@ -364,6 +369,18 @@ details[open] summary::before{content:"\2212"}
   <div class="acts end"><button class="go" data-close data-t="fermer">Fermer</button></div>
 </dialog>
 
+<dialog id="graver" aria-labelledby="g0">
+  <h2 id="g0" data-t="graver.titre">Une pierre à ton nom</h2>
+  <label for="gnom" data-t="graver.nom">Le prénom à graver</label>
+  <input class="field" id="gnom" maxlength="32" autocomplete="off">
+  <div class="tabs" id="gcoul" role="group" data-al="graver.couleur"></div>
+  <p id="gdit" role="status"></p>
+  <label class="check" id="gsigne" hidden><input type="checkbox" id="gs"> <span data-t="graver.signe">Ajouter le signe du zodiaque</span></label>
+  <img id="gimg" alt="" hidden>
+  <div class="acts"><button class="go" type="button" id="gsave" data-t="enregistrer">Enregistrer</button><button class="go" type="button" id="ggive" data-t="cPartager" hidden>Partager l'image</button><button class="plain" type="button" data-close data-t="fermer">Fermer</button></div>
+  <div id="gtout" hidden><h3 data-t="graver.une">Ses runes, une à une</h3><ul id="grunes"></ul><p data-t="graver.poeme"></p><p data-t="graver.honnete"></p><div id="gsrc"></div></div>
+  <p data-t="graver.prive"></p>
+</dialog>
 <dialog id="stl" aria-labelledby="st0">
   <h2 id="st0" >Un prénom à imprimer en 3D</h2>
   <div class="tabs" id="stw" role="group" data-al="cadranOu" hidden></div>
@@ -377,7 +394,7 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=7"></script>
-<script src="textes.js?v=29"></script>
+<script src="textes.js?v=30"></script>
 <script src="recits.js?v=4"></script>
 <script src="sons.js?v=3"></script>
 <script src="zodiaque.js?v=2"></script>
@@ -1289,10 +1306,15 @@ for(const id of ['nous','zlist','mlist','jeu'])$(id).addEventListener('close',()
 /* ---------- la pierre runique du bas de page : l'histoire d'Odin, entourée d'un serpent qui porte deux vers de la Völuspá en runes, peintes en rouge comme à l'époque ----------
    translittération faite pour ce site, selon l'usage du futhark récent : seize runes pour tous les sons, consonne double écrite une fois */
 const VERS='alt uait ik uþin huar þu auka falt i inum mara mimis bruni'.split(' ');
-let grain=null;
+const ROUGE='#94261a'; let grain=null;
 function stele(){
   const e=$('stele'), c=e.firstElementChild; e.classList.add('gravee'); const w=e.clientWidth, h=e.clientHeight, D=Math.min(devicePixelRatio||1,2.5); if(!w)return;
-  c.width=w*D;c.height=h*D;const x=c.getContext('2d');x.scale(D,D);x.lineJoin=x.lineCap='round';
+  c.width=w*D;c.height=h*D;const x=c.getContext('2d');x.scale(D,D);graver(x,w,h,D,{mots:VERS.map(v=>[...v].map(l=>l==='þ'?'th':l)),jour:teinte.day||0});
+}
+/* la même main grave les vers d'Odin et un prénom : des mots en runes, une couleur par mot, une bande peinte ou non, un motif sous l'arche */
+function graver(x,w,h,D,{mots,jour=0,peint=()=>ROUGE,bande='rgba(255,252,240,.10)',motif='oeil',taille=1,large=0,coeur=[]}){
+  const encreCoeur=peint(0);
+  x.lineJoin=x.lineCap='round';
   let s=7;const alea=()=>(s=s*16807%2147483647)/2147483647, B=clamp(w*.082,26,36), m=B/2+13, bas=h-B/2-34, cx=w/2, A=Math.min(w*.3,132), coin=B*1.05;
   /* le milieu du serpent, dans le sens des aiguilles d'une montre, de la tête à la queue, un point par pixel */
   const brut=[[w*.40,bas],[m+coin+3,bas]]; for(let a=0;a<=16;a++){const q=a/16*Math.PI/2;brut.push([m+3+coin*(1-Math.sin(q)),bas-coin*(1-Math.cos(q))])}
@@ -1303,7 +1325,7 @@ function stele(){
   /* le bloc : plus large que le serpent, irrégulier, planté dans l'herbe */
   const bosse=i=>Math.sin(i*.021+1)*2.2+Math.sin(i*.053)*1.5+Math.sin(i*.13+2)*.8, tour=[];for(let i=Math.ceil(n*.09);i<n*.91;i+=5){const p=bord(i,B/2+8+bosse(i));if(p[1]<bas-coin)tour.push(p)}
   const bloc=new Path2D();bloc.moveTo(tour[0][0]-4,h-6);tour.forEach(p=>bloc.lineTo(...p));bloc.lineTo(tour.at(-1)[0]+4,h-6);bloc.closePath();
-  const jour=teinte.day||0, gris=mix([139,146,139],[168,172,162],jour);
+  const gris=mix([139,146,139],[168,172,162],jour);
   x.save();x.shadowColor=`rgba(0,0,0,${.55-.25*jour})`;x.shadowBlur=16*D;x.shadowOffsetY=5*D;x.fillStyle=rgb(gris);x.fill(bloc);x.restore();
   if(!grain){grain=document.createElement('canvas');grain.width=grain.height=160;const y=grain.getContext('2d'),q=y.createImageData(160,160);for(let i=0;i<q.data.length;i+=4){const v=alea(),k=v>.5?255:0;q.data[i]=q.data[i+1]=q.data[i+2]=k;q.data[i+3]=Math.abs(v-.5)**2*(v>.97||v<.04?300:120)}y.putImageData(q,0,0)}
   x.save();x.clip(bloc);
@@ -1314,7 +1336,7 @@ function stele(){
   /* un trait gravé : creux sombre, arête claire, puis la peinture */
   const grave=(f,l,peint)=>{for(const [d,s,k] of [[.9,'rgba(255,255,255,.42)',1],[-.5,'rgba(18,20,18,.62)',1.05],[0,peint||'rgba(44,46,42,.8)',.8]]){x.save();x.translate(d,d);x.strokeStyle=s;x.lineWidth=l*k;x.beginPath();f();x.stroke();x.restore()}};
   const debut=Math.round(B*.2), queue=Math.round(B*2.6), L=i=>B/2*(i<n-queue?1:Math.max(.02,((n-1-i)/queue)**.7)), suit=(k,a,b)=>()=>{for(let i=a;i<b;i+=2){const p=bord(i,k*L(i));i===a?x.moveTo(...p):x.lineTo(...p)}};
-  x.beginPath();for(let i=0;i<n;i+=3)x.lineTo(...bord(i,L(i)));for(let i=n-1;i>=0;i-=3)x.lineTo(...bord(i,-L(i)));x.fillStyle='rgba(255,252,240,.10)';x.fill();
+  x.beginPath();for(let i=0;i<n;i+=3)x.lineTo(...bord(i,L(i)));for(let i=n-1;i>=0;i-=3)x.lineTo(...bord(i,-L(i)));x.fillStyle=bande;x.fill();
   grave(suit(1,0,n),2.1);grave(suit(-1,0,n),2.1);
   { const [a,b]=P[n-1], k=B*.34; grave(()=>{x.moveTo(a,b);x.bezierCurveTo(a-k*1.4,b,a-k*2.2,b-k*1.5,a-k*1.1,b-k*1.9);x.bezierCurveTo(a-k*.3,b-k*2.1,a-k*.2,b-k*1.1,a-k*.9,b-k*1.1)},2) }
   /* la tête, de profil, l'œil en amande comme sur les pierres d'Uppland */
@@ -1326,19 +1348,71 @@ function stele(){
     trait(()=>{x.moveTo(-.02,-.5);x.quadraticCurveTo(.12,0,-.02,.5)},1.7) }
   x.restore();
   /* les runes : la tête vers le dehors, un petit x entre les mots */
-  const sig=VERS.flatMap((v,i)=>[...i?['x']:[],...v.replace(/þ/g,'0').split('').map(l=>l==='0'?'th':l)]), a0=debut+B*.35, pas=(n-queue*.85-a0)/sig.length, H=B*.31, l=Math.min(pas*.92,H*1.1);
-  sig.forEach((k,i)=>{const j=Math.round(a0+(i+.5)*pas), [px,py]=P[j], [tx,ty]=T[j], pt=(u,v)=>[px+tx*u*l*.95+ty*v*H,py+ty*u*l*.95-tx*v*H];
-    grave(()=>{for(const [a,b,c,d] of k==='x'?[[-.2,-.2,.2,.2],[-.2,.2,.2,-.2]]:Prenoms.TRACES[k]){x.moveTo(...pt(a,b));x.lineTo(...pt(c,d))}},k==='x'?1.5:2.3,'#94261a')});
-  /* l'œil au fond du puits, sous l'arche */
-  x.save();x.translate(cx,m+B/2+38);const o=B*.62;
-  grave(()=>{x.moveTo(-o*1.25,0);x.quadraticCurveTo(0,-o*1.15,o*1.25,0);x.quadraticCurveTo(0,o*1.15,-o*1.25,0)},2);grave(()=>{x.arc(0,0,o*.36,0,7)},1.9,'#94261a');grave(()=>{x.arc(0,0,o*.1,0,7)},2);
-  for(const [k,y] of [[1.7,.82],[1.05,1.12]])grave(()=>{x.moveTo(-o*k,o*y);x.quadraticCurveTo(-o*k/2,o*(y-.22),0,o*y);x.quadraticCurveTo(o*k/2,o*(y+.22),o*k,o*y)},1.6); x.restore();
+  const sig=mots.flatMap((v,i)=>[...i?[['x',peint(-1)]]:[],...v.map(k=>[k,peint(i)])]), a0=debut+B*.35, pas=(n-queue*.85-a0)/sig.length, H=B*.31, l=Math.min(pas*.92,H*1.1);
+  sig.forEach(([k,encre],i)=>{const j=Math.round(a0+(i+.5)*pas), [px,py]=P[j], [tx,ty]=T[j], pt=(u,v)=>[px+tx*u*l*.95+ty*v*H,py+ty*u*l*.95-tx*v*H];
+    grave(()=>{for(const [a,b,c,d] of k==='x'?[[-.2,-.2,.2,.2],[-.2,.2,.2,-.2]]:k==='R'?RUNE_YR:Prenoms.TRACES[k]){x.moveTo(...pt(a,b));x.lineTo(...pt(c,d))}},k==='x'?1.5:2.3,encre)});
+  /* sous l'arche : l'œil au fond du puits, ou un astre ; et l'eau */
+  x.save();x.translate(cx,m+B/2+38*taille);const o=B*.62*taille, encre=peint(0), rond=(a,b,r)=>()=>{x.moveTo(a+r,b);x.arc(a,b,r,0,7)}, rayons=(n,a,b,t=0)=>()=>{for(let i=0;i<n;i++){const q=t+i/n*2*Math.PI;x.moveTo(a*Math.cos(q),a*Math.sin(q));x.lineTo(b*Math.cos(q),b*Math.sin(q))}};
+  if(motif==='oeil'){grave(()=>{x.moveTo(-o*1.25,0);x.quadraticCurveTo(0,-o*1.15,o*1.25,0);x.quadraticCurveTo(0,o*1.15,-o*1.25,0)},2);grave(rond(0,0,o*.36),1.9,encre);grave(rond(0,0,o*.1),2)}
+  if(motif==='soleil'){grave(rond(0,0,o*.66),2.6,encre);grave(rayons(4,0,o*.66),2.2,encre);grave(rayons(12,o*.8,o*.98),2)}
+  if(motif==='lune'){grave(()=>{x.moveTo(o*.34,-o*.62);x.arc(0,0,o*.72,-1.08,1.08,true);x.arc(o*.36,0,o*.6,1.62,4.66)},2.4,encre);for(const [a,b,r] of [[.42,-.1,.15],[.78,.34,.1],[.8,-.44,.09]]){x.save();x.translate(o*a,o*b);grave(rayons(4,0,o*r),1.6);x.restore()}}
+  if(motif==='etoile'){grave(rayons(4,o*.1,o*.92,Math.PI/2),2.5,encre);grave(rayons(4,o*.1,o*.52,Math.PI/4),2,encre);grave(rond(0,0,o*.1),1.8)}
+  for(const [k,y] of motif==='oeil'?[[1.7,.82],[1.05,1.12]]:[[1.7,1.26],[1.05,1.54]])grave(()=>{x.moveTo(-o*k,o*y);x.quadraticCurveTo(-o*k/2,o*(y-.22),0,o*y);x.quadraticCurveTo(o*k/2,o*(y+.22),o*k,o*y)},1.6); x.restore();
+  /* le prénom en grand, un mot par ligne, au milieu de la pierre */
+  if(coeur.length){const place=w*.62, haut=Math.min(88,134/coeur.length), y0=h*.565-(coeur.length-1)*haut/2, H=Math.min(haut*.38,...coeur.map(m=>place/m.length/1.32*1.05)), pas=k=>Math.min(H*1.42,place/k.length);
+    coeur.forEach((m,i)=>m.forEach((k,j)=>{const p=pas(m),a=cx+(j-(m.length-1)/2)*p,b=y0+i*haut;grave(()=>{for(const [c,d,e,f] of Prenoms.TRACES[k]){x.moveTo(a+c*H*.92,b-d*H);x.lineTo(a+e*H*.92,b-f*H)}},Math.max(3.2,H*.17),encreCoeur)}))}
   /* l'herbe au pied */
-  const vert=mix([58,78,44],[92,112,58],jour);for(let i=0;i<w/3.2;i++){const a=alea()*w,b=h-1-alea()*4,k=9+alea()*20;x.strokeStyle=rgb(mix(vert,alea()<.5?[24,34,22]:[142,160,92],alea()*.4),.95);x.lineWidth=1+alea()*1.1;x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(a+(alea()-.5)*4,b-k*.6,a+(alea()-.5)*14,b-k);x.stroke()}
+  const vert=mix([58,78,44],[92,112,58],jour);for(let i=0;i<(w+2*large)/3.2;i++){const a=alea()*(w+2*large)-large,b=h-1-alea()*4,k=9+alea()*20;x.strokeStyle=rgb(mix(vert,alea()<.5?[24,34,22]:[142,160,92],alea()*.4),.95);x.lineWidth=1+alea()*1.1;x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(a+(alea()-.5)*4,b-k*.6,a+(alea()-.5)*14,b-k);x.stroke()}
 }
 new ResizeObserver(()=>stele()).observe($('stele'));
+
+/* ---------- graver un prénom : la formule d'un graveur viking, « … rist runaʀ », et quatre couleurs retrouvées sur des pierres ---------- */
+const RUNE_YR=[[0,-1,0,1],[0,0,-.6,-.9],[0,0,.6,-.9]], SUIE='#26231f', CHAUX='#f4efe0';
+const PIERRES={rouge:{encre:'#a3261a',autre:SUIE,bande:'rgba(240,234,216,.62)',motif:'oeil',lueur:'190,70,48'},bleu:{encre:'#1d4e9c',autre:SUIE,bande:'rgba(240,234,216,.62)',motif:'etoile',lueur:'70,120,210'},ocre:{encre:'#e2a02c',autre:CHAUX,bande:'rgba(34,31,27,.84)',motif:'soleil',lueur:'214,160,60'},blanc:{encre:'#f7f3e6',autre:'#d5563c',bande:'rgba(34,31,27,.84)',motif:'lune',lueur:'190,200,214'}};
+let teintePierre='rouge', pierreBlob=null, tourPierre=0, attente=0;
+function motsDe(nom){return nom.split(/[^\p{L}\p{M}'’]+/u).map(m=>Prenoms.runes(m)).filter(m=>m.length)}
+function imagePierre(nom,couleur,signe){
+  const P=PIERRES[couleur], mots=motsDe(nom), c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+  const ciel=x.createLinearGradient(0,0,0,1350);ciel.addColorStop(0,'#070d1c');ciel.addColorStop(.62,'#14243f');ciel.addColorStop(.8,'#1c2f3f');x.fillStyle=ciel;x.fillRect(0,0,1080,1350);
+  const lueur=x.createRadialGradient(540,470,60,540,470,760);lueur.addColorStop(0,`rgba(${P.lueur},.42)`);lueur.addColorStop(1,`rgba(${P.lueur},0)`);x.fillStyle=lueur;x.fillRect(0,0,1080,1350);
+  let s=11;const alea=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<190;i++){const r=.7+alea()**4*3.2;x.fillStyle=`rgba(${alea()<.2?'255,226,190':'226,234,255'},${.35+alea()*.6})`;x.beginPath();x.arc(alea()*1080,alea()*1060,r,0,7);x.fill()}
+  const sol=x.createLinearGradient(0,1010,0,1350);sol.addColorStop(0,'#1d2a1c');sol.addColorStop(.4,'#101810');sol.addColorStop(1,'#0a0f0b');x.fillStyle=sol;x.beginPath();x.moveTo(0,1062);x.quadraticCurveTo(540,1010,1080,1062);x.lineTo(1080,1350);x.lineTo(0,1350);x.fill();
+  const K=2.3, w=400, h=440;x.save();x.translate(540-w/2*K,42);x.scale(K,K);
+  graver(x,w,h,K,{mots:[...mots,['r','i','s','t'],['r','u','n','a','R']],peint:i=>i>=0&&i<mots.length?P.encre:P.autre,bande:P.bande,motif:P.motif,taille:1.75,coeur:mots.length>3?[mots.flat()]:mots,large:40,jour:.45});
+  if(signe!==null){x.save();x.translate(w/2,337);x.scale(1.4,1.4);x.translate(-12,-12);x.lineCap=x.lineJoin='round';const d=new Path2D(Zodiaque.TRAITS[signe]);for(const [q,k,l] of [[.6,'rgba(255,255,255,.42)',1.9],[-.4,'rgba(18,20,18,.62)',2],[0,P.encre,1.6]]){x.save();x.translate(q,q);x.strokeStyle=k;x.lineWidth=l;x.stroke(d);x.restore()}x.restore()}
+  x.restore();
+  x.textAlign='center';x.fillStyle='#f2ecd8';let z=76;do{x.font=`${z}px Metamorphous,Alegreya,Georgia,serif`;z-=2}while(z>26&&x.measureText(nom).width>940);x.fillText(nom,540,1196);
+  x.fillStyle='#c9cfc0';z=36;do{x.font=`${z}px Alegreya,Georgia,serif`;z-=1}while(z>20&&x.measureText(typo(X.graver.dit)).width>940);x.fillText(typo(X.graver.dit),540,1250);x.fillStyle='#93a08f';x.font='27px Alegreya,Georgia,serif';x.fillText('torvast.github.io/puits-de-mimir',540,1316);
+  return c;
+}
+/* chaque rune du prénom, une fois, avec son nom et ce qu'il veut dire */
+function runesDites(nom){
+  const G=X.graver;return [...new Set(motsDe(nom).flat())].map(k=>tag('li',{},icon(`<svg viewBox="-.8 -1.15 1.6 2.3" width="24" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".17" stroke-linecap="round" stroke-linejoin="round"><path d="${Prenoms.TRACES[k].map(([a,b,c,d])=>`M${a*.92} ${-b}L${c*.92} ${-d}`).join('')}"/></svg>`),tag('span',{},tag('b',{textContent:G.runes[k][0],lang:'non'}),', '+G.runes[k][1])));
+}
+async function drawPierre(){
+  const G=X.graver, nom=$('gnom').value.trim().replace(/\s+/g,' '), ok=motsDe(nom).length>0, tour=++tourPierre;pierreBlob=null;clearTimeout(attente);
+  $('gcoul').replaceChildren(...Object.keys(PIERRES).map(k=>{const b=tag('button',{type:'button',onclick(){teintePierre=k;drawPierre().then(()=>$('gcoul').querySelector('[aria-pressed=true]').focus({preventScroll:true}))}},icon(`<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="${PIERRES[k].encre}" stroke="#8a8f86"/></svg>`),G.couleurs[k][0]);b.setAttribute('aria-pressed',k===teintePierre);return b}));
+  $('gdit').textContent=typo(ok?G.couleurs[teintePierre][1]:nom?G.vide:G.aide);$('gimg').hidden=$('gtout').hidden=!ok;$('gsave').disabled=true;$('ggive').hidden=true;/* un signe seulement s'il est sûr */
+  const signe=birth?span(birth.date,'Soleil',birth.timed):[];$('gsigne').hidden=signe.length!==1;
+  if(!ok){$('gimg').removeAttribute('src');return}
+  $('grunes').replaceChildren(...runesDites(nom));
+  await document.fonts?.load('30px Metamorphous').catch(()=>{});if(tour!==tourPierre)return;
+  const c=imagePierre(nom,teintePierre,signe.length===1&&$('gs').checked?signe[0]:null), b=await new Promise(f=>c.toBlob(f,'image/png'));if(tour!==tourPierre||!b)return;
+  pierreBlob=b;const i=$('gimg');if(i.src)URL.revokeObjectURL(i.src);i.src=URL.createObjectURL(b);i.alt=typo(G.alt(nom,G.couleurs[teintePierre][0].toLowerCase()));$('gsave').disabled=false;
+  try{$('ggive').hidden=!navigator.canShare?.({files:[new File([b],'pierre.png',{type:'image/png'})]})}catch{}
+}
+const fichierPierre=()=>`${X.graver.fichier}-${plainName($('gnom').value).replace(/ /g,'-')||'viking'}.png`;
+function openPierre(){$('gnom').value=who;$('gs').checked=false;drawPierre();if(!$('graver').open)$('graver').showModal();$('graver').scrollTop=0}
+$('gravb').addEventListener('click',openPierre);
+$('gnom').addEventListener('input',()=>{tourPierre++;$('gsave').disabled=true;clearTimeout(attente);attente=setTimeout(drawPierre,300)});
+$('gs').addEventListener('change',drawPierre);
+$('gsave').addEventListener('click',()=>{if(pierreBlob)saveFile(pierreBlob,fichierPierre())});
+$('ggive').addEventListener('click',()=>{if(pierreBlob)navigator.share({files:[new File([pierreBlob],fichierPierre(),{type:'image/png'})]}).catch(()=>{})});
+$('graver').addEventListener('click',e=>{if(e.target===$('graver'))$('graver').close()});
 function deplier(){
   const Q=X.pierre;$('gravure').replaceChildren(...[Q.vers,Q.sens,Q.regle].map((s,i)=>tag('p',i?{textContent:typo(s)}:{textContent:s,lang:'non'})),sources([['Völuspá, 28','https://heimskringla.no/wiki/V%C3%B6lusp%C3%A1'],['The Rune Blog','https://www.runforum.nordiska.uu.se/blog/bite-me-runestones/'],['The Viking Rune','https://www.vikingrune.com/write-in-futhark-runes-old-norse-guide/'],['Wikipedia','https://en.wikipedia.org/wiki/Runestone']]));
+  $('gsrc').replaceChildren(sources([['Nord et al., Fornvännen 2022','https://www.diva-portal.org/smash/get/diva2:1663401/FULLTEXT01.pdf'],['The Rune Blog','https://www.runforum.nordiska.uu.se/blog/bite-me-runestones/'],['Rune poem','https://en.wikipedia.org/wiki/Rune_poem'],['Ög 81','https://en.wikipedia.org/wiki/Greece_runestones']]));if($('graver').open)drawPierre();
+  $('ncsrc').replaceChildren(sources([['Gylfaginning, 12','https://openedda.is/gylfaginning/12/'],['Skáldskaparmál','https://www.sacred-texts.com/neu/pre/pre05.htm'],['Rune poem','https://en.wikipedia.org/wiki/Rune_poem']]));
   const k=LANGUES.indexOf(lang), P=(t,...a)=>tag('p',{},...a,typo(t)), B=t=>tag('b',{textContent:typo(t)+(lang==='fr'?'\u00a0: ':': ')}), pose=(id,l,...fin)=>$(id).replaceChildren(voix(X.ecoute.lire,()=>l),...l,...fin);
   const [intro,mois,autres]=RECITS.lunes[lang];pose('mnoms',[P(intro),...mois.map(([t],i)=>P(t,B(X.nomsLunes[i]))),...autres.map(([n,t])=>P(t,B(n)))],sources(RECITS.lunes.sources));
   const vieux=RECITS.vieux.map(v=>P(v[1+k]));$('vieux').replaceChildren(voix(X.ecoute.lire,()=>vieux),...vieux.flatMap((p,i)=>[p,sources(RECITS.vieux[i][0])]));
@@ -1508,10 +1582,12 @@ function feuilles(){
   });
   return [un,deux];
 }
+/* de quoi dessiner au trait, en millimètres : un tracé, un rond, une étoile */
+const trace=(x,d,w=.55,f='#fff')=>{const p=new Path2D(d);if(f){x.fillStyle=f;x.fill(p)}x.strokeStyle='#222';x.lineWidth=w;x.lineJoin=x.lineCap='round';x.stroke(p)}, rond=(a,b,q,w=q)=>`M${a-q} ${b}a${q} ${w} 0 1 0 ${2*q} 0a${q} ${w} 0 1 0 ${-2*q} 0`, point=(x,a,b,q)=>{x.fillStyle='#222';x.beginPath();x.arc(a,b,q,0,7);x.fill()};
+const etoile=(x,a,b,q,t=0)=>trace(x,Array.from({length:10},(_,i)=>{const r=i%2?q*.45:q,g=t+i*Math.PI/5-Math.PI/2;return `${i?'L':'M'}${(a+r*Math.cos(g)).toFixed(2)} ${(b+r*Math.sin(g)).toFixed(2)}`}).join('')+'Z');
 /* la feuille des petits : trente cases à remplir, une image à colorier, puis la vraie Lune */
 function feuillesPetits(){
   const N=X.nous.petits, nuits=lunaison(), long=d=>d.toLocaleDateString(X.locale,{timeZone:ZONE,day:'numeric',month:'long'}), court=d=>d.toLocaleDateString(X.locale,{timeZone:ZONE,weekday:'short',day:'numeric',month:'short'});
-  const trace=(x,d,w=.55,f='#fff')=>{const p=new Path2D(d);if(f){x.fillStyle=f;x.fill(p)}x.strokeStyle='#222';x.lineWidth=w;x.lineJoin=x.lineCap='round';x.stroke(p)}, rond=(a,b,q,w=q)=>`M${a-q} ${b}a${q} ${w} 0 1 0 ${2*q} 0a${q} ${w} 0 1 0 ${-2*q} 0`;
   const grille=(y,haut,f)=>nuits.forEach((n,i)=>f(n,15+i%5*36,y+(i/5|0)*haut));
   const visage=(x,a,b,q,k)=>{trace(x,rond(a,b,q),.35);x.fillStyle='#222';for(const c of [-1,1]){x.beginPath();x.arc(a+c*q*.36,b-q*.22,q*.11,0,7);x.fill()}trace(x,`M${a-q*.42} ${b+q*[.25,.4,.58][k]}Q${a} ${b+q*[.85,.4,.05][k]} ${a+q*.42} ${b+q*[.25,.4,.58][k]}`,.35,'')};
   const un=page(o=>{const {x}=o;
@@ -1520,19 +1596,18 @@ function feuillesPetits(){
     grille(y+7,36.5,(n,a,b)=>{x.save();x.scale(MM,MM);x.strokeStyle='#999';x.lineWidth=.25;x.strokeRect(a,b,36,36.5);trace(x,rond(a+18,b+16.6,9),.4);[0,1,2].forEach(k=>visage(x,a+8+k*10,b+31,3.4,k));x.restore();o.mot(court(n.jour),a+18,b+5.3,3.6,{align:'center',max:33,gras:'600'})})});
   const deux=page(o=>{const {x}=o;
     o.mot(N.t2,15,21,8,{font:'Metamorphous',max:180});o.bloc(N.s2,15,29,180,4.4);x.save();x.scale(MM,MM);
-    const etoile=(a,b,q,t=0)=>trace(x,Array.from({length:10},(_,i)=>{const r=i%2?q*.45:q,g=t+i*Math.PI/5-Math.PI/2;return `${i?'L':'M'}${(a+r*Math.cos(g)).toFixed(2)} ${(b+r*Math.sin(g)).toFixed(2)}`}).join('')+'Z');
     x.beginPath();x.rect(15,42,180,238);x.save();x.clip();
     /* la Lune, endormie */
     trace(x,rond(142,92,34),.8);for(const [a,b,q] of [[122,76,4.5],[163,79,3.2],[160,108,5],[127,109,3],[141,66,2.5]])trace(x,rond(a,b,q),.4);
     trace(x,'M125 90q5 5 10 0M149 90q5 5 10 0',.8,'');trace(x,'M133 101q9 8 18 0',.8,'');trace(x,'M142 92q3 4-1 5',.5,'');
-    for(const [a,b,q,t] of [[34,62,7,.2],[62,88,5,-.2],[88,58,6,.1],[28,112,5,.3],[185,52,5,-.1],[84,116,4.5,0],[186,140,5,.2],[56,140,4,.1],[104,142,3.5,-.2],[48,48,3,0],[108,48,3.2,.3]])etoile(a,b,q,t);
+    for(const [a,b,q,t] of [[34,62,7,.2],[62,88,5,-.2],[88,58,6,.1],[28,112,5,.3],[185,52,5,-.1],[84,116,4.5,0],[186,140,5,.2],[56,140,4,.1],[104,142,3.5,-.2],[48,48,3,0],[108,48,3.2,.3]])etoile(x,a,b,q,t);
     /* des nuages, puis des collines */
     trace(x,'M24 164a8 8 0 0 1 3-15a11 11 0 0 1 21-3a9 9 0 0 1 14 8a6 6 0 0 1 0 10z');trace(x,'M150 156a6 6 0 0 1 2-12a9 9 0 0 1 17-2a7 7 0 0 1 11 6a5 5 0 0 1 0 8z');
     trace(x,'M10 196Q50 168 100 188T200 180V290H10z');trace(x,'M10 222Q70 196 130 212T200 206V290H10z');
     /* le puits et ses pierres ; une étoile s'y reflète */
     trace(x,'M28 214V262a36 11 0 0 0 72 0V214z',.8);
     for(let i=0;i<4;i++){const y=214+i*12;trace(x,`M28 ${y+12}a36 11 0 0 0 72 0`,.45,'');for(let k=0;k<6;k++){const g=(k+(i%2?.5:0)+.5)/6*Math.PI,a=64-36*Math.cos(g),e=11*Math.sin(g);trace(x,`M${a.toFixed(1)} ${(y+e).toFixed(1)}v12`,.45,'')}}
-    trace(x,rond(64,214,39,13),.8);trace(x,rond(64,214,30,8.5),.6);etoile(58,214,4.2,.2);trace(x,'M70 210q6-2 12 1M72 217q5 2 11 0',.35,'');
+    trace(x,rond(64,214,39,13),.8);trace(x,rond(64,214,30,8.5),.6);etoile(x,58,214,4.2,.2);trace(x,'M70 210q6-2 12 1M72 217q5 2 11 0',.35,'');
     /* une chouette sur la margelle */
     trace(x,'M33 206c-7-3-9-14-6-22l4 3h8l4-3c3 8 1 19-6 22z',.6);trace(x,rond(31.5,191,2.8),.45);trace(x,rond(38.5,191,2.8),.45);x.fillStyle='#222';for(const a of [31.8,38.2]){x.beginPath();x.arc(a,191,.9,0,7);x.fill()}trace(x,'M34 194l1 2.5 1-2.5z',.35);trace(x,'M30 199q2 2 4 0q2 2 4 0M31 202.5q2 2 4 0q2 2 3 0',.35,'');
     /* Bil et Hjúki, la perche sur l'épaule et le seau entre eux */
@@ -1552,6 +1627,95 @@ function feuillesPetits(){
     o.bloc(N.grands,15,y+33*6+7,180,4)});
   return [un,deux,trois];
 }
+/* trois contes à colorier : le loup et la Lune, Thor et son panier, puis une pierre où écrire son prénom */
+const LETTRES=[['a','A'],['b','B, P'],['k','C, G, K, Q'],['t','D, T'],['i','E, I, J, Y'],['f','F'],['h','H'],['l','L'],['m','M'],['n','N'],['u','O, U, V, W'],['r','R'],['s','S, Z'],['th','TH']];
+function feuillesContes(){
+  const N=X.nous.contes, dessin=(titre,texte,f)=>page(o=>{const {x}=o;
+    o.mot(titre,15,21,8,{font:'Metamorphous',max:180});o.bloc(texte,15,28.5,180,4.2);x.save();x.scale(MM,MM);x.save();x.beginPath();x.rect(15,44,180,236);x.clip();f(x,o);x.restore();x.strokeStyle='#222';x.lineWidth=.6;x.strokeRect(15,44,180,236);x.restore()});
+  const sapin=(x,a,b,h)=>{trace(x,`M${a-h*.05} ${b}v${h*.14}h${h*.1}v${-h*.14}z`,.5);for(let i=0;i<3;i++){const y=b-i*h*.26,l=h*(.3-.065*i);trace(x,`M${a} ${y-h*.42}L${a+l} ${y}q${-l*.33} ${-h*.05} ${-l*.66} 0t${-l*.67} 0t${-l*.67} 0z`,.6)}};
+  /* Hati, le loup, bondit après la Lune */
+  const loup=dessin(N.t1,N.s1,x=>{
+    for(const [a,b,q,t] of [[30,58,5,.2],[60,72,3.6,-.2],[98,58,4.4,.1],[24,96,4,.3],[186,122,3.4,-.1],[186,160,4.4,0],[126,50,3,.2],[52,108,3,.1],[156,190,3.4,-.2],[80,86,2.8,0],[24,142,3.4,.2]])etoile(x,a,b,q,t);
+    /* la Lune, qui file en regardant derrière elle */
+    x.save();x.translate(15,-13);trace(x,rond(150,88,27),.8);for(const [a,b,q] of [[163,72,4],[168,95,3.2],[156,107,3.6],[147,66,2.2]])trace(x,rond(a,b,q),.4);
+    for(const a of [134,149]){trace(x,rond(a,84,4.4,5.4),.55);point(x,a-2,84.6,1.9)}trace(x,'M129 75.5q4-3 8-1.4M145 74q4-1.5 8 1.6',.7,'');trace(x,'M141 90q-3 3 1 4',.5,'');trace(x,rond(141,101,3.4,2.8),.6);
+    for(const [a,b,l] of [[106,74,11],[102,85,14],[106,96,11]])trace(x,`M${a} ${b}h${l}`,.5,'');x.restore();
+    /* le loup */
+    x.save();x.translate(36,147);x.rotate(-.2);x.scale(.92,.92);
+    trace(x,'M32 22C20 10 4 6-16 12L-8 16-20 21-9 23-17 30C0 34 18 34 32 32z',.75);trace(x,'M-4 17q14-2 26 6M-3 25q12-1 22 3',.4,'');
+    trace(x,'M40 34C34 46 24 48 12 50L0 54q-6 1-5 5q1 2 5 2h8C24 60 42 58 52 42z',.75);
+    trace(x,'M84 30C96 38 106 34 116 28q6-3 8 1q1 4-4 7C108 46 94 50 80 42z',.75);
+    trace(x,'M28 24C42 12 60 16 76 12L92 8 104 26 97 30 99 36 92 36 91 42 84 40C72 38 60 40 50 45C36 52 22 42 28 24z',.8);
+    trace(x,'M27 28C20 42 32 50 22 58L10 67q-5 3-3 6q2 2 6 1l8-2C34 66 46 58 50 43',.75);trace(x,'M10 72l2-3M15 71l2-3',.4,'');
+    trace(x,'M72 34C78 48 90 54 104 53l8-1q6 0 6 4t-6 4l-10 1C86 63 70 58 62 42',.75);trace(x,'M114 59l-3-3M109 60l-3-3',.4,'');trace(x,'M120 35l-3-3M124 32l-3-2',.4,'');
+    trace(x,'M40 22l4 4 3-5 4 5 4-5M60 24l4 4 3-5 4 5',.4,'');
+    trace(x,'M84 20C80 8 84 0 90-3L88-19 98-9C101-10 103-10 105-9L112-19 113-3C119 0 126 3 134 4q5 1 4 5q-1 4-6 4L116 15 128 20q5 3 1 6C120 31 110 29 104 26L101 32 97 26 92 30 90 24z',.8);
+    trace(x,'M91-13l1 7 4-1zM110-13l-4 5 5 2z',.45);trace(x,'M116 15L108 11M116 15q4 5 10 5.5M119 14.4l1.4 3 1.6-3.4M126 13.6l1.2 2.8 1.6-3',.5,'');
+    x.fillStyle='#222';x.beginPath();x.ellipse(135.4,5.6,2.6,2,.2,0,7);x.fill();trace(x,'M107 1q5-4 9 1q-4 3-9-1z',.5);point(x,112.4,1.2,1.2);trace(x,'M106-4q5-2 9 1',.7,'');trace(x,'M92 6l4 3-1 5 4 1',.45,'');
+    x.restore();
+    /* la montagne, la neige et les sapins */
+    trace(x,'M10 246L38 214l12 12 16-16 28 30 18-16 24 20 24-26 40 34V290H10z',.65);trace(x,'M30 223l5 4 4-4 5 5 4-3M58 218l5 5 4-4 5 5M152 226l5 4 4-4 5 5',.45,'');
+    trace(x,'M10 244Q60 224 110 240T200 236V290H10z',.65);for(const [a,b,h] of [[30,258,34],[52,266,26],[182,254,36],[160,266,25],[122,262,20]])sapin(x,a,b,h);
+    trace(x,'M10 272Q60 260 104 270T200 266V290H10z',.65);
+    trace(x,'M84 262v-11h20v11z',.6);trace(x,'M80 252l14-12 14 12z',.7);trace(x,'M91 262v-7h6v7z',.5);trace(x,'M100 243v-6h3.5v9',.5);trace(x,'M102 234q-4-4 0-7t-1-7',.4,'');
+  });
+  /* Thor traverse les rivières de glace, Aurvandil sur le dos */
+  const thor=dessin(N.t2,N.s2,x=>{
+    for(const [a,b,q,t] of [[28,56,4,.2],[58,62,3,-.2],[96,54,3.6,.1],[186,96,3.4,0],[26,92,3,.3],[126,70,3,.1],[188,132,3,.2],[112,88,2.6,0]])etoile(x,a,b,q,t);
+    /* l'orteil devenu étoile */
+    etoile(x,164,72,12,.1);for(let i=0;i<10;i++){const g=i*Math.PI/5+.1+Math.PI/10,c=Math.cos(g),d=Math.sin(g);trace(x,`M${164+c*11} ${72+d*11}L${164+c*(i%2?16:19)} ${72+d*(i%2?16:19)}`,.5,'')}
+    trace(x,'M10 226L34 200l20-36 20-30 30 50 24-26 26 30 22-24 24 30V290H10z',.6);trace(x,'M67 145l4 6 5-5 5 7M122 164l5 5 4-4 5 4',.45,'');
+    /* le panier et son passager */
+    trace(x,rond(72,128,36,9),.6);
+    trace(x,'M54 128C52 112 60 104 70 104S90 112 88 128z',.7);trace(x,rond(70,98,13),.7);trace(x,'M57 95C54 78 66 74 72 66C76 76 88 80 83 95Q70 88 57 95z',.7);trace(x,'M56 96q14-8 28 0l-1 4q-13-7-26 0z',.6);
+    trace(x,'M58 102C58 116 66 120 70 122C75 119 82 115 82 102Q76 106 70 105T58 102z',.6);trace(x,'M66 109.5q4 3 8 0',.5,'');point(x,65,99.6,1);point(x,75,99.6,1);trace(x,rond(70,102.4,2.1,1.7),.5);
+    trace(x,'M36 128L44 206Q72 218 100 206L108 128a36 9 0 0 1-72 0z',.8);trace(x,'M36 128a36 9 0 0 0 72 0v5a36 9 0 0 1-72 0z',.7);
+    for(let i=0;i<6;i++){const y=144+i*11,r=34-i*1.13;trace(x,`M${72-r} ${y}a${r} 8.5 0 0 0 ${2*r} 0`,.45,'')}for(let i=1;i<9;i++){const u=-36+i*8,e=9*Math.sqrt(1-(u/36)**2);trace(x,`M${72+u} ${133+e}L${72+u*.8} ${206+e*.5}`,.45,'')}
+    for(const a of [57,85])trace(x,`M${a-4.5} 124q4.5-4 9 0v8q-1 2-2.2 0q-1.1 2-2.3 0q-1.1 2-2.3 0q-1.2 2-2.2 0z`,.6);
+    /* la jambe qui dépasse, et l'orteil gelé */
+    trace(x,'M40 131C40 119 60 118 61 131L59 155H43z',.75);trace(x,'M43 150.5h16.4',.45,'');
+    for(const [a,q] of [[33,2.6],[37,2.4],[40.6,2.1]])trace(x,rond(a,161.6,q),.5);
+    trace(x,'M44.6 155C44 161 38 162 30 162.4C22 162 18.6 165 19 169.4q.6 4.6 8 4.4H53q8-.6 7-8L57.6 155z',.75);trace(x,'M31.6 163q3 5 0 10M20.4 166.6q2.4-2 5 0',.5,'');
+    trace(x,'M19.6 171l1.2 9 2-6 1.8 12 2-12 1.6 8 1.8-8.4',.6);for(const [a,b,c,d] of [[15,1,-3,0],[16.4,-5,-2.4,-2.4],[21,-8.6,-.6,-3]])trace(x,`M${a+2} ${168+b}l${c} ${d}`,.5,'');
+    /* Thor */
+    trace(x,'M100 236L104 262H122L125 240 130 262H148L152 236z',.7);
+    trace(x,'M150 160C166 162 176 174 176 190L170 212 158 208 160 192 150 184z',.75);trace(x,'M158 206l13 4q3 8-3 11q-9 3-12-5z',.7);trace(x,'M160 201l13 3.5',.5,'');
+    trace(x,'M102 160C94 178 92 206 92 240Q126 250 160 240C160 206 158 178 150 160Q126 146 102 160z',.8);trace(x,'M94 226Q126 236 159 226M93.4 232Q126 242 159.6 232',.45,'');
+    trace(x,'M92.6 212Q126 222 159.4 212V204Q126 214 93 204z',.7);trace(x,'M119 207h14v11h-14z',.6);trace(x,rond(126,212.5,2.6),.45);
+    trace(x,'M107 156L103 206 111 208 116 153zM145 156L149 206 141 208 136 153z',.6);
+    trace(x,'M102 161C88 166 80 182 86 194C92 203 104 200 111 194L107 183C102 185 100 182 102 178z',.75);trace(x,rond(112,187,7.4,7),.7);trace(x,'M108 184.6h7M107.6 188h7M108.4 191.2h6',.45,'');
+    /* le marteau, à la ceinture */
+    trace(x,'M146 208h5v24h-5z',.6);trace(x,'M138 230h21l3 5v9h-27v-9z',.75);trace(x,'M141 238l4-3 4 3 4-3 4 3',.45,'');
+    trace(x,rond(126,134,19,20),.75);for(const c of [-1,1])trace(x,`M${126+c*19} 132q${c*5}-2 ${c*4} 4t${-c*5} 4z`,.55);
+    trace(x,'M107 136C101 150 102 164 107 172q3 4 6-1q0 10 6 13q3 1 4-4q1 8 3 9t3-9q1 5 4 4q6-3 6-13q3 5 6 1C150 164 151 150 145 136C141 146 134 147 126 145C118 147 111 146 107 136z',.8);trace(x,'M110 152q0 10 3 19M117 154q1 14 6 26M135 154q-1 14-6 26M142 152q0 10-3 19',.45,'');
+    trace(x,'M126 143C120 140 114 142 109 149C116 150 122 151 126 146C130 151 136 150 143 149C138 142 132 140 126 143z',.65);trace(x,'M121.6 153.4q4.4 3 8.8 0',.6,'');
+    trace(x,'M122.6 138q-1.6 4 3.4 4t3.4-4',.6);for(const c of [-1,1]){trace(x,rond(126+c*7.4,133,2.7,3),.5);point(x,126+c*7,133.4,1.3);trace(x,`M${126+c*3.4} 127.4q${c*5}-3 ${c*9} .6`,1,'')}
+    trace(x,'M106 126C106 104 116 98 126 98S146 104 146 126Q126 117 106 126z',.8);trace(x,'M105 121Q126 112 147 121V128Q126 119 105 128z',.7);trace(x,'M126 98v17M116 101q-4 8-4 16M136 101q4 8 4 16',.45,'');for(const a of [111,118.5,126,133.5,141])point(x,a,121.6-3.2*(1-((a-126)/20)**2)+.9,.8);
+    /* la rivière et ses glaces */
+    trace(x,'M10 246q8-5 15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0V290H10z',.7);
+    for(const [a,b,l] of [[34,260,17],[176,258,15],[112,272,20],[62,276,12],[158,277,11]]){trace(x,`M${a-l} ${b}l${l*.4} ${-l*.34} ${l*.7} ${l*.1} ${l*.5} ${-l*.12} ${l*.4} ${l*.36} ${-l*.3} ${l*.3}h${-l*1.4}z`,.65);trace(x,`M${a-l} ${b}l${l*.5} ${l*.05} ${l*.6} ${-l*.08} ${l*.9} ${l*.03}`,.4,'')}
+    for(const [a,b] of [[66,256],[84,264],[142,262],[28,274],[186,272],[136,254]])trace(x,`M${a} ${b}q3-2.4 6 0t6 0`,.45,'');
+  });
+  /* une pierre à soi : le serpent dit « … a gravé les runes », et chaque lettre a sa rune en bas */
+  const pierre=dessin(N.t3,N.s3,(x,o)=>{
+    for(const [a,b,q,t] of [[25,56,4,.2],[186,60,4.4,-.1],[22,96,3,.1],[189,104,3.2,.3],[44,50,2.8,0],[164,50,3,.2]])etoile(x,a,b,q,t);
+    trace(x,'M32 222L34 112C34 72 66 54 104 52S176 74 177 112L180 222',.8);
+    trace(x,'M96 212H58Q42 212 42 196V114C42 80 72 62 105 62S169 80 169 114V196Q169 212 153 212H112L150 197.6Q154 196 154 190V116C154 90 130 77 105 77S57 90 57 116V190Q57 197 64 197H96',.8);
+    trace(x,'M95 197C101 191 111 193 116 200C120 205 126 204 125.4 199.6C125 196 120.4 197 121.6 200M124 206C121 210 113 209 107 209.6C113 211 117 213 120 216C113 219 103 215 95 212q4-7 0-15z',.8);trace(x,'M99.6 202.6q5-5 10 .6q-5 3-10-.6z',.55);point(x,104.8,202.6,1);
+    const creux=(k,a,b,H,g=0)=>{x.save();x.translate(a,b);x.rotate(g);const p=new Path2D(((k==='R'?RUNE_YR:Prenoms.TRACES[k])||[]).map(([c,d,e,f])=>`M${c*H*.95} ${-d*H}L${e*H*.95} ${-f*H}`).join(''));x.lineCap=x.lineJoin='round';x.strokeStyle='#222';x.lineWidth=H*.46;x.stroke(p);x.strokeStyle='#fff';x.lineWidth=H*.3;x.stroke(p);x.restore()};
+    [['r',49.6,150,-1.57],['i',49.6,133,-1.57],['s',50.6,113,-1.42],['t',59,91,-.85],['r',93,70.6,-.16],['u',114,70.4,.12],['n',134,75.6,.42],['a',151,88,.85],['R',160,107,1.3]].forEach(([k,a,b,g])=>creux(k,a,b,4.9,g));
+    for(const [a,b] of [[75,77-.6],[49.6,168],[161.6,126]])trace(x,`M${a-1.6} ${b-1.6}l3.2 3.2m0-3.2l-3.2 3.2`,.7,'');
+    for(const b of [178,187])trace(x,rond(49.6,b,2.6),.5);for(const b of [138,149,160,171,182,192])trace(x,rond(161.6,b,2.6),.5);
+    x.setLineDash([1.6,1.8]);trace(x,'M66 128H145M66 160H145',.45,'');x.setLineDash([]);
+    trace(x,'M88 104Q105 88 122 104Q105 120 88 104z',.7);trace(x,rond(105,104,5.6),.6);trace(x,rond(105,104,2),.5);
+    trace(x,'M76 176q7-4 14 0t14 0t14 0t14 0M84 183q6-3 12 0t12 0t12 0',.5,'');
+    for(let a=18;a<194;a+=5.5)trace(x,`M${a} 226q-1-5-3-7M${a} 226q0-6 1-9M${a} 226q2-4 4-5`,.4,'');
+    x.restore();x.save(); /* sous la pierre, la table des lettres */
+    x.setTransform(MM,0,0,MM,0,0);x.fillStyle='#fff';x.fillRect(15.3,226,179.4,53.7);trace(x,'M15 226H195',.6,'');
+    LETTRES.forEach(([k,t],i)=>{const a=15+(i%7+.5)*180/7,b=236.5+(i/7|0)*26.5;creux(k,a,b,6.6);x.restore();x.save();x.setTransform(1,0,0,1,0,0);o.mot(t,a,b+13.4,4.8,{gras:'600',max:24,align:'center'});x.setTransform(MM,0,0,MM,0,0)});
+  });
+  return [loup,thor,pierre];
+}
 /* un PDF tout simple : une image A4 par page */
 async function pdf(pages){
   const code=new TextEncoder(), bouts=[], ou=[]; let n=0;
@@ -1569,6 +1733,8 @@ $('nfeuille').addEventListener('click',async()=>{const N=X.nous.nuits,dit=t=>{$(
   try{await document.fonts?.load('600 30px Alegreya').catch(()=>{});saveFile(await pdf(feuilles()),`${N.fichier}-${civil(date())}.pdf`);dit(N.prete+' '+N.prive)}catch{dit(N.rate)}});
 $('npetits').addEventListener('click',async()=>{const N=X.nous.petits,dit=t=>{$('npfait').textContent=typo(t)};
   try{await document.fonts?.load('600 30px Alegreya').catch(()=>{});saveFile(await pdf(feuillesPetits()),`${N.fichier}-${civil(date())}.pdf`);dit(N.prete+' '+X.nous.nuits.prive)}catch{dit(X.nous.nuits.rate)}});
+$('ncontes').addEventListener('click',async()=>{const N=X.nous.contes,dit=t=>{$('ncfait').textContent=typo(t)};
+  try{await document.fonts?.load('30px Metamorphous').catch(()=>{});saveFile(await pdf(feuillesContes()),`${N.fichier}.pdf`);dit(N.prete)}catch{dit(X.nous.nuits.rate)}});
 for(const id of ['nousb','nousm'])$(id).addEventListener('click',openNous);
 
 /* ---------- zodiaque : rien de ce qu'on y écrit n'est gardé ni envoyé ---------- */
@@ -1653,7 +1819,7 @@ function readZodiac(){
   const when=first(d.toLocaleDateString(X.locale,{timeZone:p.tz,day:'numeric',month:'long',year:'numeric'}))+(exact?', '+d.toLocaleTimeString(X.locale,{timeZone:p.tz,hour:'2-digit',minute:'2-digit'}).replace(':',lang==='fr'?'\u00a0h\u00a0':':'):'');
   $('sign').replaceChildren(tag('div',{},...suns.map(glyph)),tag('b',{textContent:X.soleilEn(signNames(suns))}),tag('span',{textContent:`${when}, ${p.id==='ici'?X.ici:p[lang]}`}),
     ...(suns.length>1?[tag('span',{textContent:typo(X.zDeuxSignes)})]:[tag('span',{textContent:X.zSigne(X.elements[Zodiaque.element(suns[0])],X.traits[suns[0]])}),tag('span',{textContent:typo(X.zVrai(skyConst(list[0].lon,0,d)))})]));
-  $('who').hidden=!who; if(who){const l=nameSense();$('who').replaceChildren(tag('b',{textContent:who}),nameRunes(46),...(l.length?l:[typo(X.prenomInconnu)]).map(t=>tag('span',{textContent:t})),l.length?'':tag('a',{className:'plain',href:PROPOSE+'prenom.yml',target:'_blank',rel:'noopener',textContent:X.proposeSens}),Prenoms.runes(who).length?tag('button',{className:'plain',type:'button',textContent:X.stlOuvrir,onclick:openName}):'',tag('small',{className:'n',textContent:nameCount()}),tag('small',{textContent:typo(X.prenomNote)}))}
+  $('who').hidden=!who; if(who){const l=nameSense();$('who').replaceChildren(tag('b',{textContent:who}),nameRunes(46),...(l.length?l:[typo(X.prenomInconnu)]).map(t=>tag('span',{textContent:t})),l.length?'':tag('a',{className:'plain',href:PROPOSE+'prenom.yml',target:'_blank',rel:'noopener',textContent:X.proposeSens}),Prenoms.runes(who).length?tag('button',{className:'plain',type:'button',textContent:X.stlOuvrir,onclick:openName}):'',Prenoms.runes(who).length?tag('button',{className:'plain',type:'button',textContent:X.graver.ouvrir,onclick:openPierre}):'',tag('small',{className:'n',textContent:nameCount()}),tag('small',{textContent:typo(X.prenomNote)}))}
   const dehors=birth&&cielJour?Astro.zodiac(new Date()):null; $('wheel').replaceChildren(wheel({list,a,dehors}));
   const colon=lang==='fr'?'\u00a0: ':': ', row=(pic,name,sign,...lines)=>tag('div',{className:'row'},pic,tag('b',{},name,colon,...sign),...lines.map(t=>tag('span',{},...[t].flat())));
   /* un mot souligné : on le touche, son sens s'ouvre sous la ligne ; on le touche encore, il se referme */
@@ -1853,7 +2019,7 @@ function speak(){
   X=TEXTES[lang];document.documentElement.lang=lang;document.title=X.titre;document.querySelector('meta[name=description]').content=X.description;
   for(const e of document.querySelectorAll('[data-t]'))e.textContent=typo(e.dataset.t.split('.').reduce((o,k)=>o[k],X));
   deplier();
-  for(const e of document.querySelectorAll('[data-al]'))e.setAttribute('aria-label',X[e.dataset.al]);
+  for(const e of document.querySelectorAll('[data-al]'))e.setAttribute('aria-label',e.dataset.al.split('.').reduce((o,k)=>o[k],X));
   for(const e of document.querySelectorAll('[data-ph]'))e.placeholder=X[e.dataset.ph];
   water.setAttribute('aria-label',X.eau);$('langs').replaceChildren(...Object.keys(LANGS).filter(l=>l!==lang).map(l=>{const b=document.createElement('button');b.className='plain';b.lang=l;b.textContent=LANGS[l];b.onclick=()=>choose(l);return b}));
   /* Narbonne en tête ; l'Espagne d'abord pour qui lit en espagnol */
