@@ -640,6 +640,7 @@ with sync_playwright() as p:
         q.locator('#stele').scroll_into_view_if_needed()
         verifie('la pierre et les noms', q.is_visible('#stele p') and 'Odin' in q.inner_text('#stele p').replace('í', 'i') and 'Torvast' in q.inner_text('.tale small') and 'Claude' in q.inner_text('.tale small') and q.locator('.tale small').count() == 1, l)
         verifie('le reste replié', q.locator('.tale details').count() == 5 and q.locator('.tale details[open]').count() == 0 and not q.is_visible('[data-t=notes]'), l)
+        q.wait_for_function("document.querySelector('#stele canvas').height !== 150")  # la pierre se dessine à son approche
         verifie('la pierre est gravée', q.evaluate("(() => { const c = document.querySelector('#stele canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let rouge = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 110 && d[i] - d[i + 1] > 60) rouge++; return rouge })()") > 800, l)
         clair = "(() => { const c = document.querySelector('#stele canvas'), d = c.getContext('2d').getImageData(c.width * .3 | 0, c.height * .6 | 0, c.width * .4 | 0, 20).data; let t = 0; for (let i = 0; i < d.length; i += 4) t += d[i]; return t / d.length * 4 })()"
         avant, halo = q.evaluate(clair), q.evaluate("+document.documentElement.style.getPropertyValue('--nuit')")

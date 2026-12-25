@@ -1335,7 +1335,7 @@ function herbe(x,{x0,x1,sol,haut,rangs,jour=0,alea,bord=0,seme=1}){
         const cx=u+e*k*.10, cy=b-k*.62, tx=u+e*k*.62, ty=b-k*(1-Math.abs(e)*.22);x.beginPath();x.moveTo(u-l,b);x.quadraticCurveTo(cx-l*.8,cy,tx,ty);x.quadraticCurveTo(cx+l*.8,cy,u+l,b);x.fill()}}}
 }
 function stele(){
-  const e=$('stele'), c=e.firstElementChild; e.classList.add('gravee'); const w=e.clientWidth, h=e.clientHeight, D=Math.min(devicePixelRatio||1,2.5); if(!w)return;
+  const e=$('stele'), c=e.firstElementChild, w=e.clientWidth, h=e.clientHeight, D=Math.min(devicePixelRatio||1,2.5); if(!w)return;
   steleJour=teinte.day||0;c.width=w*D;c.height=h*D;const x=c.getContext('2d');x.scale(D,D);graver(x,w,h,D,{mots:VERS.map(v=>[...v].map(l=>l==='þ'?'th':l)),jour:teinte.day||0,halo:(teinte.day||0)<.5?'255,104,62':null});
 }
 /* la même main grave les vers d'Odin et un prénom : des mots en runes, une couleur par mot, une bande peinte ou non, un motif sous l'arche */
@@ -1410,7 +1410,8 @@ function graver(x,w,h,D,{mots,jour=0,peint=()=>ROUGE,bande='rgba(255,252,240,.10
 }
 /* la pierre ne se dessine qu'à son approche : la page s'ouvre sans l'attendre ; quand le jour ou la nuit vient, elle change de lumière */
 function steleTard(){if(Math.abs((teinte.day||0)-steleJour)<.04)return;clearTimeout(steleAttente);steleAttente=setTimeout(()=>{if(steleVue)stele()},200)}
-new IntersectionObserver(l=>{const deja=steleJour>=0;steleVue=l.at(-1).isIntersecting;if(!steleVue)return;if(deja)steleTard();else{steleJour=teinte.day||0;new ResizeObserver(()=>stele()).observe($('stele'))}},{rootMargin:'900px'}).observe($('stele'));
+$('stele').classList.add('gravee');
+new IntersectionObserver(l=>{const deja=steleJour>=0;steleVue=l.at(-1).isIntersecting;if(!steleVue)return;if(deja)steleTard();else{steleJour=teinte.day||0;new ResizeObserver(()=>requestAnimationFrame(stele)).observe($('stele'))}},{rootMargin:'900px'}).observe($('stele'));
 
 /* ---------- graver un prénom : la formule d'un graveur viking, « … rist runaʀ », et quatre couleurs retrouvées sur des pierres ---------- */
 const RUNE_YR=[[0,-1,0,1],[0,0,-.6,-.9],[0,0,.6,-.9]], SUIE='#26231f', CHAUX='#f4efe0';
@@ -1941,7 +1942,7 @@ const PROPOSE='https://github.com/Torvast/puits-de-mimir/issues/new';
 const ADRESSE=['torvast','t-core.fr'].join('@');
 function lettre(k){
   const [objet,corps]=X.ecrit.lettres[k], E=encodeURIComponent, version=document.querySelector('script[src*="textes.js"]')?.src.split('=')[1]||'';
-  return `mailto:${ADRESSE}?subject=${E(objet)}&body=${E((corps+(k==='idee'?`\n\n---\n${X.ecrit.joint}\n${lang}, ${version}, ${innerWidth} × ${innerHeight}\n${navigator.userAgent}`:'')).replace(/\n/g,'\r\n'))}`;
+  return `mailto:${ADRESSE}?subject=${E(objet)}&body=${E((corps+(k==='idee'?`\n\n---\n${X.ecrit.joint}\n${[lang,version,innerWidth+' × '+innerHeight].filter(Boolean).join(', ')}\n${navigator.userAgent}`:'')).replace(/\n/g,'\r\n'))}`;
 }
 $('adresse').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(ADRESSE);b.textContent=X.ecrit.copiee}catch{b.textContent=ADRESSE}});
 /* le fichier entier se charge, quel que soit le prénom : même le serveur ne sait pas lequel on cherche */
