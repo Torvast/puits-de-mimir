@@ -1092,8 +1092,8 @@ function peindre(v){
   x.restore(); neuve=true; calm=0;
 }
 /* un pas de vol ; le point visé glisse de sa vraie place au milieu de l'eau, avec un léger tour, jamais le même d'une étape à l'autre */
-function vole(dt,t){
-  const v=vol; v.p=still?v.vers:clamp(v.p+(v.vers?dt/v.aller:-dt/1250)); calm=0;
+function vole(t){ /* le temps écoulé, et non le nombre d'images : même durée sur un écran rapide ou un appareil lent */
+  const v=vol, dt=Math.min(t-(v.t??t),250); v.t=t; v.p=still?v.vers:clamp(v.p+(v.vers?dt/v.aller:-dt/1250)); calm=0;
   if(!v.p&&!v.vers){const o=v.suite;vol=null;oeil=PLAT;drawSky();boutonLoupe();if(o&&balade)vise(o);return}
   const e=v.p<.5?4*v.p**3:1-(2-2*v.p)**3/2, z=v.Z**e, a=v.tour*Math.sin(Math.PI*e), sx=(v.x-.5)*(1-e), sy=(v.y-.5)*(1-e), ca=Math.cos(a), sa=Math.sin(a), n=clamp((e-.12)/.4);
   oeil={z,a,sx:sx+.5,sy:sy+.5,x:v.x-(ca*sx-sa*sy)/z,y:v.y-(sa*sx+ca*sy)/z,w:clamp((e-.1)/.45),n,r:v.ph?0:v.r/2*(z/v.Z)**.7,t:still?3:t/1000%3600};
@@ -1120,7 +1120,7 @@ function frame(t){
   if(gap<200&&energy>.0012){slow=slow*.98+gap*.02;if(slow>25&&fine>.45){fine*=.75;slow=12;water.width=W*dpr*fine;water.height=H*dpr*fine}} /* même vitesse sur un écran à 60, 90 ou 120 Hz */
   if(!still&&t>nextDrip){nextDrip=t+6000+Math.random()*7000;const a=Math.random()*6.28,r=.2+Math.random()*.25;drop(.5+r*Math.cos(a),.5+r*Math.sin(a),.32)}
   if(!still) meteors(t);
-  if(vol) vole(Math.min(gap,60),t);
+  if(vol) vole(t);
   const wet=energy>.0012; while(acc>=16){acc-=16.6;if(wet)step()} acc=Math.max(0,acc);
   if(wet) calm=0; else calm++;
   if(warmRunes(t)>0&&!still||RUNES.some(o=>o.heat>.02||o.call)) calm=0;
