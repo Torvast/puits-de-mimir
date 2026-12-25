@@ -92,6 +92,13 @@ main{max-width:620px;margin:0 auto;padding:0 18px 48px}
 .duo button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--field);line-height:1.25;text-align:center}
 .duo svg{margin-bottom:4px;color:var(--moss)}.duo b{font:400 18px/1.25 Metamorphous,Georgia,serif}.duo span{font-size:15px;color:var(--soft)}
 .duo .large{grid-column:1/-1}
+#balade{margin:0 0 16px;padding:12px 14px 14px;border:1px solid var(--line);border-radius:14px;background:var(--field)}#balade[hidden]{display:none}
+#balade>small{display:block;color:var(--soft);font-size:15px}#bcorps b{display:block;font:400 23px/1.25 Metamorphous,Alegreya,Georgia,serif;margin:2px 0 6px}#bcorps p{margin:0 0 10px}#balade .n{font-size:15px}#balade .lu{box-shadow:none}#bcorps{outline:0}
+#bacts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}#bacts .pas{min-width:44px}#bacts .voix,#bacts .pas{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:none;color:inherit;text-decoration:none}#bacts .voix{color:var(--moss);border-color:var(--moss)}
+#bautres:not(:empty){margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}#bautres p{margin:0 0 4px;color:var(--soft)}#bautres .plain{display:block;padding-inline:0;text-align:start}#bquit{display:block;margin:6px 0 0;padding-inline:0}
+.promene #say,.promene #near,.promene #tonight{display:none}
+/* pendant la promenade, le puits reste en vue au-dessus du texte */
+@media (min-height:561px){.promene #stage{position:sticky;top:0;z-index:3;height:min(100vw,42vh,720px);height:min(100vw,42svh,720px)}.promene #balade{scroll-margin-top:calc(min(100vw,42vh,720px) + 6px);scroll-margin-top:calc(min(100vw,42svh,720px) + 6px)}}
 #maree{margin:0 0 14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--field)}#maree .row{border:0;padding:0 0 8px}#maree small{display:block;color:var(--soft);font-size:15px;line-height:1.35;text-align:center}.onde{display:block;width:100%;margin:0 0 6px}
 #nous>p{margin:0 0 12px}#sujets summary{padding:8px 0;box-sizing:border-box}#sujets details{margin:0}#sujets details:last-child{border-bottom:1px solid var(--line)}#sujets summary b{flex:1 1 auto;font:400 18px/1.25 Metamorphous,Georgia,serif}#sujets p{margin:0 0 10px;font-size:17px;line-height:1.45;color:var(--ink)}#sujets .n{font-size:15px;color:var(--soft)}#sujets a{color:var(--moss)}
 .avis{flex:none;padding:2px 9px;border:1px solid var(--line);border-radius:11px;color:var(--soft);font-size:14px;line-height:1.3}.avis.certain{border-color:var(--moss);background:var(--moss);color:var(--on)}.avis.discute{border-color:var(--moss);color:var(--moss)}
@@ -151,11 +158,13 @@ details[open] summary::before{content:"\2212"}
 </style>
 <main>
   <div id="say" aria-live="polite"><b>Touche l'eau</b><span>Chaque étoile a une date.</span></div>
+  <section id="balade" aria-labelledby="btitre" hidden><small id="btitre"></small><div id="bacts"></div><div id="bcorps" aria-live="polite" tabindex="-1"></div><div id="bsources"></div><div id="bautres"></div><button type="button" class="plain" id="bquit" data-t="balade.quitter">Quitter la promenade</button></section>
   <button class="go" id="tonight" data-t="cetteNuit" hidden>Voir cette nuit</button>
   <div id="listen" role="group" aria-label="Son" data-al="son" hidden><button id="snd"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13l-4.5 4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span></span></button><button id="mus" data-t="musique" hidden>Musique</button><button id="run" data-t="chantRunes" hidden>Chant des runes</button></div>
   <div id="near" role="group" aria-label="Astres visibles" data-al="astres"></div>
   <a class="up" id="up" href="https://torvast.github.io/ciel-de-narbonne/"><b data-t="lever">Lever les yeux</b><span data-t="leverAide">Le même ciel, au même instant, vu depuis le sol</span></a>
   <div class="duo">
+    <button id="baladeb" class="large"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5l4.2-7.2M9.8 10.6l4.8 1.7M16.2 11.2l2.6-5.4" stroke-dasharray="1.5 2.6"/><circle cx="3.4" cy="20.4" r="1.4"/><circle cx="8.9" cy="10.4" r="1.6"/><circle cx="15.7" cy="12.7" r="1.4"/><path d="M19.5 1.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><b data-t="balade.titre">Promenade guidée</b><span data-t="balade.aide">D'étoile en étoile, avec leurs histoires</span></button>
     <button id="eveb"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 2.6 0 0 0 16 0a8 2.6 0 0 0-16 0v5c0 1.5 3.6 2.7 8 2.7s8-1.2 8-2.7v-5M12 2.5l.9 2.3 2.3.9-2.3.9L12 8.9l-.9-2.3-2.3-.9 2.3-.9zM5 5.5v.01M19 4v.01M18 8.5v.01"/></svg><b data-t="soir">Ce soir dans le puits</b><span data-t="soirAide">Lune, planètes, étoiles filantes</span></button>
     <button id="moons"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e9e4d2"/><path d="M12 2a10 10 0 0 0 0 20 13 13 0 0 1 0-20" fill="#b4502f"/></svg><b data-t="lunes">Les pleines lunes</b><span id="nextmoon"></span></button>
     <button id="nousb"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2.5a5.6 5.6 0 1 0 0 9.8 6.6 6.6 0 0 1 0-9.8M2.5 17c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.7 0 3.2-1.6 4.7 0 3.2 1.6 4.8 0M5 21c1.5-1.3 3-1.3 4.6 0s3.2 1.3 4.8 0 3.1-1.3 4.6 0"/></svg><b data-t="nous.titre">La Lune et nous</b><span data-t="nous.aide">Marées, sommeil, cycles : le vrai et le conte</span></button>
@@ -353,8 +362,8 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=7"></script>
-<script src="textes.js?v=26"></script>
-<script src="recits.js?v=1"></script>
+<script src="textes.js?v=27"></script>
+<script src="recits.js?v=2"></script>
 <script src="sons.js?v=3"></script>
 <script src="zodiaque.js?v=2"></script>
 <script src="prenoms.js?v=4"></script>
@@ -672,6 +681,10 @@ function drawSky(){
     }
     bodies.push({name:'Lune',dist:moon.dist,shadow:moon.shadow,x,y,alt:moon.alt,az:moon.az,lit:moon.lit,seen:true,waxing:moon.waxing});
   }
+  if(balade?.rang>0){ /* le chemin déjà fait, en pointillés, d'une étape à l'autre */
+    const pts=balade.l.slice(0,balade.rang).map(e=>{if(!e.astre.ra)return bodies.find(b=>b.name===e.nom);const h=A.altaz(e.astre.ra,e.astre.dec);return h.alt>0&&{x:proj(h.alt,h.az)[0],y:proj(h.alt,h.az)[1]}}).filter(Boolean);
+    g.save();g.strokeStyle='rgba(240,212,140,.95)';g.lineWidth=5;g.lineCap='round';g.setLineDash([1,15]);g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.stroke();g.restore();
+  }
   if(sel){const s=[...bodies,...placed].find(p=>p.name===sel.name&&p.id===sel.id); if(s){if(sel.wanted){s.wanted=sel.wanted;s.turned=sel.turned}sel=s;
     g.strokeStyle='#b7cb74';g.lineWidth=3;g.beginPath();g.arc(s.x,s.y,s.name==='Soleil'?50:BIG(s)?38:21,0,7);g.stroke();
     const name=label(s);if(name){g.font='600 38px Alegreya,Georgia,serif';const w=g.measureText(name).width,left=s.x>C;g.fillStyle='#e6ebe3';g.shadowColor='#08101c';g.shadowBlur=10;const o=s.name==='Soleil'?62:BIG(s)?50:34;
@@ -703,8 +716,9 @@ const LATIN={Ari:'Aries',Tau:'Taurus',Gem:'Gemini',Cnc:'Cancer',Leo:'Leo',Vir:'V
 const cname=o=>(lang==='en'&&LATIN[o.con]||CON[lang]?.[o.con]||o.con).replace(/\u2005/g,' ');
 const link=(t,f)=>{const b=document.createElement('button');b.className='plain';b.textContent=t;b.onclick=()=>f(b);return b};
 /* o : l'étoile dont on parle, pour proposer sa carte et son lien */
-let conte='', conteOuvert=false;
+let conte='', conteOuvert=false, balade=null;
 const say=(b,t,o)=>{
+  if(balade&&!balade.va)finBalade();
   const vieux=$('say').querySelector('.lire');if(vieux&&vieux.dataset.de!==lang+conte){if(enLecture&&vieux.contains(enLecture))taire();vieux.remove()}
   $('say').querySelector('.links')?.remove(); $('say').querySelector('.zs')?.remove(); $('say').children[0].textContent=b; $('say').children[1].textContent=t;
   if(!o) return; const d=document.createElement('div'); d.className='links';
@@ -1175,17 +1189,17 @@ const voix=(nom,morceaux)=>{const b=tag('button',{type:'button',className:'plain
 parole?.addEventListener?.('voiceschanged',()=>{for(const b of document.querySelectorAll('.voix'))b.hidden=!voixDici()});
 function taire(){
   lecture++; if(!enLecture)return;
-  enLecture.lastChild.textContent=enLecture.dataset.nom;enLecture=phrase=null;document.querySelector('.lu')?.classList.remove('lu');parole.cancel();Sons.baisse(false);
+  enLecture.lastChild.textContent=enLecture.dataset.nom;enLecture=phrase=null;document.querySelector('.lu')?.classList.remove('lu');parole.cancel();Sons.baisse(false);eveil(false);
 }
 /* les morceaux se lisent l'un après l'autre, phrase par phrase ; celui qu'on entend est éclairé. Une fonction prépare la page, puis rend son morceau. */
 function lire(b,morceaux){
   const arret=enLecture===b, v=voixDici(); taire(); if(arret||!v)return;
-  const n=lecture, l=[...morceaux()]; let phrases=[];enLecture=b;b.lastChild.textContent=X.ecoute.arret;Sons.baisse(true);
+  const n=lecture, l=[...morceaux()]; let phrases=[];enLecture=b;b.lastChild.textContent=b.dataset.arret||X.ecoute.arret;Sons.baisse(true);
   const suite=()=>{
     if(n!==lecture)return;
     while(!phrases.length){
       if(!l.length)return taire();
-      const m=l.shift(), e=typeof m==='function'?m():m; document.querySelector('.lu')?.classList.remove('lu');e.classList.add('lu');e.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});
+      const m=l.shift(), e=typeof m==='function'?m():m; document.querySelector('.lu')?.classList.remove('lu');e.classList.add('lu');if(e.id!=='bcorps')e.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});
       phrases=e.innerText.replace(/\s*\n+\s*/g,'. ').replace(/([.,:;!?])\. /g,'$1 ').replace(/ · /g,', ').match(/.+?(?:[.!?]+(?=\s|$)|$)/g)||[];
     }
     phrase=new SpeechSynthesisUtterance(phrases.shift().trim());phrase.voice=v;phrase.lang=v.lang;phrase.rate=.96;phrase.onend=suite;phrase.onerror=()=>{if(n===lecture)taire()};parole.speak(phrase);
@@ -1193,6 +1207,81 @@ function lire(b,morceaux){
   suite();
 }
 addEventListener('pagehide',taire);
+
+/* ---------- la promenade guidée : le puits va d'étoile en étoile et raconte ; cinq chemins (RECITS.chemins), choisis selon le ciel du lieu ---------- */
+const HAUT=10, POING=[['EarthSky','https://earthsky.org/astronomy-essentials/sky-measurements-degrees-arc-minutes-arc-seconds/'],['National Park Service','https://www.nps.gov/articles/dark-adaptation-of-the-human-eye-and-the-value-of-red-flashlights.htm']];
+const astreDe=n=>S.find(s=>s.name===n), haut=(A,n)=>{const s=astreDe(n);return s?A.altaz(s.ra,s.dec).alt:-90};
+/* pour chaque chemin, le moment de la nuit où le plus d'étapes sont levées ; le premier, s'il y en a plusieurs */
+function cheminsDuSoir(debut){
+  const l=RECITS.chemins.map(c=>({c,n:0,d:null,ici:0}));
+  for(let m=0;m<=960;m+=30){const d=new Date(+debut+m*6e4),A=Astro.at(d,LAT,LON);if(m&&A.sun.alt>-10)break;
+    for(const o of l){const n=o.c.etapes.filter(([nom])=>haut(A,nom)>=HAUT).length;if(!m)o.ici=n;if(n>o.n){o.n=n;o.d=d}}}
+  return l.filter(o=>o.n>=4).map(o=>o.ici>=4&&o.n-o.ici<2?{...o,n:o.ici,d:debut}:o); /* une étoile de plus ne vaut pas d'attendre */
+}
+const separation=(a,b)=>{const k=Math.PI/180;return Math.acos(clamp(Math.sin(a.alt*k)*Math.sin(b.alt*k)+Math.cos(a.alt*k)*Math.cos(b.alt*k)*Math.cos((a.az-b.az)*k),-1))/k};
+/* les étapes levées à cet instant, puis la Lune et la planète la mieux placée */
+function etapesDe(c){
+  const A=Astro.at(date(),LAT,LON), k=LANGUES.length, l=c.etapes.filter(([n])=>haut(A,n)>=HAUT).map(([nom,reperes,lu,...dit])=>({nom,astre:astreDe(nom),dit:reperes.every(n=>haut(A,n)>0)?dit.slice(0,k):null,lu}));
+  const vues=bodies.filter(b=>b.seen&&b.alt>=HAUT&&RECITS.astres[b.name]), lune=vues.find(b=>b.name==='Lune'), rangs=['Vénus','Jupiter','Mars','Saturne','Mercure'], pl=vues.filter(b=>rangs.includes(b.name)).sort((a,b)=>rangs.indexOf(a.name)-rangs.indexOf(b.name))[0];
+  if(pl)l.push({nom:pl.name,astre:{},vu:pl,errant:'planete',lu:[]}); if(lune)l.push({nom:'Lune',astre:{},vu:lune,errant:'lune',lu:[]});
+  return l;
+}
+/* l'écran reste allumé pendant l'écoute, si l'appareil le permet */
+let veille=null; const eveil=oui=>{if(!oui){veille?.then(v=>v?.release()).catch(()=>{});veille=null}else veille??=navigator.wakeLock?.request('screen').catch(()=>null)};
+function finBalade(){if(!balade)return;if(enLecture&&$('balade').contains(enLecture))taire();eveil(false);balade=null;$('balade').hidden=true;document.documentElement.classList.remove('promene');drawSky()}
+function partir(o){ /* o : un chemin de cheminsDuSoir ; sans lui, le mieux levé */
+  if(!S.length)return say(...X.tait);
+  let debut=date(), jour='';
+  if(Astro.at(debut,LAT,LON).sun.alt>-10){const n=nuitNoire();if(n.a>-6)return say(...X.nuitNon);debut=n.d;jour='jour'}
+  /* une heure d'attente coûte une étape ; un chemin choisi dans la liste garde la liste */
+  const l=o&&balade?balade.tous:cheminsDuSoir(debut); o??=[...l].sort((a,b)=>(+a.d-+b.d)/36e5+(b.n-a.n))[0]; if(!o)return say(...X.balade.rien);
+  taire(); if(Math.abs(o.d-debut)>9e5)jour='plusTard';
+  balade=null; sel=null; if(Math.abs(o.d-date())>1e3)goTo(o.d); drawSky();
+  balade={c:o.c,rang:-1,l:etapesDe(o.c),tous:l,autres:l.filter(a=>a.c!==o.c),note:jour,va:false};
+  document.documentElement.classList.add('promene');$('balade').hidden=false;accueilBalade();enVue();$('bcorps').focus({preventScroll:true});
+}
+const enVue=()=>$('balade').scrollIntoView({block:'start',behavior:still?'auto':'smooth'});
+const nomChemin=c=>c.noms[LANGUES.indexOf(lang)], recitDe=n=>RECITS.astres[n][1+LANGUES.indexOf(lang)];
+const pas=(nom,f,c='pas')=>tag('button',{type:'button',className:c,textContent:nom,onclick:f});
+function autresChemins(){
+  const l=balade.autres;$('bautres').replaceChildren(...l.length?[tag('p',{textContent:X.balade.autres}),...l.map(o=>pas(nomChemin(o.c)+(Math.abs(o.d-date())>9e5?', '+X.balade.vers(hourOf(o.d)):''),()=>partir(o),'plain'))]:[]);
+}
+/* écouter : le puits lit l'étape, passe à la suivante, et ainsi jusqu'au bout */
+function voixBalade(nom){
+  const b=voix(nom,()=>{eveil(true);return [...balade.rang<0?[()=>$('bcorps')]:[],...balade.l.map((_,i)=>i).slice(Math.max(0,balade.rang)).map(i=>()=>{etape(i,i===balade?.rang);return $('bcorps')}),()=>{finChemin();return $('bcorps')}]}); b.dataset.arret=X.balade.stop; return b;
+}
+function accueilBalade(){
+  const B=X.balade, b=balade, signes=b.l.reduce((n,e)=>n+recitDe(e.nom).length+(e.dit?e.dit[0].length:60)+110,300);
+  $('btitre').textContent=B.titre;
+  $('bcorps').replaceChildren(tag('b',{textContent:nomChemin(b.c)}),tag('p',{textContent:typo([b.note?B[b.note](hourOf(date())):'',B.intro(b.l.length,Math.max(1,Math.round(signes/840)))].filter(Boolean).join(' '))}));
+  $('bsources').replaceChildren();boutons(pas(B.depart,()=>{taire();etape(0)},'go'));autresChemins();
+}
+/* les boutons ne changent pas pendant l'écoute, pour garder « Arrêter la lecture » sous le doigt */
+function boutons(...l){
+  const doigt=$('bacts').contains(document.activeElement)&&document.activeElement!==enLecture, v=enLecture&&$('bacts').contains(enLecture)?enLecture:voixBalade(balade.rang<0?X.balade.voix:X.ecoute.lire);
+  for(const e of [...$('bacts').children])if(e!==v)e.remove(); if(!v.parentNode)$('bacts').append(v); $('bacts').prepend(...l); if(doigt)l.at(-1).focus({preventScroll:true});
+}
+function etape(i,sur){ /* sur : la même étape, réécrite sans bouger */
+  const B=X.balade, b=balade, e=b.l[i], avant=i&&b.l[i-1]; b.rang=i; b.va=true;
+  const A=Astro.at(date(),LAT,LON), place=x=>x.astre.ra===undefined?bodies.find(p=>p.name===x.nom)||{...x.vu}:{...x.astre,...A.altaz(x.astre.ra,x.astre.dec)};
+  const o=place(e), p=avant&&place(avant); [o.x,o.y]=proj(o.alt,o.az);
+  if(p&&!sur&&!still){const [px,py]=proj(p.alt,p.az);for(let k=1;k<5;k++)setTimeout(()=>{if(balade===b&&b.rang===i)drop((px+(o.x-px)*k/5)/SK,(py+(o.y-py)*k/5)/SK,.3)},k*130);setTimeout(()=>{if(balade===b&&b.rang===i)drop(o.x/SK,o.y/SK,1)},650)}
+  o.wanted=undefined; if(sur)sel=o; pick(o,!sur&&(still||!p)); b.va=false;
+  const n=p?Math.max(1,Math.round(separation(p,o)/10)):0, repere=e.errant?B[e.errant]:e.dit?e.dit[LANGUES.indexOf(lang)]:'', lu=[...new Map([...e.lu,...RECITS.astres[e.nom][0]].map(s=>[s[1],s])).values()];
+  $('btitre').textContent=nomChemin(b.c)+' · '+B.rang(i+1,b.l.length);
+  $('bcorps').replaceChildren(tag('b',{textContent:label(o)}),tag('p',{textContent:typo([repere,n&&!e.errant?B.poings(n):'',B.ou(where(o))].filter(Boolean).join(' '))}),tag('p',{textContent:typo(recitDe(e.nom))}));
+  $('bsources').replaceChildren(sources(lu)); $('bautres').replaceChildren(); if(!sur)enVue();
+  const va=j=>()=>{const lisait=enLecture&&$('bacts').contains(enLecture);taire();j<0?(balade.rang=-1,sel=null,drawSky(),accueilBalade()):j<b.l.length?etape(j):finChemin();if(lisait&&j<b.l.length)$('bacts').querySelector('.voix')?.click()};
+  const retour=pas('←',va(i-1)); retour.title=B.avant; retour.setAttribute('aria-label',B.avant);
+  boutons(retour,pas(i<b.l.length-1?B.apres:B.finir,va(i+1),'go'));
+}
+function finChemin(){
+  const B=X.balade; balade.rang=balade.l.length; sel=null; drawSky(); $('btitre').textContent=nomChemin(balade.c);
+  $('bcorps').replaceChildren(tag('b',{textContent:B.fin}),tag('p',{textContent:typo(B.finDit)})); $('bsources').replaceChildren(sources(POING)); enVue();
+  boutons(pas(B.refaire,()=>{taire();balade.note='';balade.rang=-1;sel=null;drawSky();accueilBalade()},'go')); autresChemins();
+}
+$('baladeb').addEventListener('click',()=>partir());
+$('bquit').addEventListener('click',()=>{sel=null;finBalade();welcome();$('baladeb').focus({preventScroll:true})});
 
 /* ---------- mes nuits : une feuille à imprimer, dessinée ici ; rien n'est gardé ---------- */
 /* trente nuits à partir du jour affiché, chacune avec sa Lune à minuit et son groupe autour de la pleine lune */
@@ -1465,8 +1554,10 @@ function goTo(when){const m=(when-Date.now())/6e4;days=Math.round(m/1440);offset
 $('t').addEventListener('input',e=>{offset=+e.target.value;cancelAnimationFrame(raf);raf=requestAnimationFrame(moved)});
 $('d').addEventListener('change',e=>{const v=e.target.value,y=+v.slice(0,4);if(v&&(y<1800||y>2050))return;days=v?Math.round((Date.parse(v)-Date.parse(civil(new Date())))/864e5):0;moved()});
 $('now').addEventListener('click',()=>{$('t').value=0;offset=days=0;$('d').value=civil(new Date());moved();$('t').focus()});
-$('tonight').addEventListener('click',()=>{ /* le premier moment de nuit noire dans les vingt-quatre heures, sinon le plus sombre */
-  let best=null; for(let m=0;m<=1440;m+=5){const d=new Date(+date()+m*6e4),a=Astro.at(d,LAT,LON).sun.alt;if(!best||a<best.a)best={d,a};if(a<-16)break}
+/* le premier moment de nuit noire dans les vingt-quatre heures, sinon le plus sombre */
+function nuitNoire(){let best=null; for(let m=0;m<=1440;m+=5){const d=new Date(+date()+m*6e4),a=Astro.at(d,LAT,LON).sun.alt;if(!best||a<best.a)best={d,a};if(a<-16)break}return best}
+$('tonight').addEventListener('click',()=>{
+  const best=nuitNoire();
   if(best.a>-6) return say(...X.nuitNon);
   goTo(best.d);moved();$('t').focus({preventScroll:true});stage.scrollIntoView({block:'center',behavior:still?'auto':'smooth'});
 });
@@ -1573,7 +1664,7 @@ function speak(){
   for(const e of document.querySelectorAll('.sug'))e.href=PROPOSE+e.dataset.g+'.yml';
   const m=$('ym').value;$('ym').replaceChildren(new Option('—',''),...Array.from({length:12},(_,i)=>new Option(new Date(Date.UTC(2000,i,9)).toLocaleDateString(X.locale,{month:'long',timeZone:'UTC'}),i+1)));$('ym').value=m;$('yhelp').textContent=typo(X.anneeAide(here.id==='ici'?X.ici:here[lang]));
 }
-function choose(l){taire();lang=l;if(pair){pairWords();$('twr').hidden=true;pair=null}memory.set('langue',l);speak();stones();moved();scrollTo({top:0,behavior:still?'auto':'smooth'})}
+function choose(l){taire();lang=l;if(pair){pairWords();$('twr').hidden=true;pair=null}memory.set('langue',l);const b=balade;balade=null;speak();stones();moved();if(b){balade=b;b.rang<0?accueilBalade():b.rang<b.l.length?etape(b.rang,true):finChemin()}scrollTo({top:0,behavior:still?'auto':'smooth'})}
 
 /* ---------- la carte à offrir ---------- */
 let cardUrl='', cardBlob=null;

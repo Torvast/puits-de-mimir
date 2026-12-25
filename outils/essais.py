@@ -1,7 +1,7 @@
 """Banc d'essai : ouvre le puits dans un vrai navigateur, le touche un peu partout et écoute ses sons.
 Usage : python3 outils/essais.py [chromium|firefox|webkit]   (pip install playwright, puis playwright install)
 Sort en erreur au premier défaut trouvé, après avoir tout essayé. SPDX-License-Identifier: CC-BY-SA-4.0"""
-import functools, http.server, os, pathlib, struct, sys, threading, time
+import functools, http.server, json, math, os, pathlib, struct, sys, threading, time
 from playwright.sync_api import sync_playwright
 
 ICI = pathlib.Path(__file__).resolve().parent.parent
@@ -27,6 +27,41 @@ def verifie(nom, vrai, detail=''):
         defauts.append(nom)
         print('DÉFAUT', nom, detail, flush=True)
 
+
+# les repères de la promenade guidée, refaits d'après ciel.json : une phrase qui dit « tout droit » doit l'être à quelques degrés près
+def reperes():
+    ciel = {s[6]: s for s in json.loads((ICI / 'ciel.json').read_text(encoding='utf-8'))['stars'] if s[6]}
+    r = math.radians
+    v = {n: (math.cos(r(s[1])) * math.cos(r(s[0] * PAS)), math.cos(r(s[1])) * math.sin(r(s[0] * PAS)), math.sin(r(s[1]))) for PAS in [15 if max(s[0] for s in ciel.values()) <= 24 else 1] for n, s in ciel.items()}
+    v['pôle sud'] = (0, 0, -1)
+    prod = lambda a, b: sum(x * y for x, y in zip(a, b))
+    vect = lambda a, b: (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+    unit = lambda a: tuple(x / math.sqrt(prod(a, a)) for x in a)
+    loin = lambda a, b: math.degrees(math.acos(max(-1, min(1, prod(v[a], v[b])))))
+
+    def suite(a, b, c):  # écart de c à la ligne a → b, et distance au-delà de b, comptée en longueurs a-b
+        n = unit(vect(v[a], v[b]))
+        t = unit(vect(n, v[b]))
+        return abs(math.degrees(math.asin(prod(n, v[c])))), math.degrees(math.atan2(prod(v[c], t), prod(v[c], v[b]))) / loin(a, b)
+
+    for a, b, c, ecart, bas, haut in [
+            ('Alnitak', 'Mintaka', 'Aldébaran', 6, 1, 9), ('Alnitak', 'Mintaka', 'Alcyone', 6, 9, 15), ('Mintaka', 'Alnitak', 'Sirius', 6, 1, 9), ('Rigel', 'Bételgeuse', 'Pollux', 9, 1.5, 2),
+            ('Bellatrix', 'Bételgeuse', 'Procyon', 6, 3, 4), ('Merak', 'Dubhe', 'Étoile Polaire', 3, 4.7, 5.5), ('Megrez', 'Phecda', 'Régulus', 4, 5, 11), ('Véga', 'Rasalhague', 'Antarès', 3, 1.1, 1.6),
+            ('Scheat', 'Markab', 'Fomalhaut', 3, 2, 4), ('Alpheratz', 'Algenib', 'Diphda', 6, 2, 3), ('Mirach', 'Almach', 'Mirfak', 3, .5, 2), ('Alpha du Centaure', 'Hadar', 'Acrux', 7, 1, 3),
+            ('Gacrux', 'Acrux', 'Achernar', 6, 5, 12), ('Canopus', 'Achernar', 'Fomalhaut', 3, .9, 1.1)]:
+        e, k = suite(a, b, c)
+        verifie(f'repère {a}, {b}, {c}', e < ecart and bas < k < haut, f'{e:.1f}° à côté, {k:.1f} fois')
+    for a, b, c, bas, haut in [('Mizar', 'Kochab', 'Thuban', .45, .55), ('Arcturus', 'Véga', 'Alphecca', .28, .38), ('Gacrux', 'Achernar', 'pôle sud', .45, .55), ('Markab', 'Alcyone', 'Hamal', .3, .8), ('Markab', 'Altaïr', 'Enif', .3, .8)]:
+        verifie(f'repère entre {a} et {b}', suite(a, b, c)[0] < 6 and bas < loin(a, c) / loin(a, b) < haut, c)
+    for cote in [('Véga', 'Altaïr', 'Rasalhague'), ('Achernar', 'Canopus', 'pôle sud')]:
+        d = [loin(cote[i], cote[i - 1]) for i in range(3)]
+        verifie('triangle presque égal ' + cote[2], max(d) / min(d) < 1.25, str(d))
+    verifie('repères voisins', loin('Véga', 'Eltanin') < 16 and loin('Eltanin', 'Étoile Polaire') < loin('Véga', 'Étoile Polaire') and abs(loin('Alnilam', 'Bételgeuse') - loin('Alnilam', 'Rigel')) < 2 and loin('Markab', 'Alpheratz') > max(loin('Markab', 'Scheat'), loin('Markab', 'Algenib')))
+    eclat = lambda con: min((s for s in ciel.values() if s[5] == con), key=lambda s: s[2])[6]
+    verifie('repères les plus brillants', [eclat(c) for c in ('Cru', 'Dra', 'CrB')] == ['Acrux', 'Eltanin', 'Alphecca'] and sorted((s for s in ciel.values()), key=lambda s: s[2])[0][6] == 'Sirius' and sorted((s for s in ciel.values()), key=lambda s: s[2])[1][6] == 'Canopus')
+
+
+reperes()
 
 # joue vingt secondes d'ambiance hors ligne : même calcul qu'en direct, sans dépendre d'une carte son
 ECOUTE = """async ([alt, ete, cigales, musique]) => {
@@ -171,6 +206,34 @@ with sync_playwright() as p:
         verifie('écouter Sirius', q.evaluate("(() => { const l = document.documentElement.lang, net = t => t.replace(/[\\s\\u00a0]/g, ''); return net(window.__dit.map(x => x[1]).join('')) === net(RECITS.astres.Sirius[1 + ['fr', 'en', 'es'].indexOf(l)]) })()"), l)
         q.evaluate("pick({name: 'Lune', lit: .9, waxing: false, alt: 30, az: 100, x: .5, y: .5})")
         verifie('récit suivant', q.locator('#say .lire').count() == 1 and 'Mundilfari' in q.inner_text('#say .lire'), q.inner_text('#say'))
+        # la promenade guidée : le bon chemin, chaque étape avec son astre et son récit, une voix qui mène jusqu'au bout, une sortie nette
+        q.click('#baladeb')
+        n = q.evaluate("+document.querySelector('#bcorps').innerText.match(/\\d+/g).at(-2)")
+        titre = q.inner_text('#bcorps b')
+        verifie('départ de la promenade', n >= 6 and not q.is_visible('#say') and q.evaluate("RECITS.chemins.some(c => c.noms.includes(document.querySelector('#bcorps b').textContent))"), q.inner_text('#balade'))
+        vues = []
+        for _ in range(n):
+            q.evaluate("document.querySelector('#bacts .go').click()")  # sans attendre la fin de chaque défilement
+            vues.append(q.inner_text('#bcorps'))
+        verifie('étapes de la promenade', len({x.split('\n')[0] for x in vues}) == n and all(len(x) > 120 and '°' in x for x in vues) and 'undefined' not in ''.join(vues) and q.inner_text('#btitre').endswith(str(n)) and q.evaluate('document.documentElement.scrollWidth<=innerWidth'), str(vues))
+        q.locator('#bacts .pas').first.click()
+        verifie('étape précédente', q.inner_text('#bcorps') == vues[-2], q.inner_text('#bcorps'))
+        q.evaluate('window.__dit.length = 0')
+        q.click('#bacts .voix')
+        q.wait_for_function("!document.querySelector('.lu') && window.__dit.length > 6", timeout=30000)
+        verifie('écouter la promenade', q.evaluate("(vues) => { const net = t => t.replace(/[\\s\\u00a0.]/g, ''), d = net(window.__dit.map(x => x[1]).join('')), X = TEXTES[document.documentElement.lang].balade; return vues.every(v => d.includes(net(v))) && d.endsWith(net(X.finDit)) }", vues[-2:]) and q.locator('#bautres .plain').count() >= 1, l)
+        q.locator('#bautres .plain').first.click()
+        verifie('une autre promenade', q.is_visible('#balade') and q.inner_text('#bcorps b') != titre, titre)
+        q.locator('#bacts .go').click()
+        q.evaluate("pick({name: 'Sirius', ly: 8.6, con: 'CMa', mag: -1.44, ci: 0, x: .5, y: .5})")
+        verifie('toucher une étoile quitte la promenade', q.is_visible('#say') and not q.is_visible('#balade') and q.locator('#say .lire').count() == 1, l)
+        q.evaluate('window.__enligne = true')
+        q.click('#baladeb')
+        q.locator('#bacts .go').click()
+        verifie('promenade sans voix', q.is_visible('#bcorps') and not q.is_visible('#bacts .voix') and q.is_visible('#bacts .go'), l)
+        q.evaluate('window.__enligne = false')
+        q.click('#bquit')
+        verifie('promenade quittée', q.is_visible('#say') and not q.is_visible('#balade'), l)
         # les textes à déplier : surnoms des lunes, vieux textes, études sur le zodiaque
         verifie('textes à déplier', q.evaluate("['mnoms', 'vieux', 'ztests'].map(i => document.querySelectorAll('#' + i + ' > p:not(.n)').length).join()") == '16,6,3' and not q.evaluate("['mnoms', 'vieux', 'ztests'].some(i => /undefined|null/.test(document.getElementById(i).textContent))"), l)
         # zodiaque : 22 juillet 1984, le Soleil passe du Cancer au Lion dans la journée
@@ -454,6 +517,10 @@ with sync_playwright() as p:
         r = q.evaluate(ECOUTE, scene)
         print(f"  {nom} : de {r['bas']:.0f} à {r['fort']:.0f} dB, crête {r['haut']:.2f}", flush=True)
         verifie('on entend ' + nom, -58 < r['bas'] and -40 < r['fort'] < -8 and r['haut'] < 1, str(r))
+    # les cinq chemins : trois langues, des étapes et des repères connus du catalogue, une page lue pour chacun
+    faux = q.evaluate('''async () => { const noms = new Set((await (await fetch('ciel.json')).json()).stars.map(s => s[6]));
+      return RECITS.chemins.flatMap(c => [...c.noms.length === 3 && new Set(c.etapes.map(e => e[0])).size === c.etapes.length ? [] : [c.id], ...c.etapes.filter(([n, r, lu, ...t]) => !RECITS.astres[n] || ![n, ...r].every(x => noms.has(x)) || t.length !== 3 || !t.every(x => x.length > 30 && x.length < 220) || !lu.length || !lu.every(([a, h]) => a && /^https:\\/\\//.test(h))).map(e => e[0])]) }''')
+    verifie('chemins complets', faux == [], str(faux))
     # chaque récit appartient à un astre du puits, dans les trois langues, avec une page à lire ; chaque idée du jeu a sa source
     faux = q.evaluate('''async () => { const d = await (await fetch('ciel.json')).json(), noms = new Set([...d.stars.map(s => s[6]), 'Lune', 'Mercure', 'Vénus', 'Mars', 'Jupiter', 'Saturne']), page = ([n, h]) => n && /^https?:\\/\\//.test(h);
       return [...Object.entries(RECITS.astres).filter(([n, [s, ...t]]) => !noms.has(n) || t.length !== 3 || !t.every(x => x.length > 60 && x.length < 420) || !s.length || !s.every(page)).map(([n]) => n),
@@ -462,6 +529,27 @@ with sync_playwright() as p:
     verifie('récits complets', faux == [], str(faux))
     noms = q.evaluate("['Marie','Jean','Louise','Gabriel','Mohamed','Lucía','Emily'].filter(n=>!Prenoms.cherche(n)[0].fr)")
     verifie('prénoms courants', noms == [], str(noms))
+    c.close()
+    # la promenade de jour, au sud, puis sous le soleil de minuit
+    c, q = ouvre('?lang=fr#narbonne-2026-12-24-2300')
+    q.evaluate("goTo(new Date('2026-12-25T11:00Z')); moved()")
+    q.click('#baladeb')
+    verifie('promenade en plein jour', 'encore jour' in q.inner_text('#bcorps') and '18' in q.inner_text('#when'), q.inner_text('#bcorps'))
+    q.locator('#bacts .go').click()
+    q.locator('#langs button').first.click()
+    verifie('promenade traduite', q.is_visible('#balade') and q.inner_text('#btitre').startswith('The Great Square') and 'above the horizon' in q.inner_text('#bcorps'), q.inner_text('#balade'))
+    q.evaluate("while (/\\d/.test(document.querySelector('#btitre').textContent)) document.querySelector('#bacts .go').click()")
+    q.locator('#langs button', has_text='Español').click()
+    verifie('fin de la promenade traduite', q.evaluate("document.querySelector('#bcorps b').textContent === TEXTES.es.balade.fin"), q.inner_text('#balade'))
+    c.close()
+    c, q = ouvre('?lang=fr#noumea-2026-05-10-2000')
+    q.click('#baladeb')
+    verifie('promenade au sud', q.inner_text('#bcorps b') == 'Les étoiles du Sud', q.inner_text('#bcorps'))
+    c.close()
+    c, q = ouvre('?lang=fr#narbonne-2026-06-21-2330')
+    q.evaluate("(p => { p.value = 'tromso'; p.dispatchEvent(new Event('change')) })(document.querySelector('#place'))")
+    q.click('#baladeb')
+    verifie('promenade sans nuit', not q.is_visible('#balade') and 'Pas de vraie nuit' in q.inner_text('#say'), q.inner_text('#say'))
     c.close()
     c, q = ouvre('#sevilla-2027-07-20-2330', largeur=1280, hauteur=800, reduced_motion='reduce')
     verifie('ordinateur', q.is_visible('#snd'))

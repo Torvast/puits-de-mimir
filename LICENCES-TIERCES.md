@@ -84,3 +84,7 @@ THIS SOFTWARE.
 Les textes sont écrits pour le puits, dans ses trois langues, et partagés sous la licence du projet. Aucun passage n'est
 recopié : les pages citées sous chaque texte (Star Tales d'Ian Ridpath, NASA, l'Edda, musées, revues) ont servi à vérifier
 les faits, et gardent leurs propres droits.
+
+Les cinq chemins de la promenade guidée suivent des alignements connus de tous les observateurs. Ils sont dits ici avec nos
+mots, comparés à Constellation Guide, Star Facts, EarthSky, NASA Night Sky Network, Wikipédia et la société astronomique
+d'Afrique australe, puis recalculés d'après `ciel.json` par `outils/essais.py`.
