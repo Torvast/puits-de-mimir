@@ -23,6 +23,7 @@ En los relatos nórdicos, Odín quiso beber de este pozo, y Mímir, que lo guard
 - **Imprimir un reloj de sol** ajustado a tu lugar: hora de invierno, hora de verano u hora solar, en un archivo STL. En el suelo, es horizontal casi en todas partes, inclinado como el eje de la Tierra cerca del ecuador, invertido en el hemisferio sur. En la pared, sigue la orientación de tu fachada.
 - **Recibir un aviso** de un eclipse o una luna llena: un archivo de calendario escrito por la página, o un enlace a Google Calendar que solo contiene el evento.
 - **Poner dos cielos lado a lado**: dos nacimientos, los hechos que los acercan, lo que dice la tradición, y una imagen para guardar. Una cinta de piedra en forma de ocho tumbado une los dos pozos y lleva los dos nombres en runas, con un halo cuyo color elige cada persona. Este ocho también se imprime en 3D, con las estrellas de cada nacimiento.
+- **Escuchar la melodía de un nacimiento**: una aguja da la vuelta al horizonte y cada astro suena cuando pasa sobre él; después se canta el nombre, una nota por runa. Dos cielos también suenan juntos, uno a cada lado. El sonido se guarda en un archivo WAV, calculado por la página.
 - **Leer un nombre**: su significado y su origen, para 3408 nombres (los del 95 % de los niños nacidos en Francia desde 1900), su escritura en runas, y cuántos niños lo han recibido en Francia. Cuando los especialistas dudan, el pozo lo dice; cuando no sabe, calla.
 - **Compartir como imagen** la estrella, la luna o el cielo que se ve, con el nombre, su sentido y los signos si se los has dado al pozo, cada uno con su casilla: una historia (1080 × 1920), una publicación (1080 × 1350) o un formato horizontal (1600 × 900), para Instagram, Facebook o X.
 - **Encontrar las lunas llenas**, de 1800 a 2050: lunas rojas, superlunas, lunas azules y algunas memorables. Un toque, y el pozo va hasta allí. Sus apodos se explican uno por uno.
@@ -72,6 +73,7 @@ La página sigue el idioma de tu navegador; dos botones, al final, permiten pasa
 | Luz sobre la piedra | Viene de la dirección real del Sol o de la Luna. El pozo es imaginario |
 | Sonido | Calculado por completo, igual que el cielo: sin grabaciones. Los animales son imaginados, a la manera de los reales |
 | Música | Original. Ocho runas distintas en el brocal, ocho notas: la melodía toca *mimiR*, *uþin* y *auka*, con variaciones al azar. No es una reconstrucción de música vikinga |
+| Melodía de un cielo | La posición, el brillo y el color de los astros son verdaderos; la manera de convertirlos en notas es un juego inventado para este pozo. Nada es azar: el mismo cielo da siempre la misma melodía |
 | Runas | Futhark joven auténtico, el alfabeto de la época vikinga. La grafía *uþin* se lee en el fragmento de cráneo de Ribe (Dinamarca, hacia 725); *mimiR* y *auka* son verosímiles, no copiadas de una inscripción |
 | Tamaño de la Luna y los planetas | Muy ampliado |
 | Un pozo que refleja todo el cielo | Imposible, claro |

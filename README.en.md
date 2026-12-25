@@ -23,6 +23,7 @@ In the Norse stories, Odin wanted to drink from this well, and Mímir, who guard
 - **Print a sundial** set for your place: winter time, summer time or solar time, as an STL file. On the ground, it is horizontal almost everywhere, tilted like the Earth's axis near the equator, reversed in the southern hemisphere. On a wall, it follows the direction your wall faces.
 - **Get a reminder** for an eclipse or a full moon: a calendar file written by the page, or a Google Calendar link that contains only the event.
 - **Put two skies side by side**: two births, the facts they share, what tradition says of them, and an image to keep. A stone ribbon shaped like a sideways eight joins the two wells and carries both names in runes, with a glow whose colour each person chooses. This eight can also be printed in 3D, with the stars of each birth.
+- **Listen to the melody of a birth**: a hand sweeps around the horizon and each light sounds as it passes, then the name is sung, one note per rune. Two skies can also be played together, one on each side. The sound can be kept as a WAV file, computed by the page.
 - **Read a first name**: its meaning and origin, for 3,408 names (borne by 95% of the children born in France since 1900), its spelling in runes, and how many children received it in France. When scholars disagree, the well says so; when it does not know, it stays silent.
 - **Share as an image** the star, moon or sky on display, with the name, its meaning and the signs if you gave them to the well, each with its own checkbox: a story (1080 × 1920), a post (1080 × 1350) or a landscape (1600 × 900), for Instagram, Facebook or X.
 - **Find the full moons**, from 1800 to 2050: red moons, supermoons, blue moons, and a few memorable ones. One touch and the well goes there. Their nicknames are explained one by one.
@@ -72,6 +73,7 @@ The page follows your browser's language; two buttons at the bottom switch betwe
 | Light on the stone | Comes from the true direction of the Sun or Moon. The well itself is imaginary |
 | Sound | Entirely computed, like the sky: no recordings. The creatures are imagined, in the manner of real ones |
 | Music | Original. Eight different runes on the rim, eight notes: the melody plays *mimiR*, *uþin* and *auka*, with random variations. It is not a reconstruction of Viking music |
+| Melody of a sky | The position, brightness and colour of the lights are true; the way they become notes is a game invented for this well. Nothing is random: the same sky always gives the same melody |
 | Runes | Real Younger Futhark, the alphabet of the Viking Age. The spelling *uþin* can be read on the Ribe skull fragment (Denmark, around 725); *mimiR* and *auka* are plausible, not copied from an inscription |
 | Size of the Moon and planets | Greatly enlarged |
 | A well that reflects the whole sky | Impossible, of course |
@@ -97,7 +99,7 @@ Without graphics acceleration, the page draws a simpler version of the well.
 - `astro.js`: the astronomy, from Standish's elements (JPL) and Meeus's series
 - `textes.js`: every text, in French, English and Spanish
 - `recits.js`: the star tales, the Moon's nicknames, the old texts, the studies on the zodiac and the game, with their sources
-- `sons.js`: the ambience and music, computed with Web Audio
+- `sons.js`: the ambience, the music and the melody of a sky, computed with Web Audio
 - `zodiaque.js`: the symbols of the signs and the real constellations along the Sun's path
 - `prenoms.js`: the dictionary of first names and their spelling in runes
 - `relief.js`, `earcut.js`: names as solid objects, the sundial, and the library that cuts their faces into triangles

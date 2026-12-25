@@ -592,6 +592,10 @@ with sync_playwright() as p:
     q.wait_for_function("s => document.querySelector('#tws').getAttribute('src') !== s", arg=image, timeout=20000)
     rose, or2 = q.evaluate(teinte)
     verifie('halo choisi', jade[1] > jade[0] and rose[0] > rose[1] and all(abs(a - b) < 3 for a, b in zip(or1, or2)) and q.locator('#twh [aria-pressed=true]').count() == 2 and 'Rose' in q.evaluate("document.activeElement.getAttribute('aria-label')"), str([jade, rose, or1, or2]))
+    # les deux ciels en musique : un cercle chacun, puis on arrête
+    q.click('#twair')
+    verifie('les deux ciels en musique', q.is_visible('#air') and q.evaluate("document.querySelector('#airc').height") == 440 and 'undefined' not in q.inner_text('#air'), q.inner_text('#air'))
+    q.click('#air [data-close]')
     # le même huit en relief : deux tailles, un fichier fermé, les prénoms dans son nom
     q.click('#tw3')
     q.wait_for_function("!document.querySelector('#stg').disabled", timeout=30000)
@@ -631,6 +635,24 @@ with sync_playwright() as p:
         r = q.evaluate(ECOUTE, scene)
         print(f"  {nom} : de {r['bas']:.0f} à {r['fort']:.0f} dB, crête {r['haut']:.2f}", flush=True)
         verifie('on entend ' + nom, -58 < r['bas'] and -40 < r['fort'] < -8 and r['haut'] < 1, str(r))
+    # la mélodie d'un ciel : la même à chaque fois, dans la gamme, ni muette ni trop forte ; le fichier se garde ; fermer arrête tout
+    r = q.evaluate('''async () => { const o = (iso, la, lo, nom) => ({ d: new Date(iso), p: { la, lo, tz: 'Europe/Paris' }, nom, exact: true }), L = o('1988-07-14T20:30:00Z', 43.611, 3.877, 'Léa'), T = o('1986-02-03T21:00:00Z', 43.605, 1.444, 'Tom');
+      const p = l => Sons.partition(l.map(cielSonore)), un = p([L]), b = await Sons.compose(un), w = Sons.wav(b), v = new DataView(await w.arrayBuffer()), x = b.getChannelData(0); let haut = 0; const db = [];
+      for (let s = 0; s < un.fin; s++) { let e = 0; for (let i = s * 44100; i < (s + 1) * 44100; i++) { e += x[i] * x[i]; haut = Math.max(haut, Math.abs(x[i])) } db.push(10 * Math.log10(e / 44100 + 1e-12)) }
+      const demi = f => 12 * Math.log2(f / 293.66), juste = f => Math.abs(demi(f) - Math.round(demi(f))) < .02;
+      return { meme: JSON.stringify(un) === JSON.stringify(p([L])), autre: JSON.stringify(un.notes) !== JSON.stringify(p([T]).notes), duo: new Set(p([L, T]).notes.filter(n => n.astre !== undefined).map(n => Math.sign(n.pan) + '/' + n.ciel)).size, runes: un.notes.filter(n => n.rune !== undefined).length,
+        justes: un.notes.every(n => juste(n.f) && n.t >= un.debut && n.t < un.duree), haut, bas: Math.min(...db.slice(3)), fort: Math.max(...db), duree: b.duration, taille: w.size === 44 + b.length * 4 && v.getUint32(0) === 0x52494646 && v.getUint32(24, true) === 44100 && w.type === 'audio/wav' } }''')
+    print(f"  mélodie de Léa : {r['duree']:.0f} s, de {r['bas']:.0f} à {r['fort']:.0f} dB, crête {r['haut']:.2f}", flush=True)
+    verifie("la mélodie d'un ciel", r['meme'] and r['autre'] and r['justes'] and r['taille'] and r['duo'] == 2 and r['runes'] == 3 and 25 < r['duree'] < 45 and -45 < r['bas'] and -24 < r['fort'] < -8 and r['haut'] < 1, str(r))
+    q.evaluate("openAir([{ d: new Date('1988-07-14T20:30:00Z'), p: { la: 43.611, lo: 3.877, tz: 'Europe/Paris' }, nom: 'Léa', exact: false }])")
+    verifie('fenêtre de la mélodie', q.inner_text('#air0') == 'The melody of Léa' and q.inner_text('#airg') == 'Stop' and q.evaluate("(a => a.scrollWidth <= a.clientWidth)(document.querySelector('#air'))"), q.inner_text('#air'))
+    with q.expect_download(timeout=60000) as d:
+        q.click('#airs')
+    verifie('garder la mélodie', d.value.suggested_filename == 'melody-lea.wav' and '10' in q.inner_text('#airi'), d.value.suggested_filename + q.inner_text('#airi'))
+    q.click('#air [data-close]')
+    q.wait_for_function("document.querySelector('#airg').textContent === 'Listen'", timeout=5000)
+    verifie('fermer arrête la mélodie', not q.is_visible('#air') and q.evaluate("document.querySelector('#airg').textContent") == 'Listen', q.evaluate("document.querySelector('#airg').textContent"))
+    verifie('la mélodie ne garde rien', 'Léa' not in q.evaluate('JSON.stringify(localStorage)') and 'Léa' not in q.url, q.url)
     # les chemins : trois langues, des étapes et des repères connus du catalogue, une page lue pour chacun
     faux = q.evaluate('''async () => { const noms = new Set((await (await fetch('ciel.json')).json()).stars.map(s => s[6]));
       return RECITS.chemins.flatMap(c => [...c.noms.length === 3 && new Set(c.etapes.map(e => e[0])).size === c.etapes.length ? [] : [c.id], ...c.etapes.filter(([n, r, lu, ...t]) => !RECITS.astres[n] || ![n, ...r].every(x => noms.has(x)) || t.length !== 3 || !t.every(x => x.length > 30 && x.length < 220) || !lu.length || !lu.every(([a, h]) => a && /^https:\\/\\//.test(h))).map(e => e[0])]) }''')

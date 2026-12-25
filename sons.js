@@ -2,6 +2,7 @@
    La mélodie, ce sont les runes de la margelle : huit runes différentes, huit notes. Les trois mots gravés se chantent donc.
    L'ambiance démarre au premier geste sur la page : les navigateurs refusent plus tôt. Le chant des runes et des étoiles attend qu'on le demande.
    Sons.possible, .allume(), .eteint(), .sonne, .musique(oui), .runes(oui), .baisse(oui), .scene({…}), .goutte(x, k), .etoile(ci), .mot(n), .surChant(f), .surEtat(f)
+   La mélodie d'un ciel : .partition(ciels), .compose(partition), .joue(son, fini), .wav(son)
    © 2026 Torvast. SPDX-License-Identifier: CC-BY-SA-4.0 */
 {
 const Contexte = window.AudioContext || window.webkitAudioContext;
@@ -12,6 +13,35 @@ const NOTES = { R: 146.83, m: 220, n: 261.63, i: 293.66, th: 329.63, u: 349.23, 
 const MOTS = [['m', 'i', 'm', 'i', 'R'], ['u', 'th', 'i', 'n'], ['a', 'u', 'k', 'a']];
 /* une étoile rouge sonne grave, une bleue aiguë */
 const CLOCHES = [293.66, 349.23, 392, 440, 523.25, 587.33, 698.46, 783.99, 880];
+
+/* ---------- la mélodie d'un ciel ----------
+   Une aiguille fait le tour de l'horizon, du nord au nord en passant par l'est, comme le cylindre d'une boîte à musique ; chaque astre sonne quand elle passe sur lui.
+   Plus il est haut, plus la note est aiguë ; plus il brille, plus elle est forte. Les étoiles blanches et bleues tintent, les jaunes et les rouges se pincent, la Lune, le Soleil et les planètes prennent les cordes graves.
+   Aux quatre vents, la note du fond du puits. À la fin, le prénom, une note par rune. Aucun hasard : le même ciel donne toujours la même mélodie. */
+const GAMME = [293.66, 349.23, 392, 440, 523.25, 587.33, 698.46, 783.99, 880, 1046.5, 1174.66];
+const RUNES = { ...NOTES, r: 196, h: 587.33, l: 698.46, s: 659.26, t: 587.33, b: 783.99, f: 523.25 };
+const PAS = .36, TOUR = 64, DEBUT = 1.6;
+/* ciels : un ou deux { astres : [{ az, alt, mag, ci, genre }], runes, jour } ; genre : 'etoile', 'planete', 'lune' ou 'soleil' */
+function partition(ciels) {
+  const notes = [], deux = ciels.length > 1, fond = [];
+  ciels.forEach(({ astres, runes, jour }, k) => {
+    const cote = deux ? (k ? .55 : -.55) : 0, pris = Array(TOUR).fill(0);
+    astres.map((o, i) => ({ ...o, i })).sort((a, b) => a.mag - b.mag).forEach(o => { // les plus vifs choisissent leur place ; au plus deux notes ensemble
+      const q = Math.round(o.az / 360 * TOUR) % TOUR, p = [0, 1, -1, 2, -2].map(d => (q + d + TOUR) % TOUR).find(n => pris[n] < 2); if (p === undefined) return;
+      const f = GAMME[Math.round(borne(o.alt / 80) * (GAMME.length - 1))], grave = o.genre !== 'etoile', appui = p % 8 ? 1 : 1.15;
+      notes.push({ t: DEBUT + p * PAS + pris[p]++ * .05, f: grave ? f / 2 : f, v: (grave ? .34 : borne(.30 - .05 * o.mag, .13, .36)) * appui * (deux ? .8 : 1), pan: cote || Math.sin(o.az * Math.PI / 180) * .6, son: grave || o.ci >= .45 ? 'corde' : 'cloche', ciel: k, astre: o.i });
+      if (o.genre === 'lune') notes.push({ t: DEBUT + p * PAS + .02, f, v: .16, pan: cote, son: 'cloche' });
+    });
+    fond.push(jour);
+  });
+  /* les quatre vents : ré et la, la nuit ; fa et do, le jour, comme le bourdon */
+  for (let i = 0; i <= 4; i++) { const jour = fond[i % fond.length]; notes.push({ t: DEBUT + i * TOUR / 4 * PAS, f: jour ? (i % 2 ? 130.81 : 174.61) : (i % 2 ? 110 : 146.83), v: .3, pan: 0, son: 'corde', vent: i % 4 }) }
+  let u = DEBUT + TOUR * PAS + 1.1;
+  const chante = (runes, k, pan, pas) => { runes.forEach((r, i) => { if (r !== ' ') { const f = RUNES[r] || 293.66; notes.push({ t: u, f, v: .36, pan, son: 'corde', ciel: k, rune: i }, { t: u + pas, f: f * (f > 500 ? 1 : 2), v: .07, pan: -pan, son: 'cloche' }) } u += pas * (i === runes.length - 2 ? 1.35 : 1) }); u += pas };
+  ciels.forEach((c, k) => { if (k) chante(['a', 'u', 'k'], 'auk', 0, .42); chante(c.runes, k, deux ? (k ? .55 : -.55) : 0, c.runes.length > 9 ? .3 : .44) });
+  notes.push(...(fond.every(j => j) ? [87.31, 174.61, 261.63] : [73.42, 146.83, 220]).map((f, i) => ({ t: u + i * .06, f, v: .34, pan: 0, son: 'corde' })), { t: u + .2, f: 587.33, v: .1, pan: 0, son: 'cloche' });
+  return { notes: notes.sort((a, b) => a.t - b.t), fond, debut: DEBUT, tour: TOUR * PAS, fin: u, duree: u + 5 };
+}
 
 /* Un instrument branché sur un contexte audio : en direct, ou hors ligne pour outils/verifier-sons.py */
 function instrument(c, chante = () => {}) {
@@ -76,8 +106,8 @@ function instrument(c, chante = () => {}) {
     pince(u + pas * .4, NOTES.R, v * .55); // la note du fond, toujours la même
     chante(n, temps); return u + pas - t;
   };
-  const cloche = (t, f, v = .1) => {
-    const g = gain(chant, v); envoi(g, .9);
+  const cloche = (t, f, v = .1, pan = 0) => {
+    const g = gain(cote(chant, pan), v); envoi(g, .9);
     for (const [k, a, d] of [[1, 1, 3.2], [2.003, .32, 2], [3.01, .13, 1.1], [5.42, .05, .5]]) { const o = c.createOscillator(), e = gain(g, 0); o.frequency.value = f * k; e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(a, t + .012); e.gain.exponentialRampToValueAtTime(a * .001, t + d); o.connect(e); o.start(t); o.stop(t + d + .05) }
   };
 
@@ -117,6 +147,12 @@ function instrument(c, chante = () => {}) {
     /* le bourdon : ré et la, la nuit ; fa et do, le jour. Les mêmes notes changent alors d'humeur */
     if (musique && !froid) { froid = archet(t, [[73.42, .3], [146.83, .26], [220, .17]], 0); chaud = archet(t, [[87.31, .26], [174.61, .24], [261.63, .13]], .006) }
     if (froid) { froid.gain.setTargetAtTime(musique ? .055 * nuit : 0, t, musique ? 2.5 : .5); chaud.gain.setTargetAtTime(musique ? .045 * jour : 0, t, musique ? 2.5 : .5) }
+  };
+
+  /* une partition écrite d'avance, du début à la fin : le bourdon, puis chaque note */
+  const partitionne = ({ notes, fond, fin, duree }) => {
+    fond.forEach((jour, k) => { const g = archet(0, jour ? [[87.31, .26], [174.61, .24], [261.63, .13]] : [[73.42, .3], [146.83, .26], [220, .17]], k * .006).gain, v = .05 / fond.length; g.setValueAtTime(0, 0); g.linearRampToValueAtTime(v, 2.5); g.setValueAtTime(v, fin); g.linearRampToValueAtTime(0, duree - .5) });
+    for (const n of notes) n.son === 'corde' ? pince(n.t, n.f, n.v, n.pan) : cloche(n.t, n.f, n.v * .5, n.pan);
   };
 
   /* ---- ce qui vit autour : des bêtes imaginées, à la manière des vraies ---- */
@@ -164,13 +200,28 @@ function instrument(c, chante = () => {}) {
     },
   };
   return {
-    sortie, goutte, cloche, mot, corde,
+    sortie, goutte, cloche, mot, corde, partitionne,
     ecrire(jusque) { for (const k in voix) while (quand[k] < jusque) { const t = Math.max(quand[k], c.currentTime + .02); quand[k] = t + voix[k](t) } },
     scene(s) { scene = s; quand.regle = 0 },
     musique(oui) { musique = oui; quand.regle = 0 },
     runes(oui) { runes = oui; suite = []; quand.mot = c.currentTime + .6 },
     repos(d) { quand.mot = Math.max(quand.mot, c.currentTime + d) },
   };
+}
+
+/* ---- la mélodie d'un ciel : calculée d'un bloc, puis jouée ou gardée ---- */
+const HorsLigne = window.OfflineAudioContext || window.webkitOfflineAudioContext, TAUX = 44100;
+let salle = null, tourne = null;
+const compose = p => new Promise((ok, non) => {
+  const o = new HorsLigne(2, Math.ceil(p.duree * TAUX), TAUX), j = instrument(o); j.sortie.gain.value = 1; j.partitionne(p);
+  o.oncomplete = e => ok(e.renderedBuffer); try { o.startRendering()?.catch?.(non) } catch (e) { non(e) }
+});
+/* un fichier WAV, 16 bits, stéréo */
+function wav(b) {
+  const n = b.length, v = new DataView(new ArrayBuffer(44 + n * 4)), mot = (i, s) => [...s].forEach((l, k) => v.setUint8(i + k, l.charCodeAt(0))), g = b.getChannelData(0), d = b.getChannelData(1);
+  mot(0, 'RIFF'); v.setUint32(4, 36 + n * 4, true); mot(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true); v.setUint32(24, b.sampleRate, true); v.setUint32(28, b.sampleRate * 4, true); v.setUint16(32, 4, true); v.setUint16(34, 16, true); mot(36, 'data'); v.setUint32(40, n * 4, true);
+  for (let i = 0; i < n; i++) { v.setInt16(44 + i * 4, borne(g[i], -1, 1) * 32767, true); v.setInt16(46 + i * 4, borne(d[i], -1, 1) * 32767, true) }
+  return new Blob([v.buffer], { type: 'audio/wav' });
 }
 
 /* ---- en direct ---- */
@@ -203,7 +254,15 @@ window.Sons = {
   eteint() { voulu = false; if (jeu) sommeil(.25); surEtat() },
   musique(oui) { avecMusique = oui; jeu?.musique(oui) },
   runes(oui) { avecRunes = oui; jeu?.runes(oui) },
-  baisse(oui) { fond = oui ? .18 : 1; if (pret()) monte(VOLUME * fond, .4) }, // l'ambiance s'efface derrière une voix
+  partition, compose, wav,
+  /* à appeler dans le geste, avant de composer : les navigateurs n'ouvrent le son que là */
+  salle() { if (!salle) { try { if (navigator.audioSession) navigator.audioSession.type = 'ambient' } catch {} salle = new Contexte() } salle.resume()?.catch?.(() => {}) },
+  joue(son, fini = () => {}) {
+    this.salle(); tourne?.stop(); const s = salle.createBufferSource(); s.buffer = son; s.connect(salle.destination); const t0 = salle.currentTime + .08; s.start(t0); tourne = s;
+    s.onended = () => { if (tourne === s) { tourne = null; salle.suspend()?.catch?.(() => {}); fini() } };
+    return { temps: () => salle.currentTime - t0 - (salle.outputLatency || salle.baseLatency || 0), arrete() { if (tourne === s) { tourne = null; s.onended = null; s.stop(); salle.suspend()?.catch?.(() => {}) } } };
+  },
+  baisse(oui, k = .18) { fond = oui ? k : 1; if (pret()) monte(VOLUME * fond, .4) }, // l'ambiance s'efface derrière une voix
   scene(s) { if (derniere && Object.keys(s).every(k => typeof s[k] === 'number' ? Math.abs(s[k] - derniere[k]) < .02 : s[k] === derniere[k])) return; derniere = s; jeu?.scene(s) },
   goutte(x, k) { if (!pret() || performance.now() - dernier < 80) return; dernier = performance.now(); jeu.goutte(c.currentTime + .01, x * 2 - 1, k) },
   etoile(ci) { if (pret() && avecRunes) jeu.cloche(c.currentTime + .03, CLOCHES[Math.round(borne((1.6 - ci) / 1.8) * (CLOCHES.length - 1))]) },

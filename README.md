@@ -25,6 +25,7 @@ Dans les récits nordiques, Odin voulut boire à ce puits, et Mímir, qui le gar
 - **Imprimer un cadran solaire** réglé pour ton lieu : heure d'hiver, heure d'été ou heure solaire, dans un fichier STL. Au sol, il est horizontal presque partout, incliné comme l'axe de la Terre près de l'équateur, retourné dans l'hémisphère sud. Au mur, il suit l'orientation de ta façade.
 - **Se faire rappeler** une éclipse ou une pleine lune : un fichier d'agenda écrit par la page, ou un lien vers Google Agenda qui ne contient que l'événement.
 - **Mettre deux ciels côte à côte** : deux naissances, les faits qui les rapprochent, ce qu'en dit la tradition, et une image à garder. Un ruban de pierre en forme de huit couché relie les deux puits et porte les deux prénoms en runes, avec un halo dont chacun choisit la couleur. Ce huit s'imprime aussi en 3D, avec les étoiles de chaque naissance.
+- **Écouter la mélodie d'une naissance** : une aiguille fait le tour de l'horizon et chaque astre sonne quand elle passe sur lui, puis le prénom se chante, une note par rune. Deux ciels se jouent aussi ensemble, un de chaque côté. Le son se garde dans un fichier WAV, calculé par la page.
 - **Lire un prénom** : son sens et son origine, pour 3 408 prénoms (portés par 95 % des enfants nés en France depuis 1900), son écriture en runes, et combien d'enfants l'ont reçu en France. Quand les spécialistes hésitent, le puits le dit ; quand il ne sait pas, il se tait.
 - **Partager en image** l'étoile, la lune ou le ciel affichés, avec le prénom, son sens et les signes si tu les as donnés au puits, chacun avec sa case à décocher : une story (1080 × 1920), un post (1080 × 1350) ou un paysage (1600 × 900), pour Instagram, Facebook ou X.
 - **Retrouver les pleines lunes**, de 1800 à 2050 : lunes rouges, super-lunes, lunes bleues, lune rousse, et quelques-unes restées mémorables. Un appui, et le puits y va. Leurs surnoms y sont expliqués un par un.
@@ -72,6 +73,7 @@ La page suit la langue de ton navigateur ; deux boutons, en bas, passent du fran
 | Lumière sur la pierre | Vient de la vraie direction du Soleil ou de la Lune. Le puits lui-même est imaginaire |
 | Son | Entièrement calculé, comme le ciel : aucun enregistrement. Les bêtes sont imaginées à la manière des vraies |
 | Musique | Originale. Huit runes différentes dans la margelle, huit notes : la mélodie joue *mimiR*, *uþin* et *auka*, avec des variations tirées au hasard. Ce n'est pas une musique viking reconstituée |
+| Mélodie d'un ciel | La position, l'éclat et la couleur des astres sont vrais ; la façon d'en faire des notes est un jeu inventé pour ce puits. Aucun hasard : le même ciel donne toujours la même mélodie |
 | Runes | Vrai futhark récent, l'alphabet de l'époque viking. La graphie *uþin* se lit sur le fragment de crâne de Ribe (Danemark, vers 725) ; *mimiR* et *auka* sont plausibles, pas copiées d'une inscription |
 | Taille de la Lune, des planètes et du Soleil éclipsé | Très agrandie |
 | Un puits qui reflète tout le ciel | Impossible, évidemment |
@@ -97,7 +99,7 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `astro.js` : les calculs astronomiques, d'après les éléments de Standish (JPL) et les séries de Meeus
 - `textes.js` : tous les textes, en français, en anglais et en espagnol
 - `recits.js` : les récits des étoiles, les surnoms des lunes, les vieux textes, les études sur le zodiaque et le jeu, avec leurs sources
-- `sons.js` : l'ambiance et la musique, calculées avec Web Audio
+- `sons.js` : l'ambiance, la musique et la mélodie d'un ciel, calculées avec Web Audio
 - `zodiaque.js` : les symboles des signes et les vraies constellations le long du chemin du Soleil
 - `prenoms.js` : le dictionnaire des prénoms et leur transcription en runes
 - `relief.js`, `earcut.js` : les prénoms en volume, le cadran solaire, et la bibliothèque qui découpe leurs faces en triangles

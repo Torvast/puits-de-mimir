@@ -141,7 +141,7 @@ details .plain,.tale .plain{padding-inline:0}.tale small+small{margin-top:.8em}
 dialog{width:min(440px,calc(100% - 24px));max-height:94dvh;overflow-y:auto;padding:18px 18px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#050807d9}
 h2{font:400 24px/1.2 Metamorphous,Georgia,serif;margin:0 0 10px}
-#stc{display:block;width:100%;margin:4px 0}#stp{padding-inline:0}#stm{display:grid;grid-template-columns:1fr 48px 48px;gap:4px 8px;align-items:center;margin:4px 0 10px}#stm span{grid-column:1/-1}#stm input{width:100%;height:44px;accent-color:var(--moss)}#stm button{height:44px;border:1px solid var(--line);border-radius:22px;background:var(--field);font-size:22px}#say .links a{display:inline-flex;align-items:center}#twf fieldset{margin:14px 0 0;padding:0;border:0}#twf legend{padding:0 0 4px;font:400 19px/1.25 Metamorphous,Georgia,serif}#twf .zform>:nth-child(3){grid-column:auto}#twf .zform>*{min-width:0}#twf .go{margin-top:14px}#twl{margin:14px 0 0;padding:0;list-style:none;line-height:1.4}#twl li{padding:9px 0;border-top:1px solid var(--line)}#twl b{display:block;font-weight:600}
+#stc{display:block;width:100%;margin:4px 0}#airc{display:block;width:100%;max-width:min(100%,56vh);margin:4px auto;border-radius:12px}#airc.deux{max-width:100%}#stp{padding-inline:0}#stm{display:grid;grid-template-columns:1fr 48px 48px;gap:4px 8px;align-items:center;margin:4px 0 10px}#stm span{grid-column:1/-1}#stm input{width:100%;height:44px;accent-color:var(--moss)}#stm button{height:44px;border:1px solid var(--line);border-radius:22px;background:var(--field);font-size:22px}#say .links a{display:inline-flex;align-items:center}#twf fieldset{margin:14px 0 0;padding:0;border:0}#twf legend{padding:0 0 4px;font:400 19px/1.25 Metamorphous,Georgia,serif}#twf .zform>:nth-child(3){grid-column:auto}#twf .zform>*{min-width:0}#twf .go{margin-top:14px}#twl{margin:14px 0 0;padding:0;list-style:none;line-height:1.4}#twl li{padding:9px 0;border-top:1px solid var(--line)}#twl b{display:block;font-weight:600}
 #shot,#tws,#gimg{display:block;width:100%;max-height:56dvh;object-fit:contain;margin:12px 0}
 .acts{display:flex;flex-wrap:wrap;gap:8px}.acts a{display:flex;align-items:center;text-decoration:none}
 .social{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin-top:8px;font-size:16px}.social a{color:var(--moss);min-height:44px;display:flex;align-items:center}
@@ -325,7 +325,7 @@ details[open] summary::before{content:"\2212"}
   <div id="zlearn" hidden></div>
   <div id="wheel"></div>
   <div id="zjour"></div>
-  <div class="acts"><button class="go" id="zgo" data-t="zVoir">Voir ce ciel dans le puits</button><button class="go" id="zcard" data-t="carte">En faire une carte</button><button class="go" id="zshare" data-t="zPartage">Partager le lien</button></div>
+  <div class="acts"><button class="go" id="zgo" data-t="zVoir">Voir ce ciel dans le puits</button><button class="go" id="zair" data-t="air.bouton" hidden>Écouter ce ciel</button><button class="go" id="zcard" data-t="carte">En faire une carte</button><button class="go" id="zshare" data-t="zPartage">Partager le lien</button></div>
   <p data-t="zLien"></p>
   <div class="links"><button class="plain" id="zdraw"></button><button class="plain" id="zback" data-t="zRetour" hidden>Revenir au ciel du puits</button></div>
   <p id="zhint"></p>
@@ -360,7 +360,7 @@ details[open] summary::before{content:"\2212"}
     <div id="twh"></div>
     <label class="check"><input type="checkbox" id="twd" checked> <span data-t="carteDate">La date et le lieu</span></label>
     <p id="twc" class="care"></p>
-    <div class="acts"><a class="go" id="twa" download="deux-ciels.png" data-t="enregistrer">Enregistrer</a><button class="go" id="twg" data-t="cPartager" hidden>Partager l'image</button><button class="go" id="tw3" data-t="huitOuvrir">L'imprimer en 3D</button></div>
+    <div class="acts"><a class="go" id="twa" download="deux-ciels.png" data-t="enregistrer">Enregistrer</a><button class="go" id="twg" data-t="cPartager" hidden>Partager l'image</button><button class="go" id="twair" data-t="air.duo" hidden>Écouter les deux ciels</button><button class="go" id="tw3" data-t="huitOuvrir">L'imprimer en 3D</button></div>
     <ul id="twl"></ul>
     <p data-t="deuxNote"></p>
   </div>
@@ -397,6 +397,13 @@ details[open] summary::before{content:"\2212"}
   <div id="gtout" hidden><h3 data-t="graver.une">Ses runes, une à une</h3><ul id="grunes"></ul><p data-t="graver.poeme"></p><p data-t="graver.honnete"></p><p id="gdeux" data-t="graver.honnete2" hidden></p><div id="gsrc"></div></div>
   <p data-t="graver.prive"></p>
 </dialog>
+<dialog id="air" aria-labelledby="air0">
+  <h2 id="air0">La mélodie d'un ciel</h2>
+  <canvas id="airc" width="720" height="720" role="img"></canvas>
+  <p id="airi" role="status"></p>
+  <details><summary data-t="air.comment">Comment le ciel devient musique</summary><p data-t="air.regle"></p></details>
+  <div class="acts end"><button class="go" id="airg" data-t="air.ecouter">Écouter</button><button class="plain" id="airs" data-t="air.garder">Garder le son</button><button class="plain" data-close data-t="fermer">Fermer</button></div>
+</dialog>
 <dialog id="stl" aria-labelledby="st0">
   <h2 id="st0" >Un prénom à imprimer en 3D</h2>
   <div class="tabs" id="stw" role="group" data-al="cadranOu" hidden></div>
@@ -410,9 +417,9 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=7"></script>
-<script src="textes.js?v=35"></script>
+<script src="textes.js?v=36"></script>
 <script src="recits.js?v=6"></script>
-<script src="sons.js?v=3"></script>
+<script src="sons.js?v=4"></script>
 <script src="zodiaque.js?v=2"></script>
 <script src="prenoms.js?v=4"></script>
 <script>
@@ -2038,7 +2045,7 @@ function takeZodiac(){
   if(manque){$('zmanque').textContent=typo(X.zManque[manque]);$('znee').open=true;$(manque).focus();return false}
   who=nom;if(v)birth=newBirth(v,$('zh').value,p);zfresh=false;return true;
 }
-for(const id of ['zgo','zcard','zshare'])$(id).addEventListener('click',e=>{if(zfresh&&!takeZodiac())e.stopImmediatePropagation()});
+for(const id of ['zgo','zcard','zshare','zair'])$(id).addEventListener('click',e=>{if(zfresh&&!takeZodiac())e.stopImmediatePropagation()});
 $('zod2').addEventListener('submit',e=>{
   e.preventDefault();if(!takeZodiac())return;$('znee').open=false;readZodiac();$('zlist').scrollTo({top:0,behavior:still?'auto':'smooth'});
 });
@@ -2512,7 +2519,57 @@ function openPair(){
 }
 $('tw3').addEventListener('click',openPair);
 $('twg').addEventListener('click',()=>{if(pairBlob)navigator.share({files:[new File([pairBlob],$('twa').download,{type:'image/png'})]}).catch(()=>{})});
-for(const id of ['twin','stl'])$(id).addEventListener('click',e=>{if(e.target===$(id))$(id).close()});
+/* ---------- la mélodie d'un ciel : la règle et le son sont dans sons.js ; ici, le ciel qu'on lui donne, et les étoiles qui s'allument ---------- */
+const VIF=2.6; let air=null, airTour=0;
+function cielSonore({d,p,nom,exact},rang=0){
+  const t=exact?d:newBirth(civil(d,p),'22:00',p).date, A=Astro.at(t,p.la,p.lo), mots=motsDe(nom||''), runes=mots.length?mots.flatMap((m,i)=>i?[' ',...m]:m):[['m','i','m','i','R'],['u','th','i','n']][rang];
+  const l=[...S.filter(s=>s.mag<=VIF).map(s=>({...A.altaz(s.ra,s.dec),mag:s.mag,ci:s.ci,genre:'etoile'})),...A.planets.map(o=>({...o,mag:o.name==='Vénus'?-4:o.name==='Jupiter'?-2:0,ci:.8,genre:'planete'})),{...A.moon,mag:-9,ci:.8,genre:'lune'},{...A.sun,mag:-10,ci:.8,genre:'soleil'}];
+  return {nom,runes,jour:A.sun.alt>-1,astres:l.filter(o=>o.alt>(o.genre==='etoile'?3:0)).sort((a,b)=>a.mag-b.mag).slice(0,34).map(({az,alt,mag,ci,genre,name})=>({az,alt,mag,ci,genre,name}))};
+}
+/* le ciel de la mélodie : chaque astre s'allume quand l'aiguille passe sur lui ; à la fin, les runes du prénom, une à une */
+function dessineAir(t){
+  const c=$('airc'), x=c.getContext('2d'), deux=air.ciels.length>1, W=c.width, H=c.height, r=deux?W*.185:W*.36, y0=deux?H*.52:H*.54, N=palette(-30), P=air.partition, tau=2*Math.PI, joue=t!==null, fini=joue&&t>P.debut+P.tour;
+  const eclat=f=>{let k=0;for(const n of P.notes)if(joue&&n.t<=t&&f(n))k=Math.max(k,Math.exp((n.t-t)*1.7));return k};
+  x.fillStyle=rgb(N.bg);x.fillRect(0,0,W,H);
+  air.ciels.forEach((C,k)=>{
+    const cx=deux?W*(k?.75:.25):W/2, col=HALOS[deux?halos[k]:0], g=x.createRadialGradient(cx,y0,0,cx,y0,r);g.addColorStop(0,C.jour?'#2c5878':'#0c1626');g.addColorStop(1,C.jour?'#5d8ba6':'#1c3046');
+    x.fillStyle=g;x.beginPath();x.arc(cx,y0,r,0,tau);x.fill();x.strokeStyle='#5f6a67';x.lineWidth=5;x.stroke();
+    [0,1,2,3].forEach(v=>{const e=eclat(n=>n.vent===v),a=v*Math.PI/2,R=r+(deux?17:22);x.fillStyle=rgb(mix([150,162,156],[250,244,220],e));x.font=`${deux?20:26}px Metamorphous,Georgia,serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(['N','E','S',X.ouest][v],cx+R*Math.sin(a),y0-R*Math.cos(a))});
+    if(joue&&!fini&&t>P.debut-.2){const a=(t-P.debut)/P.tour*tau;x.save();x.beginPath();x.arc(cx,y0,r-3,0,tau);x.clip();if(!still)for(let i=0;i<14;i++){x.fillStyle=rgb(col,.016*(14-i)/3);x.beginPath();x.moveTo(cx,y0);x.arc(cx,y0,r,a-Math.PI/2-(i+1)*.03,a-Math.PI/2);x.fill()}x.strokeStyle=rgb(col,.75);x.lineWidth=3;x.beginPath();x.moveTo(cx,y0);x.lineTo(cx+r*Math.sin(a),y0-r*Math.cos(a));x.stroke();x.restore()}
+    C.astres.forEach((o,i)=>{const q=r*Math.tan((90-o.alt)*Math.PI/360), px=cx+q*Math.sin(o.az*Math.PI/180), py=y0-q*Math.cos(o.az*Math.PI/180), e=eclat(n=>n.ciel===k&&n.astre===i), gros=(deux?.74:1)*(o.genre==='lune'||o.genre==='soleil'?14:o.genre==='planete'?9:Math.max(3.6,8-o.mag*1.7)), s=o.genre==='etoile'?tint(o.ci):BC[o.name]||BC.Lune;
+      if(e>.02){const h=x.createRadialGradient(px,py,0,px,py,gros*5);h.addColorStop(0,rgb(s,.85*e));h.addColorStop(1,rgb(s,0));x.fillStyle=h;x.beginPath();x.arc(px,py,gros*5,0,tau);x.fill()}
+      x.fillStyle=rgb(s,joue?.5+.5*e:.9);x.beginPath();x.arc(px,py,gros*(1+.35*e),0,tau);x.fill()});
+    /* le prénom, au-dessus du ciel, la tête des runes vers le dehors */
+    const R=r+(deux?48:62), h=Math.min(deux?15:20,R*(deux?2.1:2.4)/C.runes.length/1.5);
+    C.runes.forEach((q,i)=>{const a=(i-(C.runes.length-1)/2)*h*1.5/R, e=eclat(n=>n.ciel===k&&n.rune===i);runeAir(x,q,cx+R*Math.sin(a),y0-R*Math.cos(a),a,h,col,joue?.4+.6*e:.9,e)});
+  });
+  if(deux)['a','u','k'].forEach((q,i)=>{const e=eclat(n=>n.ciel==='auk'&&n.rune===i);runeAir(x,q,W/2+(i-1)*24,y0-r-34,0,15,[250,244,220],joue?.4+.6*e:.9,e)});
+}
+function runeAir(x,q,cx,cy,a,h,c,k,e){
+  x.save();x.translate(cx,cy);x.rotate(a);x.scale(h,-h);x.lineCap='round';x.lineWidth=.2;x.strokeStyle=rgb(c,k);if(e>.05&&!still){x.shadowColor=rgb(c);x.shadowBlur=18*e}
+  x.beginPath();for(const [m,n,o,p] of q==='R'?RUNE_YR:Prenoms.TRACES[q]||[]){x.moveTo(m*.92,n);x.lineTo(o*.92,p)}x.stroke();x.restore();
+}
+function arreteAir(){airTour++;if(air?.en){air.en.arrete();air.en=null;Sons.baisse(false)}$('airg').textContent=X.air.ecouter;if(air)dessineAir(null)}
+async function sonAir(){const a=air;if(!a.son){$('airi').textContent=X.patience;try{await new Promise(ok=>setTimeout(ok,40));a.son=await Sons.compose(a.partition)}finally{if(air===a)$('airi').textContent=a.dit}}return a.son}
+async function joueAir(){
+  if(air.en)return arreteAir();taire();Sons.salle();const moi=++airTour, a=air;$('airg').textContent=X.air.arreter;
+  let son;try{son=await sonAir()}catch{if(moi===airTour){$('airg').textContent=X.air.ecouter;$('airi').textContent=typo(X.air.non)}return}
+  if(moi!==airTour||air!==a||!$('air').open)return;Sons.baisse(true,.04);
+  a.en=Sons.joue(son,()=>{if(air===a){a.en=null;Sons.baisse(false);arreteAir()}});
+  const pas=()=>{if(moi!==airTour||!a.en)return;dessineAir(Math.max(0,a.en.temps()));requestAnimationFrame(pas)};pas();
+}
+function openAir(l){
+  const A=X.air, deux=l.length>1, noms=l.map(o=>o.nom).filter(Boolean), ciels=l.map(cielSonore), c=$('airc');c.height=deux?440:720;c.classList.toggle('deux',deux);
+  air={ciels,partition:Sons.partition(ciels),en:null,dit:typo([l.some(o=>!o.exact)?A.sansHeure:'',A.compte(ciels.map(k=>k.astres.length))].filter(Boolean).join(' ')),fichier:[A.fichier,...noms.map(n=>plainName(n).replace(/ /g,'-'))].join('-')};
+  $('air0').textContent=typo(deux?A.titreDeux:noms.length?A.titreNom(noms[0]):A.titre);$('airi').textContent=air.dit;c.setAttribute('aria-label',typo(A.image));arreteAir();if(!$('air').open)$('air').showModal();$('air').scrollTop=0;joueAir();
+}
+$('airg').addEventListener('click',joueAir);
+$('airs').addEventListener('click',async()=>{const a=air;try{saveFile(Sons.wav(await sonAir()),a.fichier+'.wav')}catch{$('airi').textContent=typo(X.air.non)}});
+$('air').addEventListener('close',arreteAir);
+for(const id of ['zair','twair'])$(id).hidden=!Sons.possible||!(window.OfflineAudioContext||window.webkitOfflineAudioContext);
+$('zair').addEventListener('click',()=>{const {d,p,exact}=reading();openAir([{d,p,exact,nom:who}])});
+$('twair').addEventListener('click',()=>openAir(pair.map(b=>({d:b.date,p:b.place,exact:b.timed,nom:b.name}))));
+for(const id of ['twin','stl','air'])$(id).addEventListener('click',e=>{if(e.target===$(id))$(id).close()});
 
 /* les cases de départ : pour un enfant, la date et le lieu sont décochés, et un mot dit pourquoi ; ensuite, c'est la personne qui décide */
 let careFor=null;
