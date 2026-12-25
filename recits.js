@@ -78,7 +78,7 @@ const RECITS = (() => {
       "Castor domptait les chevaux, son jumeau Pollux gagnait à la boxe. Tué dans une bataille, Castor retrouva son frère au ciel, car Pollux partagea avec lui son immortalité. Dans le ciel vrai, les deux étoiles ne sont pas sœurs : elles ne sont pas à la même distance.",
       'Castor tamed horses, his twin Pollux won at boxing. Killed in a fight, Castor found his brother again in the sky, for Pollux shared his immortality with him. In the real sky the two stars are not siblings: they lie at different distances.',
       'Cástor domaba caballos; su gemelo Pólux ganaba en el boxeo. Muerto en un combate, Cástor volvió a encontrar a su hermano en el cielo, pues Pólux compartió con él su inmortalidad. En el cielo real, las dos estrellas no son hermanas: están a distancias distintas.'],
-    Fomalhaut: [[st('piscisaustrinus')],
+    Fomalhaut: [[st('piscisaustrinus'), st('cetus')],
       "« La bouche du poisson », en arabe : le Poisson austral y boit toute l'eau que verse le Verseau. Les Bédouins y voyaient une autruche, et d'autres Arabes une grenouille.",
       '“The fish’s mouth”, in Arabic: there the Southern Fish drinks all the water poured by Aquarius. The Bedouin saw an ostrich in it, and other Arabs a frog.',
       '«La boca del pez», en árabe: ahí el Pez Austral bebe toda el agua que vierte Acuario. Los beduinos veían en ella un avestruz, y otros árabes una rana.'],
@@ -312,8 +312,8 @@ const RECITS = (() => {
   /* le puits et ses dieux dans les textes et sur les objets anciens : [sources, français, anglais, espagnol] */
   const vieux = [
     [[gylf, vols], "Le puits de Mímir se trouve sous une racine du grand frêne Yggdrasil, celle qui va vers le pays des géants du givre. Mímir y boit chaque matin, dans la corne Gjallarhorn, et il est plein de savoir. À la fin du monde, c'est encore lui qu'Odin va consulter.",
-      'Mímir’s well lies under a root of the great ash Yggdrasil, the one that reaches towards the land of the frost giants. Mímir drinks from it with the horn Gjallarhorn, and he is full of ancient knowledge. At the end of the world it is still him that Odin goes to consult.',
-      'El pozo de Mímir está bajo una raíz del gran fresno Yggdrasil, la que va hacia el país de los gigantes de la escarcha. Mímir bebe de él con el cuerno Gjallarhorn, y está lleno de saber. En el fin del mundo, Odín todavía va a consultarlo a él.'],
+      'Mímir’s well lies under a root of the great ash Yggdrasil, the one that reaches towards the land of the frost giants. Every morning Mímir drinks from it with the horn Gjallarhorn, and he is full of ancient knowledge. At the end of the world it is still him that Odin goes to consult.',
+      'El pozo de Mímir está bajo una raíz del gran fresno Yggdrasil, la que va hacia el país de los gigantes de la escarcha. Cada mañana Mímir bebe de él con el cuerno Gjallarhorn, y está lleno de saber. En el fin del mundo, Odín todavía va a consultarlo a él.'],
     [[gylf], "Il y a un autre puits dans ces récits, Byrgir. Deux enfants, Bil et Hjúki, en revenaient, un seau pendu à une perche sur leurs épaules, quand Máni les emporta. Depuis, ils accompagnent la Lune.",
       'There is another well in these tales, Byrgir. Two children, Bil and Hjúki, were coming back from it, a pail hung from a pole on their shoulders, when Máni took them away to go with him beside the Moon.',
       'Hay otro pozo en estos relatos, Byrgir. Dos niños, Bil y Hjúki, volvían de él con un cubo colgado de un palo sobre los hombros cuando Máni se los llevó para que lo acompañaran junto a la Luna.'],
@@ -326,7 +326,7 @@ const RECITS = (() => {
     [[['Wikipedia', W + 'Ribe_skull_fragment']], "Le mot uþin, Odin, gravé sur la margelle, existe vraiment sous cette forme : on le lit sur un morceau de crâne gravé vers 725, trouvé à Ribe, au Danemark. C'était une amulette contre un nain : on croyait que les nains donnaient des maladies.",
       'The word uþin, Odin, carved on the rim, truly exists in this form: it can be read on a piece of skull carved around 725, found at Ribe, in Denmark. It was an amulet against a dwarf: people believed that dwarfs brought illness.',
       'La palabra uþin, Odín, grabada en el brocal, existe de verdad con esta forma: se lee en un trozo de cráneo grabado hacia 725, hallado en Ribe, Dinamarca. Era un amuleto contra un enano: se creía que los enanos traían enfermedades.'],
-    [[nord, ethe], "Sur la carte du ciel, les Islandais avaient aussi leurs figures : la gueule du loup dans les Hyades, des pêcheurs à la ceinture d'Orion, la bataille du dieu dans le Cocher.",
+    [[nord, ethe, ['Heide', 'https://www.researchgate.net/publication/387896853_Tyr_and_Vidarr_Equinox_Wolves_and_Old_Norse_Celestial_Traditions']], "Sur la carte du ciel, les Islandais avaient aussi leurs figures : la gueule du loup dans les Hyades, des pêcheurs à la ceinture d'Orion, la bataille du dieu dans le Cocher.",
       'On the map of the sky the Icelanders had their own figures too: the wolf’s mouth in the Hyades, fishermen in Orion’s belt, the god’s battle in Auriga.',
       'En el mapa del cielo, los islandeses también tenían sus figuras: las fauces del lobo en las Híades, unos pescadores en el cinturón de Orión, la batalla del dios en el Cochero.']];
 
