@@ -13,7 +13,7 @@ En los relatos nórdicos, Odín quiso beber de este pozo, y Mímir, que lo guard
 ## Qué se puede hacer
 
 - Tocar una estrella: la página da su distancia y el año en que partió su luz.
-- **Darle una fecha al pozo**, la de un nacimiento o la de un encuentro. Basta el año: muestra una estrella cuya luz partió ese año y no llega hasta ahora. Si hace falta, hace girar la noche hasta encontrarla. Para los años recientes busca estrellas cercanas que el ojo no ve, y lo dice. Un botón copia el enlace, por ejemplo [1969](https://torvast.github.io/puits-de-mimir/?lang=es#annee-1969).
+- **Darle una fecha al pozo**, la de un nacimiento o la de un encuentro. Basta el año: muestra una estrella cuya luz partió ese año y no llega hasta ahora. Si hace falta, hace girar la noche hasta encontrarla. Para los años recientes busca estrellas cercanas que el ojo no ve, y lo dice. Un botón copia el enlace, por ejemplo [1969](https://torvast.github.io/puits-de-mimir/?lang=es#annee-1969). Con el día y el mes, el pozo lee también el cielo natal; la hora y el lugar, ambos opcionales aquí, dan el ascendente.
 - **Hacer una tarjeta**, con unas palabras, para guardarla o compartirla.
 - **Alzar la vista**: el mismo cielo, en el mismo instante, en [El cielo de Narbona](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.es.md), y volver. Hasta un pequeño municipio francés hace el viaje, por su código del Insee: [Coursan el 26 de diciembre de 2026 a las 22 h](https://torvast.github.io/puits-de-mimir/?lang=es#c11106-2026-12-26-2200).
 - Ir al próximo eclipse de Luna visible desde aquí, por ejemplo [el del 31 de diciembre de 2028](https://torvast.github.io/puits-de-mimir/?lang=es#narbonne-2028-12-31-1752).

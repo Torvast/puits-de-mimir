@@ -13,7 +13,7 @@ Dans les récits nordiques, Odin voulut boire à ce puits, et Mímir, qui le gar
 ## Ce qu'on peut y faire
 
 - Toucher une étoile : la page donne sa distance et l'année où sa lumière est partie.
-- **Donner une date au puits**, celle d'une naissance ou d'une rencontre. L'année suffit : il montre une étoile dont la lumière est partie cette année-là et n'arrive que maintenant. S'il le faut, il fait tourner la nuit jusqu'à elle. Pour les années récentes, il va chercher des étoiles proches que l'œil ne voit pas, et le dit. Un bouton copie le lien, par exemple [1969](https://torvast.github.io/puits-de-mimir/#annee-1969).
+- **Donner une date au puits**, celle d'une naissance ou d'une rencontre. L'année suffit : il montre une étoile dont la lumière est partie cette année-là et n'arrive que maintenant. S'il le faut, il fait tourner la nuit jusqu'à elle. Pour les années récentes, il va chercher des étoiles proches que l'œil ne voit pas, et le dit. Un bouton copie le lien, par exemple [1969](https://torvast.github.io/puits-de-mimir/#annee-1969). Avec le jour et le mois, le puits lit aussi le ciel de naissance ; l'heure et le lieu, tous deux facultatifs ici, donnent l'ascendant.
 - **En faire une carte**, avec un petit mot, à enregistrer ou à partager.
 - **Lever les yeux** : le même ciel, au même instant, dans [Le ciel de Narbonne](https://github.com/Torvast/ciel-de-narbonne), et retour. Même une petite commune fait le voyage, par son code Insee : [Coursan le 26 décembre 2026 à 22 h](https://torvast.github.io/puits-de-mimir/#c11106-2026-12-26-2200).
 - Aller à la prochaine éclipse de Lune visible d'ici, par exemple [celle du 31 décembre 2028](https://torvast.github.io/puits-de-mimir/#narbonne-2028-12-31-1752).

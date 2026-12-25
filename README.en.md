@@ -13,7 +13,7 @@ In the Norse stories, Odin wanted to drink from this well, and Mímir, who guard
 ## What you can do
 
 - Touch a star: the page gives its distance and the year its light left.
-- **Give the well a date**, that of a birth or a meeting. The year is enough: it shows a star whose light left that year and is only arriving now. If need be, it turns the night to reach it. For recent years, it looks for nearby stars that the eye cannot see, and says so. A button copies the link, for example [1969](https://torvast.github.io/puits-de-mimir/?lang=en#annee-1969).
+- **Give the well a date**, that of a birth or a meeting. The year is enough: it shows a star whose light left that year and is only arriving now. If need be, it turns the night to reach it. For recent years, it looks for nearby stars that the eye cannot see, and says so. A button copies the link, for example [1969](https://torvast.github.io/puits-de-mimir/?lang=en#annee-1969). With the day and month, the well also reads the birth sky; the time and place, both optional here, give the ascendant.
 - **Make a card**, with a few words, to save or share.
 - **Look up**: the same sky, at the same moment, in [The sky over Narbonne](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.en.md), and back. Even a small French town makes the trip, by its INSEE code: [Coursan on 26 December 2026 at 10 p.m.](https://torvast.github.io/puits-de-mimir/?lang=en#c11106-2026-12-26-2200).
 - Go to the next lunar eclipse visible from here, for example [that of 31 December 2028](https://torvast.github.io/puits-de-mimir/?lang=en#narbonne-2028-12-31-1752).

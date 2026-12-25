@@ -190,6 +190,7 @@ details[open] summary::before{content:"\2212"}
     <label><span data-t="mois">Mois</span><select class="field" id="ym"></select></label>
     <label><span data-t="anneeN">Année</span><input class="field" id="y" type="number" inputmode="numeric" min="1" max="2100" autocomplete="off"></label>
     <label class="wide"><span data-t="zHeure">Heure (facultatif)</span><input class="field" id="yh" type="time"></label>
+    <label class="full"><span data-t="anneeOu">Lieu de naissance (facultatif)</span><select class="field" id="yp"></select></label>
     <label class="full"><span data-t="prenom">Prénom (facultatif)</span><input class="field" id="yn" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false"></label>
     <button class="go full" data-t="chercher">Chercher</button>
     <p id="yhelp"></p>
@@ -417,7 +418,7 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=7"></script>
-<script src="textes.js?v=36"></script>
+<script src="textes.js?v=37"></script>
 <script src="recits.js?v=6"></script>
 <script src="sons.js?v=4"></script>
 <script src="zodiaque.js?v=2"></script>
@@ -782,7 +783,7 @@ function drawSky(){
   /* « Lever les yeux » : même nuit, même minute, dans l'autre projet, qui connaît les mêmes lieux et les mêmes communes. « Ma position » n'est jamais écrite : le lien part du lieu voisin */
   $('up').href='https://torvast.github.io/ciel-de-narbonne/'+(asked?'?lang='+lang:'')+'#'+(here.id==='ici'?nearestPlace():here).id+'-'+civil(new Date(d-432e5),{tz:here.tz})+'-'+wall(d,{tz:here.tz}).slice(11).replace(':','');
   $('now').disabled=today; if(document.activeElement!==$('d'))$('d').value=civil(d);
-  chips(); moonHint(); $('yhelp').textContent=typo(X.anneeAide(here.id==='ici'?X.ici:here[lang])); dirty=true; ambiance(d);
+  chips(); moonHint(); lieuAffiche(); dirty=true; ambiance(d);
 }
 
 /* l'ambiance suit l'heure solaire, la saison et la latitude du puits : grillons des nuits chaudes, cigales des étés méditerranéens */
@@ -1243,10 +1244,10 @@ water.addEventListener('click',e=>{
   if(best){best.wanted=undefined;pick(best)} else {sel=null;say(...(night?X.sombre:X.plein));drawSky()}
 });
 $('year').addEventListener('submit',e=>{
-  e.preventDefault(); const [d,m,y]=[+$('yd').value,+$('ym').value,+$('y').value], t=$('yh').value; document.activeElement?.blur?.(); who=$('yn').value.trim();
+  e.preventDefault(); const [d,m,y]=[+$('yd').value,+$('ym').value,+$('y').value]; document.activeElement?.blur?.(); who=$('yn').value.trim();
   if(!y&&!d&&!m&&who){birth=null;sel=null;drawSky();say(who,nameSense().join(' ; ')||typo(X.prenomInconnu));const l=tag('div',{className:'links'});l.append(link(X.prenomEnRunes,openZodiac));$('say').append(l);return stage.scrollIntoView({block:'start',behavior:still?'auto':'smooth'})}
   if(y&&!!d!==!!m) return say(...X.dateManque); if(d&&!real(y||2000,m,d)) return say(...X.dateFausse);
-  birth=d&&y>=1800&&y<=2050?{...newBirth(`${y}-${two(m)}-${two(d)}`,t,here),suppose:true}:null; search(y);
+  birth=d&&y>=1800&&y<=2050?naissance(d,m,y):null; search(y);
   if((birth||who)&&!$('say').querySelector('.zs')) birthLine(); if(d&&y&&!birth) $('say').append(tag('span',{className:'zs',textContent:X.zHors}));
   if(sel?.wanted||birth) stage.scrollIntoView({block:'start',behavior:still?'auto':'smooth'})});
 /* ---------- le son : l'ambiance commence au premier geste, le chant des runes seulement sur demande ; les trois choix sont retenus ---------- */
@@ -2028,8 +2029,12 @@ function setZodiac(on){zod=on;memory.set('zodiaque',on?'oui':'non')}
 function fillBirth(el,value,...more){
   fillPlaces(el,known(value),...more);const o=new Option(X.zChoisir,'');o.disabled=true;el.prepend(o,el.lastChild);el.value=el.dataset.v=known(value)?value:'';
 }
-for(const k of ['zp','p1p','p2p'])$(k).addEventListener('change',e=>{const s=e.target;if(s.value!=='autre'){s.dataset.v=s.value;return}
-  s.value=s.dataset.v||'';openPlace(p=>{fillBirth(s,p.id,p);s.dispatchEvent(new Event('input',{bubbles:true}))},false)});
+/* sur l'accueil, le lieu de naissance reste facultatif : sans lui, celui du haut de la page, et le zodiaque prévient */
+function lieuNaissance(p){const s=$('yp');if(p)s.dataset.v=p.id;const v=known(s.dataset.v);fillPlaces(s,v);s.prepend(new Option('',''));s.value=v?v.id:'';lieuAffiche()}
+function lieuAffiche(){const o=$('yp').options[0],t=typo(X.anneeIci(here.id==='ici'?X.ici:here[lang]));if(o&&o.text!==t)o.text=t}
+const naissance=(d,m,y)=>{const p=known($('yp').value);return {...newBirth(`${y}-${two(m)}-${two(d)}`,$('yh').value,p||here),suppose:!p}};
+for(const k of ['yp','zp','p1p','p2p'])$(k).addEventListener('change',e=>{const s=e.target;if(s.value!=='autre'){s.dataset.v=s.value;return}
+  s.value=s.dataset.v||'';openPlace(p=>{if(s.id==='yp')lieuNaissance(p);else fillBirth(s,p.id,p);s.dispatchEvent(new Event('input',{bubbles:true}))},false)});
 function openZodiac(){
   const p=birth?.place;$('zn').value=who;$('zd').value=birth?.day||'';$('zh').value=birth?.time||'';$('zmanque').textContent='';
   fillBirth($('zp'),p?p.id==='ici'?nearestPlace().id:p.id:'',here);$('zaide').textContent=typo(birth?.suppose?X.zSuppose(known($('zp').value)[lang]):X.zAide);
@@ -2096,7 +2101,7 @@ const signNames=l=>l.length>1?X.ouBien(X.signes[l[0]],X.signes[l[1]]):X.signes[l
 const span=(d,name,exact)=>[...new Set((exact?[0]:[-12,12]).map(h=>Zodiaque.signe(Astro.zodiac(new Date(+d+h*36e5)).find(o=>o.name===name).lon)[0]))];
 const trio=(d,p,exact)=>X.zTrio(signNames(span(d,'Soleil',exact)),signNames(span(d,'Lune',exact)),exact?X.signes[Zodiaque.signe(Astro.angles(d,p.la,p.lo).asc)[0]]:'');
 function birthLine(){
-  const l=tag('div',{className:'links'}),e=tag('span',{className:'zs',textContent:[who&&nameSense().length?`${who}, ${nameSense().join(' ; ')}`:'',birth?typo(X.zNe)+typo(trio(birth.date,birth.place,birth.timed))+'.':''].filter(Boolean).join(' ')}); l.append(link(X.zLire,openZodiac));
+  const l=tag('div',{className:'links'}),e=tag('span',{className:'zs',textContent:[who&&nameSense().length?`${who}, ${nameSense().join(' ; ')}`:'',birth?typo(X.zNe)+typo(trio(birth.date,birth.place,birth.timed)+'. '+X.anneeLu(birth.place.id==='ici'?X.maPosition:birth.place[lang])):''].filter(Boolean).join(' ')}); l.append(link(X.zLire,openZodiac));
   $('say').querySelector('.zs')?.remove();$('say').children[1].after(e);const old=$('say').querySelector('.links');old?old.append(...l.children):$('say').append(l);
 }
 let raf=0;
@@ -2228,7 +2233,7 @@ function speak(){
   fillPlaces($('place'),here); soundLabels();
   for(const e of document.querySelectorAll('.cnil'))e.href=CNIL[lang];
   for(const e of document.querySelectorAll('.sug'))e.href=e.dataset.m?lettre(e.dataset.m):PROPOSE+e.dataset.g;
-  const m=$('ym').value;$('ym').replaceChildren(new Option('—',''),...Array.from({length:12},(_,i)=>new Option(new Date(Date.UTC(2000,i,9)).toLocaleDateString(X.locale,{month:'long',timeZone:'UTC'}),i+1)));$('ym').value=m;$('yhelp').textContent=typo(X.anneeAide(here.id==='ici'?X.ici:here[lang]));
+  const m=$('ym').value;$('ym').replaceChildren(new Option('—',''),...Array.from({length:12},(_,i)=>new Option(new Date(Date.UTC(2000,i,9)).toLocaleDateString(X.locale,{month:'long',timeZone:'UTC'}),i+1)));$('ym').value=m;$('yhelp').textContent=typo(X.anneeAide);lieuNaissance();
 }
 function choose(l){taire();lang=l;if(pair){pairWords();$('twr').hidden=true;pair=null}memory.set('langue',l);const b=balade;balade=null;speak();stones();moved();if(b){balade=b;b.rang<0?accueilBalade():b.rang<b.l.length?etape(b.rang,true):finChemin()}scrollTo({top:0,behavior:still?'auto':'smooth'})}
 
@@ -2593,7 +2598,7 @@ $('year').addEventListener('input',()=>{fresh=true});
 $('year').addEventListener('submit',()=>{fresh=false},true);
 function takeForm(){
   if(!fresh)return;fresh=false;who=$('yn').value.trim();
-  const [d,m,y]=[+$('yd').value,+$('ym').value,+$('y').value];if(d&&m&&y>=1800&&y<=2050&&real(y,m,d))birth={...newBirth(`${y}-${two(m)}-${two(d)}`,$('yh').value,here),suppose:true};else if(!d&&!m&&!y)birth=null;
+  const [d,m,y]=[+$('yd').value,+$('ym').value,+$('y').value];if(d&&m&&y>=1800&&y<=2050&&real(y,m,d))birth=naissance(d,m,y);else if(!d&&!m&&!y)birth=null;
 }
 $('share').addEventListener('click',()=>{takeForm();openCard(sel?.ly?'star':'well')});
 for(const id of ['oname','osense','osign','ostar','showdate'])$(id).addEventListener('change',()=>{cardStale=true;drawCard()});
