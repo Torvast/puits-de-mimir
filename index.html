@@ -59,6 +59,7 @@ header p{color:var(--soft);margin:.3em 0 0}
 <div id="stage" role="region" aria-labelledby="nom">
   <canvas id="stone" aria-hidden="true"></canvas>
   <canvas id="water" role="img" aria-label="L'eau du puits, où se reflète le ciel. Touchez-la pour faire des ondes et nommer une étoile."></canvas>
+  <button type="button" id="loupeb" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21M7.5 10.5h6"/><path class="plus" d="M10.5 7.5v6"/></svg></button>
 </div>
 
 <style>
@@ -97,6 +98,8 @@ main{max-width:620px;margin:0 auto;padding:0 18px 48px}
 #bacts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}#bacts .pas{min-width:44px}#bacts .voix,#bacts .pas{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:none;color:inherit;text-decoration:none}#bacts .voix{color:var(--moss);border-color:var(--moss)}
 #bautres:not(:empty){margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}#bautres p{margin:0 0 4px;color:var(--soft)}#bautres .plain{display:block;padding-inline:0;text-align:start}#bquit{display:block;margin:6px 0 0;padding-inline:0}
 .promene #say,.promene #near,.promene #tonight{display:none}
+#brecit{scroll-margin-top:calc(min(100vw,42vh,720px) + 6px)}#bcorps em{display:block;margin:-4px 0 6px;color:var(--moss);font-style:normal}
+#loupeb{position:absolute;right:max(10px,calc(50% - 350px));bottom:8px;width:46px;height:46px;padding:0;display:grid;place-items:center;border:1px solid rgba(230,235,227,.45);border-radius:50%;background:rgba(10,18,30,.72);color:#e6ebe3}#loupeb[hidden]{display:none}#loupeb.pres .plus{display:none}
 /* pendant la promenade, le puits reste en vue au-dessus du texte */
 @media (min-height:561px){.promene #stage{position:sticky;top:0;z-index:3;height:min(100vw,42vh,720px);height:min(100vw,42svh,720px)}.promene #balade{scroll-margin-top:calc(min(100vw,42vh,720px) + 6px);scroll-margin-top:calc(min(100vw,42svh,720px) + 6px)}}
 #maree{margin:0 0 14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--field)}#maree .row{border:0;padding:0 0 8px}#maree small{display:block;color:var(--soft);font-size:15px;line-height:1.35;text-align:center}.onde{display:block;width:100%;margin:0 0 6px}
@@ -202,7 +205,7 @@ details[open] summary::before{content:"\2212"}
   <div class="tale">
     <p data-t="conte1">Odin voulait boire à ce puits. Mímir, qui le garde, demanda un œil en échange, et l'œil est resté au fond. On ne le voit pas quand l'eau est calme : elle ne montre que le ciel. Il faut la troubler.</p>
     <p data-t="conte2">On m'a donné une soirée libre et le nom du gardien. J'ai eu envie de savoir ce qui se reflétait dans l'eau cette nuit-là.</p>
-    <small data-t="notes">Le ciel est à l'envers, l'est à droite quand le nord est en haut, comme dans tout reflet. Étoiles et distances : catalogue HYG 4.1, une distance corrigée d'après la version 4.4. Au-delà de cent années-lumière, les distances sont approximatives, les années aussi. La Lune et les planètes sont dessinées bien plus grosses qu'en vrai, la Voie lactée et les étoiles filantes sont stylisées. Le récit vient de la Völuspá et de la Gylfaginning.</small>
+    <small data-t="notes">Le ciel est à l'envers, l'est à droite quand le nord est en haut, comme dans tout reflet. Étoiles et distances : catalogue HYG 4.1, une distance corrigée d'après la version 4.4. Au-delà de cent années-lumière, les distances sont approximatives, les années aussi. La Lune et les planètes sont dessinées bien plus grosses qu'en vrai, la Voie lactée et les étoiles filantes sont stylisées. De près, pendant la promenade, la Lune et les planètes sont des photos de la NASA, inversées elles aussi ; seule la Lune montre sa phase du moment. Les étoiles, elles, sont dessinées d'après leur couleur, sans échelle entre elles. Le récit vient de la Völuspá et de la Gylfaginning.</small>
     <small data-t="notesSon">Le son est calculé par la page, comme le ciel : aucun enregistrement. Il suit l'heure et la saison du puits. Huit runes différentes, huit notes : la mélodie joue les trois mots gravés. Les étoiles rouges sonnent grave, les bleues aigu. Sur un téléphone, le mode silencieux peut le couper.</small>
     <small data-t="horsLigne">Une fois ouverte, la page fonctionne aussi sans réseau. Ajoute-la à ton écran d'accueil pour l'emporter là où le ciel est noir.</small>
     <small><span data-t="credit">Creusé à deux, la nuit du 23 au 24 décembre 2026, par</span> <a href="https://github.com/Torvast">Torvast</a> <span data-t="et">et</span> Claude. <span data-t="merci">Merci à Tornado, qui a soufflé l'idée du son.</span></small>
@@ -362,8 +365,8 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=7"></script>
-<script src="textes.js?v=27"></script>
-<script src="recits.js?v=2"></script>
+<script src="textes.js?v=28"></script>
+<script src="recits.js?v=3"></script>
 <script src="sons.js?v=3"></script>
 <script src="zodiaque.js?v=2"></script>
 <script src="prenoms.js?v=4"></script>
@@ -633,7 +636,8 @@ function drawSky(){
     const [x,y]=proj(h.alt,h.az), core=Math.exp(-((((l+180)%360-180)/55)**2)), G=C*(.13+.07*core), a=mw*(.075+.10*core)*(.7+.3*Math.sin(l*1.7));
     q=g.createRadialGradient(x,y,0,x,y,G);q.addColorStop(0,rgb([165,175,205],a));q.addColorStop(1,rgb([110,125,165],0));g.fillStyle=q;g.fillRect(x-G,y-G,2*G,2*G);
   }
-  if(sel&&sel.con&&L[sel.con]&&vis>.05){
+  if(balade)fondg.drawImage(sky,0,0,FK,FK); /* le fond du ciel, sans ses étoiles, pour la vue de près */
+  if(!vol&&sel&&sel.con&&L[sel.con]&&vis>.05){
     g.strokeStyle=rgb([183,203,116],.75*vis); g.lineWidth=2.4; g.beginPath();
     for(const line of L[sel.con]) line.forEach(([ra,dec],i)=>{const h=A.altaz(ra,dec),p=proj(Math.max(h.alt,-20),h.az);i?g.lineTo(...p):g.moveTo(...p)});
     g.stroke();
@@ -685,10 +689,14 @@ function drawSky(){
     const pts=balade.l.slice(0,balade.rang).map(e=>{if(!e.astre.ra)return bodies.find(b=>b.name===e.nom);const h=A.altaz(e.astre.ra,e.astre.dec);return h.alt>0&&{x:proj(h.alt,h.az)[0],y:proj(h.alt,h.az)[1]}}).filter(Boolean);
     g.save();g.strokeStyle='rgba(240,212,140,.95)';g.lineWidth=5;g.lineCap='round';g.setLineDash([1,15]);g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.stroke();g.restore();
   }
-  if(sel){const s=[...bodies,...placed].find(p=>p.name===sel.name&&p.id===sel.id); if(s){if(sel.wanted){s.wanted=sel.wanted;s.turned=sel.turned}sel=s;
+  if(balade&&!vol&&balade.rang>=0&&sel){const mis=[[sel.x,sel.y]];for(const n of balade.l[balade.rang]?.reperes||[]){ /* les étoiles dont parle le repère : un petit anneau d'or et leur nom */
+    const o=astreDe(n), h=A.altaz(o.ra,o.dec), [x,y]=proj(h.alt,h.az), nom=label(o); g.save();g.strokeStyle=g.fillStyle='rgba(240,212,140,.95)';g.lineWidth=2.4;g.beginPath();g.arc(x,y,15,0,7);g.stroke();
+    if(mis.every(p=>Math.abs(p[1]-y)>38||Math.abs(p[0]-x)>260)){mis.push([x,y]);g.font='600 29px Alegreya,Georgia,serif';g.shadowColor='#08101c';g.shadowBlur=9;g.textAlign=x>C?'right':'left';g.fillText(nom,x+(x>C?-23:23),y+9)}g.restore();
+  }}
+  if(sel){const s=[...bodies,...placed].find(p=>p.name===sel.name&&p.id===sel.id); if(s){if(sel.wanted){s.wanted=sel.wanted;s.turned=sel.turned}sel=s;if(!vol){
     g.strokeStyle='#b7cb74';g.lineWidth=3;g.beginPath();g.arc(s.x,s.y,s.name==='Soleil'?50:BIG(s)?38:21,0,7);g.stroke();
     const name=label(s);if(name){g.font='600 38px Alegreya,Georgia,serif';const w=g.measureText(name).width,left=s.x>C;g.fillStyle='#e6ebe3';g.shadowColor='#08101c';g.shadowBlur=10;const o=s.name==='Soleil'?62:BIG(s)?50:34;
-      g.fillText(name,left?s.x-o-w:s.x+o,s.y+12);g.shadowBlur=0}}}
+      g.fillText(name,left?s.x-o-w:s.x+o,s.y+12);g.shadowBlur=0}}}}
   const lamp=moon.alt>0&&day<.6&&!se?moon:sun.alt>-4?sun:{alt:60,az:320}, ca=Math.cos(lamp.alt*Math.PI/180);
   light=[Math.sin(lamp.az*Math.PI/180)*ca,Math.cos(lamp.az*Math.PI/180)*ca,Math.max(.32,Math.sin(lamp.alt*Math.PI/180)),.55+.45*Math.max(ml,day)];
   const today=!offset&&!days, sameYear=civil(d).slice(0,4)===civil(new Date()).slice(0,4);
@@ -847,7 +855,14 @@ void main(){vec2 p=q*res/(2.*rad);float r=length(p);
   float sp=pow(max(dot(reflect(-l,N),vec3(0.,0.,1.)),0.),14.)*sh;col+=mix(moon,sun,day)*sp*(.018+.10*wet);
   col=sqrt(clamp(col,0.,1.));
   gl_FragColor=vec4(mix(col,page.rgb,fade),1.);}`;
-const FS_WATER=NOISE+`uniform sampler2D sky,wav;uniform vec4 mseg[3];uniform float mi[3];uniform sampler2D rune;uniform vec3 ru[13];uniform vec4 glow;
+const FS_WATER=NOISE+`uniform sampler2D sky,wav;uniform vec4 mseg[3];uniform float mi[3];uniform sampler2D rune;uniform vec3 ru[13];uniform vec4 glow;uniform sampler2D loupe;uniform vec4 vue,lieu,astre,vie;uniform vec2 ici;
+/* une étoile vue de près : un globe dessiné d'après sa couleur, plus sombre au bord, avec ses grains qui bougent et son halo */
+vec3 boule(vec3 c,vec2 q,vec3 t,float g,float n0){float n=length(q);if(n>6.)return c;
+  float ray=ns(q/max(n,.01)*3.+vie.x*.16+g)*.6+ns(q/max(n,.01)*7.-vie.x*.11+g)*.4,m=max(n-1.,0.);
+  c+=t*(exp(-m*2.6)*.75+exp(-m*.85)*.22)*(.6+.8*ray)*n0*smoothstep(6.,3.6,n)*smoothstep(.8,1.05,n);
+  if(n<1.1){float z=sqrt(max(0.,1.-n*n));vec2 u=q*(1.+.5*(1.-z));u.x+=vie.x*.035;float f=fb(u*4.2+g)*.55+fb(u*10.-vie.x*.03+g)*.45;
+    vec3 s=mix(t*t*.95,mix(t,vec3(1.),.72),smoothstep(-.1,1.,z))*(.82+.36*f);s+=t*exp(-(1.-min(n,1.))*9.)*.22;c=mix(c,s,smoothstep(1.06,.93,n)*n0);}
+  return c;}
 vec3 eye(vec2 p){float r=length(p*vec2(1.,1.04)),a=atan(p.y,p.x);
   float fib=ns(vec2(a*14.,r*9.))*.6+ns(vec2(a*37.,r*5.))*.4;
   vec3 iris=mix(vec3(.10,.34,.36),vec3(.55,.80,.70),smoothstep(.12,.40,r)*fib+.25*fib);
@@ -866,7 +881,11 @@ void main(){vec2 p=q*res/(2.*rad);float r=length(p);float aa=1.5/rad;
     gl_FragColor=vec4(min(c,1.),0.);return;}
   vec2 uv=vec2(p.x,-p.y)*.5+.5;vec4 w=texture2D(wav,uv);vec2 g=(w.rg-.50196)*2.;
   vec2 k=uv+g*.075;k=.5+(k-.5)*min(1.,.4995/max(length(k-.5),.0001));
-  vec3 c=texture2D(sky,k).rgb;
+  vec2 o=mat2(cos(vue.w),sin(vue.w),-sin(vue.w),cos(vue.w))*(k-.5)/vue.z,s0=vue.xy+o;vec3 c=texture2D(sky,s0).rgb;
+  if(lieu.w>0.){c=mix(c,vec3(.045,.085,.165),lieu.w*.55);vec2 l=(s0-lieu.xy)*lieu.z+.5,b=min(l,1.-l);float m=min(b.x,b.y);if(m>0.)c=mix(c,texture2D(loupe,l).rgb,lieu.w*smoothstep(0.,.07,m));}
+  if(astre.a>0.){vec2 e=(k-ici)/astre.a;vec3 t=astre.rgb;
+    if(vie.z>1.5){float x=vie.x*.42;vec2 w=vec2(sin(x)*1.75,cos(x)*.16);vec3 u=vec3(.62,.30,.16);if(cos(x)<0.)c=boule(c,(e-w)/.92,u,4.,vie.y*.8);c=boule(c,e,t,0.,vie.y);if(cos(x)>=0.)c=boule(c,(e-w)/.92,u,4.,vie.y);}
+    else{c=boule(c,e,t,0.,vie.y);if(vie.z>.5)c=boule(c,(e-vec2(1.75,-1.05))/.6,vec3(.55,.86,.92),9.,vie.y);}}
   for(int i=0;i<3;i++)if(mi[i]>0.){vec4 s=mseg[i];vec2 d=s.xy-s.zw;float f=clamp(dot(k-s.zw,d)/max(dot(d,d),1e-6),0.,1.);float ds=length(k-s.zw-d*f);c+=vec3(.86,.94,1.)*mi[i]*f*f*(exp(-ds*ds*3.5e5)+.22*exp(-ds*ds*2.5e4));}
   float t=smoothstep(.10,.62,w.b)*.86;
   vec3 deep=eye((p+vec2(g.x,-g.y)*.16)*1.12);
@@ -887,8 +906,8 @@ function gl(cv,fs){
   const go=()=>{G.viewport(0,0,cv.width,cv.height);G.uniform2f(u('res'),cv.width,cv.height);G.uniform1f(u('rad'),R*cv.width/W);G.uniform4f(u('lum'),...light);G.uniform4f(u('page'),...teinte.bg.map(v=>v/255),teinte.day||0);G.clearColor(0,0,0,0);G.clear(G.COLOR_BUFFER_BIT);G.drawArrays(G.TRIANGLES,0,3)};
   const meteor=l=>{G.uniform4fv(u('mseg'),l.flatMap(m=>[m.x,m.y,m.tx,m.ty]));G.uniform1fv(u('mi'),l.map(m=>m.i))};
   const runes=(l,c)=>{G.uniform3fv(u('ru'),l);G.uniform4f(u('glow'),...c)};
-  const set=(n,x)=>G.uniform1f(u(n),x);
-  return {tex,go,meteor,runes,set,seen:false};
+  const set=(n,x)=>G.uniform1f(u(n),x), quatre=(n,...x)=>G['uniform'+x.length+'f'](u(n),...x);
+  return {tex,go,meteor,runes,set,quatre,seen:false};
 }
 let gs=gl(stone,FS_STONE), gw=gl(water,FS_WATER);
 const flat=gw?null:water.getContext('2d'), flatStone=gs?null:stone.getContext('2d');
@@ -978,7 +997,9 @@ function plainStones(){
 let rings=[], trouble=0;
 function plainWater(t){
   const x=flat, k=R*water.width/W; x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,water.width,water.height);x.translate(water.width/2,water.height/2);
-  x.save();x.beginPath();x.arc(0,0,k,0,7);x.clip();x.drawImage(sky,-k,-k,2*k,2*k);
+  x.save();x.beginPath();x.arc(0,0,k,0,7);x.clip();
+  if(vol){const u=2*k*oeil.z,pose=()=>{x.save();x.rotate(-oeil.a);x.scale(u,u);x.translate(-oeil.x,-oeil.y)};pose();x.drawImage(sky,0,0,1,1);x.globalAlpha=oeil.w;x.translate(vol.x,vol.y);const l=MARGE/vol.Z;x.drawImage(loupe,-l/2,-l/2,l,l);x.restore()}
+  else x.drawImage(sky,-k,-k,2*k,2*k);
   for(const m of met) if(m.i>0){const X=v=>(v-.5)*2*k,q=x.createLinearGradient(X(m.tx),X(m.ty),X(m.x),X(m.y));q.addColorStop(0,'rgba(220,236,255,0)');q.addColorStop(1,`rgba(230,242,255,${Math.min(1,m.i)})`);
     x.strokeStyle=q;x.lineWidth=1.4*dpr;x.lineCap='round';x.beginPath();x.moveTo(X(m.tx),X(m.ty));x.lineTo(X(m.x),X(m.y));x.stroke()}
   trouble*=.985;
@@ -998,7 +1019,7 @@ function resize(){
 }
 let lastLight='';
 function paint(){
-  if(gw){if(dirty)gw.tex(0,'sky',sky);pack();gw.tex(1,'wav',px,N);gw.meteor(met);if(!gw.seen){gw.tex(2,'rune',runeMask());gw.seen=true}gw.runes(RUNES.flatMap(o=>[o.x*RUNE_R,o.y*RUNE_R,o.power||0]),[...runeTint(),runeNight()]);gw.go()}
+  if(gw){if(dirty)gw.tex(0,'sky',sky);pack();gw.tex(1,'wav',px,N);gw.meteor(met);if(!gw.seen){gw.tex(2,'rune',runeMask());gw.seen=neuve=true}if(neuve){gw.tex(3,'loupe',loupe);neuve=false}versEau();gw.runes(RUNES.flatMap(o=>[o.x*RUNE_R,o.y*RUNE_R,o.power||0]),[...runeTint(),runeNight()]);gw.go()}
   else if(flat) plainWater(performance.now());
   if(dirty){const k=light.map(x=>x.toFixed(1)).join()+teinte.bg;if(k!==lastLight){lastLight=k;stones()}}
   dirty=false;
@@ -1012,7 +1033,7 @@ let nextMeteor=performance.now()+2500;
 function meteors(t){
   for(const m of met) if(m.f){const a=m.f,k=(t-a.t)/a.d; calm=0; if(k>=1){m.f=null;m.i=0;continue}
     const h=Math.min(1,k*1.25),q=Math.max(0,k*1.25-.45);m.x=a.x+a.dx*h;m.y=a.y+a.dy*h;m.tx=a.x+a.dx*q;m.ty=a.y+a.dy*q;m.i=Math.sin(Math.PI*k)*a.i}
-  if(t<nextMeteor) return; const sh=shower(), rnd=Math.random;
+  if(t<nextMeteor||vol) return; const sh=shower(), rnd=Math.random;
   nextMeteor=t+(sh?2200+rnd()*5000:5000+rnd()*10000); if(rnd()<.14) nextMeteor=t+250+rnd()*500; /* parfois deux d'affilée */
   const m=met.find(m=>!m.f); if(!night||!m) return;
   const a=rnd()*6.283,rr=Math.sqrt(rnd())*.38,x=.5+rr*Math.cos(a),y=.5+rr*Math.sin(a);let w=rnd()*6.283;
@@ -1020,6 +1041,75 @@ function meteors(t){
   const big=rnd()<.15, l=big?.2+rnd()*.14:.07+rnd()*.06;
   m.f={x,y,dx:l*Math.cos(w),dy:l*Math.sin(w),t,d:big?650+rnd()*400:380+rnd()*260,i:big?1.7:1+rnd()*.4};
 }
+
+
+/* ---------- la vue de près : pendant la promenade, on s'approche de l'astre le temps de son récit, puis on recule pour le revoir à sa place ----------
+   « loupe » est un second dessin du ciel, plus fin, fait pour le bout du chemin ; pendant le vol, l'eau passe de l'un à l'autre. */
+const LK=1000, MARGE=1.3, FK=400, loupe=document.createElement('canvas'), fond=document.createElement('canvas'); loupe.width=loupe.height=LK; fond.width=fond.height=FK;
+const lg=loupe.getContext('2d'), fondg=fond.getContext('2d'), PLAT={x:.5,y:.5,z:1,a:0,w:0,sx:.5,sy:.5,r:0,n:0};
+let vol=null, oeil=PLAT, neuve=false, guet=0;
+/* ce que montre la oeil de près : [rayon du champ en degrés, taille de l'étoile dans ce champ, genre (1 : couple d'Albireo, 2 : compagne d'Algol)] */
+const PRES={Alnilam:[4,.15],Alcyone:[.85,.12],Mizar:[.8,.14],'Aldébaran':[6,.13],Pollux:[7,.15],Capella:[5.5,.15],Kochab:[5,.15],Albireo:[8,.2,1],Algol:[8,.2,2],Deneb:[8,.27],'Antarès':[7,.27]};
+const PHOTOS={Lune:['lune','PIA00405'],'Vénus':['venus','PIA23791'],Mercure:['mercure','PIA02418'],Mars:['mars','PIA00407'],Jupiter:['jupiter','PIA02873'],Saturne:['saturne','PIA11141']}, images={};
+function photo(n){return images[n]||=(()=>{const i=new Image();i.src=`astres/${PHOTOS[n][0]}.webp?v=1`;i.decode().then(()=>{if(vol?.o.name===n)peindre(vol)}).catch(()=>{});return i})()}
+const braise=ci=>{const t=[[-.3,[142,178,255]],[0,[196,216,255]],[.4,[255,248,232]],[.8,[255,222,150]],[1.2,[255,178,98]],[1.6,[255,132,66]],[2,[255,104,52]]];let i=1;while(i<6&&ci>t[i][0])i++;const [a,c]=t[i-1],[b,d]=t[i];return mix(c,d,clamp((ci-a)/(b-a)))};
+function vise(o){
+  const ph=PHOTOS[o.name], [deg,taille,genre=0]=PRES[o.name]||[8,.2], [x,y]=proj(o.alt,o.az), [x1,y1]=proj(o.alt-1,o.az);
+  const r=o.name==='Lune'?.62:o.name==='Saturne'?.62:ph?.42:taille, Z=o.name==='Lune'?r*C/(25*384400/o.dist):ph?r*C/(o.name==='Vénus'?8.5:o.name==='Jupiter'?7.5:o.name==='Saturne'?12:5.5):C/(Math.hypot(x1-x,y1-y)*deg);
+  vol={o,x:x/SK,y:y/SK,Z,r,genre,ph:!!ph,teinte:braise(o.ci??.6),p:0,vers:1,suite:null,tour:[.5,-.4,0,.3,-.55][(balade?.rang||0)%5],aller:1500+260*Math.log2(Z/6+1)};
+  drawSky(); peindre(vol); boutonLoupe();
+}
+function peindre(v){
+  const {o}=v, A=Astro.at(date(),LAT,LON), u=LK/SK*v.Z/MARGE, ox=v.x*SK, oy=v.y*SK, P=(x,y)=>[(x-ox)*u+LK/2,(y-oy)*u+LK/2], champ=LK/2/MARGE, coeur=v.r*champ;
+  const x=lg; x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.fillStyle='#0a1222';x.fillRect(0,0,LK,LK);
+  x.setTransform(u,0,0,u,LK/2-ox*u,LK/2-oy*u);x.drawImage(fond,0,0,SK,SK);x.setTransform(1,0,0,1,0,0);
+  if(o.con&&L[o.con]){x.strokeStyle='rgba(183,203,116,.42)';x.lineWidth=2.4;x.beginPath();for(const l of L[o.con])l.forEach(([ra,dec],i)=>{const h=A.altaz(ra,dec),p=P(...proj(Math.max(h.alt,-20),h.az));i?x.lineTo(...p):x.moveTo(...p)});x.stroke()}
+  const noms=[]; x.globalCompositeOperation='lighter';
+  for(const s of S){if(s.name===o.name&&s.id===o.id)continue;const h=A.altaz(s.ra,s.dec);if(h.alt<0)continue;const [a,b]=P(...proj(h.alt,h.az));if(a<-40||b<-40||a>LK+40||b>LK+40)continue;
+    const d=Math.hypot(a-LK/2,b-LK/2);if(v.ph&&d<coeur*1.04)continue;const e=Math.max(1.7,(5.4-s.mag*.95)*1.9),c=tint(s.ci),k=clamp((6.4-s.mag)/3,.3);
+    const q=x.createRadialGradient(a,b,e*.3,a,b,e*5);q.addColorStop(0,rgb(c,.5*k));q.addColorStop(1,rgb(c,0));x.fillStyle=q;x.fillRect(a-e*5,b-e*5,e*10,e*10);x.fillStyle=rgb(c,k);x.beginPath();x.arc(a,b,e,0,7);x.fill();
+    if(s.name&&d<champ*.9&&d>coeur*1.15)noms.push([label(s),a,b,e])}
+  x.globalCompositeOperation='source-over';
+  for(const b of bodies)if(b.name!==o.name&&!BIG(b)){const [a,c]=P(b.x,b.y),d=Math.hypot(a-LK/2,c-LK/2);if(d>champ||d<coeur)continue;x.fillStyle=rgb(BC[b.name]);x.beginPath();x.arc(a,c,13,0,7);x.fill();noms.push([label(b),a,c,13])}
+  x.font='600 34px Alegreya,Georgia,serif';x.shadowColor='#08101c';x.shadowBlur=8;x.fillStyle='rgba(230,235,227,.86)';const pris=[];
+  for(const [n,a,b,e] of noms){const w=x.measureText(n).width, c=a>LK/2?1:-1; /* du côté libre, sans jamais couvrir un autre nom ni l'astre */
+    const ok=[[c>0?a+e+12:a-e-12-w,b+10],[c>0?a-e-12-w:a+e+12,b+10],[a-w/2,b+e+42],[a-w/2,b-e-20]].find(([g,y])=>Math.max(Math.hypot(g-LK/2,y-12-LK/2),Math.hypot(g+w-LK/2,y-12-LK/2))<champ*.97&&!pris.some(q=>g<q[0]+q[2]&&q[0]<g+w&&Math.abs(y-q[1])<36)&&(Math.abs(y-12-LK/2)>coeur+16||g>LK/2+coeur*1.1||g+w<LK/2-coeur*1.1));
+    if(ok){pris.push([...ok,w]);x.textAlign='left';x.fillText(n,...ok)}}
+  x.shadowBlur=0;
+  x.save();x.translate(LK/2,LK/2);
+  if(v.ph){ /* une vraie photo, le nord où il est vraiment ce soir ; à l'envers, comme dans tout reflet */
+    const z=Astro.zodiac(date()).find(b=>b.name===o.name), a=A.ecliptic(z.lon,z.lat||0), b=A.ecliptic(z.lon,(z.lat||0)+2), [ax,ay]=proj(a.alt,a.az), [bx,by]=proj(b.alt,b.az), i=photo(o.name), pret=i.complete&&i.naturalWidth;
+    x.save();x.rotate(Math.atan2(bx-ax,ay-by));x.scale(-1,1);
+    if(pret){const m=2*coeur/Math.max(i.naturalWidth,i.naturalHeight);x.shadowColor=rgb(BC[o.name],.5);x.shadowBlur=o.name==='Lune'?26:44;x.drawImage(i,-i.naturalWidth*m/2,-i.naturalHeight*m/2,i.naturalWidth*m,i.naturalHeight*m)}
+    else{x.fillStyle=rgb(BC[o.name]);x.beginPath();x.arc(0,0,o.name==='Saturne'?coeur*.4:coeur,0,7);x.fill()}
+    x.restore();
+    if(o.name==='Lune'){ /* sa phase de ce soir */
+      const [sx,sy]=proj(Math.max(A.sun.alt,-60),A.sun.az);x.rotate(Math.atan2(sy-oy,sx-ox));x.beginPath();x.arc(0,0,coeur+1.5,0,7);x.clip();
+      for(let j=-3;j<4;j++){const k=clamp(2*o.lit-1+j*.03,-1,1);x.fillStyle='rgba(9,15,28,.36)';x.beginPath();x.arc(0,0,coeur+2,Math.PI/2,Math.PI*1.5);x.ellipse(0,0,(coeur+2)*Math.abs(k),coeur+2,0,-Math.PI/2,Math.PI/2,k>=0);x.fill()}
+      if(o.shadow){x.fillStyle=rgb([138,48,24],.7*clamp(o.shadow.mag));x.fillRect(-LK/2,-LK/2,LK,LK)}
+    }
+  }else if(!gw){const t=v.teinte,q=x.createRadialGradient(0,0,0,0,0,coeur*3);q.addColorStop(0,rgb(mix(t,[255,255,255],.75)));q.addColorStop(.2,rgb(mix(t,[255,255,255],.3)));q.addColorStop(.325,rgb(mix(t,[20,10,10],.25)));q.addColorStop(.34,rgb(t,.45));q.addColorStop(1,rgb(t,0));x.fillStyle=q;x.fillRect(-coeur*3,-coeur*3,coeur*6,coeur*6)}
+  x.restore(); neuve=true; calm=0;
+}
+/* un pas de vol ; le point visé glisse de sa vraie place au milieu de l'eau, avec un léger tour, jamais le même d'une étape à l'autre */
+function vole(dt,t){
+  const v=vol; v.p=still?v.vers:clamp(v.p+(v.vers?dt/v.aller:-dt/1250)); calm=0;
+  if(!v.p&&!v.vers){const o=v.suite;vol=null;oeil=PLAT;drawSky();boutonLoupe();if(o&&balade)vise(o);return}
+  const e=v.p<.5?4*v.p**3:1-(2-2*v.p)**3/2, z=v.Z**e, a=v.tour*Math.sin(Math.PI*e), sx=(v.x-.5)*(1-e), sy=(v.y-.5)*(1-e), ca=Math.cos(a), sa=Math.sin(a), n=clamp((e-.12)/.4);
+  oeil={z,a,sx:sx+.5,sy:sy+.5,x:v.x-(ca*sx-sa*sy)/z,y:v.y-(sa*sx+ca*sy)/z,w:clamp((e-.1)/.45),n,r:v.ph?0:v.r/2*(z/v.Z)**.7,t:still?3:t/1000%3600};
+}
+function versCiel([x,y]){const c=Math.cos(oeil.a),s=Math.sin(oeil.a),a=(x-.5)/oeil.z,b=(y-.5)/oeil.z;return [oeil.x+c*a-s*b,oeil.y+s*a+c*b]}
+function versEau(){
+  const v=oeil; gw.quatre('vue',v.x,v.y,v.z,v.a);gw.quatre('ici',v.sx,v.sy);
+  if(!vol){gw.quatre('lieu',0,0,1,0);gw.quatre('astre',0,0,0,0);return}
+  gw.quatre('lieu',vol.x,vol.y,vol.Z/MARGE,v.w);gw.quatre('astre',...vol.teinte.map(c=>c/255),v.n>0?v.r:0);gw.quatre('vie',v.t,v.n,vol.genre,0);
+}
+/* s'approcher de l'astre de l'étape, reculer ; pendant l'écoute, c'est la voix qui décide du moment */
+function approche(){clearTimeout(guet);const o=balade?.l[balade.rang]&&sel;if(!o)return;if(!vol)vise(o);else if(vol.o.name===o.name){vol.vers=1;vol.suite=null}else{vol.vers=0;vol.suite=o}boutonLoupe()}
+function recule(){clearTimeout(guet);if(vol){vol.vers=0;vol.suite=null}boutonLoupe()}
+const pres=()=>!!vol&&(vol.vers===1||!!vol.suite);
+function boutonLoupe(){const b=$('loupeb');b.hidden=!balade?.l[balade.rang];b.classList.toggle('pres',pres());b.title=X.balade[pres()?'loin':'pres'];b.setAttribute('aria-label',b.title)}
+$('loupeb').addEventListener('click',()=>pres()?recule():approche());
 
 /* si l'appareil peine, l'eau perd en finesse plutôt qu'en fluidité ; hors de l'écran, elle ne calcule plus rien */
 let fine=1, slow=0, seen=true, nextDrip=performance.now()+1200, prev=0, acc=0, calm=0;
@@ -1030,6 +1120,7 @@ function frame(t){
   if(gap<200&&energy>.0012){slow=slow*.98+gap*.02;if(slow>25&&fine>.45){fine*=.75;slow=12;water.width=W*dpr*fine;water.height=H*dpr*fine}} /* même vitesse sur un écran à 60, 90 ou 120 Hz */
   if(!still&&t>nextDrip){nextDrip=t+6000+Math.random()*7000;const a=Math.random()*6.28,r=.2+Math.random()*.25;drop(.5+r*Math.cos(a),.5+r*Math.sin(a),.32)}
   if(!still) meteors(t);
+  if(vol) vole(Math.min(gap,60),t);
   const wet=energy>.0012; while(acc>=16){acc-=16.6;if(wet)step()} acc=Math.max(0,acc);
   if(wet) calm=0; else calm++;
   if(warmRunes(t)>0&&!still||RUNES.some(o=>o.heat>.02||o.call)) calm=0;
@@ -1049,8 +1140,9 @@ addEventListener('pointerup',()=>trail=null); addEventListener('pointercancel',(
 water.addEventListener('pointermove',e=>{if(!trail)return;const p=spot(e);if(p&&Math.hypot(p[0]-trail[0],p[1]-trail[1])>.035){drop(...p,.5);trail=p}});
 /* « click » et non « pointerdown » : faire défiler la page ne choisit pas d'étoile */
 water.addEventListener('click',e=>{
-  const p=spot(e); if(!p) return touchRune(e); const [sx,sy]=p;
-  let best=null,bd=95; for(const o of [...bodies,...placed]) if(o.seen){const d=Math.hypot(o.x-sx*SK,o.y-sy*SK)-(o.name?18:0)-(BIG(o)?14:0); if(d<bd){bd=d;best=o}}
+  const p=spot(e); if(!p) return touchRune(e); const [sx,sy]=versCiel(p);
+  let best=null,bd=95/oeil.z**.5; for(const o of [...bodies,...placed]) if(o.seen){const d=Math.hypot(o.x-sx*SK,o.y-sy*SK)-(o.name?18:0)-(BIG(o)?14:0); if(d<bd){bd=d;best=o}}
+  if(balade&&balade.l[balade.rang]&&(vol||best&&sel&&best.name===sel.name&&best.id===sel.id))return $('loupeb').click(); /* pendant la promenade, toucher l'astre rapproche ou éloigne */
   const z=signs.map(o=>[Math.hypot(o.x-sx*SK,o.y-sy*SK),o.i]).filter(o=>o[0]<58&&o[0]-25<bd).sort((a,b)=>a[0]-b[0])[0];
   if(z){sel=null;drawSky();return say(X.signes[z[1]],X.zSigne(X.elements[Zodiaque.element(z[1])],X.traits[z[1]]))}
   if(best){best.wanted=undefined;pick(best)} else {sel=null;say(...(night?X.sombre:X.plein));drawSky()}
@@ -1191,7 +1283,7 @@ function taire(){
   lecture++; if(!enLecture)return;
   enLecture.lastChild.textContent=enLecture.dataset.nom;enLecture=phrase=null;document.querySelector('.lu')?.classList.remove('lu');parole.cancel();Sons.baisse(false);eveil(false);
 }
-/* les morceaux se lisent l'un après l'autre, phrase par phrase ; celui qu'on entend est éclairé. Une fonction prépare la page, puis rend son morceau. */
+/* les morceaux se lisent l'un après l'autre, phrase par phrase ; celui qu'on entend est éclairé. Une fonction prépare la page, puis rend son morceau, ou un silence en millisecondes. */
 function lire(b,morceaux){
   const arret=enLecture===b, v=voixDici(); taire(); if(arret||!v)return;
   const n=lecture, l=[...morceaux()]; let phrases=[];enLecture=b;b.lastChild.textContent=b.dataset.arret||X.ecoute.arret;Sons.baisse(true);
@@ -1199,7 +1291,7 @@ function lire(b,morceaux){
     if(n!==lecture)return;
     while(!phrases.length){
       if(!l.length)return taire();
-      const m=l.shift(), e=typeof m==='function'?m():m; document.querySelector('.lu')?.classList.remove('lu');e.classList.add('lu');if(e.id!=='bcorps')e.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});
+      const m=l.shift(), e=typeof m==='function'?m():m; if(typeof e==='number'){setTimeout(suite,e);return} document.querySelector('.lu')?.classList.remove('lu');e.classList.add('lu');if(e.id!=='bcorps'&&e.id!=='bou')e.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});
       phrases=e.innerText.replace(/\s*\n+\s*/g,'. ').replace(/([.,:;!?])\. /g,'$1 ').replace(/ · /g,', ').match(/.+?(?:[.!?]+(?=\s|$)|$)/g)||[];
     }
     phrase=new SpeechSynthesisUtterance(phrases.shift().trim());phrase.voice=v;phrase.lang=v.lang;phrase.rate=.96;phrase.onend=suite;phrase.onerror=()=>{if(n===lecture)taire()};parole.speak(phrase);
@@ -1208,7 +1300,7 @@ function lire(b,morceaux){
 }
 addEventListener('pagehide',taire);
 
-/* ---------- la promenade guidée : le puits va d'étoile en étoile et raconte ; cinq chemins (RECITS.chemins), choisis selon le ciel du lieu ---------- */
+/* ---------- la promenade guidée : le puits va d'étoile en étoile et raconte ; six chemins (RECITS.chemins), choisis selon le ciel du lieu ---------- */
 const HAUT=10, POING=[['EarthSky','https://earthsky.org/astronomy-essentials/sky-measurements-degrees-arc-minutes-arc-seconds/'],['National Park Service','https://www.nps.gov/articles/dark-adaptation-of-the-human-eye-and-the-value-of-red-flashlights.htm']];
 const astreDe=n=>S.find(s=>s.name===n), haut=(A,n)=>{const s=astreDe(n);return s?A.altaz(s.ra,s.dec).alt:-90};
 /* pour chaque chemin, le moment de la nuit où le plus d'étapes sont levées ; le premier, s'il y en a plusieurs */
@@ -1221,40 +1313,41 @@ function cheminsDuSoir(debut){
 const separation=(a,b)=>{const k=Math.PI/180;return Math.acos(clamp(Math.sin(a.alt*k)*Math.sin(b.alt*k)+Math.cos(a.alt*k)*Math.cos(b.alt*k)*Math.cos((a.az-b.az)*k),-1))/k};
 /* les étapes levées à cet instant, puis la Lune et la planète la mieux placée */
 function etapesDe(c){
-  const A=Astro.at(date(),LAT,LON), k=LANGUES.length, l=c.etapes.filter(([n])=>haut(A,n)>=HAUT).map(([nom,reperes,lu,...dit])=>({nom,astre:astreDe(nom),dit:reperes.every(n=>haut(A,n)>0)?dit.slice(0,k):null,lu}));
+  const A=Astro.at(date(),LAT,LON), k=LANGUES.length, l=c.etapes.filter(([n])=>haut(A,n)>=HAUT).map(([nom,reperes,lu,...dit])=>{const la=reperes.every(n=>haut(A,n)>0);return {nom,astre:astreDe(nom),dit:la?dit.slice(0,k):null,reperes:la?reperes:[],lu}});
   const vues=bodies.filter(b=>b.seen&&b.alt>=HAUT&&RECITS.astres[b.name]), lune=vues.find(b=>b.name==='Lune'), rangs=['Vénus','Jupiter','Mars','Saturne','Mercure'], pl=vues.filter(b=>rangs.includes(b.name)).sort((a,b)=>rangs.indexOf(a.name)-rangs.indexOf(b.name))[0];
-  if(pl)l.push({nom:pl.name,astre:{},vu:pl,errant:'planete',lu:[]}); if(lune)l.push({nom:'Lune',astre:{},vu:lune,errant:'lune',lu:[]});
+  const de=n=>{photo(n);return [['NASA/JPL','https://images.nasa.gov/details/'+PHOTOS[n][1]]]};
+  if(pl)l.push({nom:pl.name,astre:{},vu:pl,errant:'planete',lu:de(pl.name)}); if(lune)l.push({nom:'Lune',astre:{},vu:lune,errant:'lune',lu:de('Lune')});
   return l;
 }
 /* l'écran reste allumé pendant l'écoute, si l'appareil le permet */
 let veille=null; const eveil=oui=>{if(!oui){veille?.then(v=>v?.release()).catch(()=>{});veille=null}else veille??=navigator.wakeLock?.request('screen').catch(()=>null)};
-function finBalade(){if(!balade)return;if(enLecture&&$('balade').contains(enLecture))taire();eveil(false);balade=null;$('balade').hidden=true;document.documentElement.classList.remove('promene');drawSky()}
+function finBalade(){if(!balade)return;if(enLecture&&$('balade').contains(enLecture))taire();eveil(false);balade=null;recule();$('balade').hidden=true;document.documentElement.classList.remove('promene');drawSky()}
 function partir(o){ /* o : un chemin de cheminsDuSoir ; sans lui, le mieux levé */
   if(!S.length)return say(...X.tait);
   let debut=date(), jour='';
   if(Astro.at(debut,LAT,LON).sun.alt>-10){const n=nuitNoire();if(n.a>-6)return say(...X.nuitNon);debut=n.d;jour='jour'}
   /* une heure d'attente coûte une étape ; un chemin choisi dans la liste garde la liste */
-  const l=o&&balade?balade.tous:cheminsDuSoir(debut); o??=[...l].sort((a,b)=>(+a.d-+b.d)/36e5+(b.n-a.n))[0]; if(!o)return say(...X.balade.rien);
+  const l=o&&balade?balade.tous:cheminsDuSoir(debut); o??=[...l].sort((a,b)=>(a.c.theme?99:0)-(b.c.theme?99:0)+(+a.d-+b.d)/36e5+(b.n-a.n))[0]; if(!o)return say(...X.balade.rien);
   taire(); if(Math.abs(o.d-debut)>9e5)jour='plusTard';
   balade=null; sel=null; if(Math.abs(o.d-date())>1e3)goTo(o.d); drawSky();
-  balade={c:o.c,rang:-1,l:etapesDe(o.c),tous:l,autres:l.filter(a=>a.c!==o.c),note:jour,va:false};
+  balade={c:o.c,rang:-1,l:etapesDe(o.c),tous:l,autres:l.filter(a=>a.c!==o.c).sort((a,b)=>!!b.c.theme-!!a.c.theme),note:jour,va:false};
   document.documentElement.classList.add('promene');$('balade').hidden=false;accueilBalade();enVue();$('bcorps').focus({preventScroll:true});
 }
 const enVue=()=>$('balade').scrollIntoView({block:'start',behavior:still?'auto':'smooth'});
-const nomChemin=c=>c.noms[LANGUES.indexOf(lang)], recitDe=n=>RECITS.astres[n][1+LANGUES.indexOf(lang)];
+const nomChemin=c=>c.noms[LANGUES.indexOf(lang)], ficheDe=n=>balade?.c.recits?.[n]||RECITS.astres[n], recitDe=n=>ficheDe(n)[1+LANGUES.indexOf(lang)];
 const pas=(nom,f,c='pas')=>tag('button',{type:'button',className:c,textContent:nom,onclick:f});
 function autresChemins(){
   const l=balade.autres;$('bautres').replaceChildren(...l.length?[tag('p',{textContent:X.balade.autres}),...l.map(o=>pas(nomChemin(o.c)+(Math.abs(o.d-date())>9e5?', '+X.balade.vers(hourOf(o.d)):''),()=>partir(o),'plain'))]:[]);
 }
 /* écouter : le puits lit l'étape, passe à la suivante, et ainsi jusqu'au bout */
 function voixBalade(nom){
-  const b=voix(nom,()=>{eveil(true);return [...balade.rang<0?[()=>$('bcorps')]:[],...balade.l.map((_,i)=>i).slice(Math.max(0,balade.rang)).map(i=>()=>{etape(i,i===balade?.rang);return $('bcorps')}),()=>{finChemin();return $('bcorps')}]}); b.dataset.arret=X.balade.stop; return b;
+  const b=voix(nom,()=>{eveil(true);return [...balade.rang<0?[()=>$('bcorps')]:[],...balade.l.map((_,i)=>i).slice(Math.max(0,balade.rang)).flatMap(i=>[()=>{etape(i,i===balade?.rang);recule();return $('bou')},()=>{approche();return $('brecit')},()=>{recule();return still?0:1350}]),()=>{finChemin();return $('bcorps')}]}); b.dataset.arret=X.balade.stop; return b;
 }
 function accueilBalade(){
-  const B=X.balade, b=balade, signes=b.l.reduce((n,e)=>n+recitDe(e.nom).length+(e.dit?e.dit[0].length:60)+110,300);
+  const B=X.balade, b=balade, signes=b.l.reduce((n,e)=>n+recitDe(e.nom).length+(e.dit?e.dit[0].length:60)+140,300);
   $('btitre').textContent=B.titre;
-  $('bcorps').replaceChildren(tag('b',{textContent:nomChemin(b.c)}),tag('p',{textContent:typo([b.note?B[b.note](hourOf(date())):'',B.intro(b.l.length,Math.max(1,Math.round(signes/840)))].filter(Boolean).join(' '))}));
-  $('bsources').replaceChildren();boutons(pas(B.depart,()=>{taire();etape(0)},'go'));autresChemins();
+  $('bcorps').replaceChildren(tag('b',{textContent:nomChemin(b.c)}),tag('p',{textContent:typo([b.note?B[b.note](hourOf(date())):'',B.intro(b.l.length,Math.max(1,Math.round(signes/840)))].filter(Boolean).join(' '))}),...b.c.mot?[tag('p',{textContent:typo(b.c.mot[LANGUES.indexOf(lang)])})]:[]);
+  recule();$('bsources').replaceChildren(...b.c.lu?[sources(b.c.lu)]:[]);boutons(pas(B.depart,()=>{taire();etape(0)},'go'));autresChemins();
 }
 /* les boutons ne changent pas pendant l'écoute, pour garder « Arrêter la lecture » sous le doigt */
 function boutons(...l){
@@ -1265,18 +1358,23 @@ function etape(i,sur){ /* sur : la même étape, réécrite sans bouger */
   const B=X.balade, b=balade, e=b.l[i], avant=i&&b.l[i-1]; b.rang=i; b.va=true;
   const A=Astro.at(date(),LAT,LON), place=x=>x.astre.ra===undefined?bodies.find(p=>p.name===x.nom)||{...x.vu}:{...x.astre,...A.altaz(x.astre.ra,x.astre.dec)};
   const o=place(e), p=avant&&place(avant); [o.x,o.y]=proj(o.alt,o.az);
-  if(p&&!sur&&!still){const [px,py]=proj(p.alt,p.az);for(let k=1;k<5;k++)setTimeout(()=>{if(balade===b&&b.rang===i)drop((px+(o.x-px)*k/5)/SK,(py+(o.y-py)*k/5)/SK,.3)},k*130);setTimeout(()=>{if(balade===b&&b.rang===i)drop(o.x/SK,o.y/SK,1)},650)}
-  o.wanted=undefined; if(sur)sel=o; pick(o,!sur&&(still||!p)); b.va=false;
-  const n=p?Math.max(1,Math.round(separation(p,o)/10)):0, repere=e.errant?B[e.errant]:e.dit?e.dit[LANGUES.indexOf(lang)]:'', lu=[...new Map([...e.lu,...RECITS.astres[e.nom][0]].map(s=>[s[1],s])).values()];
+  if(!sur){const attend=vol?1300:0;recule(); /* des gouttes mènent à l'astre : par les étoiles du repère, sinon depuis l'étape d'avant ; puis on s'approche */
+    if(!still){const pts=(e.reperes?.length?e.reperes.map(astreDe).map(s=>A.altaz(s.ra,s.dec)):p?[p]:[]).map(h=>proj(h.alt,h.az)),n=pts.length;pts.push([o.x,o.y]);
+      if(n)for(let k=1;k<7;k++){const f=k/7*n,j=f|0,g=f-j,q=pts[j].map((v,c)=>(v+(pts[j+1][c]-v)*g)/SK);setTimeout(()=>{if(balade===b&&b.rang===i&&!pres())drop(...q,.3)},attend+k*130)}
+      if(n)setTimeout(()=>{if(balade===b&&b.rang===i&&!pres())drop(o.x/SK,o.y/SK,1)},attend+960)}
+    if(!enLecture)guet=setTimeout(approche,attend+3400)}
+  o.wanted=undefined; if(sur)sel=o; pick(o,!sur&&!vol&&(still||!p&&!e.reperes?.length)); b.va=false; if(sur&&vol)peindre(vol);
+  const n=p?Math.max(1,Math.round(separation(p,o)/10)):0, repere=e.errant?B[e.errant]:e.dit?e.dit[LANGUES.indexOf(lang)]:'', lu=[...new Map([...e.lu,...ficheDe(e.nom)[0]].map(s=>[s[1],s])).values()];
   $('btitre').textContent=nomChemin(b.c)+' · '+B.rang(i+1,b.l.length);
-  $('bcorps').replaceChildren(tag('b',{textContent:label(o)}),tag('p',{textContent:typo([repere,n&&!e.errant?B.poings(n):'',B.ou(where(o))].filter(Boolean).join(' '))}),tag('p',{textContent:typo(recitDe(e.nom))}));
+  const titres=b.c.recits?.[e.nom]?.[4];
+  $('bcorps').replaceChildren(tag('div',{id:'bou'},tag('b',{textContent:label(o)}),...titres?[tag('em',{textContent:typo(titres[LANGUES.indexOf(lang)])})]:[],tag('p',{textContent:typo([repere,n&&!e.errant?B.poings(n):'',B.ou(where(o))].filter(Boolean).join(' '))})),tag('p',{id:'brecit',textContent:typo(recitDe(e.nom))}));
   $('bsources').replaceChildren(sources(lu)); $('bautres').replaceChildren(); if(!sur)enVue();
   const va=j=>()=>{const lisait=enLecture&&$('bacts').contains(enLecture);taire();j<0?(balade.rang=-1,sel=null,drawSky(),accueilBalade()):j<b.l.length?etape(j):finChemin();if(lisait&&j<b.l.length)$('bacts').querySelector('.voix')?.click()};
   const retour=pas('←',va(i-1)); retour.title=B.avant; retour.setAttribute('aria-label',B.avant);
-  boutons(retour,pas(i<b.l.length-1?B.apres:B.finir,va(i+1),'go'));
+  boutons(retour,pas(i<b.l.length-1?B.apres:B.finir,va(i+1),'go')); boutonLoupe();
 }
 function finChemin(){
-  const B=X.balade; balade.rang=balade.l.length; sel=null; drawSky(); $('btitre').textContent=nomChemin(balade.c);
+  const B=X.balade; balade.rang=balade.l.length; sel=null; recule(); drawSky(); $('btitre').textContent=nomChemin(balade.c);
   $('bcorps').replaceChildren(tag('b',{textContent:B.fin}),tag('p',{textContent:typo(B.finDit)})); $('bsources').replaceChildren(sources(POING)); enVue();
   boutons(pas(B.refaire,()=>{taire();balade.note='';balade.rang=-1;sel=null;drawSky();accueilBalade()},'go')); autresChemins();
 }

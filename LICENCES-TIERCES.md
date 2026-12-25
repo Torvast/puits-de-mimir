@@ -31,6 +31,19 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 Les noms espagnols (`es`) ont été écrits pour ce projet.
 
+## Lune et planètes vues de près : NASA
+
+Les photos du dossier `astres/` montrent la Lune et les planètes pendant la promenade guidée. Elles viennent de la
+[NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/), qui ne réclame en général pas de droits d'auteur sur ses images et demande d'en citer la source ; la NASA ne soutient pas ce projet.
+Modifications : fond retiré, taille réduite, format WebP ; la page les retourne comme dans un reflet.
+
+- `lune.webp` : [PIA00405](https://images.nasa.gov/details/PIA00405), sonde Galileo, NASA/JPL/USGS
+- `mercure.webp` : [PIA02418](https://images.nasa.gov/details/PIA02418), sonde Mariner 10, NASA/JPL/Northwestern University
+- `venus.webp` : [PIA23791](https://images.nasa.gov/details/PIA23791), sonde Mariner 10, NASA/JPL-Caltech
+- `mars.webp` : [PIA00407](https://images.nasa.gov/details/PIA00407), sondes Viking, NASA/JPL/USGS
+- `jupiter.webp` : [PIA02873](https://images.nasa.gov/details/PIA02873), sonde Cassini, NASA/JPL/University of Arizona
+- `saturne.webp` : [PIA11141](https://images.nasa.gov/details/PIA11141), sonde Cassini, NASA/JPL/Space Science Institute
+
 ## Lieux : Le ciel de Narbonne et GeoNames
 
 La liste `PLACES`, dans `index.html`, est copiée de `lieux.js`, dans

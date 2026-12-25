@@ -78,7 +78,7 @@ jobs:
           persist-credentials: false
       - name: Ne garder que ce que le site sert
         if: steps.tri.outputs.va == 'oui'
-        run: mkdir /tmp/site && cp -r *.html *.js *.json *.txt *.webmanifest *.svg *.png *.jpg *.md LICENSE pierre polices /tmp/site/
+        run: mkdir /tmp/site && cp -r *.html *.js *.json *.txt *.webmanifest *.svg *.png *.jpg *.md LICENSE pierre astres polices /tmp/site/
       - if: steps.tri.outputs.va == 'oui'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

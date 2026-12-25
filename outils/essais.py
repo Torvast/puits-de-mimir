@@ -57,6 +57,11 @@ def reperes():
         d = [loin(cote[i], cote[i - 1]) for i in range(3)]
         verifie('triangle presque égal ' + cote[2], max(d) / min(d) < 1.25, str(d))
     verifie('repères voisins', loin('Véga', 'Eltanin') < 16 and loin('Eltanin', 'Étoile Polaire') < loin('Véga', 'Étoile Polaire') and abs(loin('Alnilam', 'Bételgeuse') - loin('Alnilam', 'Rigel')) < 2 and loin('Markab', 'Alpheratz') > max(loin('Markab', 'Scheat'), loin('Markab', 'Algenib')))
+    verifie('repères du ciel des Vikings', loin('Kochab', 'Pherkad') < 4 and ciel['Kochab'][2] < ciel['Pherkad'][2] and min(('Véga', 'Deneb', 'Altaïr'), key=lambda n: ciel[n][2]) == 'Véga')
+    # l'Étoile Polaire en l'an 1000 : précession de Lieske (UAI 1976), dix siècles en arrière
+    zeta, theta = (r((k * -10 + m * 100 - n * 1000) / 3600) for k, m, n in [(2306.2181, .30188, .017998), (2004.3109, -.42665, -.041833)])
+    v['pôle en 1000'] = (math.cos(zeta) * math.sin(theta), -math.sin(zeta) * math.sin(theta), math.cos(theta))
+    verifie("l'Étoile Polaire des Vikings", 5.7 < loin('Étoile Polaire', 'pôle en 1000') < 6.7, f"{loin('Étoile Polaire', 'pôle en 1000'):.2f}°")
     eclat = lambda con: min((s for s in ciel.values() if s[5] == con), key=lambda s: s[2])[6]
     verifie('repères les plus brillants', [eclat(c) for c in ('Cru', 'Dra', 'CrB')] == ['Acrux', 'Eltanin', 'Alphecca'] and sorted((s for s in ciel.values()), key=lambda s: s[2])[0][6] == 'Sirius' and sorted((s for s in ciel.values()), key=lambda s: s[2])[1][6] == 'Canopus')
 
@@ -517,10 +522,13 @@ with sync_playwright() as p:
         r = q.evaluate(ECOUTE, scene)
         print(f"  {nom} : de {r['bas']:.0f} à {r['fort']:.0f} dB, crête {r['haut']:.2f}", flush=True)
         verifie('on entend ' + nom, -58 < r['bas'] and -40 < r['fort'] < -8 and r['haut'] < 1, str(r))
-    # les cinq chemins : trois langues, des étapes et des repères connus du catalogue, une page lue pour chacun
+    # les chemins : trois langues, des étapes et des repères connus du catalogue, une page lue pour chacun
     faux = q.evaluate('''async () => { const noms = new Set((await (await fetch('ciel.json')).json()).stars.map(s => s[6]));
       return RECITS.chemins.flatMap(c => [...c.noms.length === 3 && new Set(c.etapes.map(e => e[0])).size === c.etapes.length ? [] : [c.id], ...c.etapes.filter(([n, r, lu, ...t]) => !RECITS.astres[n] || ![n, ...r].every(x => noms.has(x)) || t.length !== 3 || !t.every(x => x.length > 30 && x.length < 220) || !lu.length || !lu.every(([a, h]) => a && /^https:\\/\\//.test(h))).map(e => e[0])]) }''')
     verifie('chemins complets', faux == [], str(faux))
+    # un chemin à thème : un mot d'entrée, et pour chaque étape son titre et son propre récit, avec les pages lues
+    faux = q.evaluate('''() => RECITS.chemins.filter(c => c.theme).flatMap(c => [...c.mot.length === 3 && c.lu.length ? [] : [c.id], ...c.etapes.map(e => e[0]).filter(n => { const [s, a, b, d, titres] = c.recits[n] || []; return !s?.length || !s.every(([x, h]) => x && /^https:\\/\\//.test(h)) || ![a, b, d].every(x => x?.length > 60 && x.length < 420) || titres?.length !== 3 || !titres.every(Boolean) }), ...Object.keys(c.recits).length === c.etapes.length ? [] : ['récits en trop']])''')
+    verifie('ciel des Vikings complet', faux == [] and q.evaluate("RECITS.chemins.filter(c => c.theme).length") == 1, str(faux))
     # chaque récit appartient à un astre du puits, dans les trois langues, avec une page à lire ; chaque idée du jeu a sa source
     faux = q.evaluate('''async () => { const d = await (await fetch('ciel.json')).json(), noms = new Set([...d.stars.map(s => s[6]), 'Lune', 'Mercure', 'Vénus', 'Mars', 'Jupiter', 'Saturne']), page = ([n, h]) => n && /^https?:\\/\\//.test(h);
       return [...Object.entries(RECITS.astres).filter(([n, [s, ...t]]) => !noms.has(n) || t.length !== 3 || !t.every(x => x.length > 60 && x.length < 420) || !s.length || !s.every(page)).map(([n]) => n),
@@ -529,6 +537,41 @@ with sync_playwright() as p:
     verifie('récits complets', faux == [], str(faux))
     noms = q.evaluate("['Marie','Jean','Louise','Gabriel','Mohamed','Lucía','Emily'].filter(n=>!Prenoms.cherche(n)[0].fr)")
     verifie('prénoms courants', noms == [], str(noms))
+    c.close()
+    # la vue de près : on s'approche de l'astre, il vient au milieu de l'eau, puis tout revient à sa place
+    c, q = ouvre('?lang=fr#narbonne-2026-12-25-2230')
+    zoom = "1 / (versCiel([1, .5])[0] - versCiel([0, .5])[0])"
+    q.click('#baladeb')
+    verifie('pas de loupe avant de partir', not q.is_visible('#loupeb') and q.locator('#bautres .plain').first.inner_text() == 'Le ciel des Vikings', q.inner_text('#bautres'))
+    q.locator('#bautres .plain').first.click()
+    verifie("l'entrée du ciel des Vikings", 'aucune carte du ciel' in q.inner_text('#bcorps') and q.locator('#bsources a').count() == 2, q.inner_text('#balade'))
+    q.locator('#bacts .go').click()
+    verifie("d'abord à sa place", q.is_visible('#loupeb') and q.evaluate(zoom) == 1 and "char de l'homme" in q.inner_text('#bou em') and 'Torekarl' in q.inner_text('#brecit'), q.inner_text('#bcorps'))
+    q.wait_for_function(f'{zoom} > 8', timeout=20000)
+    verifie("on s'approche tout seul", q.evaluate("document.querySelector('#loupeb').title === TEXTES.fr.balade.loin"))
+    q.locator('#bacts .go').click()
+    q.wait_for_function(f'{zoom} === 1', timeout=20000)
+    q.click('#loupeb')
+    q.wait_for_function(f'{zoom} > 8', timeout=20000)
+    q.click('#water', position={'x': 180, 'y': 170})
+    q.wait_for_function(f'{zoom} === 1', timeout=20000)
+    verifie("toucher l'eau fait reculer sans quitter la promenade", q.is_visible('#balade') and q.inner_text('#btitre').endswith('sur 12'), q.inner_text('#btitre'))
+    q.click('#loupeb')
+    q.locator('#langs button').first.click()
+    verifie('la loupe traduite', q.evaluate("document.querySelector('#loupeb').title === TEXTES.en.balade.loin") and 'wagon' in q.inner_text('#bou em, #brecit') or 'guid' in q.inner_text('#bou em'), q.inner_text('#bcorps'))
+    q.click('#bquit')
+    q.wait_for_function(f'{zoom} === 1', timeout=20000)
+    verifie('quitter remet le ciel en place', not q.is_visible('#loupeb') and not q.is_visible('#balade'))
+    c.close()
+    # chaque photo de la Lune et des planètes se charge, et son nom de fichier est celui que garde l'appareil hors ligne
+    c, q = ouvre('?lang=es#narbonne-2026-12-25-2230', reduced_motion='reduce')
+    faux = q.evaluate("(async () => { const sw = await (await fetch('sw.js')).text(), l = []; for (const n of ['Lune', 'Vénus', 'Mercure', 'Mars', 'Jupiter', 'Saturne']) { const i = photo(n); try { await i.decode() } catch { l.push(n) } if (i.naturalWidth < 400 || !sw.includes(\"'\" + i.src.match(/astres.(\\w+)/)[1] + \"'\")) l.push(n) } return l })()")
+    verifie('photos de la NASA', faux == [], str(faux))
+    q.click('#baladeb')
+    q.evaluate("while (!/^(Luna)$/.test(document.querySelector('#bou b')?.textContent)) document.querySelector('#bacts .go').click()")
+    q.click('#loupeb')
+    q.wait_for_function(f'{zoom} > 5', timeout=20000)
+    verifie('la Lune de près', 'images.nasa.gov' in q.locator('#bsources').inner_html(), q.locator('#bsources').inner_html())
     c.close()
     # la promenade de jour, au sud, puis sous le soleil de minuit
     c, q = ouvre('?lang=fr#narbonne-2026-12-24-2300')

@@ -4,7 +4,8 @@
 const RECITS = (() => {
   const S = 'http://www.ianridpath.com/startales/', N = 'https://science.nasa.gov/', W = 'https://en.wikipedia.org/wiki/', D = 'https://doi.org/';
   const st = p => ['Star Tales', S + p + '.html'];
-  const nord = ['Digitalis', 'https://www.digitaliseducation.com/resources-norse.html'], gylf = ['Gylfaginning', 'https://www.sacred-texts.com/neu/pre/pre04.htm'], skald = ['Skáldskaparmál', 'https://www.sacred-texts.com/neu/pre/pre05.htm'], vols = ['Völuspá', 'https://en.wikisource.org/wiki/The_Poetic_Edda_(tr._Bellows)/Voluspo'];
+  const ethe = ['Etheridge 2012', 'https://www.cultureandcosmos.org/pdfs/16/Etheridge_INSAPVII_Old_Norse_Astronomy.pdf'],
+    nord = ['Digitalis', 'https://www.digitaliseducation.com/resources-norse.html'], gylf = ['Gylfaginning', 'https://www.sacred-texts.com/neu/pre/pre04.htm'], skald = ['Skáldskaparmál', 'https://www.sacred-texts.com/neu/pre/pre05.htm'], vols = ['Völuspá', 'https://en.wikisource.org/wiki/The_Poetic_Edda_(tr._Bellows)/Voluspo'];
   const jours = ['Vikingeskibsmuseet', 'https://www.vikingeskibsmuseet.dk/en/professions/education/viking-age-people/the-names-of-the-weekdays'], nasa = p => ['NASA', N + p], almanac = ['Old Farmer’s Almanac', 'https://www.almanac.com/full-moon-names'];
 
   /* nom de l'astre dans ciel.json : [sources, français, anglais, espagnol] */
@@ -325,9 +326,9 @@ const RECITS = (() => {
     [[['Wikipedia', W + 'Ribe_skull_fragment']], "Le mot uþin, Odin, gravé sur la margelle, existe vraiment sous cette forme : on le lit sur un morceau de crâne gravé vers 725, trouvé à Ribe, au Danemark. C'était une amulette contre un nain : on croyait que les nains donnaient des maladies.",
       'The word uþin, Odin, carved on the rim, truly exists in this form: it can be read on a piece of skull carved around 725, found at Ribe, in Denmark. It was an amulet against a dwarf: people believed that dwarfs brought illness.',
       'La palabra uþin, Odín, grabada en el brocal, existe de verdad con esta forma: se lee en un trozo de cráneo grabado hacia 725, hallado en Ribe, Dinamarca. Era un amuleto contra un enano: se creía que los enanos traían enfermedades.'],
-    [[nord], "Sur la carte du ciel, les Islandais avaient aussi leurs figures : la gueule du loup dans les Hyades, des pêcheurs à la ceinture d'Orion, le champ de bataille des Ases dans le Cocher.",
-      'On the map of the sky the Icelanders had their own figures too: the wolf’s mouth in the Hyades, fishermen in Orion’s belt, the battlefield of the Æsir in Auriga.',
-      'En el mapa del cielo, los islandeses también tenían sus figuras: las fauces del lobo en las Híades, unos pescadores en el cinturón de Orión, el campo de batalla de los Ases en el Cochero.']];
+    [[nord, ethe], "Sur la carte du ciel, les Islandais avaient aussi leurs figures : la gueule du loup dans les Hyades, des pêcheurs à la ceinture d'Orion, la bataille du dieu dans le Cocher.",
+      'On the map of the sky the Icelanders had their own figures too: the wolf’s mouth in the Hyades, fishermen in Orion’s belt, the god’s battle in Auriga.',
+      'En el mapa del cielo, los islandeses también tenían sus figuras: las fauces del lobo en las Híades, unos pescadores en el cinturón de Orión, la batalla del dios en el Cochero.']];
 
   /* le zodiaque mis à l'épreuve : [titre, lien, français, anglais, espagnol] */
   const tests = [
@@ -362,7 +363,7 @@ const RECITS = (() => {
     [1, nasa('moon/facts/'), ['On pourrait ranger trente Terres entre la Terre et la Lune.', "Sur les dessins, on les met côte à côte, faute de place. En vrai, elle est très loin."], ['You could fit thirty Earths between the Earth and the Moon.', 'In drawings they are placed side by side, for lack of room. In truth, it is very far away.'], ['Entre la Tierra y la Luna cabrían treinta Tierras.', 'En los dibujos se ponen una al lado de otra, por falta de sitio. En realidad está muy lejos.']],
     [1, nasa('moon/weather-on-the-moon/'), ["Sur la Lune, il fait plus chaud que dans l'eau qui bout.", "Jusqu'à 121 °C en plein jour, puis −133 °C la nuit : il n'y a pas d'air pour garder la chaleur."], ['On the Moon it gets hotter than boiling water.', 'Up to 121 °C in full daylight, then −133 °C at night: there is no air to keep the warmth.'], ['En la Luna hace más calor que en el agua hirviendo.', 'Hasta 121 °C en pleno día, y luego −133 °C de noche: no hay aire que guarde el calor.']]];
 
-  /* « Promenade guidée » : cinq chemins, d'étoile en étoile. Chaque étape : astre, étoiles dont parle le repère (il ne se montre que si elles
+  /* « Promenade guidée » : cinq chemins, d'étoile en étoile, puis un sixième, « Le ciel des Vikings ». Chaque étape : astre, étoiles dont parle le repère (il ne se montre que si elles
      sont toutes levées), pages lues, français, anglais, espagnol. L'essai « repères de la promenade » refait les alignements d'après ciel.json. */
   const cg = p => ['Constellation Guide', 'https://www.constellation-guide.com/' + p + '/'], sf = p => ['Star Facts', 'https://www.star-facts.com/' + p + '/'], es = p => ['EarthSky', 'https://earthsky.org/' + p + '/'], wiki = p => ['Wikipedia', W + p];
   const ceinture = es('tonight/use-orions-belt-to-find-two-other-stars-2006'), pegase = cg('great-square-of-pegasus'), ourse = cg('big-dipper'), triangle = cg('summer-triangle'), croix = es('favorite-star-patterns/how-to-use-southern-cross-to-find-south-celestial-pole');
@@ -530,6 +531,97 @@ const RECITS = (() => {
         'De Canopo a Achernar, sigue recto, otro tanto.'],
     ] },
   ];
+
+  /* un chemin à thème : le même ciel, vu du Nord. Les repères déjà écrits resservent ; « recits » remplace le récit habituel de l'astre : [pages lues, français, anglais, espagnol, titres].
+     Ce que les textes ne disent pas, le récit le dit : aucun Viking n'a laissé de carte du ciel. */
+  const deja = (id, nom) => chemins.find(c => c.id === id).etapes.find(e => e[0] === nom);
+  const garde = es('brightest-stars/kochab-and-pherkad-guard-the-north-celestial-pole');
+  chemins.push({ id: 'nord', theme: true, noms: ['Le ciel des Vikings', "The Vikings' sky", 'El cielo de los vikingos'], lu: [ethe, nord],
+    mot: ["Les Vikings n'ont laissé aucune carte du ciel. Ces noms viennent de manuscrits islandais écrits après eux, et de traditions du Nord ; quand personne ne sait, le puits le dit.",
+      'The Vikings left no map of the sky. These names come from Icelandic manuscripts written after their time, and from northern traditions; when nobody knows, the well says so.',
+      'Los vikingos no dejaron ningún mapa del cielo. Estos nombres vienen de manuscritos islandeses escritos después de ellos y de tradiciones del Norte; cuando nadie lo sabe, el pozo lo dice.'],
+    etapes: [deja('ourse', 'Dubhe'), deja('ourse', 'Étoile Polaire'),
+      ['Kochab', ['Étoile Polaire'], [garde],
+        "Depuis l'Étoile Polaire, suis la Petite Ourse jusqu'à l'autre bout : deux étoiles y brillent côte à côte. Kochab est la plus vive.",
+        'From the North Star, follow the Little Bear to its other end: two stars shine there side by side. Kochab is the brighter one.',
+        'Desde la Estrella Polar, sigue la Osa Menor hasta el otro extremo: allí brillan dos estrellas juntas. Kochab es la más viva.'],
+      deja('ourse', 'Arcturus'),
+      ['Véga', [], [triangle],
+        "Cherche l'étoile la plus brillante d'un immense triangle, que l'on appelle le triangle de l'été.",
+        'Look for the brightest star of a huge triangle, known as the Summer Triangle.',
+        'Busca la estrella más brillante de un triángulo inmenso, llamado el triángulo de verano.'],
+      deja('triangle', 'Deneb'),
+      ['Alnilam', [], [cg('orions-belt')],
+        "Cherche trois étoiles serrées et bien alignées : la ceinture d'Orion, le chasseur. Alnilam est celle du milieu.",
+        'Look for three stars set close together in a neat row: the belt of Orion, the hunter. Alnilam is the middle one.',
+        'Busca tres estrellas muy juntas y bien alineadas: el cinturón de Orión, el cazador. Alnilam es la del medio.'],
+      ['Rigel', ['Alnilam', 'Bételgeuse'], [ceinture],
+        "La ceinture se trouve entre deux étoiles vives, à peu près à la même distance : l'une est rousse, l'autre blanc bleuté. La blanche, c'est Rigel.",
+        'The belt lies between two bright stars, at about the same distance: one is reddish, the other blue-white. The white one is Rigel.',
+        'El cinturón está entre dos estrellas vivas, más o menos a la misma distancia: una es rojiza y la otra, blanca azulada. La blanca es Rigel.'],
+      deja('orion', 'Aldébaran'), deja('orion', 'Capella'), deja('orion', 'Pollux'), deja('orion', 'Sirius')],
+    recits: {
+      Dubhe: [[['Norges Bank', 'https://www.norges-bank.no/en/topics/notes-and-coins/legal-tender-notes-coins/50-krone-note/the-plough/'], nord],
+        "Un char, avec ses roues et son timon : Karlsvagn, le char de l'homme. Cet homme est peut-être Thor, que l'on appelait aussi Torekarl. Les Norvégiens disent encore Karlsvogna, et ses sept étoiles sont dessinées sur leur billet de cinquante couronnes.",
+        'A wagon, with its wheels and its shaft: Karlsvagn, the man’s wagon. The man may be Thor, who was also called Torekarl. Norwegians still say Karlsvogna, and its seven stars are drawn on their fifty-krone note.',
+        'Un carro, con sus ruedas y su vara: Karlsvagn, el carro del hombre. Ese hombre quizá sea Thor, al que también llamaban Torekarl. Los noruegos todavía dicen Karlsvogna, y sus siete estrellas están dibujadas en su billete de cincuenta coronas.',
+        ["Karlsvagn, le char de l'homme", 'Karlsvagn, the man’s wagon', 'Karlsvagn, el carro del hombre']],
+      'Étoile Polaire': [[nord, ethe, ['Explaining Science', 'https://explainingscience.org/2020/09/25/the-changing-pole-star/']],
+        "Au temps des Vikings, elle ne marquait pas encore si bien le nord : elle en tournait à six degrés, soit douze pleines lunes côte à côte. Vers 1150, un abbé islandais, Nikulás, la visa au bord du Jourdain, couché sur le dos : un genou levé, le poing dessus, le pouce dressé, et l'étoile juste au-dessus.",
+        'In Viking times it did not mark the north so well yet: it circled six degrees away, twelve full moons side by side. Around 1150 an Icelandic abbot, Nikulás, sighted it by the river Jordan, lying on his back: one knee raised, his fist on top, his thumb up, and the star right above it.',
+        'En tiempos de los vikingos aún no marcaba tan bien el norte: giraba a seis grados de él, doce lunas llenas una junto a otra. Hacia 1150, un abad islandés, Nikulás, la observó a orillas del Jordán, tumbado de espaldas: una rodilla en alto, el puño encima, el pulgar levantado y la estrella justo arriba.',
+        ["Leiðarstjarna, l'étoile qui guide", 'Leiðarstjarna, the guiding star', 'Leiðarstjarna, la estrella que guía']],
+      Kochab: [[['Norges Bank', 'https://www.norges-bank.no/en/topics/notes-and-coins/legal-tender-notes-coins/50-krone-note/the-plough/'], nord, gylf],
+        "Le petit char, à côté du grand : Kvennavagn, le char de la femme. On pense parfois à Freyja, la déesse de l'amour, qui voyage dans un char tiré par des chats. C'est une idée de notre temps, pas un vieux récit.",
+        'The little wagon beside the big one: Kvennavagn, the woman’s wagon. Some think of Freyja, the goddess of love, who travels in a wagon drawn by cats. That is an idea of our own time, not an old tale.',
+        'El carro pequeño, junto al grande: Kvennavagn, el carro de la mujer. Hay quien piensa en Freyja, la diosa del amor, que viaja en un carro tirado por gatos. Es una idea de nuestro tiempo, no un relato antiguo.',
+        ['Kvennavagn, le char de la femme', 'Kvennavagn, the woman’s wagon', 'Kvennavagn, el carro de la mujer']],
+      Arcturus: [[nord],
+        "Pourquoi l'étoile du jour ? Peut-être parce qu'à la fin de l'hiver, tout au nord, on la voyait encore briller juste avant le lever du Soleil. Un vieux chant de Noël suédois parle lui aussi d'une étoile claire qui marche devant le jour.",
+        'Why the day star? Perhaps because at the end of winter, far in the north, it could still be seen shining just before sunrise. An old Swedish Christmas song also tells of a bright star that walks ahead of the day.',
+        '¿Por qué la estrella del día? Quizá porque al final del invierno, muy al norte, aún se la veía brillar justo antes de salir el Sol. Un antiguo villancico sueco también habla de una estrella clara que camina delante del día.',
+        ["Dagstjarna, l'étoile du jour", 'Dagstjarna, the day star', 'Dagstjarna, la estrella del día']],
+      'Véga': [[nord],
+        "Au solstice d'été, vers minuit, c'est au sud qu'elle se trouve. L'Étoile Polaire montrait le nord, celle-ci montrait le sud. Avec Arcturus, ce sont les trois étoiles à qui l'on connaît un nom bien à elles dans les vieux textes islandais.",
+        'At the summer solstice, around midnight, it stands in the south. The North Star showed the north, this one showed the south. With Arcturus, these are the three stars known to have a name of their own in the old Icelandic texts.',
+        'En el solsticio de verano, hacia medianoche, se encuentra al sur. La Estrella Polar mostraba el norte y esta mostraba el sur. Con Arturo, son las tres estrellas que tienen un nombre propio en los antiguos textos islandeses.',
+        ["Suðrstjarna, l'étoile du sud", 'Suðrstjarna, the south star', 'Suðrstjarna, la estrella del sur']],
+      Deneb: [[wiki('Bifr%C3%B6st'), wiki('Milky_Way'), gylf],
+        "Elle nage au milieu de la Voie lactée, que les Suédois appellent la rue d'hiver. Bifröst, le pont tremblant qui mène chez les dieux, est l'arc-en-ciel dans l'Edda ; des savants pensent qu'il fut d'abord cette route pâle. Heimdall le garde. Il dort moins qu'un oiseau, et il entend pousser l'herbe.",
+        'It swims in the middle of the Milky Way, which the Swedes call the winter street. Bifröst, the trembling bridge that leads to the gods, is the rainbow in the Edda; some scholars think it was first this pale road. Heimdall guards it. He sleeps less than a bird, and he can hear the grass grow.',
+        'Nada en medio de la Vía Láctea, que los suecos llaman la calle de invierno. Bifröst, el puente tembloroso que lleva hasta los dioses, es el arcoíris en la Edda; algunos estudiosos creen que primero fue este camino pálido. Heimdall lo guarda. Duerme menos que un pájaro y oye crecer la hierba.',
+        ["Bifröst, la rue d'hiver ?", 'Bifröst, the winter street?', '¿Bifröst, la calle de invierno?']],
+      Alnilam: [[ethe, nord],
+        "Trois pêcheurs côte à côte : c'est le nom que leur donne un manuscrit islandais commencé vers 1192, et on le disait encore en Norvège il y a cent ans. En Suède, c'était la quenouille de Frigg, la femme d'Odin : le bâton où l'on enroule la laine avant de la filer.",
+        'Three fishermen side by side: that is the name given by an Icelandic manuscript begun around 1192, and people still used it in Norway a hundred years ago. In Sweden it was the distaff of Frigg, Odin’s wife: the stick that holds the wool before it is spun.',
+        'Tres pescadores uno junto a otro: así los llama un manuscrito islandés empezado hacia 1192, y en Noruega todavía se decía hace cien años. En Suecia era la rueca de Frigg, la esposa de Odín: el palo donde se enrolla la lana antes de hilarla.',
+        ['Fiskikarlar, les pêcheurs', 'Fiskikarlar, the fishermen', 'Fiskikarlar, los pescadores']],
+      Rigel: [[skald, wiki('Aurvandill'), nord],
+        "Thor portait Aurvandil sur son dos, dans un panier, à travers des rivières glacées. Un orteil dépassa et gela. Thor le cassa, le lança au ciel, et ce fut une étoile. Laquelle ? Le texte ne le dit pas. Certains choisissent Rigel, le pied d'Orion ; d'autres, Sirius, Vénus ou la Couronne boréale.",
+        'Thor was carrying Aurvandil on his back, in a basket, across icy rivers. One toe stuck out and froze. Thor broke it off, threw it into the sky, and it became a star. Which one? The text does not say. Some choose Rigel, the foot of Orion; others Sirius, Venus or the Northern Crown.',
+        'Thor llevaba a Aurvandil a la espalda, en una cesta, a través de ríos helados. Un dedo del pie asomó y se heló. Thor lo rompió, lo lanzó al cielo y se volvió estrella. ¿Cuál? El texto no lo dice. Unos eligen Rigel, el pie de Orión; otros, Sirio, Venus o la Corona Boreal.',
+        ["L'orteil d'Aurvandil ?", 'Aurvandil’s toe?', '¿El dedo de Aurvandil?']],
+      'Aldébaran': [[ethe, nord],
+        "Autour d'elle, un petit V d'étoiles, les Hyades : c'est une gueule grande ouverte, Ulfs keptr, la gueule du loup. Deux loups courent après le Soleil et la Lune, et les rattraperont à la fin du monde. Chaque mois, la Lune passe non loin de cette gueule.",
+        'Around it, a small V of stars, the Hyades: it is a gaping mouth, Ulfs keptr, the wolf’s mouth. Two wolves chase the Sun and the Moon, and will catch them at the end of the world. Every month the Moon passes not far from this mouth.',
+        'A su alrededor, una pequeña V de estrellas, las Híades: es una boca muy abierta, Ulfs keptr, las fauces del lobo. Dos lobos corren tras el Sol y la Luna, y los alcanzarán en el fin del mundo. Cada mes, la Luna pasa no lejos de esas fauces.',
+        ['Ulfs keptr, la gueule du loup', 'Ulfs keptr, the wolf’s mouth', 'Ulfs keptr, las fauces del lobo']],
+      Capella: [[['Heide', 'https://www.researchgate.net/publication/387896853_Tyr_and_Vidarr_Equinox_Wolves_and_Old_Norse_Celestial_Traditions'], nord],
+        "Avec les étoiles d'à côté, elle s'appelait Ásar bardagi, la bataille du dieu. Le manuscrit se lit mal, et ne dit pas de quel dieu il parle. Thor sur son char, a-t-on longtemps pensé. Un chercheur propose plutôt Týr contre le loup, puisque la gueule du loup est juste à côté.",
+        'With the stars around it, it was called Ásar bardagi, the god’s battle. The manuscript is hard to read, and does not say which god. Thor in his chariot, people long thought. One scholar suggests Týr against the wolf instead, since the wolf’s mouth is right next to it.',
+        'Con las estrellas de al lado se llamaba Ásar bardagi, la batalla del dios. El manuscrito se lee mal y no dice de qué dios habla. Thor en su carro, se pensó durante mucho tiempo. Un investigador propone más bien a Týr contra el lobo, porque las fauces del lobo están justo al lado.',
+        ['Ásar bardagi, la bataille du dieu', 'Ásar bardagi, the god’s battle', 'Ásar bardagi, la batalla del dios']],
+      Pollux: [[skald, ethe, ['Langer', 'https://aaatec.org/documents/article/lj1.pdf']],
+        "Changé en aigle, le géant Thjazi poursuivit Loki jusque chez les dieux, et il y mourut. Pour apaiser sa fille Skadi, Odin lança les deux yeux du géant au ciel et en fit deux étoiles. Lesquelles ? Le texte ne le dit pas. Un chercheur pense aux jumeaux, Castor et Pollux, si pareils et si proches.",
+        'In the shape of an eagle, the giant Thjazi chased Loki all the way to the gods, and died there. To soothe his daughter Skadi, Odin threw the giant’s two eyes into the sky and made two stars of them. Which ones? The text does not say. One scholar thinks of the twins, Castor and Pollux, so alike and so close.',
+        'Convertido en águila, el gigante Thjazi persiguió a Loki hasta la morada de los dioses, y allí murió. Para calmar a su hija Skadi, Odín lanzó los dos ojos del gigante al cielo e hizo con ellos dos estrellas. ¿Cuáles? El texto no lo dice. Un investigador piensa en los gemelos, Cástor y Pólux.',
+        ['Les yeux de Thjazi ?', 'Thjazi’s eyes?', '¿Los ojos de Thjazi?']],
+      Sirius: [[wiki('Sirius')],
+        "On l'appelle Lokabrenna, la torche de Loki, le dieu des ruses et des mauvais tours. Le nom est joli, mais personne ne raconte d'histoire avec lui : le puits l'a trouvé dans un livre de 1889, et n'a pas su remonter plus haut.",
+        'It is called Lokabrenna, the torch of Loki, the god of tricks and mischief. The name is lovely, but no story comes with it: the well found it in a book from 1889, and could not trace it any further back.',
+        'La llaman Lokabrenna, la antorcha de Loki, el dios de las trampas y las travesuras. El nombre es bonito, pero no viene con ninguna historia: el pozo lo encontró en un libro de 1889 y no supo remontarse más atrás.',
+        ['Lokabrenna, la torche de Loki', 'Lokabrenna, the torch of Loki', 'Lokabrenna, la antorcha de Loki']]
+    } });
 
   return { astres, lunes, essaims, vieux, tests, jeu, chemins };
 })();
