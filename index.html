@@ -106,6 +106,13 @@ main{max-width:620px;margin:0 auto;padding:0 18px 48px}
 #who b{display:block;font:400 24px/1.25 Metamorphous,Georgia,serif}#who svg{display:block;height:46px;max-width:100%;margin:8px auto;color:var(--moss)}#who span{display:block}#who .n{font-size:16px;color:var(--ink)}#who a{display:inline-flex;align-items:center}#who small{display:block;margin-top:6px;font-size:14px;color:var(--soft)}
 #wheel svg{display:block;width:100%;max-width:360px;margin:0 auto 10px}
 #sign svg{width:84px;height:84px;color:var(--moss)}#sign b{font:400 25px/1.25 Metamorphous,Georgia,serif}
+.sens{padding:5px 0;margin:-5px 0;border:0;background:none;text-align:start;text-decoration:underline dotted 1px;text-underline-offset:4px}.sens[aria-expanded=true]{color:var(--moss)}.row .def{margin:7px 0 3px;padding:8px 11px;border-inline-start:3px solid var(--moss);border-radius:6px;background:var(--field);color:var(--ink);font-size:16px;line-height:1.4}#ztabs{margin:6px 0 14px}#zlearn h3{font:400 20px/1.25 Metamorphous,Georgia,serif;margin:26px 0 6px}#zlearn p{margin:0 0 10px;font-size:17px;line-height:1.45;color:var(--ink)}#zlearn .note{color:var(--soft);font-size:16px}
+.mot{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 12px;padding:12px 0;border-top:1px solid var(--line)}.mot>svg{width:44px;height:44px;color:var(--moss)}.mot b{font:400 19px/1.25 Metamorphous,Georgia,serif}.mot span{display:block;margin-top:4px;font-size:16px;line-height:1.4}.mot i{font-style:normal;color:var(--moss)}
+#zstep{padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--field)}#zstep svg.roue{display:block;width:100%;max-width:340px;margin:0 auto 8px}#zstep h4{margin:0 0 4px;font:400 19px/1.25 Metamorphous,Georgia,serif;text-align:center}#zstep .when{margin:0 0 6px;font-size:17px}
+.roue g{transition:opacity .4s}.roue .vu{opacity:.3}.roue .non{opacity:0}
+.astres{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}.astres button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 11px;border:1px solid var(--line);border-radius:22px;background:var(--field);font-size:16px}.astres svg{width:19px;height:19px}.astres [aria-pressed=true]{border-color:var(--moss);color:var(--moss)}
+.dit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;margin:0 0 10px;font-size:17px;line-height:1.35}.dit dt{color:var(--soft)}.dit dd{margin:0}.dit b{color:var(--moss);font-weight:600}
+#zlearn details{margin:0}#zlearn details:last-of-type{border-bottom:1px solid var(--line);margin-bottom:12px}.legende{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px 4px;font-size:15px}.legende span{display:flex;align-items:center;gap:4px}.legende svg{width:16px;height:16px;flex:none;color:var(--moss)}#zlearn>.go{margin:2px 0 18px}#zlearn details p{padding-bottom:4px}
 .zform{display:grid;grid-template-columns:1fr 1fr;gap:10px}.zform>:nth-child(n+3){grid-column:1/-1}
 .head{position:sticky;top:-18px;z-index:1;margin:-18px -18px 0;padding:18px 18px 2px;background:var(--bg)}
 .end{position:sticky;bottom:-12px;margin:10px -18px -12px;padding:8px 18px 12px;background:var(--bg);border-top:1px solid var(--line)}
@@ -231,10 +238,13 @@ details[open] summary::before{content:"\2212"}
   <h2 id="zt" data-t="zodiaque">Le zodiaque</h2>
   <div id="sign"></div>
   <div id="who" hidden></div>
+  <div class="tabs" id="ztabs" role="group"></div>
+  <div id="zlearn" hidden></div>
   <div id="wheel"></div>
   <div class="acts"><button class="go" id="zgo" data-t="zVoir">Voir ce ciel dans le puits</button><button class="go" id="zcard" data-t="carte">En faire une carte</button><button class="go" id="zshare" data-t="zPartage">Partager le lien</button></div>
   <p data-t="zLien"></p>
   <div class="links"><button class="plain" id="zdraw"></button><button class="plain" id="zback" data-t="zRetour" hidden>Revenir au ciel du puits</button></div>
+  <p id="zhint"></p>
   <div class="rows" id="zrows"></div>
   <form id="zod2" novalidate>
     <h2 data-t="zNaissance">Un ciel de naissance</h2>
@@ -247,7 +257,7 @@ details[open] summary::before{content:"\2212"}
     </div>
     <p data-t="zPrive"></p>
   </form>
-  <p data-t="zNotes"></p>
+  <p id="znotes" data-t="zNotes"></p>
   <div class="acts end"><button class="go" data-close data-t="fermer">Fermer</button></div>
 </dialog>
 <dialog id="twin" aria-labelledby="tw0">
@@ -304,7 +314,7 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=7"></script>
-<script src="textes.js?v=22"></script>
+<script src="textes.js?v=23"></script>
 <script src="sons.js?v=2"></script>
 <script src="zodiaque.js?v=2"></script>
 <script src="prenoms.js?v=4"></script>
@@ -1062,36 +1072,78 @@ function reading(){
   return {d,p,exact,list,a:a&&{asc:a.asc,desc:(a.asc+180)%360,mc:a.mc,fc:(a.mc+180)%360}};
 }
 /* la roue : l'ascendant à gauche, les signes dans le sens inverse des aiguilles d'une montre */
-function wheel({list,a}){
+function wheel({list,a},couche){
   const o=a?a.asc:0, at=(l,R)=>{const t=(180+l-o)*Math.PI/180;return [170+R*Math.cos(t),170-R*Math.sin(t)].map(v=>v.toFixed(1))}, L=(l,A,B,c,w=1)=>`<path d="M${at(l,A)}L${at(l,B)}" stroke="${c}" stroke-width="${w}"/>`;
   const put=(b,[x,y],k,c,w=1.8)=>`<path transform="translate(${x-12*k} ${y-12*k}) scale(${k})" d="${b}" stroke="${c}" stroke-width="${w}"/>`, V=n=>`var(--${n})`;
   let h=[150,118,70].map(R=>`<circle cx="170" cy="170" r="${R}" stroke="${V('line')}"/>`).join('');
-  for(let i=0;i<12;i++) h+=L(i*30,118,150,V('line'))+put(Zodiaque.TRAITS[i],at(i*30+15,134),.8,V('moss'));
-  for(let i=0;i<list.length;i++)for(let j=0;j<i;j++){const k=Zodiaque.aspect(list[i].lon,list[j].lon);if(k)h+=`<path d="M${at(list[i].lon,70)}L${at(list[j].lon,70)}" stroke="${k==='tension'?'#c65a3a':V('moss')}" stroke-width="1.2" ${k==='tension'?'stroke-dasharray="5 4"':''}/>`}
-  if(a)for(const k in ANGLE){const w=k==='asc'||k==='mc'?2.4:1.2;h+=L(a[k],70,118,V('soft'),w)+L(a[k],146,154,V('ink'),w)+`<text x="${at(a[k],161)[0]}" y="${+at(a[k],161)[1]+4}" text-anchor="middle" font-size="13" fill="${V('ink')}" stroke="none">${X.anglesCourts[k]}</text>`}
+  /* couche : la leçon en cours ; ce qui a déjà été vu pâlit, ce qui viendra plus tard reste caché. Sans leçon, tout se voit. */
+  const part=(n,t)=>{h+=couche===undefined?t:`<g class="${n===couche?'':n<couche?'vu':'non'}">${t}</g>`};
+  let t=''; for(let i=0;i<12;i++) t+=L(i*30,118,150,V('line'))+put(Zodiaque.TRAITS[i],at(i*30+15,134),.8,V('moss')); part(0,t);
+  if(a&&couche!==undefined){const k=Zodiaque.signe(a.asc)[0]; t=''; for(let i=0;i<12;i++){const [x,y]=at((k+i)*30+15,94);t+=L((k+i)*30,70,118,V('line'))+`<text x="${x}" y="${+y+6}" text-anchor="middle" font-size="17" fill="${V('ink')}" stroke="none">${i+1}</text>`} if(couche===3)part(3,t)}
+  t=''; for(let i=0;i<list.length;i++)for(let j=0;j<i;j++){const k=Zodiaque.aspect(list[i].lon,list[j].lon);if(k)t+=`<path d="M${at(list[i].lon,70)}L${at(list[j].lon,70)}" stroke="${k==='tension'?'#c65a3a':V('moss')}" stroke-width="1.2" ${k==='tension'?'stroke-dasharray="5 4"':''}/>`} part(4,t);
+  t=''; if(a)for(const k in ANGLE){const w=k==='asc'||k==='mc'?2.4:1.2;t+=L(a[k],70,118,V('soft'),w)+L(a[k],146,154,V('ink'),w)+`<text x="${at(a[k],161)[0]}" y="${+at(a[k],161)[1]+4}" text-anchor="middle" font-size="13" fill="${V('ink')}" stroke="none">${X.anglesCourts[k]}</text>`} 
+  if(a&&couche===1)t+=`<path d="M20 170H320" stroke="${V('ink')}" stroke-width="2"/>`; part(1,t);
   /* écarter les astres trop serrés pour qu'ils restent lisibles */
   const q=list.map(b=>({...b,x:b.lon})).sort((m,n)=>m.x-n.x), gap=14;
   for(let t=0;t<60;t++)for(let i=0;i<q.length;i++){const b=q[i],n=q[(i+1)%q.length],e=((n.x-b.x+540)%360)-180;if(e<gap){b.x-=(gap-e)/2;n.x+=(gap-e)/2}}
-  for(const b of q)h+=L(b.lon,112,118,V('ink'),1.6)+`<path d="M${at(b.lon,111)}L${at(b.x,105)}" stroke="${V('soft')}" stroke-width=".8"/>`+`<circle cx="${at(b.x,93)[0]}" cy="${at(b.x,93)[1]}" r="11.5" fill="${V('bg')}" stroke="none"/>`+put(Zodiaque.ASTRES[b.name],at(b.x,93),.76,V('ink'),2);
-  return icon(`<svg viewBox="0 0 340 340" role="img" aria-label="${X.zRoue}" fill="none" stroke-linecap="round" stroke-linejoin="round">${h}</svg>`);
+  t=''; for(const b of q)t+=L(b.lon,112,118,V('ink'),1.6)+`<path d="M${at(b.lon,111)}L${at(b.x,105)}" stroke="${V('soft')}" stroke-width=".8"/>`+`<circle cx="${at(b.x,93)[0]}" cy="${at(b.x,93)[1]}" r="11.5" fill="${V('bg')}" stroke="none"/>`+put(Zodiaque.ASTRES[b.name],at(b.x,93),.76,V('ink'),2); part(couche===4?4:couche===3?9:2,t);
+  return icon(`<svg viewBox="0 0 340 340" role="img" aria-label="${X.zRoue}" class="roue" fill="none" stroke-linecap="round" stroke-linejoin="round">${h}</svg>`);
+}
+/* ---------- l'onglet « Pour débuter » : le même ciel, expliqué ; l'onglet « Expert » reste tel quel ---------- */
+let vue=memory.get('zodiaque-vue')==='expert'?1:0, lecon=0, planete='Soleil';
+function zodiacTabs(){
+  $('ztabs').replaceChildren(...X.ecole.onglets.map((t,i)=>{const e=tag('button',{type:'button',textContent:t,onclick(){vue=i;memory.set('zodiaque-vue',i?'expert':'debut');zodiacTabs()}});e.setAttribute('aria-pressed',i===vue);return e}));
+  $('zlearn').hidden=!!vue; $('zhint').textContent=typo(X.ecole.touche); for(const id of ['wheel','zhint','zrows','znotes'])$(id).hidden=!vue;
+}
+function learn(){
+  const r=reading(), {d,exact,list,a}=r, E=X.ecole, T=(n,t,o={})=>tag(n,{textContent:typo(t),...o}), mid=t=>E.liste(t.split(', ')), colon=lang==='fr'?'\u00a0: ':': ';
+  const nom=n=>X.noms[n]||n, asc=a&&Zodiaque.signe(a.asc)[0], maison=l=>(Zodiaque.signe(l)[0]-asc+12)%12;
+  /* trois mots : Soleil, Lune, ascendant */
+  const mot=(i,titre,ciel,dit)=>tag('div',{className:'mot'},i===null?SVG('M3 17h18M12 17V6M7.5 10.5L12 6l4.5 4.5'):glyph(i),tag('div',{},T('b',titre),T('span',ciel),T('span',dit)));
+  const so=span(d,'Soleil',exact), lu=span(d,'Lune',exact), dit=(role,l)=>E.tradition(role,l.length>1?'':mid(X.traits[l[0]]));
+  const mots=[mot(so[0],X.soleilEn(signNames(so)),E.soleil,so.length>1?X.zDeuxSignes:dit(X.roles.Soleil,so)),mot(lu[0],E.luneEn(signNames(lu)),E.lune,lu.length>1?E.luneDeux:dit(X.roles.Lune,lu)),
+    a?mot(asc,E.ascEn(X.signes[asc]),E.asc,dit(X.angles.asc[1],[asc])):mot(null,E.ascSans,E.asc,E.ascHeure)];
+  /* la roue, une couche à la fois */
+  const haut=a?list.filter(o=>(a.asc-o.lon+360)%360<180).map(o=>nom(o.name)):[];
+  let best=null; for(let i=0;i<list.length;i++)for(let j=0;j<i&&j<5;j++){const k=Zodiaque.aspect(list[i].lon,list[j].lon);if(!k)continue;const g=Math.abs((list[i].lon-list[j].lon+540)%360-180),n=[60,90,120,180].find(v=>Math.abs(g-v)<=6),e=Math.abs(g-n);if((exact||list[j].name!=='Lune')&&(!best||e<best.e))best={e,n,k,a:nom(list[j].name),b:nom(list[i].name)}}
+  const L=[[E.l1,E.t1],[E.l2,a?E.t2:E.sansHeure],[E.l3,E.t3+(haut.length?' '+E.haut(E.liste(haut)):'')],[E.l4,a?E.t4(X.signes[asc]):E.sansHeure],[E.l5,E.t5+(best?' '+E.plusPrecis(best.a,best.b,best.n,best.k==='accord'):'')]];
+  const legende=l=>tag('div',{className:'legende'},...l.map(([t,n])=>tag('span',{},SVG(t),n)));
+  const dit1=tag('div'), step=tag('div',{id:'zstep'}), draw=()=>{const go=(n,t,l)=>{const b=tag('button',{type:'button',textContent:t,disabled:lecon+n<0||lecon+n>4,onclick(){lecon+=n;draw();const [x,y]=step.querySelectorAll('.when button');(n<0&&!x.disabled||y.disabled?x:y).focus({preventScroll:true})}});b.setAttribute('aria-label',l);return b};
+    step.replaceChildren(wheel(r,lecon),tag('div',{className:'when'},go(-1,'‹',E.avant),T('span',E.etape(lecon+1,5)),go(1,'›',E.apres)),dit1);dit1.replaceChildren(T('h4',L[lecon][0]),T('p',L[lecon][1]),lecon===0?legende(X.signes.map((n,i)=>[Zodiaque.TRAITS[i],n])):lecon===2?legende(list.map(o=>[Zodiaque.ASTRES[o.name],nom(o.name)])):'')};
+  dit1.setAttribute('aria-live','polite'); draw();
+  /* une planète, trois questions */
+  const phrase=tag('div'), tell=()=>{const o=list.find(o=>o.name===planete), i=Zodiaque.signe(o.lon)[0], deg=Math.floor(Zodiaque.signe(o.lon)[1]), two=span(d,o.name,exact), n=a&&maison(o.lon), sure=two.length<2;
+    const l=(q,b,t)=>[T('dt',q),tag('dd',{},T('b',b),colon+typo(t))];
+    phrase.replaceChildren(tag('dl',{className:'dit'},...l(E.quoi,nom(o.name),X.roles[o.name]),...l(E.comment,signNames(two),sure?mid(X.traits[i]):E.hesite),...l(E.ou,a?E.maison(n+1):E.maisonSans,a?X.zMaison(n).split(', ')[1]:E.ouHeure)),
+      T('p',E.rythme[o.name],{className:'note'}), ...(o.back?[T('p',E.recule,{className:'note'})]:[]), ...(sure&&(exact||o.name!=='Lune')?[tag('p',{},typo(E.ecrit),tag('b',{textContent:`${nom(o.name)}${colon}${X.signes[i]} ${deg}°`+(a?` · ${X.zMaison(n)}`:'')+(o.back?` · ${X.retrograde}`:'')}))]:[]));
+    for(const b of chips.children)b.setAttribute('aria-pressed',b.dataset.n===planete)};
+  const chips=tag('div',{className:'astres'},...list.map(o=>{const b=tag('button',{type:'button',onclick(){planete=o.name;tell()}},SVG(Zodiaque.ASTRES[o.name]),nom(o.name));b.dataset.n=o.name;return b})); tell();
+  $('zlearn').replaceChildren(T('p',E.intro),birth?'':tag('p',{className:'note'},typo(E.maintenant)+' ',tag('button',{type:'button',className:'plain',textContent:E.remplir,onclick(){$('zod2').scrollIntoView({block:'start',behavior:still?'auto':'smooth'})}})),
+    T('h3',E.h1),...mots,T('h3',E.h2),step,T('h3',E.h3),T('p',E.p3),chips,phrase,T('h3',E.h4),...Object.values(E.lexique).map(([m,t])=>tag('details',{},T('summary',m),T('p',t))),T('p',E.honnete,{className:'note'}),
+    tag('button',{type:'button',className:'go',textContent:E.passer,onclick(){$('ztabs').lastChild.click();$('ztabs').scrollIntoView({block:'start'})}}));
 }
 function readZodiac(){
-  const {d,p,exact,list,a}=reading(), suns=span(d,'Soleil',exact), asc0=a&&Zodiaque.signe(a.asc)[0], house=l=>a?X.zMaison((Zodiaque.signe(l)[0]-asc0+12)%12):'';
+  const {d,p,exact,list,a}=reading(), suns=span(d,'Soleil',exact), asc0=a&&Zodiaque.signe(a.asc)[0], house=l=>{if(!a)return '';const n=(Zodiaque.signe(l)[0]-asc0+12)%12;return sens(X.zMaison(n),E.maisonDef(n+1,X.zMaison(n).split(', ')[1]))};
   const when=first(d.toLocaleDateString(X.locale,{timeZone:p.tz,day:'numeric',month:'long',year:'numeric'}))+(exact?', '+d.toLocaleTimeString(X.locale,{timeZone:p.tz,hour:'2-digit',minute:'2-digit'}).replace(':',lang==='fr'?'\u00a0h\u00a0':':'):'');
   $('sign').replaceChildren(tag('div',{},...suns.map(glyph)),tag('b',{textContent:X.soleilEn(signNames(suns))}),tag('span',{textContent:`${when}, ${p.id==='ici'?X.ici:p[lang]}`}),
     ...(suns.length>1?[tag('span',{textContent:typo(X.zDeuxSignes)})]:[tag('span',{textContent:X.zSigne(X.elements[Zodiaque.element(suns[0])],X.traits[suns[0]])}),tag('span',{textContent:typo(X.zVrai(skyConst(list[0].lon,0,d)))})]));
   $('who').hidden=!who; if(who){const l=nameSense();$('who').replaceChildren(tag('b',{textContent:who}),nameRunes(46),...(l.length?l:[typo(X.prenomInconnu)]).map(t=>tag('span',{textContent:t})),l.length?'':tag('a',{className:'plain',href:PROPOSE+'prenom.yml',target:'_blank',rel:'noopener',textContent:X.proposeSens}),Prenoms.runes(who).length?tag('button',{className:'plain',type:'button',textContent:X.stlOuvrir,onclick:openName}):'',tag('small',{className:'n',textContent:nameCount()}),tag('small',{textContent:typo(X.prenomNote)}))}
   $('wheel').replaceChildren(wheel({list,a}));
-  const colon=lang==='fr'?'\u00a0: ':': ', row=(pic,name,sign,...lines)=>tag('div',{className:'row'},pic,tag('b',{},name+colon,...sign),...lines.map(t=>tag('span',{},...[t].flat())));
-  const place=(lon,edge)=>{const [i,deg]=Zodiaque.signe(lon),o=deg<edge?(i+11)%12:deg>30-edge?(i+1)%12:-1;return [SVG(Zodiaque.TRAITS[i]),`${X.signes[i]} ${Math.floor(deg)}°${o>=0?' '+typo(X.zLimite(X.signes[o])):''}`]};
+  const colon=lang==='fr'?'\u00a0: ':': ', row=(pic,name,sign,...lines)=>tag('div',{className:'row'},pic,tag('b',{},name,colon,...sign),...lines.map(t=>tag('span',{},...[t].flat())));
+  /* un mot souligné : on le touche, son sens s'ouvre sous la ligne ; on le touche encore, il se referme */
+  const E=X.ecole, sens=(mot,def)=>{const b=tag('button',{type:'button',className:'sens',textContent:mot,onclick(){const l=b.closest('.row'),ouvert=b.getAttribute('aria-expanded')==='true';l.querySelector('.def')?.remove();for(const x of l.querySelectorAll('.sens'))x.setAttribute('aria-expanded','false');
+    if(!ouvert){b.setAttribute('aria-expanded','true');const p=tag('span',{className:'def',textContent:typo(def)});p.setAttribute('role','status');l.append(p)}}});b.setAttribute('aria-expanded','false');return b};
+  const suite=l=>l.filter(Boolean).flatMap((x,i)=>i?[' · ',x]:[x]);
+  const place=(lon,edge)=>{const [i,deg]=Zodiaque.signe(lon),o=deg<edge?(i+11)%12:deg>30-edge?(i+1)%12:-1;return [SVG(Zodiaque.TRAITS[i]),`${X.signes[i]} ${Math.floor(deg)}°`,...(o>=0?[' ',sens(typo(X.zLimite(X.signes[o])),E.lexique.degres[1])]:[])]};
   const rows=list.map(o=>{
-    const two=span(d,o.name,exact), i=Zodiaque.signe(o.lon)[0], more=[house(o.lon),Math.abs(o.lat)<9.3&&(exact||o.name!=='Lune')?typo(X.zEtoiles(skyConst(o.lon,o.lat,d))):''].filter(Boolean).join(' · ');
+    const two=span(d,o.name,exact), i=Zodiaque.signe(o.lon)[0], more=suite([house(o.lon),Math.abs(o.lat)<9.3&&(exact||o.name!=='Lune')?sens(typo(X.zEtoiles(skyConst(o.lon,o.lat,d))),E.lexique.etoiles[1]):'',o.back?tag('i',{},sens(X.retrograde,E.lexique.retro[1])):'']);
     const sign=two.length>1?[SVG(Zodiaque.TRAITS[two[0]]),SVG(Zodiaque.TRAITS[two[1]]),signNames(two)]:!exact&&o.name==='Lune'?[SVG(Zodiaque.TRAITS[i]),X.signes[i]]:place(o.lon,{Jupiter:.2,Saturne:.25}[o.name]||.04);
-    return row(SVG(Zodiaque.ASTRES[o.name]),X.noms[o.name]||o.name,sign,X.roles[o.name]+(two.length<2?' · '+X.traits[i]:''),o.back?[more?more+' · ':'',tag('i',{textContent:X.retrograde})]:more);
+    return row(SVG(Zodiaque.ASTRES[o.name]),sens(X.noms[o.name]||o.name,{Soleil:E.soleil,Lune:E.lune}[o.name]||E.rythme[o.name]),sign,X.roles[o.name]+(two.length<2?' · '+X.traits[i]:''),more);
   });
   const letters=k=>icon(`<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">${X.anglesCourts[k]}</text></svg>`);
-  if(a) rows.splice(2,0,...['asc','desc','mc','fc'].map(k=>row(letters(k),X.angles[k][0],place(a[k],k==='asc'||k==='desc'?.4:.04),X.angles[k][1]+' · '+X.traits[Zodiaque.signe(a[k])[0]])));
+  if(a) rows.splice(2,0,...['asc','desc','mc','fc'].map(k=>row(letters(k),sens(X.angles[k][0],E.angles[k]),place(a[k],k==='asc'||k==='desc'?.4:.04),X.angles[k][1]+' · '+X.traits[Zodiaque.signe(a[k])[0]])));
   $('zrows').replaceChildren(...rows);
+  zodiacTabs();learn();
   $('zdraw').textContent=zod?X.zEfface:X.zDessine; $('zback').hidden=!birth&&!who;
 }
 function setZodiac(on){zod=on;memory.set('zodiaque',on?'oui':'non')}

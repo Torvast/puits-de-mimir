@@ -104,6 +104,26 @@ with sync_playwright() as p:
         q.fill('#zh', '23:15')
         q.click('#zod2 .go')
         verifie('un signe et l\'ascendant avec l\'heure', q.locator('#sign svg').count() == 1 and q.locator('#zrows .row').count() == 14, l)
+        # l'onglet pour débuter : trois mots, cinq étapes, une planète au choix ; il s'ouvre en premier
+        verifie('zodiaque pour débuter', q.is_visible('#zlearn') and not q.is_visible('#wheel') and q.locator('.mot').count() == 3 and 'undefined' not in q.inner_text('#zlearn'), l)
+        for _ in range(4):
+            q.locator('#zstep .when button').last.click()
+        verifie('la roue en cinq étapes', '5' in q.inner_text('#zstep .when') and q.locator('#zstep .when button').last.is_disabled() and q.locator('#zstep path[stroke-dasharray]').count() > 0, q.inner_text('#zstep'))
+        q.click('.astres [data-n="Saturne"]')
+        verifie('lire une planète', q.locator('.dit dd').count() == 3 and '°' in q.inner_text('#zlearn > div:not([class]):not([id])'), q.inner_text('.dit'))
+        # l'onglet expert : le détail, et un mot souligné qui s'explique puis se referme
+        q.locator('#ztabs button').last.click()
+        verifie('zodiaque expert', q.is_visible('#wheel') and q.is_visible('#zrows') and not q.is_visible('#zlearn') and q.evaluate("localStorage['puits-zodiaque-vue']") == 'expert', l)
+        mots = q.locator('#zrows .sens')
+        for i in range(mots.count()):
+            mots.nth(i).click()
+            if q.locator('#zrows .row').filter(has=q.locator('.sens[aria-expanded=true]')).locator('.def').count() < 1 or 'undefined' in q.inner_text('#zrows'):
+                verifie('mot souligné ' + str(i), False, l)
+        mots.first.click()
+        n = q.locator('#zrows .row').first.locator('.def').count()
+        mots.first.click()
+        verifie('un mot souligné s\'ouvre et se ferme', mots.count() > 25 and n + q.locator('#zrows .row').first.locator('.def').count() == 1, l + ' ' + str(mots.count()))
+        verifie('le zodiaque ne déborde pas', q.evaluate("document.querySelector('#zlist').scrollWidth <= document.querySelector('#zlist').clientWidth"), l)
         q.click('#zgo')
         verifie('ciel de naissance', '1984' in q.inner_text('#when'), q.inner_text('#when'))
         # la date complète sous le puits, puis la carte et le lien de ce ciel
