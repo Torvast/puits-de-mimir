@@ -221,6 +221,42 @@ const Relief = (() => {
     return { tri: A.tri, part: A.part, long: large, haut, epais: T + F.relief, socle: T, trait: 2 * Math.min(...l.map(t => t[4])), tourne: false, debout: false, dalle: true };
   });
   const socle = (bords, large) => { const { k } = tailleDe(bords, large), Y = Math.max(...bords[0].map(p => p[1])), bas = bords[0].filter(p => p[1] > Y - 34).map(p => p[0]); return assise((Math.max(...bas) - Math.min(...bas)) * k); };
+  /* ---------- le huit : deux puits reliés, chacun avec les étoiles de son ciel ----------
+     noms : deux listes de runes ; astres : pour chaque ciel, des points { x, y } dans le cercle de rayon 1 (le nord en haut), leur éclat « r » de 0 à 1, « lune » (un anneau) ou « soleil » (un disque).
+     Tout le relief est à une seule hauteur : un seul changement de filament donne deux couleurs. */
+  const HUIT = { h: 78, rho: 60, w: 14, epais: 4, relief: 1, biseau: 1, ciel: 41 };
+  const huit = etanche((pas, { noms, astres, large }) => {
+    const F = HUIT, { h, rho, w } = F, k = large / (2 * (h + rho + w)), be = Math.acos(rho / h), phi = Math.PI / 2 - be, T = F.epais, A = atelier(), L = large, H = 2 * (rho + w) * k;
+    const lieu = (x, y) => [L / 2 + x * k, H / 2 + y * k], arc = (cx, r, a, b, n) => Array.from({ length: n + 1 }, (_, i) => { const q = a + (b - a) * i / n; return [cx + r * Math.cos(q), r * Math.sin(q)]; });
+    /* le tour : deux grands arcs et les deux creux du croisement ; rentré de « d » millimètres, il garde le même nombre de points */
+    const tour = d => { const e = w - d / k, R = rho + e, c = e / Math.cos(phi); return [[0, -c], ...arc(h, R, be - Math.PI, Math.PI - be, 90), [0, c], ...arc(-h, R, be, 2 * Math.PI - be, 90)].map(p => lieu(...p)); };
+    const l = [], fil = .55, trait = (a, b, c, d, r = fil) => l.push([...lieu(a, b), ...lieu(c, d), r]), suite = p => p.slice(1).forEach((q, i) => trait(...p[i], ...q));
+    /* les deux filets du ruban ; le brin du dessous s'arrête au bord du brin du dessus */
+    const bord = w - 2.1 / k, cx = Math.cos(phi), sy = Math.sin(phi), brin = (s, d, t) => [t * cx - s * d * sy, s * t * sy + d * cx], bout = Math.sqrt(h * h - rho * rho), sous = (w + bord * Math.cos(2 * phi)) / Math.sin(2 * phi), autre = (w - bord * Math.cos(2 * phi)) / Math.sin(2 * phi);
+    for (const r of [rho - bord, rho + bord]) { suite(arc(h, r, be - Math.PI, Math.PI - be, 80)); suite(arc(-h, r, be, 2 * Math.PI - be, 80)); }
+    for (const d of [-bord, bord]) {
+      trait(...brin(1, d, -bout), ...brin(1, d, bout));
+      const [m, n] = d > 0 ? [autre, sous] : [sous, autre]; trait(...brin(-1, d, -bout), ...brin(-1, d, -Math.max(m, w))); trait(...brin(-1, d, Math.max(n, w)), ...brin(-1, d, bout));
+    }
+    /* les runes, la tête vers le dehors ; sur l'autre boucle comme sur la première, on lit dans le sens des aiguilles d'une montre */
+    const rune = (q, x, y, a, u) => { for (const [e, f, g, i] of q === 'x' ? [[-.2, -.2, .2, .2], [-.2, .2, .2, -.2]] : signe(q === 'R' ? 'y' : q)) { const P = (m, n) => [x + u * (m * .92 * Math.cos(a) - n * Math.sin(a)), y + u * (m * .92 * Math.sin(a) + n * Math.cos(a))]; trait(...P(e, f), ...P(g, i), Math.max(fil, u * k * .115)); } };
+    const long = (2 * (Math.PI - be) - .16) * rho; let min = 1e9;
+    noms.forEach((mot, i) => {
+      const grand = w * .60, u = Math.min(grand, long / (mot.length * 1.3)), fois = Math.max(1, Math.floor(long / ((mot.length + 1) * u * 1.42))), t = Array.from({ length: fois }, () => [...mot, 'x']).flat().slice(0, -1), e = Math.min(long / t.length, u * 1.75); min = Math.min(min, u * k);
+      t.forEach((q, j) => { const a = (i ? 0 : Math.PI) - (j - (t.length - 1) / 2) * e / rho; if (q !== ' ') rune(q, (i ? h : -h) + rho * Math.cos(a), rho * Math.sin(a), a - Math.PI / 2, u); });
+    });
+    if (min < 2.6) throw Error('trop long');
+    ['a', 'u', 'k'].forEach((q, j) => rune(q, (j - 1) * w * .8 * cx, (j - 1) * w * .8 * sy, phi, w * .60));
+    /* les étoiles : les plus vives d'abord, jamais collées ; la Lune est un anneau */
+    astres.forEach((c, i) => { const pris = []; for (const o of c) {
+      const [x, y] = lieu((i ? h : -h) + o.x * F.ciel, o.y * F.ciel), r = o.lune || o.soleil ? 2.6 : .65 + .75 * o.r, seuil = q => q.r + r + .9; if (Math.hypot(o.x, o.y) > 1 || pris.some(q => Math.hypot(q.x - x, q.y - y) < seuil(q))) continue; pris.push({ x, y, r });
+      if (o.lune) for (let a = 0; a < 24; a++) { const p = a * Math.PI / 12, q = p + Math.PI / 12; l.push([x + 2 * Math.cos(p), y + 2 * Math.sin(p), x + 2 * Math.cos(q), y + 2 * Math.sin(q), .6]); } else l.push([x, y, x, y, r]);
+      if (pris.length > 44) break; } });
+    /* deux trous près du croisement, pour une vis ou un cordon */
+    const trous = [-1, 1].map(s => rond(...lieu(s * (w / Math.sin(phi) + 8), 0), 1.7, 28).reverse());
+    A.piece({ pied: tour(.4), plein: tour(0), fin: tour(F.biseau), trous, T, c: F.biseau, Z: T + F.relief, boucles: contours(l.map((q, i) => { const z = (i % 7) * 1e-4; return [q[0] + z, q[1] + z, q[2] + z, q[3] + z, q[4]]; }), fil, pas) });
+    return { tri: A.tri, part: A.part, long: L, haut: H, epais: T + F.relief, socle: T, trait: 2 * fil };
+  });
   /* STL binaire, en millimètres */
   function stl(tri) {
     const v = new DataView(new ArrayBuffer(84 + 50 * tri.length)); [..."Le puits de Mimir, runes a imprimer (mm)"].forEach((c, i) => v.setUint8(i, c.charCodeAt(0)));
@@ -245,6 +281,6 @@ const Relief = (() => {
       x.beginPath(); f.t.forEach((p, i) => { const [a, b] = vue(p); x[i ? 'lineTo' : 'moveTo'](dx + a * e, dy + b * e); }); x.closePath(); x.fill(); x.stroke();
     }
   }
-  return { FORMES, piece, cadran, pierre, socle, ferme, stl, apercu };
+  return { FORMES, piece, cadran, pierre, socle, huit, ferme, stl, apercu };
 })();
 if (typeof module !== 'undefined') module.exports = Relief;

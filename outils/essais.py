@@ -409,6 +409,24 @@ with sync_playwright() as p:
         verifie('31 février refusé', '1984' not in q.inner_text('#say'), q.inner_text('#say'))
         c.close()
 
+    # la France à deux heures : en zone libre, une heure de moins qu'à Paris jusqu'au 5 mai 1941, puis du 6 octobre 1941 au 9 mars 1942
+    c, q = ouvre('?lang=fr#ciel-1941-01-15-0500-narbonne')
+    lues = q.evaluate('''() => [['narbonne', '1940-06-01'], ['narbonne', '1941-01-15'], ['c2A004', '1941-05-04'], ['narbonne', '1941-05-06'], ['c11106', '1941-10-07'], ['toulouse', '1942-03-08'], ['narbonne', '1942-03-10'], ['narbonne', '1943-01-15'], ['paris', '1941-01-15'], ['bordeaux', '1941-01-15'], ['c03190', '1941-01-15'], ['narbonne', '2026-07-01']]
+      .map(([id, j]) => 8 - newBirth(j, '08:00', { id, tz: 'Europe/Paris', fr: id, la: 43, lo: 3 }).date.getUTCHours())''')
+    verifie("heure de la zone libre", lues == [1, 1, 1, 2, 1, 1, 2, 1, 2, 2, 2, 2], str(lues))
+    verifie('zone libre, dite', q.is_visible('#zheure') and 'Narbonne était en zone libre' in q.inner_text('#zheure') and q.locator('#zheure button').count() == 0 and '05' in q.inner_text('#sign'), q.inner_text('#zheure') + q.inner_text('#sign'))
+    c.close()
+    c, q = ouvre('?lang=fr#ciel-1941-01-15-0500-c03190')
+    q.wait_for_selector('#zheure', state='visible', timeout=30000)
+    asc = "reading().a.asc"
+    paris, dit = q.evaluate(asc), q.inner_text('#zheure')
+    q.click('#zheure button')
+    verifie('ligne de démarcation, au choix', 'occupée' in dit and 'zone libre, une heure de moins' in q.inner_text('#zheure') and 5 < (q.evaluate(asc) - paris) % 360 < 40 and '05' in q.inner_text('#sign'), dit + q.inner_text('#zheure'))
+    c.close()
+    c, q = ouvre('?lang=fr#ciel-1941-01-15-0500-c03190-libre')
+    q.wait_for_selector('#zheure', state='visible', timeout=30000)
+    verifie('zone libre gardée dans le lien', 'zone libre, une heure de moins' in q.inner_text('#zheure'), q.inner_text('#zheure'))
+    c.close()
     c, q = ouvre('#ciel-1984-07-22-2315-sevilla')
     verifie('lien d\'un ciel', q.is_visible('#zlist') and '1984' in q.inner_text('#sign') and q.input_value('#place') == 'sevilla')
     c.close()
@@ -551,6 +569,25 @@ with sync_playwright() as p:
       const anneau = k => Array.from({ length: 48 }, (_, i) => m(F.x[k] + 1.19 * F.R * Math.cos(i * Math.PI / 24), F.y + 1.19 * F.R * Math.sin(i * Math.PI / 24), 3)), [a, b] = [anneau(0), anneau(1)];
       return { coin: m(20, 20, 8), noeud: m(540, F.y, 14), ecart: a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0) / 48 } }''')
     verifie('deux puits reliés, jamais la même pierre', huit['coin'] < 40 and huit['noeud'] > 70 and huit['ecart'] > 6, str(huit))
+    # la couleur du halo : la boucle de gauche passe du jade au rose, celle de droite ne change pas
+    teinte = '''async () => { const i = document.querySelector('#tws'), c = document.createElement('canvas'); await i.decode(); c.width = 1080; c.height = i.naturalHeight; const x = c.getContext('2d'); x.drawImage(i, 0, 0); return [22, 1058].map(a => [...x.getImageData(a - 6, 339, 12, 12).data].reduce((s, v, k) => (s[k % 4] += v / 144, s), [0, 0, 0, 0]).slice(0, 3)) }'''
+    jade, or1 = q.evaluate(teinte)
+    image = q.get_attribute('#tws', 'src')
+    q.locator('#twh .halo').first.locator('button').nth(2).click()
+    q.wait_for_function("s => document.querySelector('#tws').getAttribute('src') !== s", arg=image, timeout=20000)
+    rose, or2 = q.evaluate(teinte)
+    verifie('halo choisi', jade[1] > jade[0] and rose[0] > rose[1] and all(abs(a - b) < 3 for a, b in zip(or1, or2)) and q.locator('#twh [aria-pressed=true]').count() == 2 and 'Rose' in q.evaluate("document.activeElement.getAttribute('aria-label')"), str([jade, rose, or1, or2]))
+    # le même huit en relief : deux tailles, un fichier fermé, les prénoms dans son nom
+    q.click('#tw3')
+    q.wait_for_function("!document.querySelector('#stg').disabled", timeout=30000)
+    verifie('huit en 3D', q.inner_text('#sti').startswith('150 ×') and q.locator('#stt button').count() == 2 and 'undefined' not in q.inner_text('#stl') and q.evaluate("document.querySelector('#stl').scrollWidth <= document.querySelector('#stl').clientWidth"), q.inner_text('#sti'))
+    with q.expect_download() as f:
+        q.click('#stg')
+    octets = pathlib.Path(f.value.path()).read_bytes()
+    verifie('STL du huit', f.value.suggested_filename == 'huit-lea-tom-petite.stl' and len(octets) == 84 + 50 * struct.unpack('<I', octets[80:84])[0] > 400000, f'{f.value.suggested_filename} {len(octets)}')
+    q.locator('#stt button').nth(1).click()
+    q.wait_for_function("!document.querySelector('#stg').disabled && document.querySelector('#sti').textContent.startsWith('200')", timeout=30000)
+    q.click('#stl [data-close]')
     apres = q.evaluate(pierre)
     ecart = sum(abs(a - b) for a, b in zip(avant_pierre, apres)) / len(apres)
     verifie('la page garde sa lumière et sa margelle', ecart < 2 and avant_fond == q.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--bg')"), f'{ecart:.1f} ; avant de redessiner : {sum(abs(a - b) for a, b in zip(vieille, apres)) / len(apres):.1f}')

@@ -1,4 +1,4 @@
-/* Vérifie que les pièces en runes sont imprimables, pour des centaines de prénoms du dictionnaire et des cadrans de tous les pays : maillage fermé, bien orienté, sans triangle plat, cotes tenues.
+/* Vérifie que les pièces en runes sont imprimables, pour des centaines de prénoms du dictionnaire, le huit des deux puits et des cadrans de tous les pays : maillage fermé, bien orienté, sans triangle plat, cotes tenues.
    Usage : node outils/verifier-relief.mjs [un prénom sur combien, 12 par défaut] */
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
@@ -25,4 +25,7 @@ for (const nom of [...noms.filter((_, i) => i % un === 0), 'io', 'marie-antoinet
 for (let lat = -88; lat < 90; lat += 4) for (const decal of [0, 1.8]) { n++; try { if (Relief.cadran({ lat, decal }).lignes.length < 5) throw Error('trop peu de lignes'); } catch (e) { defauts++; console.log('DÉFAUT cadran', lat, decal, e.message); } }
 /* et au mur, façade par façade ; à moins de trois heures lisibles, la page refuse d'elle-même */
 for (let lat = -60; lat <= 72; lat += 12) for (let mur = 0; mur < 360; mur += 20) { n++; try { Relief.cadran({ lat, decal: .8, mur }); } catch (e) { defauts++; console.log('DÉFAUT cadran mural', lat, mur, e.message); } }
+/* le huit qui relie deux puits, avec des ciels tirés au hasard, toujours les mêmes : huit() refuse lui-même une pièce ouverte ou des runes trop petites */
+{ let g = 5; const h = () => (g = g * 16807 % 2147483647) / 2147483647, points = () => Array.from({ length: 60 }, (_, i) => { const a = h() * 7, r = Math.sqrt(h()) * .97; return { x: r * Math.cos(a), y: r * Math.sin(a), r: 1 - i / 60 }; }), ciel = () => [{ ...points()[0], r: 1, soleil: true }, { ...points()[0], r: 1, lune: true }, ...points()];
+  for (const [a, b] of [['Léa', 'Tom'], ['Io', 'Marie-Antoinette'], ['Fatoumata', 'Maximilien'], ['Zoé', 'Ada'], ['Jean-Baptiste', 'Björk'], ['Marguerite', 'Hugo']]) for (const large of [150, 200]) { n++; try { const P = Relief.huit({ noms: [Prenoms.runes(a), Prenoms.runes(b)], astres: [ciel(), ciel()], large }); if (P.long !== large || P.trait < 1.09) throw Error('cotes'); } catch (e) { defauts++; console.log('DÉFAUT huit', a, b, large, e.message); } } }
 console.log(`${n} pièces, ${defauts} en défaut`); process.exit(defauts ? 1 : 0);

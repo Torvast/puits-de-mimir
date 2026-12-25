@@ -22,7 +22,7 @@ In the Norse stories, Odin wanted to drink from this well, and Mímir, who guard
 - **See what tonight offers**: sunset, full darkness, Moon, planets and shooting stars, with their times; tap a line and the well goes there
 - **Print a sundial** set for your place: winter time, summer time or solar time, as an STL file. On the ground, it is horizontal almost everywhere, tilted like the Earth's axis near the equator, reversed in the southern hemisphere. On a wall, it follows the direction your wall faces.
 - **Get a reminder** for an eclipse or a full moon: a calendar file written by the page, or a Google Calendar link that contains only the event.
-- **Put two skies side by side**: two births, the facts they share, what tradition says of them, and an image to keep. A stone ribbon shaped like a sideways eight joins the two wells and carries both names in runes.
+- **Put two skies side by side**: two births, the facts they share, what tradition says of them, and an image to keep. A stone ribbon shaped like a sideways eight joins the two wells and carries both names in runes, with a glow whose colour each person chooses. This eight can also be printed in 3D, with the stars of each birth.
 - **Read a first name**: its meaning and origin, for 3,408 names (borne by 95% of the children born in France since 1900), its spelling in runes, and how many children received it in France. When scholars disagree, the well says so; when it does not know, it stays silent.
 - **Share as an image** the star, moon or sky on display, with the name, its meaning and the signs if you gave them to the well, each with its own checkbox: a story (1080 × 1920), a post (1080 × 1350) or a landscape (1600 × 900), for Instagram, Facebook or X.
 - **Find the full moons**, from 1800 to 2050: red moons, supermoons, blue moons, and a few memorable ones. One touch and the well goes there. Their nicknames are explained one by one.
@@ -54,6 +54,7 @@ The page follows your browser's language; two buttons at the bottom switch betwe
 | Lunar eclipses | Computed: within 1 minute of [Astronomy Engine](https://github.com/cosinekitty/astronomy) over 343 eclipses, from 1900 to 2050. Shadow colour stylised |
 | Full moons | Computed: within 0.7 minutes and 8 km of the Swiss Ephemeris over 3,105 full moons. Supermoons follow Fred Espenak's definition |
 | Zodiac signs | Computed: within 0.23° for the planets, 0.34° for the ascendant, 0.01° for the midheaven. Whole-sign houses. A body close to a boundary is flagged |
+| Time of birth | Legal time of the place, with the rules of the [time zone database](https://github.com/eggert/tz/blob/main/europe). From June 1940 to March 1942, the French free zone often lived one hour behind Paris ([Yvonne Poulle, 1999](https://www.persee.fr/doc/bec_0373-6237_1999_num_157_2_450989), abstract read): the well allows for it, says so, and lets you choose in the thirteen departments cut by the demarcation line. Before 1891, each French town followed its own Sun: the well uses Paris time |
 | Character traits | Astrological tradition. No solid test has confirmed them |
 | Meaning of names | A dictionary written for this project, partly checked against online sources. Debated origins are flagged |
 | Births per first name | INSEE's [first-name file](https://www.insee.fr/fr/statistiques/8595130), from 1900 to 2025, counts rounded by INSEE |
@@ -61,7 +62,7 @@ The page follows your browser's language; two buttons at the bottom switch betwe
 | The Moon and us | Studies read on 25 December 2026, in full or in summary, cited in the page. General information, not medical advice. The state of the tides follows the angle between the Moon and the Sun, a day and a half late: a principle, not a tide table |
 | Names in runes | Transcribed by ear into the sixteen runes of the Younger Futhark: an approximation, not an attested spelling |
 | Solar eclipses | Computed for the place: within 73 seconds for the maximum, 111 for the beginning or end, and 0.7 points for the hidden share, compared with Astronomy Engine over 353 eclipses seen from 6 places, from 1900 to 2050. Very close to the edge of a path of totality, the well may get the type wrong. Corona and twilight stylised |
-| Names in 3D | Closed, consistently oriented mesh, checked on 4,730 parts and 480 stones; no real print has been made yet |
+| Names in 3D | Closed, consistently oriented mesh, checked on 4,730 parts, 480 stones and 12 figures of eight; no real print has been made yet |
 | Sundial | Checked by casting real sun rays (Astronomy Engine) past the pointer in the file: 3,691 times read off the shadow, from 77° south to 89° north, within 0.06 minutes, once the equation of time is removed. Levelling, the blur of the shadow and the printer add their own error; none has been printed yet |
 | Two skies | The gap, the Moon and the stars are computed; the rest is a tradition, and says so. Without a name, the ribbon carries the sixteen runes in the order of the [Gørlev stone](https://journals.lub.lu.se/anf/sv/article/download/11745/10424/26920) (Denmark, 9th century) |
 | Weather | Ignored |
