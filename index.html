@@ -1378,7 +1378,7 @@ function imagePierre(nom,couleur,signe){
   let s=11;const alea=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<190;i++){const r=.7+alea()**4*3.2;x.fillStyle=`rgba(${alea()<.2?'255,226,190':'226,234,255'},${.35+alea()*.6})`;x.beginPath();x.arc(alea()*1080,alea()*1060,r,0,7);x.fill()}
   const sol=x.createLinearGradient(0,1010,0,1350);sol.addColorStop(0,'#1d2a1c');sol.addColorStop(.4,'#101810');sol.addColorStop(1,'#0a0f0b');x.fillStyle=sol;x.beginPath();x.moveTo(0,1062);x.quadraticCurveTo(540,1010,1080,1062);x.lineTo(1080,1350);x.lineTo(0,1350);x.fill();
   const K=2.3, w=400, h=440;x.save();x.translate(540-w/2*K,42);x.scale(K,K);
-  graver(x,w,h,K,{mots:[...mots,['r','i','s','t'],['r','u','n','a','R']],peint:i=>i>=0&&i<mots.length?P.encre:P.autre,bande:P.bande,motif:P.motif,taille:1.75,coeur:mots.length>3?[mots.flat()]:mots,large:40,jour:.45});
+  graver(x,w,h,K,{mots:[...mots,['r','i','s','t'],['r','u','n','a','R']],peint:i=>i>=0&&i<mots.length?P.encre:P.autre,bande:P.bande,motif:P.motif,taille:1.75,coeur:mots,large:40,jour:.45});
   if(signe!==null){x.save();x.translate(w/2,337);x.scale(1.4,1.4);x.translate(-12,-12);x.lineCap=x.lineJoin='round';const d=new Path2D(Zodiaque.TRAITS[signe]);for(const [q,k,l] of [[.6,'rgba(255,255,255,.42)',1.9],[-.4,'rgba(18,20,18,.62)',2],[0,P.encre,1.6]]){x.save();x.translate(q,q);x.strokeStyle=k;x.lineWidth=l;x.stroke(d);x.restore()}x.restore()}
   x.restore();
   x.textAlign='center';x.fillStyle='#f2ecd8';let z=76;do{x.font=`${z}px Metamorphous,Alegreya,Georgia,serif`;z-=2}while(z>26&&x.measureText(nom).width>940);x.fillText(nom,540,1196);
