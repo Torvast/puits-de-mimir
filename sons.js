@@ -1,7 +1,7 @@
 /* L'ambiance du puits, entièrement calculée (Web Audio) : aucun enregistrement, aucun échantillon, aucun fichier audio.
    La mélodie, ce sont les runes de la margelle : huit runes différentes, huit notes. Les trois mots gravés se chantent donc.
    L'ambiance démarre au premier geste sur la page : les navigateurs refusent plus tôt. Le chant des runes et des étoiles attend qu'on le demande.
-   Sons.possible, .allume(), .eteint(), .sonne, .musique(oui), .runes(oui), .scene({…}), .goutte(x, k), .etoile(ci), .mot(n), .surChant(f), .surEtat(f)
+   Sons.possible, .allume(), .eteint(), .sonne, .musique(oui), .runes(oui), .baisse(oui), .scene({…}), .goutte(x, k), .etoile(ci), .mot(n), .surChant(f), .surEtat(f)
    © 2026 Torvast. SPDX-License-Identifier: CC-BY-SA-4.0 */
 {
 const Contexte = window.AudioContext || window.webkitAudioContext;
@@ -175,12 +175,13 @@ function instrument(c, chante = () => {}) {
 
 /* ---- en direct ---- */
 const VOLUME = 1;
+let fond = 1;
 let c = null, jeu = null, voulu = false, avecMusique = true, avecRunes = false, derniere = null, horloge = 0, fin = 0, dernier = 0, surChant = () => {}, surEtat = () => {};
 const pret = () => voulu && jeu && c.state === 'running';
 const reprendre = () => { if (voulu && !document.hidden && c && c.state !== 'running') c.resume()?.catch?.(() => {}) };
 const monte = (v, d) => { const p = jeu.sortie.gain, t = c.currentTime; p.cancelScheduledValues(t); p.setTargetAtTime(v, t, d) };
 const ecrit = () => { if (pret()) jeu.ecrire(c.currentTime + 1.2) };
-function reveil() { clearTimeout(fin); clearInterval(horloge); reprendre(); monte(VOLUME, .5); ecrit(); horloge = setInterval(ecrit, 300) }
+function reveil() { clearTimeout(fin); clearInterval(horloge); reprendre(); monte(VOLUME * fond, .5); ecrit(); horloge = setInterval(ecrit, 300) }
 function sommeil(d) { monte(0, d); clearInterval(horloge); clearTimeout(fin); fin = setTimeout(() => c.suspend()?.catch?.(() => {}), d * 5000) }
 window.Sons = {
   possible: !!Contexte, instrument,
@@ -202,6 +203,7 @@ window.Sons = {
   eteint() { voulu = false; if (jeu) sommeil(.25); surEtat() },
   musique(oui) { avecMusique = oui; jeu?.musique(oui) },
   runes(oui) { avecRunes = oui; jeu?.runes(oui) },
+  baisse(oui) { fond = oui ? .18 : 1; if (pret()) monte(VOLUME * fond, .4) }, // l'ambiance s'efface derrière une voix
   scene(s) { if (derniere && Object.keys(s).every(k => typeof s[k] === 'number' ? Math.abs(s[k] - derniere[k]) < .02 : s[k] === derniere[k])) return; derniere = s; jeu?.scene(s) },
   goutte(x, k) { if (!pret() || performance.now() - dernier < 80) return; dernier = performance.now(); jeu.goutte(c.currentTime + .01, x * 2 - 1, k) },
   etoile(ci) { if (pret() && avecRunes) jeu.cloche(c.currentTime + .03, CLOCHES[Math.round(borne((1.6 - ci) / 1.8) * (CLOCHES.length - 1))]) },

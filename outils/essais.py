@@ -36,6 +36,24 @@ ECOUTE = """async ([alt, ete, cigales, musique]) => {
   for (let s = 1; s < 20; s++) { let e = 0; for (let v = 0; v < 2; v++) { const x = b.getChannelData(v); for (let i = s * 44100; i < (s + 1) * 44100; i++) { e += x[i] * x[i]; if (!(Math.abs(x[i]) <= haut)) haut = Math.abs(x[i]) } } r.push(10 * Math.log10(e / 88200 + 1e-12)) }
   return { haut, bas: Math.min(...r), fort: Math.max(...r) } }"""
 
+# une voix de l'appareil jouée à blanc : les navigateurs d'essai n'en ont pas toujours ; __enligne la fait passer pour une voix distante
+VOIX = """(() => { const dit = window.__dit = []; let attente = [];
+  const s = { getVoices: () => ['fr-FR', 'en-GB', 'es-ES'].map(lang => ({ lang, name: lang, localService: !window.__enligne })), addEventListener() {},
+    speak(u) { dit.push([u.voice.lang, u.text]); attente.push(setTimeout(() => u.onend?.({}), 1)) }, cancel() { attente.forEach(clearTimeout); attente = [] } };
+  Object.defineProperty(window, 'speechSynthesis', { value: s, configurable: true }); window.SpeechSynthesisUtterance = function (t) { this.text = t } })()"""
+# « À toi de lire » : vingt tirages, chaque réponse annoncée juste est refaite à partir des positions
+QUESTIONS = """() => { const X = TEXTES[document.documentElement.lang], Q = X.ecole.essai, r = reading(), nom = o => X.noms[o.name] || o.name, faux = [];
+  for (let t = 0; t < 20; t++) {
+    const q = [...document.querySelectorAll('#zessai .q')], bonne = q.map(e => { e.querySelector('.choix button').click(); return [...e.querySelectorAll('.juste')].map(b => b.textContent).join('|') });
+    const dans = e => { const p = e.querySelector('p').textContent; return r.list.filter(o => p.replace(/[?:,]/g, ' ').split(/\\s+/).includes(nom(o))) };
+    const [a] = dans(q[0]); if (q.length !== 3 || bonne[0] !== X.signes[Zodiaque.signe(a.lon)[0]]) faux.push(['signe', nom(a), bonne[0]]);
+    if (r.a) { const [b] = dans(q[1]); if (bonne[1] !== Q.cotes[(r.a.asc - b.lon + 360) % 360 < 180 ? 0 : 1]) faux.push(['horizon', nom(b), bonne[1]]) }
+    const [c, d] = dans(q[2]); if (bonne[2] !== Q.liens[Zodiaque.aspect(c.lon, d.lon) || 'rien']) faux.push(['lien', nom(c), nom(d), bonne[2]]);
+    if (/undefined|NaN/.test(document.querySelector('#zessai').innerText)) faux.push('texte');
+    document.querySelector('#zessai > button').click();
+  }
+  return faux }"""
+
 with sync_playwright() as p:
     options = {'args': ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']} if MOTEUR == 'chromium' else {}
     if os.environ.get('CHROME'):
@@ -45,6 +63,7 @@ with sync_playwright() as p:
 
     def ouvre(suite='', largeur=360, hauteur=780, **k):
         c = nav.new_context(viewport={'width': largeur, 'height': hauteur}, service_workers='block', timezone_id='Europe/Paris', accept_downloads=True, **k)
+        c.add_init_script(VOIX)
         q = c.new_page()
         q.on('pageerror', lambda e: verifie('erreur de la page', False, f'{suite} {e} {(e.stack or "")[:300]}'))
         q.on('request', lambda r: verifie('adresse extérieure', False, r.url) if not r.url.startswith((ADRESSE, 'data:', 'blob:')) else None)
@@ -96,22 +115,40 @@ with sync_playwright() as p:
         q.locator('#mrows .row').nth(6).click()
         q.wait_for_timeout(300)
         verifie('éclipse de 2018', '2018' in q.inner_text('#when') and '406' in q.inner_text('#say'), q.inner_text('#say'))
-        # la Lune et nous : l'état des marées ce jour-là, sept sujets avec leur avis, et des liens vers les études
+        # la Lune et nous : l'état des marées ce jour-là, neuf sujets avec leur avis, et des liens vers les études
         q.goto(ADRESSE + f'?lang={l}#narbonne-2026-12-25-2300')
         q.wait_for_timeout(800)
         q.click('#nousb')
         q.wait_for_timeout(300)
         verifie('marées du 25 décembre 2026', q.evaluate("document.querySelector('#maree').innerText.replaceAll('\u00a0', ' ').includes(TEXTES[document.documentElement.lang].nous.eau[0])") and q.locator('#maree .onde').count() == 1, q.inner_text('#maree'))
-        verifie('sept sujets, chacun son avis', q.locator('#sujets details').count() == 7 and q.locator('#sujets .avis').count() == 7, l)
-        for i in range(7):
+        verifie('neuf sujets, chacun son avis', q.locator('#sujets details').count() == 9 and q.locator('#sujets .avis').count() == 9, l)
+        for i in range(9):
             q.locator('#sujets summary').nth(i).click()
-        verifie('la Lune et nous, les textes', q.locator('#sujets a[href^="https://"][rel=noopener]').count() == 18 and 'undefined' not in q.inner_text('#nous') and q.evaluate("document.querySelector('#nous').scrollWidth <= document.querySelector('#nous').clientWidth"), l)
+        verifie('la Lune et nous, les textes', q.locator('#sujets a[href^="https://"][rel=noopener]').count() == 30 and 'undefined' not in q.inner_text('#nous') and q.evaluate("document.querySelector('#nous').scrollWidth <= document.querySelector('#nous').clientWidth"), l)
+        # écouter : tout se dit dans la langue de la page, dans l'ordre, puis le bouton revient ; une voix en ligne ne sert jamais
+        q.click('#ndire .voix')
+        q.wait_for_function("!document.querySelector('.lu') && window.__dit.length > 60", timeout=60000)
+        verifie('écouter la Lune', q.evaluate('''() => { const l = document.documentElement.lang, N = TEXTES[l].nous, d = window.__dit, net = t => t.replace(/[\\s\\u00a0]/g, ''), tout = net(d.map(x => x[1]).join(''));
+          return d.every(x => x[0].startsWith(l)) && Object.values(N.sujets).every(([, ...t]) => t.every(p => tout.includes(net(p)))) && tout.endsWith(net(N.sante)) && document.querySelector('#ndire .voix').textContent === TEXTES[l].ecoute.tout }'''), l)
+        q.evaluate('window.__enligne = true')
+        q.evaluate('document.querySelector("#nous").close()')
+        q.click('#nousb')
+        verifie('aucune voix en ligne', q.locator('.voix:visible').count() == 0, l)
+        q.evaluate('window.__enligne = false')
+        # la feuille : deux pages, un PDF bien formé, et les groupes autour de la vraie pleine lune du 22 janvier 2027
+        verifie('trente nuits', q.evaluate("lunaison().map(n => n.pleine ? 'P' : n.nouvelle ? 'N' : n.groupe).join('')") == 'BBBBCCCCCCCCCNCCCCCCCCCAAAAAPB', q.evaluate("lunaison().map(n => n.pleine ? 'P' : n.nouvelle ? 'N' : n.groupe).join('')"))
+        with q.expect_download() as f:
+            q.click('#nfeuille')
+        d = pathlib.Path(f.value.path()).read_bytes()
+        verifie('feuille en PDF', d.startswith(b'%PDF-1.4') and d.endswith(b'%%EOF') and b'/Count 2' in d and d[int(d.split(b'startxref')[1].split()[0]):].startswith(b'xref') and len(d) > 150000 and f.value.suggested_filename.endswith('-2026-12-25.pdf'), f'{len(d)} {f.value.suggested_filename}')
         q.click('#nous [data-close]')
         # zodiaque : 22 juillet 1984, le Soleil passe du Cancer au Lion dans la journée
         q.click('#zodiac')
         q.fill('#zd', '1984-07-22')
         q.click('#zod2 .go')
         verifie('deux signes sans l\'heure', q.locator('#sign svg').count() == 2 and q.locator('#zrows .row').count() == 10, l)
+        faux = q.evaluate(QUESTIONS)
+        verifie('à toi de lire, sans l\'heure', not faux, f'{l} {faux[:3]}')
         q.fill('#zh', '23:15')
         q.click('#zod2 .go')
         verifie('un signe et l\'ascendant avec l\'heure', q.locator('#sign svg').count() == 1 and q.locator('#zrows .row').count() == 14, l)
@@ -122,6 +159,13 @@ with sync_playwright() as p:
         verifie('la roue en cinq étapes', '5' in q.inner_text('#zstep .when') and q.locator('#zstep .when button').last.is_disabled() and q.locator('#zstep path[stroke-dasharray]').count() > 0, q.inner_text('#zstep'))
         q.click('.astres [data-n="Saturne"]')
         verifie('lire une planète', q.locator('.dit dd').count() == 3 and '°' in q.inner_text('#zlearn > div:not([class]):not([id])'), q.inner_text('.dit'))
+        faux = q.evaluate(QUESTIONS)
+        verifie('à toi de lire', not faux, f'{l} {faux[:3]}')
+        # la leçon dite à voix haute déroule les cinq étapes de la roue, et changer d'onglet la fait taire
+        q.evaluate('window.__dit.length = 0')
+        q.click('#zlearn .voix')
+        q.wait_for_function("!document.querySelector('.lu') && window.__dit.length > 60", timeout=60000)
+        verifie('écouter la leçon', q.evaluate("(() => { const E = TEXTES[document.documentElement.lang].ecole, d = window.__dit.map(x => x[1]).join(' '); return ['l1', 'l2', 'l3', 'l4', 'l5'].every(k => d.includes(E[k])) && !/undefined/.test(d) })()"), l)
         # l'onglet expert : le détail, et un mot souligné qui s'explique puis se referme
         q.locator('#ztabs button').last.click()
         verifie('zodiaque expert', q.is_visible('#wheel') and q.is_visible('#zrows') and not q.is_visible('#zlearn') and q.evaluate("localStorage['puits-zodiaque-vue']") == 'expert', l)
@@ -138,7 +182,15 @@ with sync_playwright() as p:
         verifie('les aspects de la roue', q.evaluate('''() => { const L = Astro.zodiac(reading().d), n = k => document.querySelectorAll(`#zasp .row[data-k=${k}]`).length, v = { accord: 0, tension: 0 };
           L.forEach((x, i) => L.slice(0, i).forEach(y => { const k = Zodiaque.aspect(x.lon, y.lon); if (k) v[k]++ }));
           return v.accord + v.tension > 5 && n('accord') === v.accord && n('tension') === v.tension && n('tension') === document.querySelectorAll('#wheel path[stroke-dasharray]').length }''') and 'undefined' not in q.inner_text('#zasp'), l)
+        # le ciel du jour autour de la naissance : dix pastilles de plus, et les mêmes angles refaits ici, à 2° près
+        ronds = q.locator('#wheel circle[r="11.5"]').count()
+        q.click('#zjour button')
+        verifie('le ciel du jour', ronds == 10 and q.locator('#wheel circle[r="11.5"]').count() == 20 and q.evaluate('''() => { const N = reading().list, J = Astro.zodiac(new Date()); let n = 0;
+          for (const j of J) for (const o of N) { const g = Math.abs((j.lon - o.lon + 540) % 360 - 180); if ([0, 60, 90, 120, 180].some(v => Math.abs(g - v) <= 2)) n++ }
+          return Math.abs(document.querySelectorAll('#zjour .row').length - n) < 2 }''') and 'undefined' not in q.inner_text('#zjour'), l)
         verifie('le zodiaque ne déborde pas', q.evaluate("document.querySelector('#zlist').scrollWidth <= document.querySelector('#zlist').clientWidth"), l)
+        q.click('#zjour button')
+        verifie('le ciel du jour se retire', q.locator('#wheel circle[r="11.5"]').count() == 10 and q.locator('#zjour .row').count() == 0, l)
         q.click('#zgo')
         verifie('ciel de naissance', '1984' in q.inner_text('#when'), q.inner_text('#when'))
         # la date complète sous le puits, puis la carte et le lien de ce ciel
