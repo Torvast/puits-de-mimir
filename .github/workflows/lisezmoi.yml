@@ -1,0 +1,43 @@
+# Les README et les crédits disent-ils encore vrai ? À chaque modification, et le lundi.
+name: README et crédits
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '7 6 * * 1' # le lundi, heure UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comparer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Recompter les nombres, les fichiers et les crédits
+        run: node outils/verifier-lisezmoi.cjs
+      - name: Relire le carnet des relectures
+        if: ${{ !cancelled() }}
+        run: node outils/relecture.cjs verifie && node outils/relecture.cjs
+  prevenir:
+    needs: comparer
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.repository == 'Torvast/puits-de-mimir' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 outils/robots/alerte.py lisezmoi.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULTAT: ${{ needs.comparer.result }}

@@ -113,18 +113,28 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `outils/verifier-relief.mjs` : vérifie que les prénoms et les cadrans en 3D donnent des pièces fermées
 - `outils/verifier-cadran.cjs` : lit l'heure sur l'ombre des cadrans, au sol et au mur
 - `outils/essais.py` : ouvre la page dans les moteurs de Chrome, Firefox et Safari ; GitHub le relance à chaque modification
+- `outils/verifier-lisezmoi.cjs` : recompte ce que disent ces README et les crédits
+- `outils/relecture.cjs`, `outils/relecture.json` : le carnet des relectures, quel texte comparer à ses sources, et quand
+- `outils/robots/` : ce que font les robots
 
 ## Les robots
 
-Trois petits robots, une tâche chacun. Ils tournent chez GitHub, jamais dans la page, et **ne publient rien** : ils proposent, quelqu'un relit.
+Six petits robots, une tâche chacun. Ils tournent chez GitHub, jamais dans la page. **Aucun ne change un texte** : ils contrôlent ou proposent, quelqu'un relit.
 
 | Robot | Sa tâche | Quand |
 | --- | --- | --- |
-| [Des communes](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-communes.yml) | Relit les naissances de l'Insee et la liste des communes, propose un `communes.txt` à jour | En février et en août |
-| [Des prénoms](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-prenoms.yml) | Met à jour les naissances par prénom, et liste les prénoms courants que le puits ne sait pas encore expliquer | En février et en août |
+| [Gardien](https://github.com/Torvast/puits-de-mimir/actions/workflows/gardien.yml) | Vérifie que la page répond et que c'est bien la dernière version ; réveille ou relance les autres robots | Toutes les deux heures |
+| [Banc d'essai](https://github.com/Torvast/puits-de-mimir/actions/workflows/essais.yml) | Essaie la page dans les moteurs de Chrome, Firefox et Safari, puis la met en ligne si tout passe | À chaque modification, et le lundi |
+| [README et crédits](https://github.com/Torvast/puits-de-mimir/actions/workflows/lisezmoi.yml) | Recompte les nombres annoncés, les fichiers et les crédits, dans les trois langues | À chaque modification, et le lundi |
+| [Des communes](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-communes.yml) | Relit les naissances de l'Insee et la liste des communes, propose un `communes.txt` à jour | Le dimanche |
+| [Des prénoms](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-prenoms.yml) | Met à jour les naissances par prénom, et liste les prénoms courants que le puits ne sait pas encore expliquer | Le dimanche |
 | [D'accueil](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-accueil.yml) | Répond à une proposition : le prénom est-il déjà connu, combien de naissances, quelle ligne ajouter | À chaque proposition |
 
-Aucun robot n'écrit le sens d'un prénom : il faut une source et quelqu'un pour la lire. Les machines de GitHub mettent en sommeil les robots d'un dépôt resté soixante jours sans modification ; le bouton « Run workflow », sur leur page, les relance.
+En cas de panne, un ticket s'ouvre ; il se referme seul quand tout remarche.
+
+Les textes sont relus chaque mardi, dans les trois langues, en rouvrant leurs sources. `outils/relecture.json` dit quand chacun a été vérifié : ce qui vient de changer ou se périme revient toutes les deux semaines, le reste toutes les six semaines, puis deux fois par an après trois confirmations étalées sur près de trois mois, et une fois par an après cinq. Un texte corrigé repart de zéro ; un texte dont la source ne s'ouvre pas n'est pas compté.
+
+Aucun robot n'écrit le sens d'un prénom : il faut une source et quelqu'un pour la lire.
 
 Pour aider, tout est dans [CONTRIBUTING.md](CONTRIBUTING.md). Il manque un prénom ? [Propose-le](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml). Une ville hors de France ? [Propose-la](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml). Pas de compte GitHub ? Une adresse mail a été ajoutée en bas de la page (« Proposer un prénom, un lieu, une idée ») : le message s'y ouvre déjà préparé.
 

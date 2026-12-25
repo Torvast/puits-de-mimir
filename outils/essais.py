@@ -1,7 +1,7 @@
 """Banc d'essai : ouvre le puits dans un vrai navigateur, le touche un peu partout et écoute ses sons.
 Usage : python3 outils/essais.py [chromium|firefox|webkit]   (pip install playwright, puis playwright install)
 Sort en erreur au premier défaut trouvé, après avoir tout essayé. SPDX-License-Identifier: CC-BY-SA-4.0"""
-import functools, http.server, json, math, os, pathlib, struct, sys, threading, time, urllib.parse
+import functools, http.server, json, math, os, pathlib, re, struct, sys, threading, time, urllib.parse
 from playwright.sync_api import sync_playwright
 
 ICI = pathlib.Path(__file__).resolve().parent.parent

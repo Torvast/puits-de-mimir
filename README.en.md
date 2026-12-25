@@ -56,6 +56,8 @@ The page follows your browser's language; two buttons at the bottom switch betwe
 | Zodiac signs | Computed: within 0.23° for the planets, 0.34° for the ascendant, 0.01° for the midheaven. Whole-sign houses. A body close to a boundary is flagged |
 | Character traits | Astrological tradition. No solid test has confirmed them |
 | Meaning of names | A dictionary written for this project, partly checked against online sources. Debated origins are flagged |
+| Births per first name | INSEE's [first-name file](https://www.insee.fr/fr/statistiques/8595130), from 1900 to 2025, counts rounded by INSEE |
+| Towns of France | Centre rounded to a tenth of a degree, sorted by births over ten years ([INSEE, civil registry](https://www.insee.fr/fr/statistiques/1893255)) |
 | The Moon and us | Studies read on 25 December 2026, in full or in summary, cited in the page. General information, not medical advice. The state of the tides follows the angle between the Moon and the Sun, a day and a half late: a principle, not a tide table |
 | Names in runes | Transcribed by ear into the sixteen runes of the Younger Futhark: an approximation, not an attested spelling |
 | Solar eclipses | Computed for the place: within 73 seconds for the maximum, 111 for the beginning or end, and 0.7 points for the hidden share, compared with Astronomy Engine over 353 eclipses seen from 6 places, from 1900 to 2050. Very close to the edge of a path of totality, the well may get the type wrong. Corona and twilight stylised |
@@ -109,15 +111,22 @@ After changing `astro.js`, `textes.js`, `recits.js`, `sons.js`, `zodiaque.js`, `
 
 ## The robots
 
-Three small robots, one task each. They run on GitHub, never in the page, and **publish nothing**: they suggest, someone reviews.
+Six small robots, one task each. They run on GitHub, never in the page. **None of them changes a text**: they check or suggest, someone reviews.
 
 | Robot | Its task | When |
 | --- | --- | --- |
-| [Towns](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-communes.yml) | Reads INSEE's births and the list of towns again, suggests an updated `communes.txt` | February and August |
-| [Names](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-prenoms.yml) | Updates births per first name, and lists common names the well cannot explain yet | February and August |
+| [Keeper](https://github.com/Torvast/puits-de-mimir/actions/workflows/gardien.yml) | Checks that the page answers and is the latest version; wakes or restarts the other robots | Every two hours |
+| [Test bench](https://github.com/Torvast/puits-de-mimir/actions/workflows/essais.yml) | Tries the page in the engines of Chrome, Firefox and Safari, then puts it online if everything passes | On each change, and on Mondays |
+| [README and credits](https://github.com/Torvast/puits-de-mimir/actions/workflows/lisezmoi.yml) | Recounts the announced numbers, the files and the credits, in all three languages | On each change, and on Mondays |
+| [Towns](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-communes.yml) | Reads INSEE's births and the list of towns again, suggests an updated `communes.txt` | On Sundays |
+| [Names](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-prenoms.yml) | Updates births per first name, and lists common names the well cannot explain yet | On Sundays |
 | [Welcome](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-accueil.yml) | Answers a suggestion: is the name already known, how many births, which line to add | On each suggestion |
 
-No robot writes the meaning of a name: that takes a source, and someone to read it. GitHub puts the robots of a repository to sleep after sixty days without a change; the “Run workflow” button on their page wakes them.
+When something breaks, a ticket opens; it closes by itself once all is well again.
+
+The texts are read again every Tuesday, in all three languages, with their sources reopened. `outils/relecture.json` records when each one was checked: whatever has just changed or goes stale comes back every two weeks, the rest every six weeks, then twice a year after three confirmations spread over nearly three months, and once a year after five. A corrected text starts from zero; a text whose source does not open is not counted.
+
+No robot writes the meaning of a name: that takes a source, and someone to read it.
 
 A name is missing? [Suggest it](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml). A city outside France? [Suggest it](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml). No GitHub account? An email address has been added at the bottom of the page (“Suggest a name, a place, an idea”): the message opens already prepared.
 

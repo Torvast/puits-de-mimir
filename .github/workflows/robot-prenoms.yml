@@ -1,9 +1,9 @@
-# Robot des prénoms : relit l'INSEE deux fois par an, propose les chiffres à jour et liste les prénoms à décrire.
+# Robot des prénoms : relit l'INSEE chaque dimanche, propose les chiffres à jour et liste les prénoms à décrire.
 name: Robot des prénoms
 
 on:
   schedule:
-    - cron: '47 5 6 2,8 *'
+    - cron: '47 5 * * 0' # le dimanche, heure UTC
   workflow_dispatch:
 
 permissions:
@@ -25,3 +25,9 @@ jobs:
           outils/robots/proposer.sh - 'Prénoms à décrire' /tmp/liste.md
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Prévenir en cas de panne
+        if: ${{ !cancelled() }}
+        run: python3 outils/robots/alerte.py robot-prenoms.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULTAT: ${{ job.status }}

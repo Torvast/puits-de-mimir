@@ -1,0 +1,64 @@
+/* Le carnet des relectures : quels textes comparer à leurs sources, et quand. Même rythme que sur Le ciel de Narbonne.
+   node outils/relecture.cjs                    -> où en est la relecture
+   node outils/relecture.cjs lot [caractères]   -> les textes à relire maintenant, le plus pressé d'abord
+   node outils/relecture.cjs texte clé…         -> ces textes, dans les trois langues, avec leurs sources
+   node outils/relecture.cjs confirme clé…      -> sources ouvertes aujourd'hui, texte juste dans les trois langues
+   node outils/relecture.cjs verifie            -> le carnet est bien formé et ne cite que des textes qui existent
+   Un texte changé n'a plus la même empreinte : ses confirmations tombent, il repasse en tête.
+   Le carnet est outils/relecture.json : { clé : [empreinte, jours de vérification] }, rien d'autre.
+   Le principe vient de Le ciel de Narbonne (© 2026 Torvast, licence MIT). SPDX-License-Identifier: CC-BY-SA-4.0 */
+const fs = require('fs'), vm = require('vm'), { createHash } = require('crypto');
+const D = __dirname + '/../', CARNET = __dirname + '/relecture.json', lit = f => fs.readFileSync(D + f, 'utf8');
+const AUJ = process.env.JOUR || new Date().toISOString().slice(0, 10), ecart = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+
+/* les délais, en jours : deux semaines pour ce qui se périme ou vient d'arriver, six semaines ensuite,
+   six mois après trois confirmations étalées sur près de trois mois, un an après cinq */
+const VIF = 13, NEUF = 14, COURANT = 42, SUR = 182, ANCIEN = 365, ASSEZ = 3, ETALE = 80;
+const PERISSABLE = /^astre:(Jupiter|Saturne|Bételgeuse)$|^etude:sommeil$/; // nombre de lunes, compagnon et éclat, étude de décembre 2026
+
+/* ---------- les textes ---------- */
+const tire = (f, nom, fin) => { // la valeur d'une constante, sans exécuter le reste du fichier
+  const t = lit(f), i = t.indexOf(`const ${nom} = `), j = t.indexOf(fin, i); if (i < 0 || j < 0) throw Error(`${nom} est introuvable dans ${f} : adapter outils/relecture.cjs`);
+  return vm.runInThisContext('(' + t.slice(i + nom.length + 9, j + fin.length - 1) + ')', { filename: f }) };
+const TEXTES = tire('textes.js', 'TEXTES', '\n})();'), RECITS = tire('recits.js', 'RECITS', '\n})();'), RACINES = tire('prenoms.js', 'RACINES', '`;');
+const page = lit('index.html'), etudes = /const DOI='([^']+)', ETUDES=(\{[\s\S]*?\]\]\});/.exec(page);
+if (!etudes) throw Error('ETUDES est introuvable dans index.html : la page a changé, adapter outils/relecture.cjs');
+const ETUDES = vm.runInThisContext(`(DOI=>(${etudes[2]}))('${etudes[1]}')`);
+
+const LANGUES = ['fr', 'en', 'es'], T = new Map(), dit = o => JSON.stringify(o, (k, v) => typeof v === 'function' ? v.toString() : v, 1);
+const met = (cle, o) => { if (T.has(cle)) throw Error('deux textes portent la clé ' + cle); T.set(cle, typeof o === 'string' ? o : dit(o)) };
+const trois = f => Object.fromEntries(LANGUES.map(l => [l, f(TEXTES[l])]));
+for (const [n, r] of Object.entries(RECITS.astres)) met('astre:' + n, r);
+met('lunes', RECITS.lunes);
+for (const n of ['essaims', 'vieux', 'tests']) RECITS[n].forEach((r, i) => met(`${n}:${i + 1}`, r));
+RECITS.jeu.forEach((r, i) => met('jeu:' + (i + 1), r));
+for (const c of RECITS.chemins) { const { etapes, ...tete } = c; met('chemin:' + c.id, tete); for (const e of etapes) met(`chemin:${c.id}:${e[0]}`, e) }
+for (const [n, r] of Object.entries(RECITS.tailles)) met('taille:' + n, r);
+for (const n in ETUDES) met('etude:' + n, { sources: ETUDES[n], ...trois(t => t.nous.sujets[n]) });
+{ const R = RACINES.split('\n'); for (let i = 0; i < R.length; i += 40) met('prenoms:' + R[i].split('|')[4].split(' ')[0], R.slice(i, i + 40).join('\n')) }
+{ let bloc = [], taille = 0; const pose = () => { if (bloc.length) met('page:' + bloc[0], trois(t => Object.fromEntries(bloc.map(k => [k, t[k]])))); bloc = []; taille = 0 };
+  for (const k of Object.keys(TEXTES.fr)) { const n = k === 'nous' ? 9e3 : dit(trois(t => t[k])).length; if (taille && taille + n > 6e3) pose(); bloc.push(k); taille += n } pose() }
+for (const f of ['README.md', 'README.en.md', 'README.es.md', 'LICENCES-TIERCES.md', 'CONTRIBUTING.md']) for (const s of lit(f).split(/^(?=## )/m)) met(`${f}:${(/^#+ (.*)/.exec(s) || [])[1] || 'début'}`, s);
+
+/* ---------- le carnet ---------- */
+const empreinte = t => createHash('sha256').update(t).digest('hex').slice(0, 10), R = fs.existsSync(CARNET) ? JSON.parse(fs.readFileSync(CARNET, 'utf8')) : {};
+function etat(cle) { // ce qu'on sait d'un texte ; dans : jours avant la prochaine relecture, négatif s'il est en retard
+  const r = R[cle], J = r && r[0] === empreinte(T.get(cle)) ? r[1] : [], n = J.length; if (!n) return { n, dans: -9999, sorte: r ? 'modifié' : 'nouveau' };
+  const vif = PERISSABLE.test(cle), sur = n >= ASSEZ && ecart(J[0], J[n - 1]) >= ETALE;
+  const [sorte, delai] = vif ? ['périssable', VIF] : sur ? ['sûr', n >= ASSEZ + 2 ? ANCIEN : SUR] : n === 1 ? ['récent', NEUF] : ['en cours', COURANT];
+  return { n, dans: delai - ecart(J[n - 1], AUJ), sorte };
+}
+const ecrit = () => fs.writeFileSync(CARNET, '{\n' + [...T.keys()].sort().filter(k => R[k]).map(k => `${JSON.stringify(k)}: ${JSON.stringify(R[k])}`).join(',\n') + '\n}\n');
+const ORDRE = ['modifié', 'périssable', 'nouveau', 'récent', 'en cours', 'sûr'], [ordre, ...reste] = process.argv.slice(2), inconnu = k => { console.error('inconnu : ' + k); process.exitCode = 1 };
+if (ordre === 'lot') {
+  const max = +reste[0] || 90000; let c = 0;
+  const L = [...T.keys()].map(k => ({ k, ...etat(k), t: T.get(k).length })).filter(x => x.dans <= 0).sort((a, b) => ORDRE.indexOf(a.sorte) - ORDRE.indexOf(b.sorte) || a.dans - b.dans);
+  for (const x of L) { if (c && c + x.t > max) continue; c += x.t; console.log([x.k, x.sorte, x.n + ' confirmation(s)', x.t].join('\t')) }
+} else if (ordre === 'texte') for (const k of reste) T.has(k) ? console.log(`=== ${k}\n${T.get(k)}`) : inconnu(k);
+else if (ordre === 'confirme') {
+  for (const k of reste) { if (!T.has(k)) { inconnu(k); continue } const e = empreinte(T.get(k)); if (!R[k] || R[k][0] !== e) R[k] = [e, []]; if (R[k][1].at(-1) !== AUJ) R[k][1] = [...R[k][1], AUJ].slice(-8) } ecrit();
+} else if (ordre === 'verifie') {
+  const P = []; for (const [k, r] of Object.entries(R)) { if (!T.has(k)) P.push(`${k} : ce texte n'existe plus`); if (!/^[0-9a-f]{10}$/.test(r?.[0]) || !r[1]?.length || r[1].some((j, i, J) => !/^\d{4}-\d\d-\d\d$/.test(j) || j > AUJ || i && j <= J[i - 1])) P.push(`${k} : ligne mal formée`) }
+  console.log(`${Object.keys(R).length} textes au carnet, ${P.length} défaut(s).`); P.forEach(p => console.log(' - ' + p)); process.exitCode = P.length ? 1 : 0;
+} else { const N = {}; let retard = 0, c = 0; for (const k of T.keys()) { const x = etat(k); N[x.sorte] = (N[x.sorte] || 0) + 1; c += T.get(k).length; if (x.dans <= 0) retard++ }
+  console.log(`${T.size} textes, ${Math.round(c / 1000)} 000 caractères ; ${retard} à relire. ` + ORDRE.filter(s => N[s]).map(s => `${s} : ${N[s]}`).join(', ') + '.') }

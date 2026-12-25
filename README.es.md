@@ -57,6 +57,8 @@ La página sigue el idioma de tu navegador; dos botones, al final, permiten pasa
 | La Luna y nosotros | Estudios leídos el 25 de diciembre de 2026, enteros o en resumen, citados en la página. Información general, no un consejo médico. El estado de las mareas sigue el ángulo entre la Luna y el Sol, con un día y medio de retraso: un principio, no una tabla de mareas |
 | Rasgos de carácter | Tradición astrológica. Ninguna prueba sólida los ha confirmado |
 | Sentido de los nombres | Diccionario escrito para este proyecto, contrastado en parte con fuentes en línea. Se señalan los orígenes discutidos |
+| Nacimientos por nombre | [Fichero de nombres del Insee](https://www.insee.fr/fr/statistiques/8595130), de 1900 a 2025, cifras redondeadas por el Insee |
+| Municipios de Francia | Centro redondeado a la décima de grado, ordenados por nacimientos en diez años ([Insee, registro civil](https://www.insee.fr/fr/statistiques/1893255)) |
 | Nombres en runas | Transcripción de oído a las dieciséis runas del futhark joven: una aproximación, no una grafía atestiguada |
 | Eclipses de Sol | Calculados para el lugar: 73 segundos de diferencia como máximo en el momento central, 111 en el principio o el final y 0,7 puntos en la parte oculta, frente a Astronomy Engine en 353 eclipses vistos desde 6 lugares, de 1900 a 2050. Muy cerca del borde de una franja de totalidad, el pozo puede equivocarse de tipo. Corona y crepúsculo estilizados |
 | Nombres en 3D | Malla cerrada y orientada, comprobada en 4730 piezas; todavía no se ha hecho ninguna impresión real |
@@ -87,15 +89,22 @@ Después, abre <http://localhost:8000>. Los archivos y las herramientas se descr
 
 ## Los robots
 
-Tres pequeños robots, una tarea cada uno. Funcionan en GitHub, nunca en la página, y **no publican nada**: proponen, alguien revisa.
+Seis pequeños robots, una tarea cada uno. Funcionan en GitHub, nunca en la página. **Ninguno cambia un texto**: controlan o proponen, alguien revisa.
 
 | Robot | Su tarea | Cuándo |
 | --- | --- | --- |
-| [Municipios](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-communes.yml) | Relee los nacimientos del Insee y la lista de municipios, propone un `communes.txt` al día | En febrero y en agosto |
-| [Nombres](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-prenoms.yml) | Actualiza los nacimientos por nombre, y enumera los nombres corrientes que el pozo aún no sabe explicar | En febrero y en agosto |
+| [Guardián](https://github.com/Torvast/puits-de-mimir/actions/workflows/gardien.yml) | Comprueba que la página responde y que es la última versión; despierta o relanza a los demás robots | Cada dos horas |
+| [Banco de pruebas](https://github.com/Torvast/puits-de-mimir/actions/workflows/essais.yml) | Prueba la página en los motores de Chrome, Firefox y Safari, y la publica si todo pasa | Con cada cambio, y los lunes |
+| [README y créditos](https://github.com/Torvast/puits-de-mimir/actions/workflows/lisezmoi.yml) | Vuelve a contar los números anunciados, los archivos y los créditos, en los tres idiomas | Con cada cambio, y los lunes |
+| [Municipios](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-communes.yml) | Relee los nacimientos del Insee y la lista de municipios, propone un `communes.txt` al día | Los domingos |
+| [Nombres](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-prenoms.yml) | Actualiza los nacimientos por nombre, y enumera los nombres corrientes que el pozo aún no sabe explicar | Los domingos |
 | [Bienvenida](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-accueil.yml) | Responde a una propuesta: si el nombre ya se conoce, cuántos nacimientos, qué línea añadir | Con cada propuesta |
 
-Ningún robot escribe el sentido de un nombre: hace falta una fuente, y alguien que la lea. GitHub adormece los robots de un repositorio tras sesenta días sin cambios; el botón «Run workflow», en su página, los despierta.
+Si algo falla, se abre un aviso en GitHub; se cierra solo cuando todo vuelve a funcionar.
+
+Los textos se releen cada martes, en los tres idiomas, volviendo a abrir sus fuentes. `outils/relecture.json` apunta cuándo se comprobó cada uno: lo que acaba de cambiar o caduca vuelve cada dos semanas, lo demás cada seis semanas, luego dos veces al año tras tres confirmaciones repartidas en casi tres meses, y una vez al año tras cinco. Un texto corregido empieza de cero; un texto cuya fuente no se abre no cuenta.
+
+Ningún robot escribe el sentido de un nombre: hace falta una fuente, y alguien que la lea.
 
 ¿Falta un nombre? [Propónlo](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml). ¿Una ciudad fuera de Francia? [Propónla](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml). ¿Sin cuenta de GitHub? Se ha añadido una dirección de correo al final de la página («Proponer un nombre, un lugar, una idea»): el mensaje se abre ya preparado.
 

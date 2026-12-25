@@ -1,0 +1,38 @@
+# Toutes les deux heures : la page répond-elle, est-ce la dernière version, les autres robots démarrent-ils seuls ?
+# Il réveille, relance, ou ouvre un ticket ; il n'écrit rien dans le projet.
+name: Gardien du puits
+
+on:
+  schedule:
+    - cron: '27 */2 * * *' # heures UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: gardien
+
+jobs:
+  veiller:
+    if: github.repository == 'Torvast/puits-de-mimir'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      actions: write # réveiller ou relancer un robot
+      issues: write # ouvrir et refermer le ticket
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Regarder la page et les robots
+        id: tour
+        run: python3 outils/robots/gardien.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Prévenir si le gardien lui-même est en panne
+        if: ${{ !cancelled() }}
+        run: python3 outils/robots/alerte.py gardien.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULTAT: ${{ steps.tour.outcome }}

@@ -1,4 +1,4 @@
-# À chaque modification de la page : on l'ouvre dans les moteurs de Chrome, Firefox et Safari, et on écoute le puits.
+# À chaque modification de la page, et le lundi car les navigateurs changent aussi : on l'ouvre dans les moteurs de Chrome, Firefox et Safari, et on écoute le puits.
 name: Banc d'essai
 
 on:
@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths-ignore: ['**.md']
   pull_request:
+  schedule:
+    - cron: '11 5 * * 1' # le lundi, heure UTC
   workflow_dispatch:
 
 permissions:
@@ -45,6 +47,24 @@ jobs:
           pactl set-default-sink puits
       - name: Essayer la page
         run: /tmp/essais/bin/python outils/essais.py ${{ matrix.moteur }}
+
+  # un défaut : un ticket et un courriel ; au passage réussi suivant, le ticket se ferme seul
+  prevenir:
+    needs: [gardien, navigateurs]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.repository == 'Torvast/puits-de-mimir' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 outils/robots/alerte.py essais.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULTAT: ${{ needs.gardien.result }} ${{ needs.navigateurs.result }}
 
   # Le site ne change que si tout ce qui précède a réussi. Une version qui échoue reste ici, l'ancienne reste en ligne.
   publier:
