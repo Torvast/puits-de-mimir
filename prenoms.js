@@ -27,7 +27,7 @@ he|Brebis|Ewe|Oveja|rachel raquel rachele rachelle
 ?he|Goutte de mer, rebelle ou aimée : les savants hésitent|Drop of the sea, rebel or beloved: scholars disagree|Gota de mar, rebelde o amada: los sabios dudan|marie maria mary myriam miriam mariam maryam meriem meryem mariette marion manon maryse marielle molly marisa marilou marise mia mya maryline marilyn mariama marilyne marylin marylise mariame mariem maryame marya malia mariya mariye mariyam
 he|Marie et Anne réunies|Mary and Anne together|María y Ana juntas|marianne mariana marian marianna
 he|Dieu est mon serment|God is my oath|Dios es mi juramento|elisabeth elizabeth elise elisa elsa lise lisa isabelle isabel isabella babette betty bettina lisette lisbeth eliza beth elyse lison ysabel isabela liz ilse elisabetta lisy lisie elisia elyssa elissa lyse lysa liza elisea lysie
-he|Mon Dieu est Yahvé|My God is Yahweh|Mi Dios es Yahvé|elie elias eliott elliot elliott eliot ilyes ilyas elijah elia elya ilias iliès ilyan ilian ilyana iliana elyas eliette elyes ilyass iliass ylies ylyes lyes illyes illyas
+he|Mon Dieu est Yahvé|My God is Yahweh|Mi Dios es Yahvé|elie elias eliott elliot elliott eliot ilyes ilyas elijah elia elya ilias iliès ilyan ilian ilyana iliana elyas eliette elyes ilyass iliass ylies ylyes lyes illyes illyas elian
 he|Dieu est avec nous|God is with us|Dios está con nosotros|emmanuel emmanuelle manuel manuela emanuel emanuele manu manolo emanuela manuella manoel
 ?he|Son nom est Dieu, ou Dieu a entendu|His name is God, or God has heard|Su nombre es Dios, o Dios ha oído|samuel samuele sam samuelle
 he|Il a entendu|He has heard|Él ha oído|simon simone simeon simona simonne
@@ -253,7 +253,7 @@ ge|Maître de la maison|Ruler of the home|Señor de la casa|henri henriette harr
 ge|Esprit brillant|Bright mind|Mente brillante|hubert huberte
 ge|Gloire éclatante|Bright fame|Gloria resplandeciente|robert roberte roberto robin roberta rupert bob bobby robyn
 ge|Lance glorieuse|Famous spear|Lanza gloriosa|roger rogelio
-ge|Loup glorieux|Famous wolf|Lobo glorioso|rodolphe rudolf rudy rodolfo
+ge|Loup glorieux|Famous wolf|Lobo glorioso|rodolphe rudolf rudy rodolfo ruddy
 ge|Loup de bon conseil|Wise wolf|Lobo de buen consejo|raoul raul ralph
 ge|Gloire du pays|Fame of the land|Gloria del país|roland rolande orlando rolando rolland rollande
 ge|Glorieux et puissant|Famous and powerful|Glorioso y poderoso|rodrigue rodrigo roderick
@@ -431,7 +431,15 @@ ar|Parfait|Perfect|Perfecto|kamel kamal kamil kamila
 ar|Généreux|Generous|Generoso|karim karima karym
 ar|Née avant terme|Born early|Nacida antes de tiempo|khadija khadidja kadija kadiatou khadidiatou kadidia kadidja kadidiatou
 ar|Éternel|Eternal|Eterno|khaled khalid
-ar|Nuit|Night|Noche|leila layla leyla laila laylah leilah leylah
+ar|Nuit|Night|Noche|leila layla leyla laila laylah leilah leylah lyla
+?fr|Lys, la fleur ou le petit nom d'Élisabeth, et Anne|Lys, the lily or short for Elisabeth, and Anne|Lys, el lirio o diminutivo de Isabel, y Ana|lysiane
+?ar|« Sur nous », un mot du Coran|“Upon us”, a word from the Quran|«Sobre nosotros», palabra del Corán|aleyna
+?ce|Sainte bretonne ; un féminin d'Yves, pense-t-on|A Breton saint; thought to be a feminine of Yves|Santa bretona; se cree que es un femenino de Yves|yuna youna
+?pe|Amie ou force en persan, dame des eaux en tupi|Friend or strength in Persian, lady of the waters in Tupi|Amiga o fuerza en persa, dama de las aguas en tupí|yara
+?gr|Le nom d'Énée, héros de Troie : peut-être « louange »|The name of Aeneas, hero of Troy: perhaps “praise”|El nombre de Eneas, héroe de Troya: quizá «alabanza»|enea
+?ge|Peut-être « belle » en italien et « douce » ou « serpent » en germanique|Perhaps “beautiful” in Italian and “gentle” or “serpent” in Germanic|Quizá «bella» en italiano y «dulce» o «serpiente» en germánico|belinda
+ar|Proche|Near, close|Cercana|dania
+ar|Douceur|Softness|Dulzura|layana layane layan
 ?ar|Tendre, ou jeune palmier|Tender, or young palm|Tierna, o palmera joven|lina lyna
 ar|Roi|King|Rey|malik malika
 ar|Bien guidé|Rightly guided|Bien guiado|mehdi mahdi medhi rachid rachida

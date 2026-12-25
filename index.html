@@ -46,15 +46,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 header{text-align:center;padding:22px 16px 0;position:relative;z-index:2}
 header p{color:var(--soft);margin:.3em 0 0}
 #where{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;background:none;color:var(--moss);font-size:17px}
-#where span{text-decoration:underline;text-underline-offset:3px}
+#where span,#vikb{text-decoration:underline;text-underline-offset:3px}
+#vikb{display:block;min-height:44px;margin:-8px auto 0;padding:0 14px;border:0;background:none;color:var(--soft);font-size:16px}#vikb[hidden]{display:none}
 #stage{position:relative;width:100%;height:min(100vw,72vh,720px);height:min(100vw,72svh,720px);margin-top:4px}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #water{touch-action:manipulation;cursor:pointer}
+#vikr svg{display:block;width:100%;max-width:480px;margin:0 auto 6px}#vikr [data-i]{cursor:pointer}#vikr text{font-family:Alegreya,Georgia,serif}
 </style>
 <header>
   <h1 id="nom" data-t="titre">Le puits de Mímir</h1>
   <p id="when">Le ciel de Narbonne, en ce moment</p>
   <button id="where"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 21.5s7-6.6 7-11.8a7 7 0 0 0-14 0c0 5.2 7 11.8 7 11.8z"/><circle cx="12" cy="9.7" r="2.4"/></svg><span data-t="changerLieu">Changer de lieu</span></button>
+  <button id="vikb" hidden></button>
 </header>
 <div id="stage" role="region" aria-labelledby="nom">
   <canvas id="stone" aria-hidden="true"></canvas>
@@ -107,7 +110,7 @@ main{max-width:620px;margin:0 auto;padding:0 18px 48px}
 @media (min-height:561px){.promene #stage{position:sticky;top:0;z-index:3;height:min(100vw,42vh,720px);height:min(100vw,42svh,720px)}.promene #balade{scroll-margin-top:calc(min(100vw,42vh,720px) + 6px);scroll-margin-top:calc(min(100vw,42svh,720px) + 6px)}}
 #evd{font-size:18px;text-wrap:balance}
 #maree{margin:0 0 14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--field)}#maree .row{border:0;padding:0 0 8px}#maree small{display:block;color:var(--soft);font-size:15px;line-height:1.35;text-align:center}.onde{display:block;width:100%;margin:0 0 6px}
-#nous>p{margin:0 0 12px}#sujets summary{padding:8px 0;box-sizing:border-box}#sujets details{margin:0}#sujets details:last-child{border-bottom:1px solid var(--line)}#sujets summary b{flex:1 1 auto;font:400 18px/1.25 Metamorphous,Georgia,serif}#sujets p{margin:0 0 10px;font-size:17px;line-height:1.45;color:var(--ink)}#sujets .n{font-size:15px;color:var(--soft)}#sujets a,#gsrc a,#ncsrc a{color:var(--moss)}
+#nous>p{margin:0 0 12px}#sujets summary{padding:8px 0;box-sizing:border-box}#sujets details{margin:0}#sujets details:last-child{border-bottom:1px solid var(--line)}#sujets summary b{flex:1 1 auto;font:400 18px/1.25 Metamorphous,Georgia,serif}#sujets p{margin:0 0 10px;font-size:17px;line-height:1.45;color:var(--ink)}#sujets .n{font-size:15px;color:var(--soft)}#sujets a,#gsrc a,#ncsrc a,#vikc a{color:var(--moss)}
 .avis{flex:none;padding:2px 9px;border:1px solid var(--line);border-radius:11px;color:var(--soft);font-size:14px;line-height:1.3}.avis.certain{border-color:var(--moss);background:var(--moss);color:var(--on)}.avis.discute{border-color:var(--moss);color:var(--moss)}
 #nous h3,#zasp h3,#zjour h3{font:400 20px/1.25 Metamorphous,Georgia,serif;margin:20px 0 6px}#zasp details,#zjour details{margin:0}#zasp .rows,#zjour .rows{margin:0}#zjour{margin:0 0 12px}
 .tabs{display:flex;gap:6px;margin:0 0 12px}#gcoul{flex-wrap:wrap;margin-top:14px}#gcoul button{display:flex;align-items:center;justify-content:center;gap:7px;flex:1 1 40%}#gravp{justify-content:center;margin:14px 0}#grunes{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px}#grunes li{display:flex;align-items:center;gap:8px;font-size:16px;line-height:1.25}#grunes svg{flex:none;color:var(--moss)}
@@ -398,6 +401,15 @@ details[open] summary::before{content:"\2212"}
   <div id="gtout" hidden><h3 data-t="graver.une">Ses runes, une à une</h3><ul id="grunes"></ul><p data-t="graver.poeme"></p><p data-t="graver.honnete"></p><p id="gdeux" data-t="graver.honnete2" hidden></p><div id="gsrc"></div></div>
   <p data-t="graver.prive"></p>
 </dialog>
+<dialog id="vik" aria-labelledby="vik0">
+  <h2 id="vik0" data-t="vik.titre">Le mois viking</h2>
+  <p id="vikd"></p>
+  <div id="vikr"></div>
+  <p id="viks" role="status"></p>
+  <p id="vikn"></p>
+  <details><summary data-t="vik.regleT">Comment on compte</summary><div id="vikc"></div></details>
+  <div class="acts end"><button class="go" data-close data-t="fermer">Fermer</button></div>
+</dialog>
 <dialog id="air" aria-labelledby="air0">
   <h2 id="air0">La mélodie d'un ciel</h2>
   <canvas id="airc" width="720" height="720" role="img"></canvas>
@@ -418,11 +430,11 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=7"></script>
-<script src="textes.js?v=37"></script>
+<script src="textes.js?v=38"></script>
 <script src="recits.js?v=6"></script>
 <script src="sons.js?v=4"></script>
 <script src="zodiaque.js?v=2"></script>
-<script src="prenoms.js?v=4"></script>
+<script src="prenoms.js?v=5"></script>
 <script>
 {
 /* Les lieux : copie de lieux.js, dans « Le ciel de Narbonne » (MIT ; coordonnées en partie de GeoNames, CC BY 4.0).
@@ -782,6 +794,7 @@ function drawSky(){
   $('when').textContent=today?(here.id==='ici'?X.cielIci:X.cielDe(here))+clock:`${here.id==='ici'?X.ici:here[lang]}, ${enClair(d,here,'Date',{weekday:sameYear?'long':undefined,day:'numeric',month:'long',year:sameYear?undefined:'numeric'}).replace(/^((?:[a-z]+ )?)1 (?=[a-zéû])/,lang==='fr'?'$1\u0031er ':'$&')}, ${clock}`;
   /* « Lever les yeux » : même nuit, même minute, dans l'autre projet, qui connaît les mêmes lieux et les mêmes communes. « Ma position » n'est jamais écrite : le lien part du lieu voisin */
   $('up').href='https://torvast.github.io/ciel-de-narbonne/'+(asked?'?lang='+lang:'')+'#'+(here.id==='ici'?nearestPlace():here).id+'-'+civil(new Date(d-432e5),{tz:here.tz})+'-'+wall(d,{tz:here.tz}).slice(11).replace(':','');
+  const v=moisNordique(civil(d));$('vikb').hidden=!v;if(v)$('vikb').textContent=X.vik.lien(X.vik.mois[v.i][0],v.jour);
   $('now').disabled=today; if(document.activeElement!==$('d'))$('d').value=civil(d);
   chips(); moonHint(); lieuAffiche(); dirty=true; ambiance(d);
 }
@@ -2027,7 +2040,7 @@ function readZodiac(){
 function setZodiac(on){zod=on;memory.set('zodiaque',on?'oui':'non')}
 /* un lieu de naissance ne se devine pas : la liste s'ouvre vide, et la recherche d'une commune vient tout de suite après */
 function fillBirth(el,value,...more){
-  fillPlaces(el,known(value),...more);const o=new Option(X.zChoisir,'');o.disabled=true;el.prepend(o,el.lastChild);el.value=el.dataset.v=known(value)?value:'';
+  fillPlaces(el,known(value),...more);const o=new Option(X.zChoisir,'');o.disabled=true;el.prepend(o);el.value=el.dataset.v=known(value)?value:'';
 }
 /* sur l'accueil, le lieu de naissance reste facultatif : sans lui, celui du haut de la page, et le zodiaque prévient */
 function lieuNaissance(p){const s=$('yp');if(p)s.dataset.v=p.id;const v=known(s.dataset.v);fillPlaces(s,v);s.prepend(new Option('',''));s.value=v?v.id:'';lieuAffiche()}
@@ -2114,6 +2127,15 @@ function moved(){
 /* heure locale au puits, « AAAA-MM-JJ HH:MM », et l'inverse */
 function wall(d,p){const [e,z]=legale(d,p);return new Intl.DateTimeFormat('sv-SE',{timeZone:z,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(e)}
 function unwall(day,h,min,p){const u=Date.parse(day+'T00:00Z')+(h*60+min)*6e4;let t=u;for(let i=0;i<2;i++)t=u-(Date.parse(wall(new Date(t),p).replace(' ','T')+'Z')-Math.floor(t/6e4)*6e4);return new Date(t)}
+/* le vieux calendrier islandais, selon la règle de l'almanach d'Islande : l'été commence le jeudi du 19 au 25 avril ; les trois premiers mois se comptent depuis ce jour,
+   les autres à rebours depuis l'été suivant. Entre les deux, quatre nuits en trop, et sept jours de plus certaines années. Rangs : 0 à 5 l'été, 6 à 11 l'hiver, 12 les nuits en trop. */
+function premierEte(y){const j=Math.floor(Date.UTC(y,3,19)/864e5);return j+(4-(j+4)%7+7)%7}
+function moisNordique(jour){
+  if(jour<'1800-01-01')return null;
+  const n=Date.parse(jour+'T00:00Z')/864e5, y=+jour.slice(0,4), a=n<premierEte(y)?y-1:y, ete=premierEte(a), suite=premierEte(a+1), debuts=[ete,ete+30,ete+60,...[270,240,210,180,150,120,90,60,30].map(k=>suite-k)];
+  let i=debuts.findLastIndex(q=>q<=n), jourDuMois=n-debuts[i]+1; if(i===2&&jourDuMois>30){i=12;jourDuMois-=30}
+  const hiver=n>=debuts[6];return {i,jour:jourDuMois,hiver,semaine:Math.floor((n-(hiver?debuts[6]:ete))/7)+1,rang:n-ete,total:suite-ete,debuts,ete};
+}
 /* une nuit va de midi à midi et porte le nom de son soir : à 2 h du matin, c'est encore celle de la veille */
 const dayPlus=(day,n)=>new Date(Date.parse(day+'T00:00Z')+n*864e5).toISOString().slice(0,10);
 function nuitDe(d){const w=wall(d);return +w.slice(11,13)<12&&Astro.at(d,LAT,LON).sun.alt<-.83?dayPlus(w.slice(0,10),-1):w.slice(0,10)}
@@ -2169,7 +2191,7 @@ function seek(q){
 function fillPlaces(el,...more){
   const own=[...new Set(more.filter(p=>p&&p.id!=='ici'&&!PLACES.includes(p)))];
   el.replaceChildren(...own.map(p=>new Option(p[lang],p.id)),...(lang==='es'?[2,0,1,3]:[0,1,2,3]).map(i=>{const o=document.createElement('optgroup');o.label=X.groupes[i];o.append(...PLACES.filter(p=>p.gr===i).sort((a,b)=>(b.id==='narbonne')-(a.id==='narbonne')||a[lang].localeCompare(b[lang],lang)).map(p=>new Option(p[lang],p.id)));return o}));
-  if(el.id!=='pick')el.append(new Option(X.autreCommune,'autre'));
+  if(el.id!=='pick')el.prepend(new Option(X.autreCommune,'autre')); /* en tête : une petite commune se trouve sans descendre toute la liste */
   if(el.id==='place'&&here.id==='ici')el.prepend(new Option(X.maPosition,'ici'));
   if(el.id==='place')el.value=here.id;
 }
@@ -2304,16 +2326,16 @@ function drawCard(){
 /* ---------- un prénom en runes, à imprimer en 3D : le fichier se calcule ici, à la demande ---------- */
 let stlKind='cle', tools=null;
 const script=u=>new Promise((ok,no)=>document.head.append(tag('script',{src:u,onload:ok,onerror:no})));
-const loadRelief=()=>tools||=Promise.all([script('earcut.js?v=1'),script('relief.js?v=5')]).catch(e=>{tools=null;throw e});
+const loadRelief=()=>tools||=Promise.all([script('earcut.js?v=1'),script('relief.js?v=6')]).catch(e=>{tools=null;throw e});
 /* les onglets, l'attente, l'aperçu et l'enregistrement servent aux deux objets : le prénom et le cadran */
 let stlTurn=0;
-async function openStl({titre,aide,formes,forme,choisir,fabrique,cotes,fichier,lieu,poses,non}){
-  const turn=++stlTurn;$('st0').textContent=titre;$('sth').textContent=typo(aide);$('stp').hidden=!lieu;$('stw').hidden=!poses;$('stm').hidden=!poses||!dialWall;
+async function openStl({titre,aide,formes,forme,choisir,fabrique,cotes,fichier,lieu,poses,pieces,non}){
+  const turn=++stlTurn;$('st0').textContent=titre;$('sth').textContent=typo(aide);$('stp').hidden=!lieu;$('stw').hidden=!poses&&!pieces;$('stm').hidden=!poses||!dialWall;
   $('stt').replaceChildren(...Object.keys(formes).map(k=>{const b=tag('button',{type:'button',textContent:formes[k],onclick(){choisir(k)}});b.setAttribute('aria-pressed',k===forme);return b}));
   $('stg').disabled=true;$('sti').textContent=X.patience;$('stc').getContext('2d').clearRect(0,0,800,$('stc').height);if(!$('stl').open)$('stl').showModal();
   let P;try{await loadRelief();await new Promise(ok=>setTimeout(ok,30));if(turn!==stlTurn)return;P=fabrique()}catch{if(turn===stlTurn)$('sti').textContent=typo(non||X.stlNon);return}
   if(P.lignes?.length<3){$('sti').textContent=X.murOmbre;return}
-  $('stc').height=P.dalle?860:P.tourne?560:430;Relief.apercu($('stc'),P,[206,202,190],[150,176,84]);$('stc').setAttribute('aria-label',titre);
+  $('stc').height=P.dalle?860:P.tourne?560:430;Relief.apercu($('stc'),P,...P.creux?[[255,224,146],[66,78,72]]:[[206,202,190],[150,176,84]]);$('stc').setAttribute('aria-label',titre);
   $('sti').textContent=typo(cotes(P));$('stg').disabled=false;$('stg').onclick=()=>saveFile(Relief.stl(P.tri),fichier+'.stl');
 }
 const mm=v=>(Math.round(v*10)/10).toLocaleString(X.locale);
@@ -2338,7 +2360,7 @@ function openDial(){
   const formes=deux?{legale:X.cadranHiver,ete:X.cadranEte,solaire:X.cadranSolaire}:{legale:X.cadranLegale,solaire:X.cadranSolaire}, decal=dialKind==='solaire'?0:(dialKind==='ete'?ete:hiver)-LON/15, sud=LAT<0;
   /* de combien l'ombre avance ou retarde aujourd'hui, par rapport à l'heure que le cadran montre, ou à la montre pour l'heure solaire */
   const n=Math.round(Astro.equation(now)-(dialKind==='solaire'?(zoneHours(now)-LON/15)*60:0)), base=dialKind==='solaire'?X.cadranMontre:X.cadranSur(formes[dialKind].toLowerCase()), lieu=here.id==='ici'?X.ici:here[lang];
-  dialAz??=sud?0:180;$('stw').replaceChildren(...X.murPoses.map((n,i)=>{const b=tag('button',{type:'button',textContent:n,onclick(){dialWall=!!i;openDial()}});b.setAttribute('aria-pressed',dialWall===!!i);return b}));
+  dialAz??=sud?0:180;$('stw').setAttribute('aria-label',X.cadranOu);$('stw').replaceChildren(...X.murPoses.map((n,i)=>{const b=tag('button',{type:'button',textContent:n,onclick(){dialWall=!!i;openDial()}});b.setAttribute('aria-pressed',dialWall===!!i);return b}));
   $('stm').children[0].textContent=wallText();$('stm').children[1].value=dialAz;$('stm').children[1].setAttribute('aria-valuetext',wallText());
   openStl({titre:X.cadran,poses:true,aide:[dialWall?X.murPose:X.cadranPose(sud),X.cadranJour(n,base),X.cadranAnnee,X.cadranMatiere].join(' '),formes,forme:dialKind,choisir(k){dialKind=k;openDial()},lieu:true,fabrique:()=>Relief.cadran(dialWall?{lat:LAT,decal,mur:dialAz}:{lat:LAT,decal}),
     cotes:P=>X.cadranCotes(lieu,mm(P.long),mm(P.haut),mm(P.epais),P.pente?'':mm(P.socle)),fichier:`${X.cadranFichier}-${here.id==='ici'?Math.round(Math.abs(LAT))+(sud?'s':'n'):plainName(here[lang]).replace(/ /g,'-')}-${dialWall?`${X.murFichier}-${dialAz}-`:''}${X.cadranFichiers[dialKind]}`});
@@ -2396,6 +2418,25 @@ function openEve(){
 }
 $('eveb').addEventListener('click',()=>{eveDay=nuitDe(date());openEve()});
 for(const [id,d] of [['evp',-1],['evn',1]])$(id).addEventListener('click',()=>{eveDay=dayPlus(eveDay,d);openEve()});
+
+/* ---------- le mois viking : la roue des douze mois, l'été en haut, l'hiver en bas ---------- */
+function openVik(){
+  const V=X.vik, jour=civil(date()), v=moisNordique(jour), dit=(n,o)=>new Date(n*864e5).toLocaleDateString(X.locale,{timeZone:'UTC',day:'numeric',month:'long',...o}).replace(/(^| )1 (?=[a-zéû])/,lang==='fr'?'$1\u0031er ':'$&');
+  const fin=i=>i<11?i===2?v.debuts[2]+29:v.debuts[i+1]-1:v.ete+v.total-1, tour=(q,R)=>{const a=Math.PI*(1+2*q/v.total);return [180+R*Math.cos(a),180+R*Math.sin(a)].map(z=>z.toFixed(1)).join(' ')};
+  const part=(i,a,b)=>`<path data-i="${i}" fill="${i===12?'var(--line)':i<6?'var(--moss)':'var(--soft)'}" fill-opacity="${i===v.i?.95:.28}" d="M${tour(a,112)}A112 112 0 0 1 ${tour(b,112)}L${tour(b,84)}A84 84 0 0 0 ${tour(a,84)}Z"/>`;
+  const nom=i=>{const [x,y]=tour(v.debuts[i]-v.ete+15,142).split(' ');return `<text data-i="${i}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="${i===v.i?19:16}" font-weight="${i===v.i?600:400}" fill="var(--${i===v.i?'ink':'soft'})">${V.mois[i][0]}</text>`};
+  const [x,y]=tour(v.rang+.5,98).split(' ');
+  $('vikd').textContent=dit(v.ete+v.rang,{year:'numeric',weekday:'long'});
+  $('vikr').innerHTML=`<svg viewBox="-32 20 424 322" role="img" aria-label="${V.roue}">${v.debuts.map((d,i)=>part(i,d-v.ete+1,fin(i)-v.ete+.2)).join('')}${part(12,v.debuts[2]+30-v.ete+.4,v.debuts[3]-v.ete-.2)}${v.debuts.map((d,i)=>nom(i)).join('')}<circle cx="${x}" cy="${y}" r="7" fill="var(--ink)" stroke="var(--bg)" stroke-width="2.5"/><g text-anchor="middle" fill="var(--ink)"><text x="180" y="150" font-size="16" fill="var(--soft)">${V.ete}</text><text x="180" y="184" font-size="22">${V.jour(v.jour)}</text><text x="180" y="218" font-size="16" fill="var(--soft)">${V.hiver}</text></g></svg>`;
+  const montre=i=>{const [n,s]=V.mois[i], a=i===12?v.debuts[2]+30:v.debuts[i], b=i===12?v.debuts[3]-1:fin(i);$('viks').replaceChildren(tag('b',{textContent:n}),' ',typo(V.duAu(dit(a),dit(b))+' '+s+(i===12&&v.total>364?' '+V.semaineEnPlus:'')))};
+  montre(v.i); for(const e of $('vikr').querySelectorAll('[data-i]'))e.addEventListener('click',()=>montre(+e.dataset.i));
+  const l=[V.semaine(v.semaine,v.hiver)]; if(birth&&birth.date<date()){const n=civil(birth.date,birth.place);let h=0;for(let a=+n.slice(0,4);a<=+jour.slice(0,4);a++){const w=dayPlus('1970-01-01',premierEte(a+1)-180);if(w>n&&w<=jour)h++}const m=moisNordique(n);if(m)l.push(V.naissance(who,V.mois[m.i][0],m.jour,h))}
+  $('vikn').textContent=typo(l.join(' '));
+  $('vikc').replaceChildren(...V.regle.map(p=>tag('p',{textContent:typo(p)})),sources(SOURCES_MOIS));
+  const D=$('vik');if(!D.open){D.showModal();D.scrollTop=0}
+}
+const SOURCES_MOIS=[['Almanak Háskóla Íslands','http://www.almanak.hi.is/rim.html'],['Svante Janson, The Icelandic calendar','https://halo.internet.is/calendar.pdf'],['Vísindavefurinn','https://www.visindavefur.is/svar.php?id=1132'],['Gömlu mánuðirnir','https://vefir.mms.is/komdu/thjodhaetti/frodl_thjodhaetti/manudir_dagar.html'],['Skáldskaparmál','https://www.sacred-texts.com/neu/pre/pre05.htm']];
+$('vikb').addEventListener('click',openVik);
 
 /* ---------- le rappel : un fichier d'agenda écrit ici, ou un lien vers Google Agenda qui ne contient que l'événement ---------- */
 /* ne garder que le temps où l'astre est levé ici */
@@ -2517,10 +2558,14 @@ function drawPair(){
 }
 $('twd').addEventListener('change',drawPair);
 /* le même huit, en relief : dans chaque puits, les étoiles les plus vives du ciel de naissance, la Lune et le Soleil */
-let taille8='petite';
+let taille8='petite', piece8='plaque';
 function openPair(){
-  const Q=X.huit3d;openStl({titre:Q.titre,aide:Q.aide,formes:Q.formes,forme:taille8,choisir(k){taille8=k;openPair()},fabrique:()=>Relief.huit({noms:pair.map(b=>{const m=motsDe(b.name);return m.length?m.flatMap((v,j)=>j?[' ',...v]:v):FUTHARK}),astres:pair.map(b=>b.astres),large:{petite:150,grande:200}[taille8]}),
-    cotes:P=>X.stlCotes(mm(P.long),mm(P.haut),mm(P.epais),mm(P.socle)),non:taille8==='petite'?Q.long:Q.trop,fichier:`${Q.fichier}-${pair.map(b=>plainName(b.name).replace(/ /g,'-')).filter(Boolean).join('-')||'futhark'}-${taille8}`});
+  const Q=X.huit3d, l=piece8==='plaque';$('stw').setAttribute('aria-label',Q.quoi);
+  $('stw').replaceChildren(...Object.keys(Q.pieces).map(k=>{const b=tag('button',{type:'button',textContent:Q.pieces[k],onclick(){piece8=k;openPair()}});b.setAttribute('aria-pressed',k===piece8);return b}));
+  openStl({titre:l?Q.titre:Q.veilleuse,pieces:true,aide:Q.aides[piece8]+(l?'':' '+Q.lumiere),formes:Q.formes,forme:taille8,choisir(k){taille8=k;openPair()},
+    fabrique(){const o={noms:pair.map(b=>{const m=motsDe(b.name);return m.length?m.flatMap((v,j)=>j?[' ',...v]:v):FUTHARK}),astres:pair.map(b=>b.astres),large:{petite:150,grande:200}[taille8]};return l?Relief.huit(o):Relief.veilleuse(piece8,o)},
+    cotes:P=>(l||P.creux?X.stlCotes:X.graver.trois.cotes)(mm(P.long),mm(P.haut),mm(P.epais),mm(P.socle)),non:taille8==='petite'?Q.long:Q.trop,
+    fichier:[Q.fichier,...pair.map(b=>plainName(b.name).replace(/ /g,'-')),l?'':Q.fichiers[piece8],taille8].filter(Boolean).join('-')});
 }
 $('tw3').addEventListener('click',openPair);
 $('twg').addEventListener('click',()=>{if(pairBlob)navigator.share({files:[new File([pairBlob],$('twa').download,{type:'image/png'})]}).catch(()=>{})});

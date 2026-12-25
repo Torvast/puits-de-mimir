@@ -329,6 +329,7 @@ with sync_playwright() as p:
         # le lieu de naissance de l'accueil : facultatif, une commune possible, et le lieu affiché ne bouge pas
         affiche = q.evaluate("document.querySelector('#place').value")
         verifie('lieu facultatif', q.input_value('#yp') == '' and q.evaluate('reading().p.id') == affiche, q.evaluate('reading().p.id'))
+        verifie('« autre commune » en tête des lieux', q.evaluate("[['#yp', 1], ['#place', 0]].every(([s, i]) => [...document.querySelectorAll(s + ' option')].map(o => o.value).filter(v => v !== 'ici')[i] === 'autre')"))
         q.select_option('#yp', 'autre')
         q.fill('#cq', 'coursan')
         q.locator('#hits button').first.click(timeout=30000)
@@ -616,6 +617,15 @@ with sync_playwright() as p:
     verifie('STL du huit', f.value.suggested_filename == 'huit-lea-tom-petite.stl' and len(octets) == 84 + 50 * struct.unpack('<I', octets[80:84])[0] > 400000, f'{f.value.suggested_filename} {len(octets)}')
     q.locator('#stt button').nth(1).click()
     q.wait_for_function("!document.querySelector('#stg').disabled && document.querySelector('#sti').textContent.startsWith('200')", timeout=30000)
+    # et en veilleuse : trois pièces de plus, chacune avec son fichier et son mot de prudence
+    for i, piece in ((1, 'facade'), (2, 'boite'), (3, 'pied')):
+        q.locator('#stw button').nth(i).click()
+        q.wait_for_function("!document.querySelector('#stg').disabled", timeout=30000)
+        with q.expect_download() as f:
+            q.click('#stg')
+        octets = pathlib.Path(f.value.path()).read_bytes()
+        verifie('veilleuse, ' + piece, f.value.suggested_filename == f'huit-lea-tom-{piece}-grande.stl' and len(octets) == 84 + 50 * struct.unpack('<I', octets[80:84])[0] and '60' in q.inner_text('#sth') and 'undefined' not in q.inner_text('#stl') and q.evaluate("document.querySelector('#stl').scrollWidth <= document.querySelector('#stl').clientWidth"), f.value.suggested_filename + ' ' + q.inner_text('#stl'))
+    q.locator('#stw button').nth(0).click()
     q.click('#stl [data-close]')
     apres = q.evaluate(pierre)
     ecart = sum(abs(a - b) for a, b in zip(avant_pierre, apres)) / len(apres)
@@ -645,6 +655,18 @@ with sync_playwright() as p:
         r = q.evaluate(ECOUTE, scene)
         print(f"  {nom} : de {r['bas']:.0f} à {r['fort']:.0f} dB, crête {r['haut']:.2f}", flush=True)
         verifie('on entend ' + nom, -58 < r['bas'] and -40 < r['fort'] < -8 and r['haut'] < 1, str(r))
+    # le mois viking : les exemples de Svante Janson, l'année 2026-2027 d'un autre calendrier, et les jours de l'almanach d'Islande pour chaque mois, de 1800 à 2050
+    r = q.evaluate('''() => { const f = j => { const m = moisNordique(j); return [m.i, m.jour, m.semaine, m.hiver].join() }, R = {};
+      const faux = Object.entries({ '2009-11-24': '7,2,5,true', '2010-01-11': '8,20,12,true', '2026-10-24': '6,1,1,true', '2026-11-23': '7,1,5,true', '2026-12-25': '8,3,9,true', '2027-01-22': '9,1,13,true', '2027-02-21': '10,1,18,true', '2027-03-23': '11,1,22,true',
+        '2027-04-22': '0,1,1,false', '2027-05-22': '1,1,5,false', '2027-06-21': '2,1,9,false', '2027-07-24': '12,4,14,false', '2027-07-25': '3,1,14,false', '2027-08-24': '4,1,18,false', '2027-09-23': '5,1,23,false' }).filter(([j, v]) => f(j) !== v).map(([j]) => j + ' ' + f(j));
+      let trous = 0; for (let t = Date.UTC(1800, 0, 1); t < Date.UTC(2051, 0, 1); t += 864e5) { const j = new Date(t).toISOString().slice(5, 10), m = moisNordique(new Date(t).toISOString().slice(0, 10)); if (!(m.jour >= 1 && m.jour <= (m.i === 12 ? 11 : 30))) trous++; if (m.jour === 1) { const k = R[m.i] ||= [j, j]; if (j < k[0]) k[0] = j; if (j > k[1]) k[1] = j } }
+      return { faux, trous, bornes: Object.values(R).map(k => k.join(' ')).join(', ') } }''')
+    verifie('mois viking, calendrier', not r['faux'] and not r['trous'] and r['bornes'] == '04-19 04-25, 05-19 05-25, 06-18 06-24, 07-23 07-30, 08-22 08-29, 09-21 09-28, 10-21 10-28, 11-20 11-27, 12-20 12-27, 01-19 01-26, 02-18 02-25, 03-20 03-26, 07-18 07-24', str(r))
+    q.click('#vikb')
+    verifie('mois viking, fenêtre', 'Mörsugur' in q.inner_text('#viks') and q.locator('#vikr text[data-i]').count() == 12 and q.locator('#vikc a').count() == 5 and 'undefined' not in q.inner_text('#vik'), q.inner_text('#vik'))
+    q.locator('#vikr text[data-i="0"]').click()
+    verifie('mois viking, un mois touché', 'Harpa' in q.inner_text('#viks') and q.evaluate("document.querySelector('#vik').scrollWidth <= document.querySelector('#vik').clientWidth"), q.inner_text('#viks'))
+    q.click('#vik [data-close]')
     # la mélodie d'un ciel : la même à chaque fois, dans la gamme, ni muette ni trop forte ; le fichier se garde ; fermer arrête tout
     r = q.evaluate('''async () => { const o = (iso, la, lo, nom) => ({ d: new Date(iso), p: { la, lo, tz: 'Europe/Paris' }, nom, exact: true }), L = o('1988-07-14T20:30:00Z', 43.611, 3.877, 'Léa'), T = o('1986-02-03T21:00:00Z', 43.605, 1.444, 'Tom');
       const p = l => Sons.partition(l.map(cielSonore)), un = p([L]), b = await Sons.compose(un), w = Sons.wav(b), v = new DataView(await w.arrayBuffer()), x = b.getChannelData(0); let haut = 0; const db = [];

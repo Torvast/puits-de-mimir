@@ -65,12 +65,14 @@ const Relief = (() => {
     /* paroi entre deux boucles semblables, matière à gauche */
     const paroi = (bas, z0, haut, z1, p) => bas.forEach((q, i) => { const j = (i + 1) % bas.length, a = [...q, z0], b = [...bas[j], z0], c = [...haut[j], z1], d = [...haut[i], z1]; pose([a, b, c], p); pose([a, c, d], p); });
     /* socle, puis relief posé dessus : chaque boucle est rangée dans la plus petite qui la contient, ce qui permet des anneaux et des lettres dans des anneaux */
-    const piece = ({ pied, plein, fin, trous, T, c, Z, boucles, pieds = [] }) => {
-      face(pied, trous, 0, 0, true); paroi(pied, 0, plein, .4, 0); paroi(plein, .4, plein, T - c, 0); paroi(plein, T - c, fin, T, 0); for (const l of trous) paroi(l, 0, l, T, 0);
+    /* « creux » : les boucles sont évidées dans la couche du dessus, au lieu d'être posées en relief */
+    const piece = ({ pied, plein, fin, trous, T, c, Z, boucles, pieds = [], creux = false }) => {
+      face(pied, trous, 0, 0, true); paroi(pied, 0, plein, .4, 0); for (const l of trous) paroi(l, 0, l, T, 0);
+      if (creux) { paroi(plein, .4, plein, T, 0); paroi(plein, T, plein, Z - c, 1); paroi(plein, Z - c, fin, Z, 1); } else { paroi(plein, .4, plein, T - c, 0); paroi(plein, T - c, fin, T, 0); }
       const L = [{ l: fin, s: 1e9 }, ...boucles.map(l => ({ l, s: Math.abs(aire(l)), plein: aire(l) > 0 }))].sort((a, b) => a.s - b.s), sous = new Map(L.map(o => [o, []]));
       L.forEach((o, i) => { if (o.s < 1e9) sous.get(L.find((q, j) => j > i && dedans(o.l[0], q.l))).push(o.l); });
       for (const l of [...trous, ...pieds]) sous.get(L.find(q => dedans(l[0], q.l))).push(l);
-      for (const o of L) { face(o.l, sous.get(o), o.plein ? Z : T, o.plein ? 1 : 0); if (o.s < 1e9) paroi(o.l, T, o.l, Z, 1); }
+      for (const o of L) { const h = !!o.plein !== creux; face(o.l, sous.get(o), h ? Z : T, h ? 1 : 0); if (o.s < 1e9) { const l = creux ? [...o.l].reverse() : o.l; paroi(l, T, l, Z, 1); } }
     };
     return { tri, part, pose, face, paroi, piece };
   }
@@ -225,11 +227,16 @@ const Relief = (() => {
      noms : deux listes de runes ; astres : pour chaque ciel, des points { x, y } dans le cercle de rayon 1 (le nord en haut), leur éclat « r » de 0 à 1, « lune » (un anneau) ou « soleil » (un disque).
      Tout le relief est à une seule hauteur : un seul changement de filament donne deux couleurs. */
   const HUIT = { h: 78, rho: 60, w: 14, epais: 4, relief: 1, biseau: 1, ciel: 41 };
-  const huit = etanche((pas, { noms, astres, large }) => {
-    const F = HUIT, { h, rho, w } = F, k = large / (2 * (h + rho + w)), be = Math.acos(rho / h), phi = Math.PI / 2 - be, T = F.epais, A = atelier(), L = large, H = 2 * (rho + w) * k;
+  /* le tour du huit et ses traits, en millimètres : la plaque les pose en relief, la veilleuse les évide */
+  function tour8(large) {
+    const { h, rho, w } = HUIT, k = large / (2 * (h + rho + w)), be = Math.acos(rho / h), phi = Math.PI / 2 - be, L = large, H = 2 * (rho + w) * k;
     const lieu = (x, y) => [L / 2 + x * k, H / 2 + y * k], arc = (cx, r, a, b, n) => Array.from({ length: n + 1 }, (_, i) => { const q = a + (b - a) * i / n; return [cx + r * Math.cos(q), r * Math.sin(q)]; });
     /* le tour : deux grands arcs et les deux creux du croisement ; rentré de « d » millimètres, il garde le même nombre de points */
     const tour = d => { const e = w - d / k, R = rho + e, c = e / Math.cos(phi); return [[0, -c], ...arc(h, R, be - Math.PI, Math.PI - be, 90), [0, c], ...arc(-h, R, be, 2 * Math.PI - be, 90)].map(p => lieu(...p)); };
+    return { h, rho, w, k, be, phi, L, H, lieu, arc, tour };
+  }
+  function traits8({ noms, astres, large }) {
+    const F = HUIT, { h, rho, w, k, be, phi, lieu, arc } = tour8(large);
     const l = [], fil = .55, trait = (a, b, c, d, r = fil) => l.push([...lieu(a, b), ...lieu(c, d), r]), suite = p => p.slice(1).forEach((q, i) => trait(...p[i], ...q));
     /* les deux filets du ruban ; le brin du dessous s'arrête au bord du brin du dessus */
     const bord = w - 2.1 / k, cx = Math.cos(phi), sy = Math.sin(phi), brin = (s, d, t) => [t * cx - s * d * sy, s * t * sy + d * cx], bout = Math.sqrt(h * h - rho * rho), sous = (w + bord * Math.cos(2 * phi)) / Math.sin(2 * phi), autre = (w - bord * Math.cos(2 * phi)) / Math.sin(2 * phi);
@@ -252,11 +259,53 @@ const Relief = (() => {
       const [x, y] = lieu((i ? h : -h) + o.x * F.ciel, o.y * F.ciel), r = o.lune || o.soleil ? 2.6 : .65 + .75 * o.r, seuil = q => q.r + r + .9; if (Math.hypot(o.x, o.y) > 1 || pris.some(q => Math.hypot(q.x - x, q.y - y) < seuil(q))) continue; pris.push({ x, y, r });
       if (o.lune) for (let a = 0; a < 24; a++) { const p = a * Math.PI / 12, q = p + Math.PI / 12; l.push([x + 2 * Math.cos(p), y + 2 * Math.sin(p), x + 2 * Math.cos(q), y + 2 * Math.sin(q), .6]); } else l.push([x, y, x, y, r]);
       if (pris.length > 44) break; } });
+    return l.map((q, i) => { const z = (i % 7) * 1e-4; return [q[0] + z, q[1] + z, q[2] + z, q[3] + z, q[4]]; });
+  }
+  const huit = etanche((pas, o) => {
+    const F = HUIT, { w, phi, L, H, lieu, tour } = tour8(o.large), T = F.epais, A = atelier(), fil = .55;
     /* deux trous près du croisement, pour une vis ou un cordon */
     const trous = [-1, 1].map(s => rond(...lieu(s * (w / Math.sin(phi) + 8), 0), 1.7, 28).reverse());
-    A.piece({ pied: tour(.4), plein: tour(0), fin: tour(F.biseau), trous, T, c: F.biseau, Z: T + F.relief, boucles: contours(l.map((q, i) => { const z = (i % 7) * 1e-4; return [q[0] + z, q[1] + z, q[2] + z, q[3] + z, q[4]]; }), fil, pas) });
+    A.piece({ pied: tour(.4), plein: tour(0), fin: tour(F.biseau), trous, T, c: F.biseau, Z: T + F.relief, boucles: contours(traits8(o), fil, pas) });
     return { tri: A.tri, part: A.part, long: L, haut: H, epais: T + F.relief, socle: T, trait: 2 * fil };
   });
+  /* ---------- le huit en veilleuse : trois pièces, sans support ----------
+     façade : un fond clair d'un millimètre, puis une couche foncée où les runes et les étoiles sont évidées ; la lumière ne passe que par là.
+     coque : une boîte à la forme du huit, une feuillure pour la façade, une fente pour le fil, des trous pour l'air et deux trous de serrure pour un mur.
+     pied : un berceau où la coque se pose debout. */
+  const LAMPE = { clair: 1, fonce: 1.4, fond: 2, prof: 28, bord: 2, jeu: .25, appui: 1.2 };
+  const facade = etanche((pas, o) => {
+    const F = LAMPE, { L, H, tour } = tour8(o.large), A = atelier(), T = F.clair, Z = T + F.fonce;
+    A.piece({ pied: tour(.4), plein: tour(0), fin: tour(.4), trous: [], T, c: .4, Z, creux: true, boucles: contours(traits8(o), .55, pas) });
+    return { tri: A.tri, part: A.part, long: L, haut: H, epais: Z, socle: T, trait: 1.1, creux: true };
+  });
+  function coque(large) {
+    const F = LAMPE, { h, rho, w, k, L, H, lieu, tour } = tour8(large), A = atelier(), { face, paroi } = A, envers = l => [...l].reverse(), D = F.prof, R = (rho + w) * k;
+    const dehors = tour(-F.bord), dedans = tour(F.appui), feuillure = tour(-F.jeu), z = D - F.clair - F.fonce, trous = [];
+    const serrure = (x, y) => [...Array.from({ length: 25 }, (_, i) => { const a = (122 + i * 296 / 24) * Math.PI / 180; return [x + 4.2 * Math.cos(a), y + 4.2 * Math.sin(a)]; }), ...Array.from({ length: 13 }, (_, i) => { const a = i * Math.PI / 12; return [x + 2.2 * Math.cos(a), y + 10 + 2.2 * Math.sin(a)]; })];
+    for (const s of [-1, 1]) {
+      const [x, y] = lieu(s * h, 0); trous.push(serrure(x, y + R * .25));
+      for (const q of [-1, 1]) for (let i = -2; i <= 2; i++) { const a = q * Math.PI / 2 + i * .2; if (s > 0 && q < 0) continue; trous.push(rond(x + R * .8 * Math.cos(a), y + R * .8 * Math.sin(a), 2, 24)); }
+    }
+    { const [x, y] = lieu(h, 0); trous.push(cadre(20, 10, 3, 0).map(([a, b]) => [a + x - 10, b + y - R * .8 - 5])); } /* la fente laisse passer une prise USB */
+    const pied = tour(.4 - F.bord), creux = trous.map(envers);
+    face(pied, creux, 0, 0, true); paroi(pied, 0, dehors, .4, 0); paroi(dehors, .4, dehors, D, 0); for (const l of creux) paroi(l, 0, l, F.fond, 0);
+    face(dedans, creux, F.fond, 0); paroi(envers(dedans), F.fond, envers(dedans), z, 0); face(feuillure, [envers(dedans)], z, 0); paroi(envers(feuillure), z, envers(feuillure), D, 0); face(dehors, [envers(feuillure)], D, 0);
+    return { tri: A.tri, part: A.part, long: L + 2 * F.bord, haut: H + 2 * F.bord, epais: D, socle: D, trait: F.bord + F.appui, dalle: true };
+  }
+  function pied(large) { /* des hauteurs au-dessus d'une grille : rien ne surplombe */
+    const F = LAMPE, { h, rho, w, k } = tour8(large), A = atelier(), R = (rho + w) * k + F.bord + .3, c = h * k, a = R * Math.sin(40 * Math.PI / 180), bas = 5, creux = 6, bout = +(c + a + 9).toFixed(4), sommet = creux + R - Math.sqrt(R * R - a * a);
+    const X = [...new Set([0, c - a, ...Array.from({ length: 41 }, (_, i) => c - a + 2 * a * i / 40), c + a + 4, bout].map(v => +v.toFixed(4)))], xs = [...X.slice(1).reverse().map(v => -v), ...X];
+    const forme = (r, haut) => x => { const d = Math.abs(x) - c; return Math.abs(d) <= a + 1e-3 ? haut + r - Math.sqrt(Math.max(0, r * r - d * d)) : d < 0 ? null : bas; };
+    const berceau = forme(R, creux), bute = forme(R - 5, creux + 5), H = [() => bas, x => bute(x) ?? bute(c - a), x => berceau(x) ?? sommet, () => bas];
+    const ys = [0, 14, 17, 17 + F.prof + .8, 31 + F.prof + .8], P = (x, y, z) => [x + bout, y, z], quad = (p, q, r, s) => { for (const t of [[p, q, r], [p, r, s]]) if (!t.some((v, i) => Math.hypot(...v.map((n, j) => n - t[(i + 1) % 3][j])) < 1e-6)) A.pose(t, 0); };
+    for (let i = 0; i < xs.length - 1; i++) { const x = xs[i], u = xs[i + 1];
+      H.forEach((f, j) => { const y = ys[j], v = ys[j + 1]; quad(P(x, y, f(x)), P(u, y, f(u)), P(u, v, f(u)), P(x, v, f(x))); quad(P(x, v, 0), P(u, v, 0), P(u, y, 0), P(x, y, 0)); });
+      for (let j = 0; j <= H.length; j++) { const f = H[j - 1] || (() => 0), g = H[j] || (() => 0), y = ys[j], hautF = f(x) > g(x) || f(u) > g(u); if (hautF) quad(P(u, y, g(u)), P(x, y, g(x)), P(x, y, f(x)), P(u, y, f(u))); else quad(P(x, y, f(x)), P(u, y, f(u)), P(u, y, g(u)), P(x, y, g(x))); }
+    }
+    H.forEach((f, j) => { const y = ys[j], v = ys[j + 1]; quad(P(-bout, v, 0), P(-bout, y, 0), P(-bout, y, bas), P(-bout, v, bas)); quad(P(bout, y, 0), P(bout, v, 0), P(bout, v, bas), P(bout, y, bas)); });
+    return { tri: A.tri, part: A.part, long: 2 * bout, haut: ys.at(-1), epais: Math.max(...xs.map(H[1])), socle: bas, trait: 3, tourne: true };
+  }
+  const veilleuse = (quoi, o) => { if (quoi === 'facade') return facade(o); const P = quoi === 'coque' ? coque(o.large) : pied(o.large); if (!ferme(P.tri)) throw Error('pièce ouverte'); return P; };
   /* STL binaire, en millimètres */
   function stl(tri) {
     const v = new DataView(new ArrayBuffer(84 + 50 * tri.length)); [..."Le puits de Mimir, runes a imprimer (mm)"].forEach((c, i) => v.setUint8(i, c.charCodeAt(0)));
@@ -269,7 +318,7 @@ const Relief = (() => {
   }
   /* aperçu : vue de trois quarts, éclairée d'en haut à gauche ; deux teintes, celles du socle et du relief */
   function apercu(toile, P, socle, relief) {
-    const x = toile.getContext('2d'), a = P.tourne ? .62 : 0, ca = Math.cos(a), sa = Math.sin(a), ky = P.tourne ? .62 : P.dalle ? .94 : .72, kz = P.tourne ? .78 : P.dalle ? .8 : 1.25, tour = ([p, q, z]) => [p * ca - q * sa, p * sa + q * ca, z], vue = P.debout ? ([q, s, z]) => [q + z * .55, -s + z * .4] : p => { const [q, s, z] = tour(p); return [q, -s * ky - z * kz]; };
+    const x = toile.getContext('2d'), a = P.tourne ? .62 : 0, ca = Math.cos(a), sa = Math.sin(a), ky = P.tourne ? .62 : P.dalle ? .94 : P.creux ? 1 : .72, kz = P.tourne ? .78 : P.dalle ? .8 : P.creux ? 0 : 1.25, tour = ([p, q, z]) => [p * ca - q * sa, p * sa + q * ca, z], vue = P.debout ? ([q, s, z]) => [q + z * .55, -s + z * .4] : p => { const [q, s, z] = tour(p); return [q, -s * ky - z * kz]; };
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const t of P.tri) for (const p of t) { const [u, v] = vue(p); x0 = Math.min(x0, u); x1 = Math.max(x1, u); y0 = Math.min(y0, v); y1 = Math.max(y1, v); }
     const m = 26, e = Math.min((toile.width - 2 * m) / (x1 - x0), (toile.height - 2 * m) / (y1 - y0)), dx = toile.width / 2 - (x0 + x1) / 2 * e, dy = toile.height / 2 - (y0 + y1) / 2 * e;
     x.clearRect(0, 0, toile.width, toile.height); x.lineJoin = 'round';
@@ -281,6 +330,6 @@ const Relief = (() => {
       x.beginPath(); f.t.forEach((p, i) => { const [a, b] = vue(p); x[i ? 'lineTo' : 'moveTo'](dx + a * e, dy + b * e); }); x.closePath(); x.fill(); x.stroke();
     }
   }
-  return { FORMES, piece, cadran, pierre, socle, huit, ferme, stl, apercu };
+  return { FORMES, piece, cadran, pierre, socle, huit, veilleuse, ferme, stl, apercu };
 })();
 if (typeof module !== 'undefined') module.exports = Relief;
