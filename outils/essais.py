@@ -141,7 +141,38 @@ with sync_playwright() as p:
             q.click('#nfeuille')
         d = pathlib.Path(f.value.path()).read_bytes()
         verifie('feuille en PDF', d.startswith(b'%PDF-1.4') and d.endswith(b'%%EOF') and b'/Count 2' in d and d[int(d.split(b'startxref')[1].split()[0]):].startswith(b'xref') and len(d) > 150000 and f.value.suggested_filename.endswith('-2026-12-25.pdf'), f'{len(d)} {f.value.suggested_filename}')
+        # la feuille des petits : trois pages, et les mêmes trente nuits
+        with q.expect_download() as f:
+            q.click('#npetits')
+        d = pathlib.Path(f.value.path()).read_bytes()
+        verifie('feuille des petits', d.startswith(b'%PDF-1.4') and d.endswith(b'%%EOF') and b'/Count 3' in d and len(d) > 200000 and q.evaluate("TEXTES[document.documentElement.lang].nous.petits.fichier") in f.value.suggested_filename, f'{len(d)} {f.value.suggested_filename}')
         q.click('#nous [data-close]')
+        # vrai ou conte ? : dix idées différentes, chacune avec sa réponse et sa source ; l'erreur montre la bonne réponse
+        q.click('#jeub')
+        vues = set()
+        for i in range(10):
+            vues.add(q.inner_text('#jq .enonce'))
+            bon = q.evaluate("t => RECITS.jeu.find(j => j.slice(2).some(x => x[0].replace(/\\s/g, '') === t.replace(/\\s/g, '')))[0]", q.inner_text('#jq .enonce'))
+            q.locator('#jq .choix button').nth(bon if i % 2 else 1 - bon).click()
+            verifie('vrai ou conte', q.locator('#jq .choix button').nth(1 - bon).evaluate("e => e.classList.contains('juste') && e.disabled") and q.locator('#jq .faux').count() == i % 2 and len(q.inner_text('#jq [role=status]')) > 30 and q.locator('#jq a[href^=http][rel=noopener]').count() >= 1, f'{l} {i}')
+            if i < 9:
+                q.click('#jq .go')
+        verifie('dix idées différentes', len(vues) == 10 and 'undefined' not in q.inner_text('#jeu') and q.evaluate("document.querySelector('#jeu').scrollWidth <= document.querySelector('#jeu').clientWidth"), l)
+        q.click('#jq .go')
+        verifie('le jeu recommence', q.locator('#jq .juste').count() == 0 and q.is_visible('#jeu'), l)
+        q.click('#jeu [data-close]')
+        # le récit d'un astre : fermé d'abord, il reste ouvert d'un astre à l'autre, et s'écoute
+        q.evaluate("pick({name: 'Sirius', ly: 8.6, con: 'CMa', mag: -1.44, ci: 0, x: .5, y: .5})")
+        verifie('récit fermé d\'abord', q.locator('#say .lire').count() == 1 and not q.evaluate("document.querySelector('#say .lire').open"), l)
+        q.click('#say .lire summary')
+        q.evaluate('window.__dit.length = 0')
+        q.click('#say .lire .voix')
+        q.wait_for_function("window.__dit.length >= 2 && !document.querySelector('.lu')", timeout=30000)
+        verifie('écouter Sirius', q.evaluate("(() => { const l = document.documentElement.lang, net = t => t.replace(/[\\s\\u00a0]/g, ''); return net(window.__dit.map(x => x[1]).join('')) === net(RECITS.astres.Sirius[1 + ['fr', 'en', 'es'].indexOf(l)]) })()"), l)
+        q.evaluate("pick({name: 'Lune', lit: .9, waxing: false, alt: 30, az: 100, x: .5, y: .5})")
+        verifie('récit suivant', q.locator('#say .lire').count() == 1 and 'Mundilfari' in q.inner_text('#say .lire'), q.inner_text('#say'))
+        # les textes à déplier : surnoms des lunes, vieux textes, études sur le zodiaque
+        verifie('textes à déplier', q.evaluate("['mnoms', 'vieux', 'ztests'].map(i => document.querySelectorAll('#' + i + ' > p:not(.n)').length).join()") == '16,6,3' and not q.evaluate("['mnoms', 'vieux', 'ztests'].some(i => /undefined|null/.test(document.getElementById(i).textContent))"), l)
         # zodiaque : 22 juillet 1984, le Soleil passe du Cancer au Lion dans la journée
         q.click('#zodiac')
         q.fill('#zd', '1984-07-22')
@@ -423,6 +454,12 @@ with sync_playwright() as p:
         r = q.evaluate(ECOUTE, scene)
         print(f"  {nom} : de {r['bas']:.0f} à {r['fort']:.0f} dB, crête {r['haut']:.2f}", flush=True)
         verifie('on entend ' + nom, -58 < r['bas'] and -40 < r['fort'] < -8 and r['haut'] < 1, str(r))
+    # chaque récit appartient à un astre du puits, dans les trois langues, avec une page à lire ; chaque idée du jeu a sa source
+    faux = q.evaluate('''async () => { const d = await (await fetch('ciel.json')).json(), noms = new Set([...d.stars.map(s => s[6]), 'Lune', 'Mercure', 'Vénus', 'Mars', 'Jupiter', 'Saturne']), page = ([n, h]) => n && /^https?:\\/\\//.test(h);
+      return [...Object.entries(RECITS.astres).filter(([n, [s, ...t]]) => !noms.has(n) || t.length !== 3 || !t.every(x => x.length > 60 && x.length < 420) || !s.length || !s.every(page)).map(([n]) => n),
+        ...RECITS.jeu.filter(([v, s, ...t]) => ![0, 1].includes(v) || t.length !== 3 || !t.every(x => x.length === 2 && x[0] && x[1]) || !(typeof s === 'string' ? TEXTES.fr.nous.sujets[s] : page(s))).map(q => q[2][0]), ...RECITS.essaims.length === TEXTES.fr.essaims.length && RECITS.essaims.every(e => e.length === 3) ? [] : ['essaims'],
+        ...d.stars.find(s => s[7] === 'β Phe')[4] === 184.9 ? [] : ['β Phe']] }''')
+    verifie('récits complets', faux == [], str(faux))
     noms = q.evaluate("['Marie','Jean','Louise','Gabriel','Mohamed','Lucía','Emily'].filter(n=>!Prenoms.cherche(n)[0].fr)")
     verifie('prénoms courants', noms == [], str(noms))
     c.close()

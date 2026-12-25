@@ -1,7 +1,8 @@
 """Régénère ciel.json.
 
 Usage : python3 outils/generer-donnees.py hygdata_v41.csv dossier-data-de-d3-celestial
-Sources : https://github.com/astronexus/HYG-Database et https://github.com/ofrohn/d3-celestial
+Sources : HYG Database (la 4.1 est sur https://github.com/astronexus/HYG-Database ; les versions suivantes, sur https://codeberg.org/astronexus/hyg)
+et https://github.com/ofrohn/d3-celestial
 """
 import csv, json, os, sys
 
@@ -34,6 +35,7 @@ Tri:Triángulo TrA:Triángulo_Austral Tuc:Tucán UMa:Osa_Mayor UMi:Osa_Menor Vel
 ES = {k: v.replace("_", " ") for k, v in ES.items()}
 en = {c["id"].rstrip("12"): c["properties"]["en"] for c in lire("constellations.json")}
 stars = []
+DISTANCES = {"β Phe": 184.9}  # inconnue dans la 4.1, donnée par la 4.4 : 56,7 parsecs
 for r in csv.DictReader(open(hyg, encoding="utf-8")):
     if r["id"] == "0" or r["comp_primary"] != r["id"]:
         continue  # ni le Soleil, ni les compagnons d'étoiles doubles
@@ -54,6 +56,8 @@ for r in sorted(faibles, key=lambda r: float(r["mag"])):
     if par_al[int(al * 2)] <= 8:  # les huit plus brillantes par demi-année-lumière
         near.append([round(float(r["ra"]) * 15, 3), round(float(r["dec"]), 3), round(float(r["mag"]), 2), round(float(r["ci"] or 1.5), 2),
                      round(al, 2), r["con"], NOMS.get(r["proper"], r["proper"]), r["gl"].replace("Gl ", "Gliese ")])
+for s in stars:
+    s[4] = s[4] or DISTANCES.get(s[7], 0)
 stars.sort(key=lambda s: s[2])
 lines = {}
 for f in lire("constellations.lines.json"):

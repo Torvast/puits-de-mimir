@@ -19,17 +19,19 @@ Dans les récits nordiques, Odin voulut boire à ce puits, et Mímir, qui le gar
 - Aller à la prochaine éclipse de Lune visible d'ici, par exemple [celle du 31 décembre 2028](https://torvast.github.io/puits-de-mimir/#narbonne-2028-12-31-1752).
 - **Aller à la prochaine éclipse de Soleil** visible d'ici, par exemple [celle du 2 août 2027 à Narbonne](https://torvast.github.io/puits-de-mimir/#narbonne-2027-08-01-1100), qui cachera 74 % du Soleil. Début, maximum et fin sont donnés pour ton lieu. À la totalité, la nuit tombe sur le puits et les runes s'allument, comme [à Reims le 11 août 1999](https://torvast.github.io/puits-de-mimir/#reims-1999-08-11-1226). **Dehors, ne regarde jamais le Soleil sans lunettes d'éclipse ISO 12312-2, ni son reflet dans l'eau.**
 - **Imprimer un prénom en 3D** : porte-clés ou plaque en runes, dans un fichier STL calculé par la page, à trancher sans support.
-- **Savoir ce qui se voit ce soir** : coucher du Soleil, nuit noire, Lune, planètes et étoiles filantes, avec leurs heures ; touche une ligne et le puits y va
+- **Savoir ce qui se voit ce soir** : coucher du Soleil, nuit noire, Lune, planètes et étoiles filantes, avec leurs heures ; touche une ligne et le puits y va. Chaque pluie d'étoiles filantes y dit de quelle comète, ou de quel astéroïde, elle vient.
+- **Écouter ce que l'on racontait des étoiles** : près de soixante astres ont leur récit, grec, arabe, chinois ou nordique, à lire ou à écouter sous leur date, avec la page d'où il vient.
 - **Imprimer un cadran solaire** réglé pour ton lieu : heure d'hiver, heure d'été ou heure solaire, dans un fichier STL. Au sol, il est horizontal presque partout, incliné comme l'axe de la Terre près de l'équateur, retourné dans l'hémisphère sud. Au mur, il suit l'orientation de ta façade.
 - **Se faire rappeler** une éclipse ou une pleine lune : un fichier d'agenda écrit par la page, ou un lien vers Google Agenda qui ne contient que l'événement.
 - **Mettre deux ciels côte à côte** : deux naissances, les faits qui les rapprochent, ce qu'en dit la tradition, et une image à garder.
 - **Lire un prénom** : son sens et son origine, pour 3 408 prénoms (portés par 95 % des enfants nés en France depuis 1900), son écriture en runes, et combien d'enfants l'ont reçu en France. Quand les spécialistes hésitent, le puits le dit ; quand il ne sait pas, il se tait.
 - **Partager en image** l'étoile, la lune ou le ciel affichés, avec le prénom, son sens et les signes si tu les as donnés au puits, chacun avec sa case à décocher : une story (1080 × 1920), un post (1080 × 1350) ou un paysage (1600 × 900), pour Instagram, Facebook ou X.
-- **Retrouver les pleines lunes**, de 1800 à 2050 : lunes rouges, super-lunes, lunes bleues, lune rousse, et quelques-unes restées mémorables. Un appui, et le puits y va.
+- **Retrouver les pleines lunes**, de 1800 à 2050 : lunes rouges, super-lunes, lunes bleues, lune rousse, et quelques-unes restées mémorables. Un appui, et le puits y va. Leurs surnoms y sont expliqués un par un.
 - **Lire « La Lune et nous »** : où en sont les marées au jour affiché, puis ce que les études disent des marées, du sommeil, du cycle menstruel, des naissances, de l'humeur, des accidents, du corps, du jardin et des animaux. Chaque sujet porte son avis (certain, discuté, presque rien, rien trouvé) et mène aux études lues.
-- **Noter ses nuits** : une feuille de deux pages à imprimer, en PDF, dessinée sur l'appareil. La première se remplit sans rien savoir de la Lune ; la seconde donne ses phases, à découvrir à la fin.
-- **Écouter** la leçon du zodiaque et « La Lune et nous » : seulement avec une voix installée sur l'appareil, pour que rien ne parte ailleurs. Sans voix dans la langue de la page, le bouton n'apparaît pas.
-- **Ouvrir le zodiaque** : la roue, les signes, les astres, l'ascendant, le descendant, le milieu du ciel et les maisons, pour l'instant présent ou pour une naissance (jour, mois, heure et lieu), à côté des vraies constellations. Le zodiaque se dessine sur l'eau, et ce ciel se partage par un lien ou une carte. Un onglet « Pour débuter » explique tout pas à pas avec ce même ciel, puis pose trois questions ; l'onglet « Expert » donne le détail, avec la liste des aspects et, autour d'une naissance, le ciel du jour, et chaque mot souligné s'y explique au toucher. L'astrologie y est racontée comme une tradition, pas comme une science.
+- **Noter ses nuits** : une feuille de deux pages à imprimer, en PDF, dessinée sur l'appareil. La première se remplit sans rien savoir de la Lune ; la seconde donne ses phases, à découvrir à la fin. Une autre feuille, pour les enfants, remplace les chiffres par des visages à colorier, avec une image du puits et de la Lune.
+- **Jouer à « Vrai ou conte ? »** : dix idées sur la Lune, tirées au sort parmi dix-huit, chacune expliquée aussitôt, avec sa source. Aucun score.
+- **Écouter** la leçon du zodiaque, « La Lune et nous », les récits et le jeu : seulement avec une voix installée sur l'appareil, pour que rien ne parte ailleurs. Sans voix dans la langue de la page, le bouton n'apparaît pas.
+- **Ouvrir le zodiaque** : la roue, les signes, les astres, l'ascendant, le descendant, le milieu du ciel et les maisons, pour l'instant présent ou pour une naissance (jour, mois, heure et lieu), à côté des vraies constellations. Le zodiaque se dessine sur l'eau, et ce ciel se partage par un lien ou une carte. Un onglet « Pour débuter » explique tout pas à pas avec ce même ciel, puis pose trois questions ; l'onglet « Expert » donne le détail, avec la liste des aspects et, autour d'une naissance, le ciel du jour, et chaque mot souligné s'y explique au toucher. L'astrologie y est racontée comme une tradition, pas comme une science. Trois grandes études qui l'ont mise à l'épreuve sont résumées.
 - Troubler l'eau, plusieurs fois, vers le centre.
 - Réveiller les runes : gravées dans la margelle, éteintes le jour, elles respirent la nuit et s'embrasent quand une onde atteint la pierre. En toucher une dit le mot qu'elle écrit.
 - **Écouter le puits** : un bouton réveille des gouttes, du vent, des oiseaux à l'aube, des grillons les nuits chaudes, des cigales aux après-midi d'été méditerranéens, une chouette, sur une musique de fond qui se coupe à part. L'ambiance commence au premier geste sur la page. « Chant des runes », éteint au départ, ajoute la lyre et fait sonner les étoiles.
@@ -67,7 +69,7 @@ La page suit la langue de ton navigateur ; deux boutons, en bas, passent du fran
 | Lumière sur la pierre | Vient de la vraie direction du Soleil ou de la Lune. Le puits lui-même est imaginaire |
 | Son | Entièrement calculé, comme le ciel : aucun enregistrement. Les bêtes sont imaginées à la manière des vraies |
 | Musique | Originale. Huit runes différentes dans la margelle, huit notes : la mélodie joue *mimiR*, *uþin* et *auka*, avec des variations tirées au hasard. Ce n'est pas une musique viking reconstituée |
-| Runes | Vrai futhark récent, l'alphabet de l'époque viking. Les graphies *mimiR*, *uþin* et *auka* sont plausibles, pas copiées d'une inscription |
+| Runes | Vrai futhark récent, l'alphabet de l'époque viking. La graphie *uþin* se lit sur le fragment de crâne de Ribe (Danemark, vers 725) ; *mimiR* et *auka* sont plausibles, pas copiées d'une inscription |
 | Taille de la Lune, des planètes et du Soleil éclipsé | Très agrandie |
 | Un puits qui reflète tout le ciel | Impossible, évidemment |
 
@@ -91,6 +93,7 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `pierre/` : relief et couleurs du puits, sculptés par `outils/sculpter-pierre.py`
 - `astro.js` : les calculs astronomiques, d'après les éléments de Standish (JPL) et les séries de Meeus
 - `textes.js` : tous les textes, en français, en anglais et en espagnol
+- `recits.js` : les récits des étoiles, les surnoms des lunes, les vieux textes, les études sur le zodiaque et le jeu, avec leurs sources
 - `sons.js` : l'ambiance et la musique, calculées avec Web Audio
 - `zodiaque.js` : les symboles des signes et les vraies constellations le long du chemin du Soleil
 - `prenoms.js` : le dictionnaire des prénoms et leur transcription en runes
@@ -122,7 +125,7 @@ Aucun robot n'écrit le sens d'un prénom : il faut une source et quelqu'un pour
 
 Pour aider, tout est dans [CONTRIBUTING.md](CONTRIBUTING.md). Il manque un prénom ? [Propose-le](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml). Une ville hors de France ? [Propose-la](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml).
 
-Après une modification de `astro.js`, `textes.js`, `sons.js`, `zodiaque.js`, `prenoms.js`, `relief.js`, `ciel.json` ou `pierre/`, augmenter leur numéro `?v=` dans `index.html` et dans `sw.js`, ainsi que le nom du cache.
+Après une modification de `astro.js`, `textes.js`, `recits.js`, `sons.js`, `zodiaque.js`, `prenoms.js`, `relief.js`, `ciel.json` ou `pierre/`, augmenter leur numéro `?v=` dans `index.html` et dans `sw.js`, ainsi que le nom du cache.
 
 ## Vie privée
 

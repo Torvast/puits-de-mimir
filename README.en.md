@@ -25,11 +25,13 @@ In the Norse stories, Odin wanted to drink from this well, and Mímir, who guard
 - **Put two skies side by side**: two births, the facts they share, what tradition says of them, and an image to keep.
 - **Read a first name**: its meaning and origin, for 3,408 names (borne by 95% of the children born in France since 1900), its spelling in runes, and how many children received it in France. When scholars disagree, the well says so; when it does not know, it stays silent.
 - **Share as an image** the star, moon or sky on display, with the name, its meaning and the signs if you gave them to the well, each with its own checkbox: a story (1080 × 1920), a post (1080 × 1350) or a landscape (1600 × 900), for Instagram, Facebook or X.
-- **Find the full moons**, from 1800 to 2050: red moons, supermoons, blue moons, and a few memorable ones. One touch and the well goes there.
+- **Find the full moons**, from 1800 to 2050: red moons, supermoons, blue moons, and a few memorable ones. One touch and the well goes there. Their nicknames are explained one by one.
 - **Read “The Moon and us”**: how the tides stand on the day shown, then what studies say about tides, sleep, the menstrual cycle, births, moods, accidents, the body, the garden and animals. Each subject carries its verdict (certain, debated, next to nothing, nothing found) and leads to the studies read.
-- **Note your nights**: a two-page sheet to print, as a PDF, drawn on the device. The first page is filled in without knowing anything about the Moon; the second gives its phases, to be discovered at the end.
-- **Listen** to the zodiac lesson and to “The Moon and us”: only with a voice installed on the device, so that nothing is sent elsewhere. Without a voice in the language of the page, the button does not appear.
-- **Open the zodiac**: the wheel, signs, planets, ascendant, descendant, midheaven and houses, for the present moment or for a birth (day, month, time and place), beside the real constellations. The zodiac can be drawn on the water, and the sky shared as a link or a card. A “Beginner” tab explains everything step by step with that same sky, then asks three questions; the “Expert” tab gives the detail, with the list of aspects and, around a birth, today's sky, and touching an underlined word there explains it. Astrology is told here as a tradition, not as a science.
+- **Note your nights**: a two-page sheet to print, as a PDF, drawn on the device. The first page is filled in without knowing anything about the Moon; the second gives its phases, to be discovered at the end. Another sheet, for children, replaces the numbers with faces to colour in, along with a picture of the well and the Moon.
+- **Play “Truth or tale?”**: ten ideas about the Moon, drawn from eighteen, each explained at once, with its source. No score.
+- **Hear what people told about the stars**: nearly sixty stars and planets have their tale, Greek, Arabic, Chinese or Norse, to read or listen to under their date, with the page it comes from. Each meteor shower also says which comet or asteroid it comes from.
+- **Listen** to the zodiac lesson, “The Moon and us”, the tales and the game: only with a voice installed on the device, so that nothing is sent elsewhere. Without a voice in the language of the page, the button does not appear.
+- **Open the zodiac**: the wheel, signs, planets, ascendant, descendant, midheaven and houses, for the present moment or for a birth (day, month, time and place), beside the real constellations. The zodiac can be drawn on the water, and the sky shared as a link or a card. A “Beginner” tab explains everything step by step with that same sky, then asks three questions; the “Expert” tab gives the detail, with the list of aspects and, around a birth, today's sky, and touching an underlined word there explains it. Astrology is told here as a tradition, not as a science. Three large studies that put it to the test are summed up.
 - Disturb the water, several times, near the centre.
 - Wake the runes: carved into the rim, dark by day, they breathe at night and flare when a ripple reaches the stone. Touch one to learn the word it spells.
 - **Listen to the well**: a button wakes drops, wind, birds at dawn, crickets on warm nights, cicadas on Mediterranean summer afternoons, an owl, over background music that can be turned off separately. The ambience begins with your first touch on the page. “Rune song”, off at first, adds the lyre and makes the stars ring.
@@ -65,7 +67,7 @@ The page follows your browser's language; two buttons at the bottom switch betwe
 | Light on the stone | Comes from the true direction of the Sun or Moon. The well itself is imaginary |
 | Sound | Entirely computed, like the sky: no recordings. The creatures are imagined, in the manner of real ones |
 | Music | Original. Eight different runes on the rim, eight notes: the melody plays *mimiR*, *uþin* and *auka*, with random variations. It is not a reconstruction of Viking music |
-| Runes | Real Younger Futhark, the alphabet of the Viking Age. The spellings *mimiR*, *uþin* and *auka* are plausible, not copied from an inscription |
+| Runes | Real Younger Futhark, the alphabet of the Viking Age. The spelling *uþin* can be read on the Ribe skull fragment (Denmark, around 725); *mimiR* and *auka* are plausible, not copied from an inscription |
 | Size of the Moon and planets | Greatly enlarged |
 | A well that reflects the whole sky | Impossible, of course |
 
@@ -89,6 +91,7 @@ Without graphics acceleration, the page draws a simpler version of the well.
 - `pierre/`: relief and colours of the well, sculpted by `outils/sculpter-pierre.py`
 - `astro.js`: the astronomy, from Standish's elements (JPL) and Meeus's series
 - `textes.js`: every text, in French, English and Spanish
+- `recits.js`: the star tales, the Moon's nicknames, the old texts, the studies on the zodiac and the game, with their sources
 - `sons.js`: the ambience and music, computed with Web Audio
 - `zodiaque.js`: the symbols of the signs and the real constellations along the Sun's path
 - `prenoms.js`: the dictionary of first names and their spelling in runes
@@ -99,7 +102,7 @@ Without graphics acceleration, the page draws a simpler version of the well.
 - `polices/`: Metamorphous and Alegreya
 - `outils/`: scripts that regenerate `ciel.json`, redo the comparisons, measure the sound and open the page in the Chrome, Firefox and Safari engines
 
-After changing `astro.js`, `textes.js`, `sons.js`, `zodiaque.js`, `prenoms.js`, `relief.js`, `ciel.json` or `pierre/`, raise their `?v=` number in `index.html` and `sw.js`, along with the cache name.
+After changing `astro.js`, `textes.js`, `recits.js`, `sons.js`, `zodiaque.js`, `prenoms.js`, `relief.js`, `ciel.json` or `pierre/`, raise their `?v=` number in `index.html` and `sw.js`, along with the cache name.
 
 ## The robots
 

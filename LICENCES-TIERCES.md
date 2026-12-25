@@ -6,7 +6,8 @@ Dans `ciel.json`, les listes `stars` et `near` (positions, éclats, couleurs, di
 [HYG Database](https://github.com/astronexus/HYG-Database) d'astronexus, sous licence
 [Creative Commons Attribution - Partage dans les mêmes conditions 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).
 Modifications : étoiles invisibles à l'œil nu ou compagnes retirées, distances converties en années-lumière,
-valeurs arrondies, quelques noms francisés. `ciel.json` est partagé sous cette même licence.
+valeurs arrondies, quelques noms francisés, et la distance de β Phoenicis reprise de la version 4.4
+(la base est désormais publiée sur [Codeberg](https://codeberg.org/astronexus/hyg), sous la même licence). `ciel.json` est partagé sous cette même licence.
 
 ## Constellations : d3-celestial
 
@@ -77,3 +78,9 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 ```
+
+## Récits, surnoms des lunes et études : `recits.js`
+
+Les textes sont écrits pour le puits, dans ses trois langues, et partagés sous la licence du projet. Aucun passage n'est
+recopié : les pages citées sous chaque texte (Star Tales d'Ian Ridpath, NASA, l'Edda, musées, revues) ont servi à vérifier
+les faits, et gardent leurs propres droits.
