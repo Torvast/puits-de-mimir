@@ -496,7 +496,7 @@ with sync_playwright() as p:
     q.wait_for_timeout(300)
 
     # deux ciels : une image, des faits, et le puits revient exactement où il était
-    avant = q.inner_text('#when')
+    avant = q.inner_text('#when')  # au présent : « Maintenant » est éteint ; l'heure, elle, peut changer de minute pendant l'essai
     q.click('#twinb')
     q.click('#twf .go')
     verifie('deux ciels, dates manquantes', 'date' in q.inner_text('#twe'))
@@ -506,7 +506,7 @@ with sync_playwright() as p:
     q.click('#twf .go')
     q.wait_for_function("document.querySelector('#tws').naturalWidth===1080", timeout=20000)
     verifie('deux ciels, écart', '3 ans, 6 mois et 18 jours' in q.inner_text('#twl'), q.inner_text('#twl'))
-    verifie('deux ciels, le puits ne bouge pas', q.inner_text('#when') == avant and '1988' not in q.url)
+    verifie('deux ciels, le puits ne bouge pas', q.is_disabled('#now') and q.inner_text('#when')[:-7] == avant[:-7] and '1988' not in q.url, avant + ' | ' + q.inner_text('#when'))
     q.fill('#p2d', '2020-05-05')
     q.click('#twf .go')
     q.wait_for_timeout(500)
