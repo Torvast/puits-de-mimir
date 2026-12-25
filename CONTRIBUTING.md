@@ -6,7 +6,9 @@
 
 Le plus simple : [un prénom](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml) ou [un lieu](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml). Un robot répond, puis quelqu'un relit.
 
-Ces pages sont **publiques** : n'y écris ni nom de famille, ni date de naissance, ni adresse, et rien sur un enfant.
+Sans compte GitHub, écris à <torvast@t-core.fr> : le prénom, son sens, son origine, et où tu l'as lu. En bas de la page, « Proposer un prénom, un lieu, une idée » ouvre ce message déjà préparé.
+
+Les pages de GitHub sont **publiques**. Dans tous les cas, n'écris ni nom de famille, ni date de naissance, ni adresse, et rien sur un enfant.
 
 ## Ajouter soi-même un prénom
 

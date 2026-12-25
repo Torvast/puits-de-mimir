@@ -1,7 +1,7 @@
 """Banc d'essai : ouvre le puits dans un vrai navigateur, le touche un peu partout et écoute ses sons.
 Usage : python3 outils/essais.py [chromium|firefox|webkit]   (pip install playwright, puis playwright install)
 Sort en erreur au premier défaut trouvé, après avoir tout essayé. SPDX-License-Identifier: CC-BY-SA-4.0"""
-import functools, http.server, json, math, os, pathlib, struct, sys, threading, time
+import functools, http.server, json, math, os, pathlib, struct, sys, threading, time, urllib.parse
 from playwright.sync_api import sync_playwright
 
 ICI = pathlib.Path(__file__).resolve().parent.parent
@@ -382,7 +382,10 @@ with sync_playwright() as p:
         q.click('#where')
         q.select_option('#pick', 'tokyo')
         verifie('un lieu de la liste', q.input_value('#place') == 'tokyo' and not q.is_visible('#plc'), l)
-        verifie('proposer', q.locator('.sug').count() == 2 and all('template=' + g + '.yml' in q.locator('.sug').nth(i).get_attribute('href') for i, g in enumerate(('prenom', 'lieu'))), l)
+        git = [a.get_attribute('href') for a in q.locator('.sug[data-g]').all()]
+        verifie('proposer sur GitHub', [h.split('issues/new')[1] for h in git] == ['?template=prenom.yml', '?template=lieu.yml', ''], str(git))
+        mails = [urllib.parse.unquote(a.get_attribute('href')) for a in q.locator('.sug[data-m]').all()]
+        verifie('proposer par courriel', len(mails) == 3 and all(m.startswith('mailto:torvast@t-core.fr?subject=') and '&body=' in m and '\r\n' in m and 'undefined' not in m and 'null' not in m for m in mails), str(mails))
         q.click('#zodiac')
         q.fill('#zn', 'Kevin')
         q.click('#zod2 .go')
@@ -638,12 +641,17 @@ with sync_playwright() as p:
         verifie('la pierre et les noms', q.is_visible('#stele p') and 'Odin' in q.inner_text('#stele p').replace('í', 'i') and 'Torvast' in q.inner_text('.tale small') and 'Claude' in q.inner_text('.tale small') and q.locator('.tale small').count() == 1, l)
         verifie('le reste replié', q.locator('.tale details').count() == 5 and q.locator('.tale details[open]').count() == 0 and not q.is_visible('[data-t=notes]'), l)
         verifie('la pierre est gravée', q.evaluate("(() => { const c = document.querySelector('#stele canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let rouge = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 110 && d[i] - d[i + 1] > 60) rouge++; return rouge })()") > 800, l)
+        clair = "(() => { const c = document.querySelector('#stele canvas'), d = c.getContext('2d').getImageData(c.width * .3 | 0, c.height * .6 | 0, c.width * .4 | 0, 20).data; let t = 0; for (let i = 0; i < d.length; i += 4) t += d[i]; return t / d.length * 4 })()"
+        avant, halo = q.evaluate(clair), q.evaluate("+document.documentElement.style.getPropertyValue('--nuit')")
+        q.evaluate("autre => { goTo(new Date(autre)); moved() }", '2026-07-01T00:00Z' if halo < .5 else '2026-07-01T11:00Z')
+        q.wait_for_timeout(700)
+        verifie('la pierre suit le jour et la nuit', (halo < .5) != (q.evaluate("+document.documentElement.style.getPropertyValue('--nuit')") < .5) and abs(q.evaluate(clair) - avant) > 5, f'{l} {avant} {q.evaluate(clair)}')
         # graver un prénom : quatre couleurs, une image à enregistrer, chaque rune expliquée, rien de gardé
         q.click('#gravb')
         verifie('pierre sans prénom', q.is_visible('#gdit') and not q.is_visible('#gimg') and q.is_disabled('#gsave') and not q.is_visible('#gsigne'), l)
         q.fill('#gnom', 'Michaël')
         q.wait_for_function("!document.querySelector('#gsave').disabled")
-        verifie('runes du prénom', q.locator('#grunes li').count() == 5 and 'maðr' in q.inner_text('#grunes') and q.locator('#gsrc a').count() == 4 and 'undefined' not in q.inner_text('#graver'), q.inner_text('#grunes'))
+        verifie('runes du prénom', q.locator('#grunes li').count() == 5 and 'maðr' in q.inner_text('#grunes') and q.locator('#gsrc a').count() == 5 and 'undefined' not in q.inner_text('#graver'), q.inner_text('#grunes'))
         images = set()
         for i in range(4):
             q.locator('#gcoul button').nth(i).click()
@@ -655,10 +663,22 @@ with sync_playwright() as p:
             q.click('#gsave')
         d = pathlib.Path(f.value.path()).read_bytes()
         verifie('pierre enregistrée', len(images) == 4 and d.startswith(b'\x89PNG') and len(d) > 200000 and f.value.suggested_filename.endswith('-michael.png'), f'{len(d)} {f.value.suggested_filename}')
+        # deux prénoms sur la même pierre : la formule à deux graveurs, sans signe, avec son explication
+        verifie('un seul prénom', not q.is_visible('#gdeux'), l)
+        q.fill('#gnom2', 'Inès')
+        q.wait_for_function("document.querySelector('#gimg').alt.includes('Inès') && !document.querySelector('#gsave').disabled")
+        lien = {'fr': 'Michaël et Inès', 'en': 'Michaël and Inès', 'es': 'Michaël e Inès'}[l]
+        verifie('deux prénoms', lien in q.get_attribute('#gimg', 'alt') and q.is_visible('#gdeux') and 'iuku' in q.inner_text('#gdeux') and not q.is_visible('#gsigne') and q.locator('#grunes li').count() == 7, q.get_attribute('#gimg', 'alt') + ' ' + q.inner_text('#grunes'))
+        with q.expect_download() as f:
+            q.click('#gsave')
+        verifie('pierre à deux', pathlib.Path(f.value.path()).stat().st_size > 200000 and all(m in f.value.suggested_filename for m in ('-michael-', '-ines.png')), f.value.suggested_filename)
+        q.fill('#gnom2', '')
+        q.wait_for_function("document.querySelector('#gdeux').hidden")
+        verifie('lettres prêtes sans rien de saisi', q.evaluate("['prenom', 'lieu', 'idee'].every(k => !/micha|in[eè]s/i.test(decodeURIComponent(lettre(k))))"), l)
         q.fill('#gnom', '李')
         q.wait_for_function("document.querySelector('#gimg').hidden")
         verifie('nom sans rune', q.is_disabled('#gsave') and not q.is_visible('#gtout') and len(q.inner_text('#gdit')) > 30, q.inner_text('#gdit'))
-        verifie('prénoms composés', q.evaluate("[motsDe('Jean-Baptiste').length, motsDe('  Anne  Marie ').length, motsDe(\"D'Artagnan\").length, motsDe('12 !').length].join()") == '2,2,1,0' and q.evaluate("['rouge', 'bleu', 'ocre', 'blanc'].every(k => imagePierre('Anne-Marguerite Bartholoméa Zoé', k, 3).width === 1080)"), l)
+        verifie('prénoms composés', q.evaluate("[motsDe('Jean-Baptiste').length, motsDe('  Anne  Marie ').length, motsDe(\"D'Artagnan\").length, motsDe('12 !').length].join()") == '2,2,1,0' and q.evaluate("['rouge', 'bleu', 'ocre', 'blanc'].every(k => imagePierre(['Anne-Marguerite Bartholoméa Zoé'], k, 3).width === 1080 && imagePierre(['Anne-Marguerite Bartholoméa Zoé', 'Jean-Christophe Maximilien'], k, null).width === 1080)"), l)
         verifie('prénom oublié', q.evaluate("!Object.values(localStorage).join().toLowerCase().includes('micha') && !location.href.toLowerCase().includes('micha')") and q.evaluate("document.querySelector('#graver').scrollWidth <= document.querySelector('#graver').clientWidth"), l)
         q.click('#graver [data-close]')
         for i in range(5):

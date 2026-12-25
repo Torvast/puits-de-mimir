@@ -35,7 +35,8 @@ Tri:Triángulo TrA:Triángulo_Austral Tuc:Tucán UMa:Osa_Mayor UMi:Osa_Menor Vel
 ES = {k: v.replace("_", " ") for k, v in ES.items()}
 en = {c["id"].rstrip("12"): c["properties"]["en"] for c in lire("constellations.json")}
 stars = []
-DISTANCES = {"β Phe": 184.9}  # inconnue dans la 4.1, donnée par la 4.4 : 56,7 parsecs
+# β Phe : inconnue dans la 4.1, donnée par la 4.4 (56,7 parsecs) ; α Cyg (Deneb) : 622 parsecs, étude de 2026 fondée sur Gaia
+DISTANCES = {"β Phe": 184.9, "α Cyg": 2029}
 for r in csv.DictReader(open(hyg, encoding="utf-8")):
     if r["id"] == "0" or r["comp_primary"] != r["id"]:
         continue  # ni le Soleil, ni les compagnons d'étoiles doubles

@@ -6,7 +6,8 @@ Dans `ciel.json`, les listes `stars` et `near` (positions, éclats, couleurs, di
 [HYG Database](https://github.com/astronexus/HYG-Database) d'astronexus, sous licence
 [Creative Commons Attribution - Partage dans les mêmes conditions 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).
 Modifications : étoiles invisibles à l'œil nu ou compagnes retirées, distances converties en années-lumière,
-valeurs arrondies, quelques noms francisés, et la distance de β Phoenicis reprise de la version 4.4
+valeurs arrondies, quelques noms francisés, la distance de β Phoenicis reprise de la version 4.4, et celle de Deneb
+d'une [étude de 2026](https://www.mdpi.com/2075-4434/14/5/87) fondée sur le satellite Gaia
 (la base est désormais publiée sur [Codeberg](https://codeberg.org/astronexus/hyg), sous la même licence). `ciel.json` est partagé sous cette même licence.
 
 ## Constellations : d3-celestial

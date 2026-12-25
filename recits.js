@@ -82,10 +82,10 @@ const RECITS = (() => {
       "« La bouche du poisson », en arabe : le Poisson austral y boit toute l'eau que verse le Verseau. Les Bédouins y voyaient une autruche, et d'autres Arabes une grenouille.",
       '“The fish’s mouth”, in Arabic: there the Southern Fish drinks all the water poured by Aquarius. The Bedouin saw an ostrich in it, and other Arabs a frog.',
       '«La boca del pez», en árabe: ahí el Pez Austral bebe toda el agua que vierte Acuario. Los beduinos veían en ella un avestruz, y otros árabes una rana.'],
-    Deneb: [[st('cygnus')],
-      "« La queue », en arabe : celle du Cygne, que les Arabes voyaient en poule. De toutes les étoiles les plus brillantes du ciel, c'est la plus lointaine, à 1 400 années-lumière environ. Pour se voir d'aussi loin, il faut qu'elle soit immense.",
-      '“The tail”, in Arabic: that of the Swan, which the Arabs saw as a hen. Of all the brightest stars in the sky it is the most distant, about 1,400 light-years away. To be seen from so far, it has to be immense.',
-      '«La cola», en árabe: la del Cisne, que los árabes veían como una gallina. De todas las estrellas más brillantes del cielo es la más lejana, a unos 1400 años luz. Para verse desde tan lejos tiene que ser inmensa.'],
+    Deneb: [[st('cygnus'), ['Wikipedia', W + 'Deneb']],
+      "« La queue », en arabe : celle du Cygne, que les Arabes voyaient en poule. De toutes les étoiles les plus brillantes du ciel, c'est la plus lointaine : environ 2 000 années-lumière, selon une étude de 2026. Les mesures d'avant allaient de 1 400 à 2 600. Pour se voir d'aussi loin, il faut qu'elle soit immense.",
+      '“The tail”, in Arabic: that of the Swan, which the Arabs saw as a hen. Of all the brightest stars in the sky it is the most distant: about 2,000 light-years, according to a 2026 study. Earlier measurements ranged from 1,400 to 2,600. To be seen from so far, it has to be immense.',
+      '«La cola», en árabe: la del Cisne, que los árabes veían como una gallina. De todas las estrellas más brillantes del cielo es la más lejana: unos 2000 años luz, según un estudio de 2026. Las medidas anteriores iban de 1400 a 2600. Para verse desde tan lejos tiene que ser inmensa.'],
     'Régulus': [[st('leo')],
       "« Petit roi », en latin. Elle bat à la place du cœur du Lion, celui de Némée, qu'aucune arme ne blessait et qu'Héraclès dut étouffer dans ses bras. En Chine, elle appartient au Dragon jaune.",
       '“Little king”, in Latin. It beats where the heart of the Lion is, the one of Nemea, which no weapon could wound and which Heracles had to strangle with his arms. In China it belongs to the Yellow Dragon.',
@@ -628,7 +628,7 @@ const RECITS = (() => {
      Contrôle : outils/essais.py recalcule chaque rayon d'après l'éclat, la couleur et la distance de ciel.json */
   const X = 'https://arxiv.org/abs/', npoi = ['Baines 2025', X + '2506.02912'], w = p => ['Wikipedia', W + p];
   const tailles = {
-    Pollux: [8.97, npoi], Procyon: [2.05, npoi], Dubhe: [27.3, npoi], 'Étoile Polaire': [46.8, npoi], 'Régulus': [4.2, npoi], 'Véga': [2.67, npoi], Deneb: [117, npoi], 'Altaïr': [1.8, npoi], Rasalhague: [2.8, npoi], Enif: [183, npoi], Hamal: [14.5, npoi], Mirfak: [53, npoi], Markab: [5, npoi],
+    Pollux: [8.97, npoi], Procyon: [2.05, npoi], Dubhe: [27.3, npoi], 'Étoile Polaire': [46.8, npoi], 'Régulus': [4.2, npoi], 'Véga': [2.67, npoi], Deneb: [140, w('Deneb')], 'Altaïr': [1.8, npoi], Rasalhague: [2.8, npoi], Enif: [183, npoi], Hamal: [14.5, npoi], Mirfak: [53, npoi], Markab: [5, npoi],
     Rigel: [74, ['Baines 2018', X + '1712.08109']], 'Bételgeuse': [764, ['Joyce 2020', X + '2006.09837']], Capella: [11.9, ['Torres 2009', X + '0906.0977'], true], 'Alpha du Centaure': [1.22, ['Kervella 2017', X + '1610.06185'], true], Canopus: [73, ['Domiciano de Souza 2021', X + '2109.07153']],
     Sirius: [1.71, w('Sirius')], Arcturus: [25.4, w('Arcturus')], 'Aldébaran': [45, w('Aldebaran')], Spica: [7.5, w('Spica'), true], Thuban: [4.9, w('Thuban'), true], Alnilam: [30, w('Alnilam')], Eltanin: [52, w('Gamma_Draconis')], Mizar: [2.4, w('Mizar'), true], Alcyone: [9, w('Alcyone_(star)')], Algol: [2.7, w('Algol'), true], 'Antarès': [680, w('Antares')],
     Albireo: [59, w('Albireo'), true], Fomalhaut: [1.84, w('Fomalhaut')], Acrux: [6.8, w('Acrux'), true], Achernar: [8, w('Achernar')], Kochab: [44, w('Beta_Ursae_Minoris')], Alpheratz: [3, w('Alpheratz')], Alphecca: [3.1, w('Alpha_Coronae_Borealis'), true], Diphda: [17.5, w('Beta_Ceti')],
