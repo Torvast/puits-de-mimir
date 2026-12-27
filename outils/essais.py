@@ -158,6 +158,19 @@ ECOUTE = """async ([alt, ete, cigales, musique]) => {
   for (let s = 1; s < 20; s++) { let e = 0; for (let v = 0; v < 2; v++) { const x = b.getChannelData(v); for (let i = s * 44100; i < (s + 1) * 44100; i++) { e += x[i] * x[i]; if (!(Math.abs(x[i]) <= haut)) haut = Math.abs(x[i]) } } r.push(10 * Math.log10(e / 88200 + 1e-12)) }
   return { haut, bas: Math.min(...r), fort: Math.max(...r) } }"""
 
+# les voix du puits, hors ligne : un chuchotement, un chant d'hommes, un chant de femmes, puis la même chose option éteinte
+CHUCHOTE = """async () => {
+  const O = window.OfflineAudioContext || window.webkitOfflineAudioContext, joue = async (oui, f) => {
+    const c = new O(2, 32000 * 24, 32000), j = Sons.instrument(c); j.sortie.gain.value = 1; j.esprits(oui); const d = f(j), x = (await c.startRendering()).getChannelData(0);
+    let haut = 0, fin = 0, somme = 0; for (let i = 0; i < x.length; i++) { const v = Math.abs(x[i]); if (!(v <= haut)) haut = v; if (i < d * 32000) somme += v * v; if (i > (d + 5.5) * 32000 && v > fin) fin = v }
+    return { d, haut, fin, db: 10 * Math.log10(somme / d / 32000 + 1e-12) } };
+  const chant = aigu => j => j.choeur(.2, Sons.CHANTS[0], { aigu });
+  return { sons: [await joue(true, j => j.murmure(.2, 0)), await joue(true, chant(false)), await joue(true, chant(true))], muet: (await joue(false, chant(false))).haut,
+    syllabes: Sons.CHANTS.flat().every(([t, air]) => Sons.dicte(t).filter(x => x.v && !x.glisse).length === air.split(' ').length), vers: [...Sons.VERS.flat(), Sons.REFRAIN, ...Sons.CHANTS.flat().map(l => l[0])] } }"""
+# les vers tels que les donne Guðni Jónsson (heimskringla.no, pages lues le 27 décembre 2026)
+NORROIS = """Allt veit ek, Óðinn, hvar þú auga falt, í inum mæra Mímisbrunni. Rúnar munt þú finna ok ráðna stafi, mjök stóra stafi, mjök stinna stafi, Ask veit ek standa, heitir Yggdrasill, stendr æ yfir grænn Urðarbrunni.
+ Drekkr mjöð Mímir morgun hverjan af veði Valföðrs. Vituð ér enn - eða hvat? Veistu, hvé rísta skal? Veistu, hvé ráða skal? Hljóðs bið ek allar helgar kindir,"""
+
 # une voix de l'appareil jouée à blanc : les navigateurs d'essai n'en ont pas toujours ; __enligne la fait passer pour une voix distante
 VOIX = """(() => { const dit = window.__dit = []; let attente = [];
   const s = { getVoices: () => ['fr-FR', 'en-GB', 'es-ES'].map(lang => ({ lang, name: lang, localService: !window.__enligne })), addEventListener() {},
@@ -224,9 +237,11 @@ with sync_playwright() as p:
             q.wait_for_timeout(100)
         print(f'  {l} : son réveillé {time.time() - debut:.1f} s après les gestes' if q.is_visible('#mus') else f'  {l} : son en attente', flush=True)
         if q.is_visible('#mus'):
-            verifie('réglages du son', q.get_attribute('#mus', 'aria-pressed') == 'true' and q.get_attribute('#run', 'aria-pressed') == 'false', l)
+            verifie('réglages du son', q.get_attribute('#mus', 'aria-pressed') == 'true' and q.get_attribute('#run', 'aria-pressed') == q.get_attribute('#voi', 'aria-pressed') == 'false', l)
             q.click('#mus')
             q.click('#run')
+            q.click('#voi')
+            verifie('voix du puits demandées', q.get_attribute('#voi', 'aria-pressed') == 'true' and q.evaluate("localStorage['puits-voix']") == 'oui', l)
             verifie('son réglé', q.get_attribute('#mus', 'aria-pressed') == 'false' and q.get_attribute('#run', 'aria-pressed') == 'true', l)
         else:
             verifie('son réveillé par un geste', not os.environ.get('CI'), l)
@@ -235,7 +250,7 @@ with sync_playwright() as p:
             q.mouse.click(b['x'] + b['width'] * (.3 + .035 * i), b['y'] + b['height'] * (.35 + .03 * (i * 5 % 11)))
         if q.is_visible('#mus'):
             q.click('#snd')
-            verifie('son coupé', not q.is_visible('#mus') and q.evaluate("localStorage['puits-son']") == 'non', l)
+            verifie('son coupé', not q.is_visible('#mus') and not q.is_visible('#voi') and q.evaluate("localStorage['puits-son']") == 'non', l)
         # pleines lunes : l'année, les rouges, les mémorables, et le saut vers l'une d'elles
         q.click('#moons')
         verifie('treize pleines lunes en 2026', q.locator('#mrows .row').count() == 13, l)
@@ -808,6 +823,10 @@ with sync_playwright() as p:
     verifie('position jamais écrite', '"puits-lieu":"ici"' in garde and '43.1' not in garde, garde)
     c.close()
     c, q = ouvre('#narbonne-2026-12-24-2300')
+    r = q.evaluate(CHUCHOTE); lettres = lambda t: re.sub(r'[^a-zà-öø-ÿ]+', ' ', t.lower()).strip()
+    verifie('voix du puits', all(.02 < x['haut'] < .5 and -52 < x['db'] < -30 and 5 < x['d'] < 19 and x['fin'] < .003 for x in r['sons']), r['sons'])
+    verifie('voix du puits éteintes', r['muet'] == 0, r['muet'])
+    verifie('vers en vieux norrois', r['syllabes'] and len(r['vers']) == 23 and all(lettres(v) in lettres(NORROIS) for v in r['vers']), [v for v in r['vers'] if lettres(v) not in lettres(NORROIS)])
     for nom, scene in {'nuit d\'hiver': [-40, 0, False, True], 'nuit d\'été': [-20, .67, False, True], 'aube': [4, .45, False, False], 'midi d\'été': [60, .67, True, True]}.items():
         r = q.evaluate(ECOUTE, scene)
         print(f"  {nom} : de {r['bas']:.0f} à {r['fort']:.0f} dB, crête {r['haut']:.2f}", flush=True)
