@@ -16,8 +16,8 @@ const regle = [
 const M = /<meta http-equiv="Content-Security-Policy" content="([^"]*)">/, lue = M.exec(page);
 const defauts = [];
 {
-  const P = /^<link rel="preload".*$/m, ciel = /fetch\('(ciel\.json[^']*)'\)/.exec(page)[1];
-  const avance = [...page.matchAll(/<script src="([^"]+)"/g)].map(([, u]) => `<link rel="preload" as="script" href="${u}">`).join('') + `<link rel="preload" as="fetch" crossorigin href="${ciel}">`;
+  const P = /^<link rel="preload".*$/m;
+  const avance = [...page.matchAll(/<script src="([^"]+)"/g)].map(([, u]) => `<link rel="preload" as="script" href="${u}">`).join('');
   if (P.exec(page)?.[0] !== avance) {
     if (ecrire && P.test(page)) { page = page.replace(P, () => avance); writeFileSync(F, page); console.log('liste des fichiers chargés en avance recopiée') }
     else defauts.push('la ligne « preload » ne nomme plus les bons fichiers : lancer node outils/verifier-csp.mjs --ecrire');

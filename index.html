@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-RR+gZv1yHzdb1MrKsdnfGnQ/jFffoFELgXqf/im0S5c=' 'sha256-IRCJt99uG6gAPAt74SVU1dwY2hJi+nGMUnav2q+RtGs='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-fyEvBMpiIogfVFO6eMso28hV8zaed8YQgTpYH9Kood8=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-LF1CcpC/KTH80/bG8T+qRvZJ7YZRT08y3VV2r3qVP7I='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<link rel="preload" as="script" href="astro.js?v=8"><link rel="preload" as="script" href="textes.js?v=40"><link rel="preload" as="script" href="recits.js?v=9"><link rel="preload" as="script" href="sons.js?v=5"><link rel="preload" as="script" href="zodiaque.js?v=2"><link rel="preload" as="script" href="prenoms.js?v=7"><link rel="preload" as="fetch" crossorigin href="ciel.json?v=6">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-KSTXm14Plsw2zNVXJfabCn7fWoLNl6UV+rHfB7eXdRE=' 'sha256-/Z/hPIHguetlo/aNe5IGN8jbOWTHmIhYG73C4+59gbQ='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-fyEvBMpiIogfVFO6eMso28hV8zaed8YQgTpYH9Kood8=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-LF1CcpC/KTH80/bG8T+qRvZJ7YZRT08y3VV2r3qVP7I='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="preload" as="script" href="astro.js?v=8"><link rel="preload" as="script" href="textes.js?v=40"><link rel="preload" as="script" href="recits.js?v=9"><link rel="preload" as="script" href="sons.js?v=5"><link rel="preload" as="script" href="zodiaque.js?v=2"><link rel="preload" as="script" href="prenoms.js?v=7">
 <title>Le puits de Mímir</title>
 <meta name="description" content="Un puits de pierre dont l'eau reflète le vrai ciel, calculé en direct. Touche une étoile pour savoir en quelle année sa lumière est partie, ou donne une date au puits pour lire le ciel d'une naissance.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -41,7 +41,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--moss);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>{const h=new Date().getHours();if(h>8&&h<17&&!location.hash)document.documentElement.classList.add('jour')}</script>
+<script>
+/* le catalogue des étoiles part tout de suite, avant les scripts ; changer v à chaque nouveau catalogue : les navigateurs gardent l'ancien */
+const CATALOGUE=fetch('ciel.json?v=6').then(r=>r.json());CATALOGUE.catch(()=>{});
+{const h=new Date().getHours();if(h>8&&h<17&&!location.hash)document.documentElement.classList.add('jour')}</script>
 </head>
 <body>
 <style>
@@ -2752,8 +2755,7 @@ let parti=0; const auPresent=()=>{const long=parti&&Date.now()-parti>108e5;parti
 document.addEventListener('visibilitychange',()=>{if(document.hidden)parti=Date.now();else auPresent()});
 addEventListener('pageshow',e=>{if(e.persisted)auPresent()});
 drawSky(); welcome(); requestAnimationFrame(frame);
-fetch('ciel.json?v=6') /* changer v à chaque nouveau catalogue : les navigateurs gardent l'ancien */
-  .then(r=>r.json()).then(d=>{
+CATALOGUE.then(d=>{
   const star=([ra,dec,mag,ci,ly,con,name,des],id)=>({id,ra,dec,mag,ci,ly,con,name,des});
   S=d.stars.map(star); NEAR=d.near.map((s,i)=>({...star(s,'n'+i),faint:true})); L=d.lines; CON={fr:d.con,en:d.en,es:d.es}; drawSky();
   if(!follow()&&!sel) welcome();
