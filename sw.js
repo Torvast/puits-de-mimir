@@ -1,6 +1,6 @@
 /* Hors-ligne : le réseau d'abord, pour avoir toujours la dernière version, et la copie gardée s'il manque ou traîne. */
-const CACHE = 'puits-63e3d075';
-const FICHIERS = ['./', 'astro.js?v=f33dfd34', 'textes.js?v=569a24c7', 'recits.js?v=3b85bed2', 'sons.js?v=12cfae63', 'zodiaque.js?v=30cb5807', 'prenoms.js?v=b3cd0357', 'histoires.js?v=5ad531f3', 'earcut.js?v=7a10682e', 'relief.js?v=a93a80c2', 'ciel.json?v=4717491f', 'manifest.webmanifest', 'icone.svg', 'icone-192.png', 'pierre/relief.webp?v=7bf87968', 'pierre/couleur.webp?v=7bf87968', ...['lune', 'venus', 'mercure', 'mars', 'jupiter', 'saturne'].map(n => `astres/${n}.webp?v=be55c965`),
+const CACHE = 'puits-50f10194';
+const FICHIERS = ['./', 'astro.js?v=f33dfd34', 'textes.js?v=569a24c7', 'recits.js?v=3b85bed2', 'sons.js?v=12cfae63', 'zodiaque.js?v=30cb5807', 'prenoms.js?v=b3cd0357', 'histoires.js?v=a41d2901', 'earcut.js?v=7a10682e', 'relief.js?v=a93a80c2', 'ciel.json?v=4717491f', 'manifest.webmanifest', 'icone.svg', 'icone-192.png', 'pierre/relief.webp?v=7bf87968', 'pierre/couleur.webp?v=7bf87968', ...['lune', 'venus', 'mercure', 'mars', 'jupiter', 'saturne'].map(n => `astres/${n}.webp?v=be55c965`),
   ...['metamorphous-latin-400', 'alegreya-latin-400', 'alegreya-latin-600', 'alegreya-greek-400', 'alegreya-greek-600'].map(n => `polices/${n}-normal.woff2`)];
 
 /* Tout ou rien. Pendant une mise en ligne, le serveur peut donner la nouvelle page et un ancien fichier : « ?v= » est l'empreinte du fichier, on la refait ici.
