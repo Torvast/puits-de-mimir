@@ -539,7 +539,7 @@ with sync_playwright() as p:
     verifie('écriture voisine', 'Constantin' in (q.text_content('#who .histoire') or '') and 'Cyrille' in q.inner_text('#who summary'))
     faux = q.evaluate('''async () => { const faux = [], tour = () => new Promise(ok => setTimeout(ok)); for (const n in HISTOIRES.textes) { document.querySelector('#zn').value = n; document.querySelector('#zod2 .go').click(); await tour();
       const h = document.querySelector('#who .histoire'), [sources, texte] = HISTOIRES.textes[n]; if (h) h.open = true;
-      if (!h || !h.textContent.includes(n) || h.querySelectorAll('strong').length !== texte.length || h.querySelectorAll('a').length !== sources.length || h.scrollWidth > h.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth) faux.push(n) } return faux }''')
+      if (!h || !h.textContent.includes(n) || h.querySelectorAll('strong').length !== texte.length || h.querySelectorAll('a').length !== sources.length || getComputedStyle(h.querySelector('a')).color === 'rgb(0, 0, 238)' || h.scrollWidth > h.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth) faux.push(n) } return faux }''')
     verifie('toutes les histoires', faux == [], str(faux))
     c.close()
 
