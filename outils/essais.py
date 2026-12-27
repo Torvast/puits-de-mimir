@@ -164,7 +164,7 @@ CHUCHOTE = """async () => {
     const c = new O(2, 32000 * 24, 32000); await Sons.prepare(c); const j = Sons.instrument(c); j.sortie.gain.value = 1; j.esprits(oui); const d = f(j), x = (await c.startRendering()).getChannelData(0);
     let haut = 0, fin = 0, somme = 0; for (let i = 0; i < x.length; i++) { const v = Math.abs(x[i]); if (!(v <= haut)) haut = v; if (i < d * 32000) somme += v * v; if (i > (d + 5.5) * 32000 && v > fin) fin = v }
     return { d, haut, fin, db: 10 * Math.log10(somme / d / 32000 + 1e-12) } };
-  const seul = oui => j => { j.scene({ alt: -30, montant: false, ete: 0, cigales: false, eclipse: 0 }); j.musique(true); j.ambiance(false); j.esprits(oui); j.ecrire(24); return 18 }, bandes = Object.values(Sons.PRISES), lignes = Sons.VERS.flat().length + 1;
+  const seul = oui => j => { j.scene({ alt: -30, montant: false, ete: 0, cigales: false, eclipse: 0 }); j.musique(false); j.nature(false); j.esprits(oui); j.ecrire(24); return 18 }, bandes = Object.values(Sons.PRISES), lignes = Sons.VERS.flat().length + 1;
   return { sons: [await joue(true, j => j.murmure(.2, 0)), await joue(true, j => j.murmure(.2, 1)), await joue(true, j => j.choeur(.2, 0))], muet: (await joue(false, j => j.choeur(.2, 0))).haut, seules: (await joue(true, seul(true))).haut, rien: (await joue(false, seul(false))).haut,
     table: Sons.PRISES.souffles.length === 2 * lignes && Sons.PRISES.chants.length === Sons.CHANTS.length && bandes.every(l => l.every(([a, d], i) => d > .8 && (!i || a > l[i - 1][0] + l[i - 1][1] + .3))),
     vers: [...Sons.VERS.flat(), Sons.REFRAIN, ...Sons.CHANTS.flat().map(l => l[0])] } }"""
@@ -238,11 +238,12 @@ with sync_playwright() as p:
             q.wait_for_timeout(100)
         print(f'  {l} : son réveillé {time.time() - debut:.1f} s après les gestes' if q.is_visible('#mus') else f'  {l} : son en attente', flush=True)
         if q.is_visible('#mus'):
-            verifie('réglages du son', q.get_attribute('#mus', 'aria-pressed') == 'true' and q.get_attribute('#run', 'aria-pressed') == q.get_attribute('#voi', 'aria-pressed') == 'false', l)
+            verifie('réglages du son', [q.get_attribute(b, 'aria-pressed') for b in ('#nat', '#mus', '#voi', '#run')] == ['true', 'true', 'true', 'false'], l)
             q.click('#mus')
             q.click('#run')
             q.click('#voi')
-            verifie('voix du puits demandées', q.get_attribute('#voi', 'aria-pressed') == 'true' and q.evaluate("localStorage['puits-voix']") == 'oui', l)
+            q.click('#nat')
+            verifie('voix et ambiance coupées à part', q.get_attribute('#voi', 'aria-pressed') == q.get_attribute('#nat', 'aria-pressed') == 'false' and q.evaluate("[localStorage['puits-voix'], localStorage['puits-nature']]") == ['non', 'non'], l)
             verifie('son réglé', q.get_attribute('#mus', 'aria-pressed') == 'false' and q.get_attribute('#run', 'aria-pressed') == 'true', l)
         else:
             verifie('son réveillé par un geste', not os.environ.get('CI'), l)
@@ -251,10 +252,7 @@ with sync_playwright() as p:
             q.mouse.click(b['x'] + b['width'] * (.3 + .035 * i), b['y'] + b['height'] * (.35 + .03 * (i * 5 % 11)))
         if q.is_visible('#mus'):
             q.click('#snd')
-            verifie('son coupé', not q.is_visible('#mus') and q.evaluate("localStorage['puits-son']") == 'non', l)
-            verifie('voix du puits sans l\'ambiance', q.is_visible('#voi') and q.evaluate('[Sons.sonne, Sons.parle]') == [False, True], l)
-            q.click('#voi')
-            verifie('voix du puits coupées', q.evaluate('[Sons.sonne, Sons.parle]') == [False, False] and q.get_attribute('#voi', 'aria-pressed') == 'false', l)
+            verifie('son coupé', not any(q.is_visible(b) for b in ('#nat', '#mus', '#run', '#voi')) and q.evaluate("localStorage['puits-son']") == 'non', l)
         # pleines lunes : l'année, les rouges, les mémorables, et le saut vers l'une d'elles
         q.click('#moons')
         verifie('treize pleines lunes en 2026', q.locator('#mrows .row').count() == 13, l)

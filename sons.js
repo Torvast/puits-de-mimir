@@ -1,7 +1,7 @@
 /* L'ambiance du puits, entièrement calculée (Web Audio) : aucun enregistrement, aucun échantillon. Seules les voix, en option, viennent de deux fichiers.
    La mélodie, ce sont les runes de la margelle : huit runes différentes, huit notes. Les trois mots gravés se chantent donc.
-   L'ambiance démarre au premier geste sur la page : les navigateurs refusent plus tôt. Le chant des runes et des étoiles attend qu'on le demande, les voix du puits aussi.
-   Sons.possible, .allume(), .eteint(), .sonne, .musique(oui), .runes(oui), .voix(oui), .baisse(oui), .scene({…}), .goutte(x, k), .etoile(ci), .mot(n), .surChant(f), .surEtat(f)
+   L'ambiance démarre au premier geste sur la page : les navigateurs refusent plus tôt. Le chant des runes et des étoiles attend qu'on le demande.
+   Sons.possible, .allume(), .eteint(), .sonne, .musique(oui), .runes(oui), .nature(oui), .voix(oui), .baisse(oui), .scene({…}), .goutte(x, k), .etoile(ci), .mot(n), .surChant(f), .surEtat(f)
    La mélodie d'un ciel : .partition(ciels), .compose(partition), .joue(son, fini), .wav(son), .bande(partition)
    © 2026 Torvast. SPDX-License-Identifier: CC-BY-SA-4.0 */
 {
@@ -97,8 +97,8 @@ function instrument(c, chante = () => {}) {
   const lire = (b, vers, t, vitesse = 1, boucle = false) => { const s = c.createBufferSource(); s.buffer = b; s.playbackRate.value = vitesse; s.loop = boucle; s.connect(vers); s.start(t); return s };
 
   /* sortie : un limiteur doux, puis le volume général */
-  const sortie = gain(c.destination, 0), ambiance = gain(sortie), limite = c.createDynamicsCompressor();
-  limite.threshold.value = -16; limite.knee.value = 12; limite.ratio.value = 5; limite.attack.value = .006; limite.release.value = .3; limite.connect(ambiance); // tout passe par là, sauf les voix du puits
+  const sortie = gain(c.destination, 0), limite = c.createDynamicsCompressor();
+  limite.threshold.value = -16; limite.knee.value = 12; limite.ratio.value = 5; limite.attack.value = .006; limite.release.value = .3; limite.connect(sortie); // tout passe par là, sauf les voix du puits
   const nature = gain(limite, 1.6), chant = gain(limite, 1.15);
   /* l'écho du puits : quelques rebonds serrés sur la pierre, puis une queue sombre */
   const echo = c.createConvolver();
@@ -107,7 +107,7 @@ function instrument(c, chante = () => {}) {
     for (const d of [.011, .019, .027, .041]) x[Math.round((d + hasard(0, .003)) * sr)] += hasard(.5, .9);
   }, 2);
   echo.connect(limite);
-  const envoi = (n, v) => n.connect(gain(echo, v));
+  const brume = gain(echo), envoi = (n, v, vers = echo) => n.connect(gain(vers, v)); // brume : l'écho de la nature, qui se coupe avec elle
 
   /* ---- sons courts ---- */
   const enveloppe = (p, t, pts) => { p.setValueAtTime(0, t); for (const [d, v] of pts) p.linearRampToValueAtTime(v, t + d) };
@@ -115,13 +115,13 @@ function instrument(c, chante = () => {}) {
     const o = c.createOscillator(), g = gain(vers, 0); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d);
     enveloppe(g.gain, t, [[Math.min(.012, d * .25), v], [d * .7, v * .7], [d, 0]]); o.connect(g); o.start(t); o.stop(t + d + .02);
   };
-  const place = (p, loin, v = 1) => { const g = gain(nature, v * (1 - loin * .7)); envoi(g, .25 + loin * .6); return cote(g, p) };
+  const place = (p, loin, v = 1) => { const g = gain(nature, v * (1 - loin * .7)); envoi(g, .25 + loin * .6, brume); return cote(g, p) };
   const bulle = (vers, t, f, d, v) => { // une goutte sonne surtout par la bulle qu'elle enferme : un son bref qui monte
     const o = c.createOscillator(), g = gain(vers, 0); o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.75, t + d);
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .003); g.gain.exponentialRampToValueAtTime(v * .001, t + d); o.connect(g); o.start(t); o.stop(t + d + .02);
   };
   const goutte = (t, pan = 0, k = .4) => {
-    const g = gain(nature, .55), p = cote(g, pan * .7), f = hasard(620, 1150) / (1 + k * .55); envoi(g, .9);
+    const g = gain(nature, .55), p = cote(g, pan * .7), f = hasard(620, 1150) / (1 + k * .55); envoi(g, .9, brume);
     bulle(p, t, f, .09 + k * .05, .1 + .13 * k); bulle(p, t + hasard(.03, .07), f * hasard(1.4, 1.9), .06, .035 + .05 * k);
     if (k > 1) { bulle(p, t, f * .42, .17, .22); bulle(p, t + hasard(.11, .17), f * 2.3, .05, .05) }
   };
@@ -182,7 +182,7 @@ function instrument(c, chante = () => {}) {
     fond('grillons', nuit * chaleur * .032, t, g => {
       for (const [p, f, q, a] of [[.46, 4480, -.7, .8], [.53, 4710, .55, .55], [.61, 4290, .1, .35]])
         insecte(gain(cote(g, q), a), p, u => { const k = u / .034, w = k % 1; return k < 4 && w < .62 ? Math.sin(Math.PI * w / .62) ** 2 * Math.sin(6.2832 * f * u) * (.7 + .1 * (k | 0)) : 0 }, t);
-      envoi(g, .15);
+      envoi(g, .15, brume);
     });
     fond('cigales', s.cigales ? borne((s.alt - 12) / 14) * .034 : 0, t, g => {
       for (const [p, q, f] of [[.1875, -.5, 5200], [.2113, .6, 6100]]) insecte(gain(filtre(cote(g, q), 'bandpass', f, 2.6), 1.6), p * 16, u => hasard(-1, 1) * (.18 + .82 * Math.sin(Math.PI * (u / p % 1)) ** 3), t);
@@ -250,7 +250,7 @@ function instrument(c, chante = () => {}) {
 
   /* ---- la partition : écrite au fur et à mesure, jamais deux fois la même. Chaque voix rend l'attente avant son prochain tour ---- */
   const depart = c.currentTime + .15, quand = { regle: 0, vent: 0, goutte: depart + 2, oiseau: depart + 1.5, chouette: depart + hasard(9, 20), mot: depart + 3, esprits: depart + 5 };
-  let suite = [], ouvert = true;
+  let suite = [];
   const voix = {
     regle: t => (regle(t), 1),
     vent: t => { const d = hasard(3, 7); souffle.gain.setTargetAtTime(hasard(.15, 1), t, d * .5); vent.frequency.setTargetAtTime(hasard(230, 520), t, d * .6); return d },
@@ -275,14 +275,11 @@ function instrument(c, chante = () => {}) {
   };
   return {
     sortie, goutte, cloche, mot, corde, partitionne, murmure, choeur,
-    ecrire(jusque) { for (const k in voix) if (ouvert || k === 'esprits') while (quand[k] < jusque) { const t = Math.max(quand[k], c.currentTime + .02); quand[k] = t + voix[k](t) } },
+    ecrire(jusque) { for (const k in voix) while (quand[k] < jusque) { const t = Math.max(quand[k], c.currentTime + .02); quand[k] = t + voix[k](t) } },
     scene(s) { scene = s; quand.regle = 0 },
     musique(oui) { musique = oui; quand.regle = 0 },
     runes(oui) { runes = oui; suite = []; quand.mot = c.currentTime + .6 },
-    ambiance(oui) { // le puits se tait, et laisse les voix seules
-      if (oui === ouvert) return; ouvert = oui; const t = c.currentTime; ambiance.gain.cancelScheduledValues(t); ambiance.gain.setTargetAtTime(oui ? 1 : 0, t, .25);
-      if (oui) for (const k in quand) if (k !== 'esprits' && k !== 'regle') quand[k] = Math.max(quand[k], t + hasard(.5, 6));
-    },
+    nature(oui) { const t = c.currentTime; for (const [g, v] of [[nature, 1.6], [brume, 1]]) if (oui || g.gain.value) { g.gain.cancelScheduledValues(t); t < depart ? g.gain.setValueAtTime(oui ? v : 0, t) : g.gain.setTargetAtTime(oui ? v : 0, t, .25) } }, // d'emblée si rien n'a encore sonné
     esprits(oui) { if (oui === esprits) return; esprits = oui; const t = c.currentTime; if (monde) { monde.bus.gain.cancelScheduledValues(t); monde.bus.gain.setTargetAtTime(oui ? 1 : 0, t, .25) } if (oui) quand.esprits = Math.max(t, tait) + .8 },
     repos(d) { quand.mot = Math.max(quand.mot, c.currentTime + d) },
   };
@@ -306,35 +303,35 @@ function wav(b) {
 /* ---- en direct ---- */
 const VOLUME = 1;
 let fond = 1;
-let c = null, jeu = null, voulu = false, avecMusique = true, avecRunes = false, avecVoix = false, derniere = null, horloge = 0, fin = 0, dernier = 0, surChant = () => {}, surEtat = () => {};
-const eveille = () => (voulu || avecVoix) && jeu && c.state === 'running', pret = () => voulu && eveille(); // l'un ou l'autre ; l'ambiance
-const reprendre = () => { if ((voulu || avecVoix) && !document.hidden && c && c.state !== 'running') c.resume()?.catch?.(() => {}) };
+let c = null, jeu = null, voulu = false, avecMusique = true, avecRunes = false, avecNature = true, avecVoix = false, derniere = null, horloge = 0, fin = 0, dernier = 0, surChant = () => {}, surEtat = () => {};
+const pret = () => voulu && jeu && c.state === 'running';
+const reprendre = () => { if (voulu && !document.hidden && c && c.state !== 'running') c.resume()?.catch?.(() => {}) };
 const monte = (v, d) => { const p = jeu.sortie.gain, t = c.currentTime; p.cancelScheduledValues(t); p.setTargetAtTime(v, t, d) };
-const ecrit = () => { if (eveille()) jeu.ecrire(c.currentTime + 1.2) };
+const ecrit = () => { if (pret()) jeu.ecrire(c.currentTime + 1.2) };
 function reveil() { clearTimeout(fin); clearInterval(horloge); reprendre(); monte(VOLUME * fond, .5); ecrit(); horloge = setInterval(ecrit, 300) }
 function sommeil(d) { monte(0, d); clearInterval(horloge); clearTimeout(fin); fin = setTimeout(() => c.suspend()?.catch?.(() => {}), d * 5000) }
 window.Sons = {
   possible: !!Contexte, instrument,
-  get sonne() { return !!pret() }, get parle() { return !!(avecVoix && eveille()) },
-  allume() { voulu = true; this.demarre() },
-  demarre() { // sans geste, le contexte reste en attente et le premier geste le réveille
+  get sonne() { return !!pret() },
+  allume() { // sans geste, le contexte reste en attente et le premier geste le réveille
+    voulu = true;
     if (!c) {
       try { if (navigator.audioSession) navigator.audioSession.type = 'ambient' } catch {} // iPhone et iPad : se mêle à la musique déjà en cours au lieu de la couper
       c = new Contexte();
       jeu = instrument(c, (n, temps) => surChant(n, temps.map(t => performance.now() + (t - c.currentTime) * 1000)));
       if (derniere) jeu.scene(derniere);
-      jeu.musique(avecMusique); jeu.runes(avecRunes); c.onstatechange = () => { ecrit(); surEtat() };
-      document.addEventListener('visibilitychange', () => { if (voulu || avecVoix) document.hidden ? sommeil(.12) : reveil() });
+      jeu.musique(avecMusique); jeu.runes(avecRunes); jeu.nature(avecNature); jeu.esprits(avecVoix); c.onstatechange = () => { ecrit(); surEtat() };
+      document.addEventListener('visibilitychange', () => { if (voulu) document.hidden ? sommeil(.12) : reveil() });
       /* premier geste, ou retour d'un appel ou d'une alarme ; les boutons du son décident pour eux-mêmes */
       for (const e of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, x => x.target.closest?.('#listen') || reprendre(), { passive: true, capture: true });
     }
-    jeu.ambiance(voulu); jeu.esprits(avecVoix); reveil(); surEtat();
+    reveil(); surEtat();
   },
-  eteint() { voulu = false; if (jeu) avecVoix ? jeu.ambiance(false) : sommeil(.25); surEtat() },
+  eteint() { voulu = false; if (jeu) sommeil(.25); surEtat() },
   musique(oui) { avecMusique = oui; jeu?.musique(oui) },
   runes(oui) { avecRunes = oui; jeu?.runes(oui) },
-  /* chuchotements et chants lointains, avec l'ambiance ou tout seuls */
-  voix(oui) { avecVoix = oui; if (oui) this.demarre(); else if (jeu) { jeu.esprits(false); if (!voulu) sommeil(.25) } surEtat() },
+  nature(oui) { avecNature = oui; jeu?.nature(oui) }, // gouttes, vent et bêtes ; sans elle ni musique, il reste les voix seules
+  voix(oui) { avecVoix = oui; jeu?.esprits(oui) }, // chuchotements et chants lointains
   fichiers: ['voix/souffles.mp3', 'voix/chants.mp3'], prepare: chargeVoix, VERS, CHANTS, REFRAIN, PRISES,
   partition, compose, wav, bande,
   /* à appeler dans le geste, avant de composer : les navigateurs n'ouvrent le son que là */
@@ -344,7 +341,7 @@ window.Sons = {
     s.onended = () => { if (tourne === s) { tourne = null; salle.suspend()?.catch?.(() => {}); fini() } };
     return { temps: () => salle.currentTime - t0 - (salle.outputLatency || salle.baseLatency || 0), arrete() { if (tourne === s) { tourne = null; s.onended = null; s.stop(); salle.suspend()?.catch?.(() => {}) } } };
   },
-  baisse(oui, k = .18) { fond = oui ? k : 1; if (eveille()) monte(VOLUME * fond, .4) }, // l'ambiance s'efface derrière une voix
+  baisse(oui, k = .18) { fond = oui ? k : 1; if (pret()) monte(VOLUME * fond, .4) }, // l'ambiance s'efface derrière une voix
   scene(s) { if (derniere && Object.keys(s).every(k => typeof s[k] === 'number' ? Math.abs(s[k] - derniere[k]) < .02 : s[k] === derniere[k])) return; derniere = s; jeu?.scene(s) },
   goutte(x, k) { if (!pret() || performance.now() - dernier < 80) return; dernier = performance.now(); jeu.goutte(c.currentTime + .01, x * 2 - 1, k) },
   etoile(ci) { if (pret() && avecRunes) jeu.cloche(c.currentTime + .03, CLOCHES[Math.round(borne((1.6 - ci) / 1.8) * (CLOCHES.length - 1))]) },

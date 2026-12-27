@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IV1S9a+YfRpaHJh6hnzAM2q/3UCsWFPpHZzumBP6UUg=' 'sha256-Zkell5HYnUaCMdisWvwoxfBdb46WoYiWq/4n0NEjiPw='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-pcIHWwAS/N4vIyqZmNlyi5m03eFJoKKThe99dFa7e+0=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-3Oxqsk0IWZRlQ39I0vjSNSZN+zc6rqbNdpPuqc2ZLnQ='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<link rel="preload" as="script" href="astro.js?v=f33dfd34"><link rel="preload" as="script" href="textes.js?v=5c0810e3"><link rel="preload" as="script" href="recits.js?v=aece4022"><link rel="preload" as="script" href="sons.js?v=6c6a7f55"><link rel="preload" as="script" href="zodiaque.js?v=30cb5807"><link rel="preload" as="script" href="prenoms.js?v=1a1e7a3f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IV1S9a+YfRpaHJh6hnzAM2q/3UCsWFPpHZzumBP6UUg=' 'sha256-b3r8Q9Y0ewrNcw9Op/bcJQpVEKBM0JwrwGE9EJGKIGo='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-pcIHWwAS/N4vIyqZmNlyi5m03eFJoKKThe99dFa7e+0=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-3Oxqsk0IWZRlQ39I0vjSNSZN+zc6rqbNdpPuqc2ZLnQ='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="preload" as="script" href="astro.js?v=f33dfd34"><link rel="preload" as="script" href="textes.js?v=50e9ee10"><link rel="preload" as="script" href="recits.js?v=aece4022"><link rel="preload" as="script" href="sons.js?v=efbfd478"><link rel="preload" as="script" href="zodiaque.js?v=30cb5807"><link rel="preload" as="script" href="prenoms.js?v=1a1e7a3f">
 <title>Le puits de Mímir</title>
 <meta name="description" content="Un puits de pierre dont l'eau reflète le vrai ciel, calculé en direct. Touche une étoile pour savoir en quelle année sa lumière est partie, ou donne une date au puits pour lire le ciel d'une naissance.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -183,7 +183,7 @@ details[open] summary::before{content:"\2212"}
   <div id="say" aria-live="polite"><b>Touche l'eau</b><span>Chaque étoile a une date.</span></div>
   <section id="balade" aria-labelledby="btitre" hidden><small id="btitre"></small><div id="bacts"></div><div id="bcorps" aria-live="polite" tabindex="-1"></div><div id="bsources"></div><div id="bautres"></div><button type="button" class="plain" id="bquit" data-t="balade.quitter">Quitter la promenade</button></section>
   <button class="go" id="tonight" data-t="cetteNuit" hidden>Voir cette nuit</button>
-  <div id="listen" role="group" aria-label="Son" data-al="son" hidden><button id="snd"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13l-4.5 4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span></span></button><button id="mus" data-t="musique" hidden>Musique</button><button id="run" data-t="chantRunes" hidden>Chant des runes</button><button id="voi" data-t="voixPuits">Voix du puits</button></div>
+  <div id="listen" role="group" aria-label="Son" data-al="son" hidden><button id="snd"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13l-4.5 4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span></span></button><button id="nat" data-t="ambiance" hidden>Ambiance</button><button id="mus" data-t="musique" hidden>Musique</button><button id="run" data-t="chantRunes" hidden>Chant des runes</button><button id="voi" data-t="voixPuits" hidden>Voix du puits</button></div>
   <div id="near" role="group" aria-label="Astres visibles" data-al="astres"></div>
   <div class="duo phare"><i class="houle" aria-hidden="true"></i><button id="zodiac" class="large"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path id="zicon"/></svg><b data-t="zodiaque">Le zodiaque</b><span data-t="zodiaqueAide">Ton ciel de naissance : signes, planètes, ascendant, et le sens de ton prénom</span><span id="zvif"></span></button></div>
   <a class="up" id="up" href="https://torvast.github.io/ciel-de-narbonne/"><b data-t="lever">Lever les yeux</b><span data-t="leverAide">Le même ciel, au même instant, vu depuis le sol</span></a>
@@ -454,9 +454,9 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=f33dfd34"></script>
-<script src="textes.js?v=5c0810e3"></script>
+<script src="textes.js?v=50e9ee10"></script>
 <script src="recits.js?v=aece4022"></script>
-<script src="sons.js?v=6c6a7f55"></script>
+<script src="sons.js?v=efbfd478"></script>
 <script src="zodiaque.js?v=30cb5807"></script>
 <script src="prenoms.js?v=1a1e7a3f"></script>
 <script>
@@ -1301,16 +1301,17 @@ $('year').addEventListener('submit',e=>{
   birth=d&&y>=1800&&y<=2050?naissance(d,m,y):null; search(y);
   if((birth||who)&&!$('say').querySelector('.zs')) birthLine(); if(d&&y&&!birth) $('say').append(tag('span',{className:'zs',textContent:X.zHors}));
   if(sel?.wanted||birth) stage.scrollIntoView({block:'start',behavior:still?'auto':'smooth'})});
-/* ---------- le son : l'ambiance commence au premier geste, le chant des runes et les voix du puits seulement sur demande ; les quatre choix sont retenus. Les voix vont avec l'ambiance, ou sans elle ---------- */
-let music=memory.get('fond')!=='non', song=memory.get('runes')==='oui', murmures=memory.get('voix')==='oui';
-Sons.musique(music); Sons.fichiers=['voix/souffles.mp3?v=412a3cbe','voix/chants.mp3?v=412a3cbe']; Sons.runes(song); Sons.surChant((n,times)=>{if(!still)glow(n,i=>times[i])}); Sons.surEtat(()=>soundLabels());
-function soundLabels(){const on=Sons.sonne;$('snd').lastElementChild.textContent=on?X.sonOff:X.sonOn;$('snd').classList.toggle('on',on);$('mus').hidden=$('run').hidden=!on;$('mus').setAttribute('aria-pressed',music);$('run').setAttribute('aria-pressed',song);$('voi').setAttribute('aria-pressed',murmures)}
+/* ---------- le son : l'ambiance commence au premier geste, avec la musique et les voix ; le chant des runes seulement sur demande. Chaque bouton est à part, et les choix sont retenus ---------- */
+let music=memory.get('fond')!=='non', song=memory.get('runes')==='oui', dehors=memory.get('nature')!=='non', murmures=memory.get('voix')?memory.get('voix')==='oui':!navigator.connection?.saveData; /* les voix pèsent 900 ko : pas d'office pour qui économise ses données */
+Sons.musique(music); Sons.fichiers=['voix/souffles.mp3?v=412a3cbe','voix/chants.mp3?v=412a3cbe']; Sons.runes(song); Sons.nature(dehors); Sons.voix(murmures); Sons.surChant((n,times)=>{if(!still)glow(n,i=>times[i])}); Sons.surEtat(()=>soundLabels());
+function soundLabels(){const on=Sons.sonne;$('snd').lastElementChild.textContent=on?X.sonOff:X.sonOn;$('snd').classList.toggle('on',on);for(const [id,oui] of [['nat',dehors],['mus',music],['run',song],['voi',murmures]]){$(id).hidden=!on;$(id).setAttribute('aria-pressed',oui)}}
 $('listen').hidden=!Sons.possible;
 $('snd').addEventListener('click',()=>{const off=Sons.sonne;memory.set('son',off?'non':'oui');off?Sons.eteint():Sons.allume();soundLabels()});
+$('nat').addEventListener('click',()=>{dehors=!dehors;memory.set('nature',dehors?'oui':'non');Sons.nature(dehors);soundLabels()});
 $('mus').addEventListener('click',()=>{music=!music;memory.set('fond',music?'oui':'non');Sons.musique(music);soundLabels()});
 $('run').addEventListener('click',()=>{song=!song;memory.set('runes',song?'oui':'non');Sons.runes(song);soundLabels()});
 $('voi').addEventListener('click',()=>{murmures=!murmures;memory.set('voix',murmures?'oui':'non');Sons.voix(murmures);soundLabels()});
-if(Sons.possible) setTimeout(()=>{if(memory.get('son')!=='non')Sons.allume();if(murmures)Sons.voix(true)},900);
+if(Sons.possible&&memory.get('son')!=='non') setTimeout(()=>Sons.allume(),900);
 
 /* ---------- pleines lunes ---------- */
 for(const b of document.querySelectorAll('[data-close]'))b.addEventListener('click',()=>b.closest('dialog').close());
