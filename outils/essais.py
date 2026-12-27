@@ -338,8 +338,10 @@ with sync_playwright() as p:
         q.click('#aur [data-close]')
         # le zodiaque passe avant les autres boutons de l'accueil
         verifie('zodiaque en tête', q.evaluate("document.querySelector('.duo button').id") == 'zodiac' and q.evaluate("document.querySelector('#zodiac').getBoundingClientRect().top + scrollY") < 1000, l)
-        # son halo : seule la transparence bouge, sans quoi il faudrait redessiner à chaque image
-        verifie('halo du zodiaque', q.evaluate("document.getAnimations().filter(a => a.animationName === 'aurore').map(a => a.effect.getKeyframes().map(k => Object.keys(k).filter(n => !['offset', 'computedOffset', 'easing', 'composite'].includes(n)).join()).join()).join(' ')") == 'opacity,opacity opacity,opacity', l)
+        # son halo : une lueur et une vague ; seules la transparence et la rotation bougent, sans quoi il faudrait redessiner à chaque image
+        verifie('halo du zodiaque', q.evaluate('''() => { const p = document.querySelector('.phare'), c = p.getBoundingClientRect(), v = p.querySelector('.houle').getBoundingClientRect();
+          const bouge = n => document.getAnimations().filter(a => a.animationName === n).map(a => a.effect.getKeyframes().map(k => Object.keys(k).filter(n => !['offset', 'computedOffset', 'easing', 'composite'].includes(n)).join()).join()).join(' ');
+          return bouge('aurore') === 'opacity,opacity' && bouge('houle') === 'transform,transform' && [c.left - v.left, v.right - c.right, c.top - v.top, v.bottom - c.bottom].every(e => Math.abs(e - 18) < 1) && document.documentElement.scrollWidth <= innerWidth }'''), l)
         # le zodiaque de l'instant : toujours visible sur sa carte, le même que celui qui s'ouvre, sans déborder, et muet hors des années sûres
         verifie("zodiaque de l'instant", q.evaluate('''() => { drawSky(); const z = document.querySelector('#zvif'), dit = [...z.querySelectorAll('strong')].map(e => e.textContent), r = reading();
           const attendu = [...['Soleil', 'Lune'].map(n => r.list.find(o => o.name === n).lon), r.a.asc].map(v => TEXTES[document.documentElement.lang].signes[Math.floor(v / 30)] + ' ' + Math.floor(v % 30) + '°'), avant = z.textContent;
@@ -889,7 +891,7 @@ with sync_playwright() as p:
     c.close()
     # chaque photo de la Lune et des planètes se charge, et son nom de fichier est celui que garde l'appareil hors ligne
     c, q = ouvre('?lang=es#narbonne-2026-12-25-2230', reduced_motion='reduce')
-    verifie('halo immobile si moins d\'animations', q.evaluate("document.getAnimations().filter(a => a.animationName === 'aurore').length") == 0 and q.evaluate("+getComputedStyle(document.querySelector('.phare'), '::before').opacity") == .6)
+    verifie('halo immobile si moins d\'animations', q.evaluate("document.getAnimations().filter(a => ['aurore', 'houle'].includes(a.animationName)).length") == 0 and not q.is_visible('.houle') and q.evaluate("+getComputedStyle(document.querySelector('.phare'), '::before').opacity") == .6)
     faux = q.evaluate("(async () => { const sw = await (await fetch('sw.js')).text(), l = []; for (const n of ['Lune', 'Vénus', 'Mercure', 'Mars', 'Jupiter', 'Saturne']) { const i = photo(n); try { await i.decode() } catch { l.push(n) } if (i.naturalWidth < 400 || !sw.includes(\"'\" + i.src.match(/astres.(\\w+)/)[1] + \"'\")) l.push(n) } return l })()")
     verifie('photos de la NASA', faux == [], str(faux))
     q.click('#baladeb')
