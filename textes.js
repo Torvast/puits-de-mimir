@@ -95,7 +95,9 @@ const TEXTES = (() => {
         thor: "Les Vikings avaient leur idée sur les marées. Chez le géant Útgarða-Loki, Thor boit à une corne sans pouvoir la vider : personne ne lui a dit que l'autre bout trempait dans la mer. Il en a tant bu que l'eau a baissé, et voilà pourquoi la mer se retire. La Lune, elle, est conduite dans le ciel par Máni, avec deux enfants pris sur la Terre, Bil et Hjúki.",
         sante: "Un sommeil ou un cycle qui t'inquiète se raconte à un médecin ou à une sage-femme, pas à la Lune. Études lues le 25 décembre 2026, en entier ou en résumé ; les prochaines pourront dire autre chose."
       },
-      zodiaque: 'Le zodiaque', zodiaqueAide: 'Signes, planètes, ciel de naissance',
+      aurores: { titre: 'Les aurores', aide: 'Légendes du Nord : le vieux et le neuf', intro: "On prête aux Vikings bien des légendes sur les aurores. Les vieux textes, eux, racontent autre chose. Chaque récit porte ici son étiquette. Touche un titre pour le lire.",
+        genres: { ancien: 'Texte ancien', recueilli: 'Conte recueilli', moderne: 'Idée moderne' }, ciel: 'Les aurores dans le ciel', cielAide: "Les voir, les comprendre, et les plus grandes de l'histoire" },
+      zodiaque: 'Le zodiaque', zodiaqueAide: 'Ton ciel de naissance : signes, planètes, ascendant, et le sens de ton prénom',
       signes: ['Bélier', 'Taureau', 'Gémeaux', 'Cancer', 'Lion', 'Vierge', 'Balance', 'Scorpion', 'Sagittaire', 'Capricorne', 'Verseau', 'Poissons'], elements: ['Feu', 'Terre', 'Air', 'Eau'],
       traits: ['élan, franchise, impatience', 'constance, gourmandise, entêtement', 'curiosité, vivacité, dispersion', 'tendresse, mémoire, prudence', 'éclat, générosité, fierté', 'précision, discrétion, exigence', 'harmonie, diplomatie, hésitation', 'intensité, lucidité, secret', 'horizon, optimisme, franc-parler', 'patience, ambition, réserve', 'originalité, indépendance, distance', 'intuition, compassion, rêverie'],
       roles: { Soleil: "ce qui t'anime", Lune: 'les émotions', Mercure: 'la pensée', Vénus: 'les goûts', Mars: "l'énergie", Jupiter: 'la chance', Saturne: 'les leçons du temps', Uranus: 'les ruptures', Neptune: 'les rêves', Pluton: 'les renaissances' },
@@ -362,7 +364,9 @@ const TEXTES = (() => {
         thor: 'The Vikings had their own idea about the tides. At the hall of the giant Útgarða-Loki, Thor drinks from a horn he cannot empty: nobody told him that its other end lay in the sea. He drank so much that the water sank, and that is why the sea ebbs. The Moon itself is steered across the sky by Máni, with two children taken from the Earth, Bil and Hjúki.',
         sante: 'If your sleep or your cycle worries you, tell a doctor or a midwife, not the Moon. Studies read on 25 December 2026, in full or in summary; the next ones may say otherwise.'
       },
-      zodiaque: 'The zodiac', zodiaqueAide: 'Signs, planets, birth sky',
+      aurores: { titre: 'Northern lights', aide: 'Legends of the North: the old and the new', intro: 'Many legends about the northern lights are lent to the Vikings. The old texts tell something else. Here each tale carries its label. Touch a title to read it.',
+        genres: { ancien: 'Old text', recueilli: 'Collected tale', moderne: 'Modern idea' }, ciel: 'Northern lights in the sky', cielAide: 'See them, understand them, and the greatest in history' },
+      zodiaque: 'The zodiac', zodiaqueAide: 'Your birth sky: signs, planets, ascendant, and the meaning of your name',
       signes: ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'], elements: ['Fire', 'Earth', 'Air', 'Water'],
       traits: ['drive, frankness, impatience', 'constancy, love of good things, stubbornness', 'curiosity, quickness, restlessness', 'tenderness, memory, caution', 'radiance, generosity, pride', 'precision, discretion, high standards', 'harmony, diplomacy, hesitation', 'intensity, insight, secrecy', 'wide horizons, optimism, plain speaking', 'patience, ambition, reserve', 'originality, independence, detachment', 'intuition, compassion, daydreaming'],
       roles: { Soleil: 'what drives you', Lune: 'emotions', Mercure: 'thinking', Vénus: 'tastes', Mars: 'energy', Jupiter: 'luck', Saturne: 'lessons learned slowly', Uranus: 'sudden change', Neptune: 'dreams', Pluton: 'rebirth' },
@@ -629,7 +633,9 @@ const TEXTES = (() => {
         thor: 'Los vikingos tenían su idea sobre las mareas. En casa del gigante Útgarða-Loki, Thor bebe de un cuerno que no logra vaciar: nadie le dijo que el otro extremo estaba metido en el mar. Bebió tanto que el agua bajó, y por eso el mar se retira. A la Luna la conduce por el cielo Máni, con dos niños tomados de la Tierra, Bil y Hjúki.',
         sante: 'Si tu sueño o tu ciclo te preocupa, cuéntaselo a un médico o a una matrona, no a la Luna. Estudios leídos el 25 de diciembre de 2026, enteros o en resumen; los próximos podrán decir otra cosa.'
       },
-      zodiaque: 'El zodiaco', zodiaqueAide: 'Signos, planetas, cielo natal',
+      aurores: { titre: 'Las auroras', aide: 'Leyendas del Norte: lo viejo y lo nuevo', intro: 'A los vikingos se les atribuyen muchas leyendas sobre las auroras. Los viejos textos cuentan otra cosa. Aquí cada relato lleva su etiqueta. Toca un título para leerlo.',
+        genres: { ancien: 'Texto antiguo', recueilli: 'Cuento recogido', moderne: 'Idea moderna' }, ciel: 'Las auroras en el cielo', cielAide: 'Verlas, entenderlas, y las más grandes de la historia' },
+      zodiaque: 'El zodiaco', zodiaqueAide: 'Tu cielo natal: signos, planetas, ascendente y el sentido de tu nombre',
       signes: ['Aries', 'Tauro', 'Géminis', 'Cáncer', 'Leo', 'Virgo', 'Libra', 'Escorpio', 'Sagitario', 'Capricornio', 'Acuario', 'Piscis'], elements: ['Fuego', 'Tierra', 'Aire', 'Agua'],
       traits: ['impulso, franqueza, impaciencia', 'constancia, gusto por lo bueno, terquedad', 'curiosidad, viveza, dispersión', 'ternura, memoria, prudencia', 'brillo, generosidad, orgullo', 'precisión, discreción, exigencia', 'armonía, diplomacia, duda', 'intensidad, lucidez, secreto', 'horizontes, optimismo, franqueza', 'paciencia, ambición, reserva', 'originalidad, independencia, distancia', 'intuición, compasión, ensueño'],
       roles: { Soleil: 'lo que te mueve', Lune: 'las emociones', Mercure: 'el pensamiento', Vénus: 'los gustos', Mars: 'la energía', Jupiter: 'la suerte', Saturne: 'las lecciones del tiempo', Uranus: 'las rupturas', Neptune: 'los sueños', Pluton: 'los renacimientos' },

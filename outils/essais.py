@@ -318,6 +318,26 @@ with sync_playwright() as p:
         verifie('promenade quittée', q.is_visible('#say') and not q.is_visible('#balade'), l)
         # les textes à déplier : surnoms des lunes, vieux textes, études sur le zodiaque
         verifie('textes à déplier', q.evaluate("['mnoms', 'vieux', 'ztests'].map(i => document.querySelectorAll('#' + i + ' > p:not(.n)').length).join()") == '16,6,3' and not q.evaluate("['mnoms', 'vieux', 'ztests'].some(i => /undefined|null/.test(document.getElementById(i).textContent))"), l)
+        # les aurores : neuf récits étiquetés et sourcés, l'écoute, le lien vers le ciel, et l'adresse #aurores que le ciel emploie
+        q.click('#aurb')
+        for i in range(q.locator('#arecits summary').count()):
+            q.locator('#arecits summary').nth(i).click()
+        verifie('les aurores', q.evaluate('''() => { const A = document.querySelector('#aur'), l = document.documentElement.lang, k = 3 + ['fr', 'en', 'es'].indexOf(l), D = [...A.querySelectorAll('#arecits details')];
+          return D.length === 9 && D.every((d, i) => d.querySelectorAll('p:not(.n)').length === RECITS.aurores[i][k].length - 1 && d.querySelector('.n a[href^="https://"][rel=noopener]') && d.querySelector('.avis').textContent === TEXTES[l].aurores.genres[RECITS.aurores[i][1]])
+            && !/undefined|null/.test(A.textContent) && A.scrollWidth <= A.clientWidth && document.querySelector('#aciel').href.endsWith('?voir=aurores&lang=' + l) }'''), l)
+        q.click('#audire .voix')
+        q.wait_for_function("window.__dit.length > 9", timeout=60000)
+        q.click('#aur [data-close]')
+        q.wait_for_timeout(300)
+        dits = q.evaluate('window.__dit.length')
+        q.wait_for_timeout(400)
+        verifie('aurores fermées, voix arrêtée', not q.is_visible('#aur') and not q.locator('.lu').count() and q.evaluate('window.__dit.length') == dits, l)
+        q.goto(ADRESSE + f'?lang={l}#aurores')
+        q.wait_for_selector('#aur[open]')
+        verifie('lien vers les aurores', q.locator('#arecits details').count() == 9 and q.inner_text('#say b') != '', l)
+        q.click('#aur [data-close]')
+        # le zodiaque passe avant les autres boutons de l'accueil
+        verifie('zodiaque en tête', q.evaluate("document.querySelector('.duo button').id") == 'zodiac' and q.evaluate("document.querySelector('#zodiac').getBoundingClientRect().top + scrollY") < 1000, l)
         # zodiaque : 22 juillet 1984, le Soleil passe du Cancer au Lion dans la journée
         q.click('#zodiac')
         # le lieu de naissance est obligatoire : la liste s'ouvre vide, et rien ne se lit sans lui
