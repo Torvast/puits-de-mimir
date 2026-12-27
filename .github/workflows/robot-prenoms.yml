@@ -22,14 +22,4 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: python3 outils/robots/prenoms.py > /tmp/rapport.md && cat /tmp/rapport.md && cp /tmp/rapport.md /tmp/liste.md
       - run: python3 outils/robots/sources.py > /tmp/sources.md && cat /tmp/sources.md && cat /tmp/sources.md >> /tmp/liste.md
-      - run: |
-          outils/robots/proposer.sh robot/prenoms 'Robot des prénoms : des chiffres à relire' /tmp/rapport.md prenoms-france.txt
-          outils/robots/proposer.sh - 'Prénoms à décrire' /tmp/liste.md
-        env:
-          GH_TOKEN: ${{ github.token }}
-      - name: Prévenir en cas de panne
-        if: ${{ !cancelled() }}
-        run: python3 outils/robots/alerte.py robot-prenoms.yml
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RESULTAT: ${{ job.status }}
+      - run: python3 outils/robots/_mesure.py
