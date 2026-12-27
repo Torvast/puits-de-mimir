@@ -87,7 +87,7 @@ RELUE = """let c, x; for (let n = 0; n < 4; n++) { const i = new Image(); i.src 
 # la rubrique de la divinité : le nombre de divinités si tout concorde avec les signes affichés et le jour de la semaine, 0 sinon
 DIEUX = '''() => { const l = document.documentElement.lang, k = 1 + ['fr', 'en', 'es'].indexOf(l), D = document.querySelector('#zdieu'), t = D.textContent, u = x => x.replace(/\\u00a0/g, ' '), r = reading(), s = [...new Set((r.exact ? [0] : [-12, 12]).map(h => Zodiaque.signe(Astro.zodiac(new Date(+r.d + h * 36e5)).find(o => o.name === 'Soleil').lon)[0]))], L = s.map(i => RECITS.dieux.liste[i][k]);
   const j = new Date(document.querySelector('#zd').value + 'T12:00Z').toLocaleDateString(l, { weekday: 'long', timeZone: 'UTC' }).toLowerCase(), h = u([...D.querySelectorAll('.tete strong')].at(-2).textContent).toLowerCase();
-  return h.includes(j) && L.every(x => u(D.querySelector('summary').textContent).includes(x[0]) && x.slice(1).every(y => u(t).includes(y))) && D.querySelectorAll('p:not(.n)').length === 2 * L.length + 4 && !/undefined|null/.test(t) ? L.length : 0 }'''
+  return h.includes(j) && L.every(x => u(D.querySelector('summary').textContent).includes(x[0]) && x.slice(1).every(y => u(t).includes(y))) && D.querySelectorAll('p:not(.n)').length === 2 * L.length + 4 && ['summary', '.embleme'].every(z => D.querySelectorAll(z + ' path').length === L.length) && s.every(i => D.querySelectorAll(`path[d="${RECITS.dieux.emblemes[RECITS.dieux.liste[i][0]]}"]`).length === 2) && !/undefined|null/.test(t) ? L.length : 0 }'''
 # les douze divinités de Finnur Magnússon (Den ældre Edda, 1821), une date au milieu de chaque période de son tableau
 LISTE_1821 = '''() => Object.entries({ '1990-12-07': 'ullr', '1991-01-06': 'freyr', '1991-02-05': 'vali', '1991-03-06': 'saga', '1991-04-05': 'odin', '1991-05-06': 'skadi', '1991-06-06': 'baldr', '1991-07-07': 'heimdallr', '1991-08-08': 'freyja', '1991-09-07': 'forseti', '1991-10-08': 'njordr', '1991-11-07': 'vidarr' })
   .filter(([j, n]) => RECITS.dieux.liste[Zodiaque.signe(Astro.zodiac(new Date(j + 'T12:00Z')).find(o => o.name === 'Soleil').lon)[0]][0] !== n)'''
@@ -527,7 +527,7 @@ with sync_playwright() as p:
         verifie('lieu repris de l\'accueil', q.is_visible('#zd') and q.input_value('#zp') == q.evaluate('reading().p.id') and q.evaluate("document.querySelector('#zp').selectedOptions[0].textContent") in q.inner_text('#zaide'), q.inner_text('#zaide'))
         q.fill('#zn', 'Kevin')
         q.click('#zod2 .go')
-        q.wait_for_function("document.querySelector('#who .n').textContent.includes('1991')", timeout=30000)
+        q.wait_for_function("document.querySelector('#who > .n').textContent.includes('1991')", timeout=30000)
         q.click('#zlist [data-close]')
         q.fill('#yn', '')
         q.fill('#yd', '31')
@@ -620,12 +620,12 @@ with sync_playwright() as p:
     q.click('#zodiac')
     q.fill('#zn', 'Cyrille')
     q.click('#zod2 .go')
-    q.wait_for_selector('#who .histoire summary')
-    verifie('écriture voisine', 'Constantin' in (q.text_content('#who .histoire') or '') and 'Cyrille' in q.inner_text('#who summary'))
+    q.wait_for_selector('#who > .histoire summary')
+    verifie('écriture voisine', 'Constantin' in (q.text_content('#who > .histoire') or '') and 'Cyrille' in q.inner_text('#who > .histoire summary'))
     titres = q.evaluate("['Yannick', 'Yves', 'Henri', 'Harry', 'Aveline', 'Pierre'].map(TEXTES.fr.prenomHistoire).join()")
     verifie("« de Yannick », mais « d'Yves »", titres == "L'histoire de Yannick,L'histoire d'Yves,L'histoire d'Henri,L'histoire de Harry,L'histoire d'Aveline,L'histoire de Pierre", titres)
     faux = q.evaluate('''async () => { const faux = [], tour = () => new Promise(ok => setTimeout(ok)); for (const n in HISTOIRES.textes) { document.querySelector('#zn').value = n; document.querySelector('#zod2 .go').click(); await tour();
-      const h = document.querySelector('#who .histoire'), [sources, texte] = HISTOIRES.textes[n]; if (h) h.open = true;
+      const h = document.querySelector('#who > .histoire'), [sources, texte] = HISTOIRES.textes[n]; if (h) h.open = true;
       if (!h || !h.textContent.includes(n) || h.querySelectorAll('strong').length !== texte.length || h.querySelectorAll('a').length !== sources.length || getComputedStyle(h.querySelector('a')).color === 'rgb(0, 0, 238)' || h.scrollWidth > h.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth) faux.push(n) } return faux }''')
     verifie('toutes les histoires', faux == [], str(faux))
     c.close()
@@ -636,15 +636,17 @@ with sync_playwright() as p:
         q.click('#zodiac')
         q.fill('#zn', 'Aveline')
         q.click('#zod2 .go')
-        q.click('#who .histoire summary')
-        verifie('histoire d\'un prénom', q.locator('#who .histoire strong').count() == 6 and 'Aveline' in q.inner_text('#who summary') and all(x in q.inner_text('#who .histoire') for x in ('1393', '29')) and 'undefined' not in q.inner_text('#who') and q.locator('#who .histoire a').count() == 21 and q.evaluate('document.documentElement.scrollWidth<=innerWidth'), l)
+        verifie('la divinité sous l\'histoire du prénom', q.evaluate("(() => { const h = document.querySelector('#who > .histoire'), d = document.querySelector('#zdieu'); return h.nextElementSibling === d && d.getBoundingClientRect().top >= h.getBoundingClientRect().bottom && d.querySelector('details').open === false })()"), l)
+        q.click('#who > .histoire summary')
+        verifie('histoire d\'un prénom', q.locator('#who > .histoire strong').count() == 6 and 'Aveline' in q.inner_text('#who > .histoire summary') and all(x in q.inner_text('#who > .histoire') for x in ('1393', '29')) and 'undefined' not in q.inner_text('#who') and q.locator('#who > .histoire a').count() == 21 and q.evaluate('document.documentElement.scrollWidth<=innerWidth'), l)
         c.close()
     c, q = ouvre('?lang=fr#narbonne-2026-12-24-2300')
     q.click('#zodiac')
     q.fill('#zn', 'Paul')
     q.click('#zod2 .go')
     q.wait_for_function("typeof HISTOIRES !== 'undefined'")
-    verifie('pas d\'histoire inventée', q.locator('#who b').count() == 1 and q.locator('#who .histoire').count() == 0)
+    verifie('une seule divinité', q.locator('#zdieu').count() == 1 and q.locator('#zdieu details').count() == 1)
+    verifie('pas d\'histoire inventée', q.locator('#who b').count() == 1 and q.locator('#who > .histoire').count() == 0)
     c.close()
 
     # un prénom à imprimer : le fichier contient bien le nombre de triangles annoncé
@@ -652,7 +654,7 @@ with sync_playwright() as p:
     q.click('#zodiac')
     q.fill('#zn', 'Freyja')
     q.click('#zod2 .go')
-    q.click('#who button')
+    q.click('#who > button')
     q.wait_for_function("!document.querySelector('#stg').disabled", timeout=20000)
     with q.expect_download() as d:
         q.click('#stg')
