@@ -104,7 +104,7 @@ gr|Perle|Pearl|Perla|marguerite margaret margaux margot margarita marjorie greta
 ?oc|Forme provençale de Madeleine, ou de Marguerite selon les auteurs|Provençal form of Magdalene, or of Margaret, depending on the author|Forma provenzal de Magdalena, o de Margarita según los autores|magali magalie magaly
 gr|Sombre, noire|Dark, black|Oscura, negra|melanie melania melany
 gr|Abeille|Bee|Abeja|melissa melisse melina melyssa melisa
-gr|Chant|Song|Canto|melodie melody elodia
+gr|Chant|Song|Canto|melodie melody
 gr|Immortel|Immortal|Inmortal|ambroise ambrose ambrosio ambroisine
 gr|Résurrection|Resurrection|Resurrección|anastasia anastasie anastasya
 gr|Messager|Messenger|Mensajero|ange angele angela angelique angelina angelo angel angie angeline angelica anjelica
@@ -301,7 +301,7 @@ ge|Sérieux, résolu|Earnest|Serio, decidido|ernest ernestine ernesto ernst
 ?ge|Sans doute du nom ancien Ava ; sens discuté|Probably from the old name Ava; meaning debated|Quizá del antiguo nombre Ava; sentido discutido|evelyne eveline evelyn evelina
 ?oc|Nom des cours d'Aquitaine ; sens discuté|A name from the courts of Aquitaine; meaning debated|Nombre de las cortes de Aquitania; sentido discutido|eleonore eleanor leonor leonore elinor eleonora lenor eleanore ellie elea eleonor alinor
 ?ge|Saine et généreuse|Hale and wide|Sana y generosa|heloise eloise eloisa
-?ge|Richesse venue d'ailleurs|Foreign riches|Riqueza de otra tierra|elodie alodie
+?ge|Riche de tout, ou richesse venue d'ailleurs ; sens discuté|Rich in all, or riches from elsewhere; meaning debated|Rica en todo, o riqueza venida de otra parte; sentido discutido|elodie alodie elodia alodia elody
 ?ge|Toute vraie|All true|Toda verdadera|elvire elvira
 ?ge|Puissant à l'ouvrage|Powerful worker|Poderoso en el trabajo|aymeric emeric aimeric emerick aymerick americo emerik
 ge|Paix et volonté|Peace and will|Paz y voluntad|wilfried wilfrid wilfred
