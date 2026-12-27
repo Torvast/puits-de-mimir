@@ -621,7 +621,8 @@ with sync_playwright() as p:
     # une fenêtre ouverte juste après « Maintenant » peut laisser à l'écran la pierre de l'instant d'avant : on la redessine pour comparer deux états à jour
     vieille = q.evaluate(pierre)
     q.evaluate('stones()')
-    avant_pierre, avant_fond = q.evaluate(pierre), q.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--bg')")
+    fond = "(() => { const x = document.createElement('canvas').getContext('2d'); x.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg'); x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data] })()"
+    avant_pierre, avant_fond = q.evaluate(pierre), q.evaluate(fond)
     q.click('#twf .go')
     q.wait_for_function("document.querySelector('#tws').naturalWidth===1080", timeout=20000)
     verifie('deux ciels, écart', '3 ans, 6 mois et 18 jours' in q.inner_text('#twl'), q.inner_text('#twl'))
@@ -666,7 +667,9 @@ with sync_playwright() as p:
     q.click('#stl [data-close]')
     apres = q.evaluate(pierre)
     ecart = sum(abs(a - b) for a, b in zip(avant_pierre, apres)) / len(apres)
-    verifie('la page garde sa lumière et sa margelle', ecart < 2 and avant_fond == q.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--bg')"), f'{ecart:.1f} ; avant de redessiner : {sum(abs(a - b) for a, b in zip(vieille, apres)) / len(apres):.1f}')
+    # à l'aube et au crépuscule, le vrai Soleil change un peu la couleur de la page d'une minute à l'autre : on ne refuse qu'un vrai changement de lumière
+    apres_fond = q.evaluate(fond)
+    verifie('la page garde sa lumière et sa margelle', ecart < 2 and max(abs(a - b) for a, b in zip(avant_fond, apres_fond)) < 6, f'{ecart:.1f} ; {avant_fond} {apres_fond} ; avant de redessiner : {sum(abs(a - b) for a, b in zip(vieille, apres)) / len(apres):.1f}')
     q.fill('#p2d', '2020-05-05')
     q.click('#twf .go')
     q.wait_for_timeout(500)
