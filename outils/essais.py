@@ -670,7 +670,8 @@ with sync_playwright() as p:
       return { coin: m(20, 20, 8), noeud: m(540, F.y, 14), ecart: a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0) / 48 } }''')
     verifie('deux puits reliés, jamais la même pierre', huit['coin'] < 40 and huit['noeud'] > 70 and huit['ecart'] > 6, str(huit))
     # la couleur du halo : la boucle de gauche passe du jade au rose, celle de droite ne change pas
-    teinte = '''async () => { const i = document.querySelector('#tws'), c = document.createElement('canvas'); await i.decode(); c.width = 1080; c.height = i.naturalHeight; const x = c.getContext('2d'); x.drawImage(i, 0, 0); return [22, 1058].map(a => [...x.getImageData(a - 6, 339, 12, 12).data].reduce((s, v, k) => (s[k % 4] += v / 144, s), [0, 0, 0, 0]).slice(0, 3)) }'''
+    # on relit l'adresse dans une image neuve : juste après un changement, Firefox peut encore dessiner l'ancienne
+    teinte = '''async () => { const i = new Image(), c = document.createElement('canvas'); i.src = document.querySelector('#tws').src; await i.decode(); c.width = 1080; c.height = i.naturalHeight; const x = c.getContext('2d'); x.drawImage(i, 0, 0); return [22, 1058].map(a => [...x.getImageData(a - 6, 339, 12, 12).data].reduce((s, v, k) => (s[k % 4] += v / 144, s), [0, 0, 0, 0]).slice(0, 3)) }'''
     jade, or1 = q.evaluate(teinte)
     image = q.get_attribute('#tws', 'src')
     q.locator('#twh .halo').first.locator('button').nth(2).click()
@@ -1001,7 +1002,8 @@ with sync_playwright() as p:
     q.goto(ADRESSE + '?tel-quel&lang=en#narbonne-2026-12-24-2300')
     q.locator('#near > *').nth(4).wait_for(state='attached', timeout=60000)
     verifie('page telle quelle', q.title() == "Mímir's well" and not messages, messages)
-    doubles = sorted({u for u in demandes if demandes.count(u) > 1})
+    # l'icône de l'onglet à part : c'est le navigateur qui la demande, parfois deux fois, pas la page
+    doubles = sorted({u for u in demandes if demandes.count(u) > 1 and not u.endswith('/icone.svg')})
     verifie('chaque fichier chargé une seule fois', len(demandes) > 10 and not doubles, doubles)
     c.close()
     # hors ligne, à côté du voisin : les deux sites partagent la même origine, comme en ligne
