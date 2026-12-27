@@ -38,6 +38,7 @@ for (const [n, r] of Object.entries(RECITS.astres)) met('astre:' + n, r);
 met('lunes', RECITS.lunes);
 for (const n of ['essaims', 'vieux', 'tests']) RECITS[n].forEach((r, i) => met(`${n}:${i + 1}`, r));
 for (const r of RECITS.aurores) met('aurore:' + r[0], r);
+for (const r of RECITS.dieux.liste) met('dieu:' + r[0], [RECITS.dieux.sources, r]);
 for (const [n, r] of Object.entries(HISTOIRES)) met('histoire:' + n, r);
 RECITS.jeu.forEach((r, i) => met('jeu:' + (i + 1), r));
 for (const c of RECITS.chemins) { const { etapes, ...tete } = c; met('chemin:' + c.id, tete); for (const e of etapes) met(`chemin:${c.id}:${e[0]}`, e) }

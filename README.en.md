@@ -37,6 +37,7 @@ In the Norse stories, Odin wanted to drink from this well, and Mímir, who guard
 - **Hear what people told about the stars**: nearly sixty stars and planets have their tale, Greek, Arabic, Chinese or Norse, to read or listen to under their date, with the page it comes from. Each meteor shower also says which comet or asteroid it comes from.
 - **Listen** to the zodiac lesson, “The Moon and us”, the tales, the game and the walk: only with a voice installed on the device, so that nothing is sent elsewhere. Without a voice in the language of the page, the button does not appear.
 - **Open the zodiac**: the wheel, signs, planets, ascendant, descendant, midheaven and houses, for the present moment or for a birth, beside the real constellations. On the home page, its card always shows the Sun, the Moon and the ascendant of the moment, to the minute. The birth form is at the top: date and place are required, and the time adds the ascendant and the descendant. The zodiac can be drawn on the water, and the sky shared as a link or a card. A “Beginner” tab explains everything step by step with that same sky, then asks three questions; the “Expert” tab gives the detail, with the list of aspects and, around a birth, today's sky, and touching an underlined word there explains it. Astrology is told here as a tradition, not as a science. Three large studies that put it to the test are summed up.
+- **Discover the Norse deity of a birth month**: Ullr, Freyr, Skaði… twelve gods and goddesses, from the list of the Icelandic scholar Finnur Magnússon (1821). A folded section of the zodiac separates what the old texts say, the modern idea of a god of the month, and the old name of the day, such as Thor's Thursday. Nothing shows that the Vikings believed in it, and the page says so
 - Disturb the water, several times, near the centre.
 - Wake the runes: carved into the rim, dark by day, they breathe at night and flare when a ripple reaches the stone. Touch one to learn the word it spells.
 - **Listen to the well**: a button wakes drops, wind, birds at dawn, crickets on warm nights, cicadas on Mediterranean summer afternoons, an owl, over background music that can be turned off separately. The ambience begins with your first touch on the page. “Rune song”, off at first, adds the lyre and makes the stars ring.
@@ -114,7 +115,7 @@ Without graphics acceleration, the page draws a simpler version of the well.
 - `pierre/`: relief and colours of the well, sculpted by `outils/sculpter-pierre.py`
 - `astro.js`: the astronomy, from Standish's elements (JPL) and Meeus's series
 - `textes.js`: every text, in French, English and Spanish
-- `recits.js`: the star tales, the Moon's nicknames, the old texts, the legends of the northern lights, the studies on the zodiac and the game, with their sources
+- `recits.js`: the star tales, the Moon's nicknames, the old texts, the legends of the northern lights, the deities of the month, the studies on the zodiac and the game, with their sources
 - `histoires.js`: the stories of first names, with their sources, fetched only when a name is written
 - `sons.js`: the ambience, the music and the melody of a sky, computed with Web Audio, and its strip to punch
 - `zodiaque.js`: the symbols of the signs and the real constellations along the Sun's path
@@ -173,7 +174,7 @@ To learn more, see [the CNIL's advice](https://www.cnil.fr/en/sharing-photos-and
 
 Dug by two, on the night of 23 to 24 December 2026:
 
-- **[Torvast](https://github.com/Torvast)**: the free hand, the direction and many of the ideas, among them the runes that wake at night, the stone well, day and night, the small shooting stars, the full moons, the zodiac, the meaning of names, sharing as an image, the robots, the care taken with children and the choice of places.
+- **[Torvast](https://github.com/Torvast)**: the free hand, the direction and many of the ideas, among them the runes that wake at night, the stone well, day and night, the small shooting stars, the full moons, the zodiac, the Norse deity of the month, the meaning of names, sharing as an image, the robots, the care taken with children and the choice of places.
 - **Claude**, Anthropic's AI: the original idea, the design, the calculations, the music and the code.
 
 Thanks to **Tornado**, who suggested giving the well a sound, and to **Danielle**, who suggested the zodiac's beginner mode.

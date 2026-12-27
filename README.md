@@ -37,6 +37,7 @@ Dans les récits nordiques, Odin voulut boire à ce puits, et Mímir, qui le gar
 - **Jouer à « Vrai ou conte ? »** : dix idées sur la Lune, tirées au sort parmi dix-huit, chacune expliquée aussitôt, avec sa source. Aucun score.
 - **Écouter** la leçon du zodiaque, « La Lune et nous », les récits, le jeu et la promenade : seulement avec une voix installée sur l'appareil, pour que rien ne parte ailleurs. Sans voix dans la langue de la page, le bouton n'apparaît pas.
 - **Ouvrir le zodiaque** : la roue, les signes, les astres, l'ascendant, le descendant, le milieu du ciel et les maisons, pour l'instant présent ou pour une naissance, à côté des vraies constellations. Sur l'accueil, sa carte dit toujours le Soleil, la Lune et l'ascendant de l'instant, à la minute près. Le formulaire de naissance est en haut : la date et le lieu sont obligatoires, l'heure donne en plus l'ascendant et le descendant. Le zodiaque se dessine sur l'eau, et ce ciel se partage par un lien ou une carte. Un onglet « Pour débuter » explique tout pas à pas avec ce même ciel, puis pose trois questions ; l'onglet « Expert » donne le détail, avec la liste des aspects et, autour d'une naissance, le ciel du jour, et chaque mot souligné s'y explique au toucher. L'astrologie y est racontée comme une tradition, pas comme une science. Trois grandes études qui l'ont mise à l'épreuve sont résumées.
+- **Découvrir la divinité nordique d'un mois de naissance** : Ullr, Freyr, Skaði… douze dieux et déesses, d'après la liste du savant islandais Finnur Magnússon (1821). Une rubrique repliée du zodiaque sépare ce que disent les vieux textes, l'idée moderne du dieu du mois, et le nom ancien du jour, comme le jeudi de Thor. Rien ne montre que les Vikings y croyaient, et la page le dit
 - Troubler l'eau, plusieurs fois, vers le centre.
 - Réveiller les runes : gravées dans la margelle, éteintes le jour, elles respirent la nuit et s'embrasent quand une onde atteint la pierre. En toucher une dit le mot qu'elle écrit.
 - **Écouter le puits** : un bouton réveille des gouttes, du vent, des oiseaux à l'aube, des grillons les nuits chaudes, des cigales aux après-midi d'été méditerranéens, une chouette, sur une musique de fond qui se coupe à part. L'ambiance commence au premier geste sur la page. « Chant des runes », éteint au départ, ajoute la lyre et fait sonner les étoiles.
@@ -114,7 +115,7 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `pierre/` : relief et couleurs du puits, sculptés par `outils/sculpter-pierre.py`
 - `astro.js` : les calculs astronomiques, d'après les éléments de Standish (JPL) et les séries de Meeus
 - `textes.js` : tous les textes, en français, en anglais et en espagnol
-- `recits.js` : les récits des étoiles, les surnoms des lunes, les vieux textes, les légendes des aurores, les études sur le zodiaque et le jeu, avec leurs sources
+- `recits.js` : les récits des étoiles, les surnoms des lunes, les vieux textes, les légendes des aurores, les divinités du mois, les études sur le zodiaque et le jeu, avec leurs sources
 - `histoires.js` : les histoires des prénoms, avec leurs sources, demandées seulement quand un prénom est écrit
 - `sons.js` : l'ambiance, la musique et la mélodie d'un ciel, calculées avec Web Audio, et sa bande à perforer
 - `zodiaque.js` : les symboles des signes et les vraies constellations le long du chemin du Soleil
@@ -185,7 +186,7 @@ Pour aller plus loin, [les conseils de la CNIL](https://www.cnil.fr/fr/partage-d
 
 Creusé à deux, la nuit du 23 au 24 décembre 2026 :
 
-- **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction et bien des idées, dont les runes qui s'éveillent la nuit, le puits de pierre, le jour et la nuit, les petites étoiles filantes, les pleines lunes, le zodiaque, le sens des prénoms, le partage en image, les robots, les précautions pour les enfants et le choix des lieux.
+- **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction et bien des idées, dont les runes qui s'éveillent la nuit, le puits de pierre, le jour et la nuit, les petites étoiles filantes, les pleines lunes, le zodiaque, la divinité nordique du mois, le sens des prénoms, le partage en image, les robots, les précautions pour les enfants et le choix des lieux.
 - **Claude**, l'IA d'Anthropic : l'idée de départ, le dessin, les calculs, la musique et le code.
 
 Merci à **Tornado**, qui a soufflé l'idée de donner un son au puits, et à **Danielle**, qui a soufflé celle du mode débutant du zodiaque.

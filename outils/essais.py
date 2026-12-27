@@ -84,6 +84,15 @@ RELUE = """let c, x; for (let n = 0; n < 4; n++) { const i = new Image(); i.src 
   x = c.getContext('2d'); x.drawImage(i, 0, 0); if (x.getImageData(540, 345, 1, 1).data[3]) break; await new Promise(f => setTimeout(f, 100)) }"""
 
 
+# la rubrique de la divinité : le nombre de divinités si tout concorde avec les signes affichés et le jour de la semaine, 0 sinon
+DIEUX = '''() => { const l = document.documentElement.lang, k = 1 + ['fr', 'en', 'es'].indexOf(l), D = document.querySelector('#zdieu'), t = D.textContent, u = x => x.replace(/\\u00a0/g, ' '), r = reading(), s = [...new Set((r.exact ? [0] : [-12, 12]).map(h => Zodiaque.signe(Astro.zodiac(new Date(+r.d + h * 36e5)).find(o => o.name === 'Soleil').lon)[0]))], L = s.map(i => RECITS.dieux.liste[i][k]);
+  const j = new Date(document.querySelector('#zd').value + 'T12:00Z').toLocaleDateString(l, { weekday: 'long', timeZone: 'UTC' }).toLowerCase(), h = u([...D.querySelectorAll('.tete strong')].at(-2).textContent).toLowerCase();
+  return h.includes(j) && L.every(x => u(D.querySelector('summary').textContent).includes(x[0]) && x.slice(1).every(y => u(t).includes(y))) && D.querySelectorAll('p:not(.n)').length === 2 * L.length + 4 && !/undefined|null/.test(t) ? L.length : 0 }'''
+# les douze divinités de Finnur Magnússon (Den ældre Edda, 1821), une date au milieu de chaque période de son tableau
+LISTE_1821 = '''() => Object.entries({ '1990-12-07': 'ullr', '1991-01-06': 'freyr', '1991-02-05': 'vali', '1991-03-06': 'saga', '1991-04-05': 'odin', '1991-05-06': 'skadi', '1991-06-06': 'baldr', '1991-07-07': 'heimdallr', '1991-08-08': 'freyja', '1991-09-07': 'forseti', '1991-10-08': 'njordr', '1991-11-07': 'vidarr' })
+  .filter(([j, n]) => RECITS.dieux.liste[Zodiaque.signe(Astro.zodiac(new Date(j + 'T12:00Z')).find(o => o.name === 'Soleil').lon)[0]][0] !== n)'''
+
+
 def verifie(nom, vrai, detail=''):
     global bons
     if vrai:
@@ -371,6 +380,7 @@ with sync_playwright() as p:
         q.click('#zod2 .go')
         verifie('le lieu de naissance se lit', q.evaluate("document.querySelector('#zp').selectedOptions[0].textContent") in q.inner_text('#sign') and not q.is_visible('#zd') and q.input_value('#place') != 'sevilla', q.inner_text('#sign'))
         verifie('deux signes sans l\'heure', q.locator('#sign svg').count() == 2 and q.locator('#zrows .row').count() == 10, l)
+        verifie('deux divinités sans l\'heure', q.evaluate(DIEUX) == 2, f"{l} {q.inner_text('#zdieu')}")
         faux = q.evaluate(QUESTIONS)
         verifie('à toi de lire, sans l\'heure', not faux, f'{l} {faux[:3]}')
         q.click('#zns')
@@ -378,6 +388,11 @@ with sync_playwright() as p:
         q.fill('#zh', '23:15')
         q.click('#zod2 .go')
         verifie('un signe et l\'ascendant avec l\'heure', q.locator('#sign svg').count() == 1 and q.locator('#zrows .row').count() == 14, l)
+        # la divinité du mois : celle du signe du Soleil, repliée, trois étiquettes, puis ce qu'il faut en croire ; et la liste entière, relevée à part dans le livre de 1821
+        q.click('#zdieu summary')
+        verifie('une divinité pour ce mois', q.evaluate(DIEUX) == 1 and q.locator('#zdieu .avis').count() == 3 and q.is_visible('#zdieu .n a') and q.evaluate("document.querySelector('#zlist').scrollWidth <= document.querySelector('#zlist').clientWidth"), f"{l} {q.inner_text('#zdieu')[:300]}")
+        verifie('les divinités de 1821', q.evaluate(LISTE_1821) == [], f'{l} {q.evaluate(LISTE_1821)}')
+        q.click('#zdieu summary')
         # l'onglet pour débuter : trois mots, cinq étapes, une planète au choix ; il s'ouvre en premier
         verifie('zodiaque pour débuter', q.is_visible('#zlearn') and not q.is_visible('#wheel') and q.locator('.mot').count() == 3 and 'undefined' not in q.inner_text('#zlearn') and q.evaluate("TEXTES[document.documentElement.lang].signes[(Zodiaque.signe(reading().a.asc)[0] + 6) % 12]") in q.locator('.mot').last.inner_text(), l)
         for _ in range(4):

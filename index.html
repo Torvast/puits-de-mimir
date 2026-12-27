@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IV1S9a+YfRpaHJh6hnzAM2q/3UCsWFPpHZzumBP6UUg=' 'sha256-z3VBzNRuEhmfkeRl6x/TeZzzCKzGzsaWpdmmhhdz3go='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-pcIHWwAS/N4vIyqZmNlyi5m03eFJoKKThe99dFa7e+0=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-nGYeCs5i0sDB/Xm6SmcrVGKBuLOanFwux+D84/EtYLg='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<link rel="preload" as="script" href="astro.js?v=f33dfd34"><link rel="preload" as="script" href="textes.js?v=7c6a470f"><link rel="preload" as="script" href="recits.js?v=9d584050"><link rel="preload" as="script" href="sons.js?v=12cfae63"><link rel="preload" as="script" href="zodiaque.js?v=30cb5807"><link rel="preload" as="script" href="prenoms.js?v=1a1e7a3f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IV1S9a+YfRpaHJh6hnzAM2q/3UCsWFPpHZzumBP6UUg=' 'sha256-h5dMrB8fTlf/KZomJGUzqZYzqhPYZPlItfklp8d0qtI='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-pcIHWwAS/N4vIyqZmNlyi5m03eFJoKKThe99dFa7e+0=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-9Px3jtlzLtVIlCEdRwxvu/sHSlaUpUtJBpGEf5anzEc='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="preload" as="script" href="astro.js?v=f33dfd34"><link rel="preload" as="script" href="textes.js?v=57dca843"><link rel="preload" as="script" href="recits.js?v=c72deeda"><link rel="preload" as="script" href="sons.js?v=12cfae63"><link rel="preload" as="script" href="zodiaque.js?v=30cb5807"><link rel="preload" as="script" href="prenoms.js?v=1a1e7a3f">
 <title>Le puits de Mímir</title>
 <meta name="description" content="Un puits de pierre dont l'eau reflète le vrai ciel, calculé en direct. Touche une étoile pour savoir en quelle année sa lumière est partie, ou donne une date au puits pour lire le ciel d'une naissance.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -135,7 +135,7 @@ main{max-width:620px;margin:0 auto;padding:0 18px 48px}
 .row.next b::after{content:attr(data-next);margin-inline-start:.5em;padding:1px 8px;border-radius:9px;background:var(--moss);color:var(--on);font-size:14px}
 #twc+.acts{margin-top:12px}#znee{border-block:1px solid var(--line);margin:10px 0 0}#znee summary{font:400 19px/1.25 Metamorphous,Georgia,serif}#zod2{padding-bottom:14px}#zod2>p:first-child{margin:0 0 10px}.manque{margin:0;color:var(--ink)}.manque:empty{display:none}.manque:not(:empty){margin-block:10px;padding:10px 12px;border:1px solid var(--line);border-inline-start:3px solid #c65a3a;border-radius:8px;background:var(--field);font-size:16px}
 #sign{display:grid;justify-items:center;text-align:center;margin:14px 0;gap:2px}#who{margin:0 0 14px;padding:14px 12px;border:1px solid var(--line);border-radius:14px;background:var(--field);text-align:center}
-#who b{display:block;font:400 24px/1.25 Metamorphous,Georgia,serif}#who svg{display:block;height:46px;max-width:100%;margin:8px auto;color:var(--moss)}#who span{display:block}#who .histoire{margin:12px 0 0;border:0;text-align:left}#who .histoire summary{justify-content:center}#who .histoire strong{display:block;margin:14px 0 2px;font:400 18px/1.3 Metamorphous,Georgia,serif;color:var(--moss)}#who .histoire p{margin:0 0 8px}#who .histoire a{display:inline;color:var(--moss)}#who .histoire svg{display:inline-block;height:20px;margin:0}#who .n{font-size:16px;color:var(--ink)}#who a{display:inline-flex;align-items:center}#who small{display:block;margin-top:6px;font-size:14px;color:var(--soft)}
+#who b{display:block;font:400 24px/1.25 Metamorphous,Georgia,serif}#who svg{display:block;height:46px;max-width:100%;margin:8px auto;color:var(--moss)}#who span{display:block}:is(#who,#zdieu) .histoire{margin:12px 0 0;border:0;text-align:left}:is(#who,#zdieu) .histoire summary{justify-content:center}:is(#who,#zdieu) .histoire strong{display:block;margin:14px 0 2px;font:400 18px/1.3 Metamorphous,Georgia,serif;color:var(--moss)}:is(#who,#zdieu) .histoire p{margin:0 0 8px}:is(#who,#zdieu) .histoire a{display:inline;color:var(--moss)}#zdieu .histoire{margin:12px 0}#zdieu .tete{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:14px 0 2px}#zdieu .histoire .tete strong{margin:0}#zdieu .n{font-size:16px;color:var(--ink)}:is(#who,#zdieu) .histoire svg{display:inline-block;height:20px;margin:0}#who .n{font-size:16px;color:var(--ink)}#who a{display:inline-flex;align-items:center}#who small{display:block;margin-top:6px;font-size:14px;color:var(--soft)}
 #wheel svg{display:block;width:100%;max-width:360px;margin:0 auto 10px}
 #sign svg{width:84px;height:84px;color:var(--moss)}#sign b{font:400 25px/1.25 Metamorphous,Georgia,serif}
 .sens{padding:5px 0;margin:-5px 0;border:0;background:none;text-align:start;text-decoration:underline dotted 1px;text-underline-offset:4px}.sens[aria-expanded=true]{color:var(--moss)}.row .def{margin:7px 0 3px;padding:8px 11px;border-inline-start:3px solid var(--moss);border-radius:6px;background:var(--field);color:var(--ink);font-size:16px;line-height:1.4}#ztabs{margin:6px 0 14px}#zlearn h3{font:400 20px/1.25 Metamorphous,Georgia,serif;margin:26px 0 6px}#zlearn p{margin:0 0 10px;font-size:17px;line-height:1.45;color:var(--ink)}#zlearn .note{color:var(--soft);font-size:16px}
@@ -345,6 +345,7 @@ details[open] summary::before{content:"\2212"}
   <div id="sign"></div>
   <p id="zheure" class="care" hidden></p>
   <div id="who" hidden></div>
+  <div id="zdieu"></div>
   <div class="tabs" id="ztabs" role="group"></div>
   <div id="zlearn" hidden></div>
   <div id="wheel"></div>
@@ -452,8 +453,8 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=f33dfd34"></script>
-<script src="textes.js?v=7c6a470f"></script>
-<script src="recits.js?v=9d584050"></script>
+<script src="textes.js?v=57dca843"></script>
+<script src="recits.js?v=c72deeda"></script>
 <script src="sons.js?v=12cfae63"></script>
 <script src="zodiaque.js?v=30cb5807"></script>
 <script src="prenoms.js?v=1a1e7a3f"></script>
@@ -2120,6 +2121,13 @@ function raconteNom(nom,[src,...langues]){
   const morceaux=langues[LANGUES.indexOf(lang)].map(([t,p])=>[tag('strong',{textContent:typo(t)}),tag('p',{textContent:typo(p)})]).flat();
   return tag('details',{className:'histoire'},tag('summary',{textContent:X.prenomHistoire(nom)}),voix(X.ecoute.lire,()=>morceaux),...morceaux,sources(src));
 }
+/* la divinité nordique du mois : la liste de Finnur Magnússon (1821), rangée par signe du Soleil. Idée moderne, dite comme telle ; le nom du jour, lui, est ancien */
+function divinite(suns,jour){
+  const D=X.dieu, l=suns.map(i=>RECITS.dieux.liste[i][1+LANGUES.indexOf(lang)]), noms=l.map(x=>x[0]).join(D.ou), [nom,sens]=D.jours[new Date(jour+'T00:00Z').getUTCDay()], dit=[];
+  const p=t=>{const e=tag('p',{textContent:typo(t)});dit.push(e);return e}, tete=(t,g)=>{const e=tag('strong',{textContent:typo(t)});dit.push(e);return tag('div',{className:'tete'},e,g?tag('span',{className:'avis '+(g==='moderne'?'rien':'certain'),textContent:D.genres[g]}):'')};
+  const corps=[...l.flatMap(([,titre,ancien,moderne])=>[tete(titre,'ancien'),p(ancien),tete(D.mois,'moderne'),p(moderne)]),tete(D.jour(nom),'nom'),p(sens+' '+D.semaine),tete(D.croire),...D.honnete.map(p)];
+  return tag('details',{className:'histoire'},tag('summary',{textContent:typo((birth?D.titre:D.titreMois)(noms,l.length>1))}),voix(X.ecoute.lire,()=>dit),...corps,sources(RECITS.dieux.sources));
+}
 function readZodiac(){
   const {d,p,exact,list,a}=reading(), suns=span(d,'Soleil',exact), asc0=a&&Zodiaque.signe(a.asc)[0], house=l=>{if(!a)return '';const n=(Zodiaque.signe(l)[0]-asc0+12)%12;return sens(X.zMaison(n),E.maisonDef(n+1,X.zMaison(n).split(', ')[1]))};
   const when=first(enClair(d,p,'Date',{day:'numeric',month:'long',year:'numeric'}))+(exact?', '+enClair(d,p,'Time',{hour:'2-digit',minute:'2-digit'}).replace(':',lang==='fr'?'\u00a0h\u00a0':':'):'');
@@ -2128,6 +2136,7 @@ function readZodiac(){
   $('zns').textContent=typo(birth?X.zChanger:X.zNaissance);
   const heure=heureLue(birth);$('zheure').hidden=!heure;$('zheure').replaceChildren(...(heure?[typo(heure.t)+' ',lienHeure(heure),...(heure.b?[tag('button',{type:'button',className:'plain',textContent:heure.b,onclick:changerHeure})]:[])]:[]));
   $('who').hidden=!who; if(who){const l=nameSense();$('who').replaceChildren(tag('b',{textContent:who}),nameRunes(46),...(l.length?l:[typo(X.prenomInconnu)]).map(t=>tag('span',{textContent:t})),histoireNom(),l.length?'':tag('span',{textContent:typo(X.proposeSens)}),l.length?'':tag('a',{className:'plain',href:lettre('prenom'),textContent:X.ecrit.mail}),l.length?'':tag('a',{className:'plain',href:PROPOSE+'?template=prenom.yml',target:'_blank',rel:'noopener',textContent:X.ecrit.git}),Prenoms.runes(who).length?tag('button',{className:'plain',type:'button',textContent:X.stlOuvrir,onclick:openName}):'',Prenoms.runes(who).length?tag('button',{className:'plain',type:'button',textContent:X.graver.ouvrir,onclick:openPierre}):'',tag('small',{className:'n',textContent:nameCount()}),tag('small',{textContent:typo(X.prenomNote)}))}
+  const ouvert=$('zdieu').firstChild?.open;$('zdieu').replaceChildren(divinite(suns,civil(d,p)));$('zdieu').firstChild.open=!!ouvert;
   const dehors=birth&&cielJour?Astro.zodiac(new Date()):null; $('wheel').replaceChildren(wheel({list,a,dehors}));
   const colon=lang==='fr'?'\u00a0: ':': ', row=(pic,name,sign,...lines)=>tag('div',{className:'row'},pic,tag('b',{},name,colon,...sign),...lines.map(t=>tag('span',{},...[t].flat())));
   /* un mot souligné : on le touche, son sens s'ouvre sous la ligne ; on le touche encore, il se referme */
@@ -2172,7 +2181,7 @@ for(const k of ['yp','zp','p1p','p2p'])$(k).addEventListener('change',e=>{const 
 function openZodiac(){
   const p=birth?.place;$('zn').value=who;$('zd').value=birth?.day||'';$('zh').value=birth?.time||'';$('zmanque').textContent='';
   fillBirth($('zp'),p?p.id==='ici'?nearestPlace().id:p.id:'',here);$('zaide').textContent=typo(birth?.suppose?X.zSuppose(known($('zp').value)[lang]):X.zAide);
-  zfresh=false;$('znee').open=!birth||!!birth.suppose;readZodiac();if(!$('zlist').open)$('zlist').showModal();$('zlist').scrollTop=0;
+  zfresh=false;$('znee').open=!birth||!!birth.suppose;$('zdieu').replaceChildren();readZodiac();if(!$('zlist').open)$('zlist').showModal();$('zlist').scrollTop=0;
 }
 $('zodiac').addEventListener('click',openZodiac);
 let zfresh=false;
