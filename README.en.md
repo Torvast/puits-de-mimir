@@ -51,11 +51,11 @@ The page follows your browser's language; two buttons at the bottom switch betwe
 
 | Element | Status |
 | --- | --- |
-| Position of the stars, Moon and planets | Computed, within 0.16° of [PyEphem](https://rhodesmill.org/pyephem/) over 240 positions (10 bodies, 4 places, 6 dates) |
+| Position of the stars, Moon and planets | Computed, compared from 1800 to 2050 with [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), the Swiss Ephemeris and [PyEphem](https://rhodesmill.org/pyephem/): within 0.02° for the Sun and Moon, 0.03° for Mercury and Venus, 0.07° for Mars, 0.17° for Jupiter, 0.23° for Saturn. The stars follow the full precession, Polaris included |
 | Phase of the Moon | Computed |
-| Lunar eclipses | Computed: within 1 minute of [Astronomy Engine](https://github.com/cosinekitty/astronomy) over 343 eclipses, from 1900 to 2050. Shadow colour stylised |
-| Full moons | Computed: within 0.7 minutes and 8 km of the Swiss Ephemeris over 3,105 full moons. Supermoons follow Fred Espenak's definition |
-| Zodiac signs | Computed: within 0.23° for the planets, 0.34° for the ascendant, 0.01° for the midheaven. Whole-sign houses. A body close to a boundary is flagged |
+| Lunar eclipses | Computed: within 1 minute of [Astronomy Engine](https://github.com/cosinekitty/astronomy) over 343 eclipses, from 1900 to 2050, and within 0.012 lunar diameters of the [NASA catalogue](https://eclipse.gsfc.nasa.gov/LEcat5/LEcatalog.html) for the depth of 592 eclipses, from 1801 to 2050. Very close to a limit, the type depends on the convention chosen for the blurred edge of the shadow. Shadow colour stylised |
+| Full moons | Computed: within 0.8 minutes and 8 km of the Swiss Ephemeris over 3,105 full moons. Supermoons follow Fred Espenak's definition |
+| Zodiac signs | Computed: within 0.23° for the planets, 0.05° for the ascendant, polar circles included, 0.01° for the midheaven. Whole-sign houses. A body close to a boundary is flagged |
 | Time of birth | Legal time of the place, with the rules of the [time zone database](https://github.com/eggert/tz/blob/main/europe). From June 1940 to March 1942, the French free zone often lived one hour behind Paris ([Yvonne Poulle, 1999](https://www.persee.fr/doc/bec_0373-6237_1999_num_157_2_450989), abstract read): the well allows for it, says so, and lets you choose in the thirteen departments cut by the demarcation line. Before national time, the well reads each town's own Sun time, from its longitude; in France, that means sundial time until 1839, then mean time until the law of 14 March 1891 ([Jacques Gapaillard, 2014](https://journals.openedition.org/sabix/1368)). Some towns had adopted Paris time earlier: a button lets you say so |
 | Character traits | Astrological tradition. No solid test has confirmed them |
 | Meaning of names | A dictionary written for this project, partly checked against online sources. Debated origins are flagged |
@@ -63,10 +63,11 @@ The page follows your browser's language; two buttons at the bottom switch betwe
 | Towns of France | Centre rounded to a tenth of a degree, sorted by births over ten years ([INSEE, civil registry](https://www.insee.fr/fr/statistiques/1893255)) |
 | The Moon and us | Studies read on 25 December 2026, in full or in summary, cited in the page. General information, not medical advice. The state of the tides follows the angle between the Moon and the Sun, a day and a half late: a principle, not a tide table |
 | Names in runes | Transcribed by ear into the sixteen runes of the Younger Futhark: an approximation, not an attested spelling |
-| Solar eclipses | Computed for the place: within 73 seconds for the maximum, 111 for the beginning or end, and 0.7 points for the hidden share, compared with Astronomy Engine over 353 eclipses seen from 6 places, from 1900 to 2050. Very close to the edge of a path of totality, the well may get the type wrong. Corona and twilight stylised |
+| Solar eclipses | Computed for the place: within 43 seconds for the maximum, 79 for the beginning or end, and 0.7 points for the hidden share, compared with Astronomy Engine over 345 eclipses seen from 6 places, from 1900 to 2050, with the same rotation of the Earth on both sides; within 4 seconds of the NASA catalogue for the duration at the centre. Very close to the edge of a path of totality, the well may get the type wrong. Corona and twilight stylised |
 | Names in 3D | Closed, consistently oriented mesh, checked on 4,290 parts, 480 stones, 12 figures of eight and the night light in two sizes; no real print has been made yet |
 | Sundial | Checked by casting real sun rays (Astronomy Engine) past the pointer in the file: 3,691 times read off the shadow, from 77° south to 89° north, within 0.06 minutes, once the equation of time is removed. Levelling, the blur of the shadow and the printer add their own error; none has been printed yet |
 | Two skies | The gap, the Moon and the stars are computed; the rest is a tradition, and says so. Without a name, the ribbon carries the sixteen runes in the order of the [Gørlev stone](https://journals.lub.lu.se/anf/sv/article/download/11745/10424/26920) (Denmark, 9th century) |
+| What the computation leaves out | Refraction: near the horizon, the air lifts the bodies by about half a degree, so the Sun and Moon seem to rise a few minutes earlier than in the well. The proper motion of the stars: 0.13° in two centuries for Arcturus, 0.2° for Alpha Centauri, far less for almost all the others. Nutation and the aberration of the stars: less than 0.01° each. Before 1800 and after 2050, the planets' elements no longer hold: the well refuses those dates |
 | Weather | Ignored |
 | Year the light left | Reliable to within about a year up to 60 light-years, approximate beyond 100 |
 | Milky Way, shooting stars | Stylised, along the true galactic plane and from the true radiants |
@@ -111,7 +112,7 @@ Without graphics acceleration, the page draws a simpler version of the well.
 - `sw.js`, `manifest.webmanifest`: offline use and installation
 - `astres/`: the NASA photos shown during the walk
 - `polices/`: Metamorphous and Alegreya
-- `outils/`: scripts that regenerate `ciel.json`, redo the comparisons, measure the sound and open the page in the Chrome, Firefox and Safari engines
+- `outils/`: scripts that regenerate `ciel.json`, redo the comparisons with a limit on each (`outils/verifier-calculs.cjs` does it offline, against the values kept in `outils/references/`), measure the sound and open the page in the Chrome, Firefox and Safari engines
 
 After changing `astro.js`, `textes.js`, `recits.js`, `sons.js`, `zodiaque.js`, `prenoms.js`, `relief.js`, `ciel.json` or `pierre/`, raise their `?v=` number in `index.html` and `sw.js`, along with the cache name.
 
@@ -122,7 +123,7 @@ Six small robots, one task each. They run on GitHub, never in the page. **None o
 | Robot | Its task | When |
 | --- | --- | --- |
 | [Keeper](https://github.com/Torvast/puits-de-mimir/actions/workflows/gardien.yml) | Checks that the page answers and is the latest version; wakes or restarts the other robots | Every two hours |
-| [Test bench](https://github.com/Torvast/puits-de-mimir/actions/workflows/essais.yml) | Tries the page in the engines of Chrome, Firefox and Safari, then puts it online if everything passes | On each change, and on Mondays |
+| [Test bench](https://github.com/Torvast/puits-de-mimir/actions/workflows/essais.yml) | Measures the astronomy, tries the page in the engines of Chrome, Firefox and Safari, then puts it online if everything passes | On each change, and on Mondays |
 | [README and credits](https://github.com/Torvast/puits-de-mimir/actions/workflows/lisezmoi.yml) | Recounts the announced numbers, the files and the credits, in all three languages | On each change, and on Mondays |
 | [Towns](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-communes.yml) | Reads INSEE's births and the list of towns again, suggests an updated `communes.txt` | On Sundays |
 | [Names](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-prenoms.yml) | Updates births per first name, and lists common names the well cannot explain yet | On Sundays |

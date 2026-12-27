@@ -1,4 +1,4 @@
-/* Compare les éclipses d'astro.js à Astronomy Engine, de 1900 à 2050.
+/* Compare les éclipses d'astro.js à Astronomy Engine, de 1900 à 2050. Un écart trop grand rend un code d'erreur.
    Usage : npm install astronomy-engine, puis node outils/verifier-eclipses.cjs [chemin d'une copie de la bibliothèque] */
 const A = require(process.argv[2] ? require('path').resolve(process.argv[2]) : 'astronomy-engine'), P = require('../astro.js');
 let e = A.SearchLunarEclipse(new Date('1900-01-01')), n = 0, kinds = 0, dt = 0;
@@ -12,3 +12,5 @@ while (e.peak.date < new Date('2050-01-01')) {
   e = A.NextLunarEclipse(e.peak);
 }
 console.log(`${n} éclipses, ${kinds} de même nature, écart maximal sur l'heure du maximum : ${dt.toFixed(1)} min`);
+/* une seule nature peut différer : le 29 septembre 2042, la Lune frôle l'ombre à 0,003 diamètre près */
+const bon = n === 343 && kinds >= 342 && dt <= 1; if (!bon) console.log('ÉCHEC : on attend 343 éclipses, 342 de même nature au moins et 1 minute au plus'); process.exit(bon ? 0 : 1);

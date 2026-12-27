@@ -51,11 +51,11 @@ La page suit la langue de ton navigateur ; deux boutons, en bas, passent du fran
 
 | Élément | Statut |
 | --- | --- |
-| Position des étoiles, de la Lune et des planètes | Calculée, au plus 0,16° d'écart avec [PyEphem](https://rhodesmill.org/pyephem/) sur 240 positions (10 astres, 4 lieux, 6 dates) |
+| Position des étoiles, de la Lune et des planètes | Calculée, comparée de 1800 à 2050 à [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), à la Swiss Ephemeris et à [PyEphem](https://rhodesmill.org/pyephem/) : au plus 0,02° d'écart pour le Soleil et la Lune, 0,03° pour Mercure et Vénus, 0,07° pour Mars, 0,17° pour Jupiter, 0,23° pour Saturne. Les étoiles suivent la précession complète, étoile polaire comprise |
 | Phase de la Lune | Calculée |
-| Éclipses de Lune | Calculées : 1 minute d'écart au plus avec [Astronomy Engine](https://github.com/cosinekitty/astronomy) sur 343 éclipses, de 1900 à 2050. Couleur de l'ombre stylisée |
-| Pleines lunes | Calculées : 0,7 minute et 8 km d'écart au plus avec la Swiss Ephemeris sur 3 105 pleines lunes. Super-lune selon la définition de Fred Espenak |
-| Signes du zodiaque | Calculés : 0,23° d'écart au plus pour les astres, 0,34° pour l'ascendant, 0,01° pour le milieu du ciel. Maisons par signes entiers. Un astre tout près d'une limite est signalé |
+| Éclipses de Lune | Calculées : 1 minute d'écart au plus avec [Astronomy Engine](https://github.com/cosinekitty/astronomy) sur 343 éclipses, de 1900 à 2050, et 0,012 diamètre lunaire au plus avec le [catalogue de la NASA](https://eclipse.gsfc.nasa.gov/LEcat5/LEcatalog.html) sur la profondeur de 592 éclipses, de 1801 à 2050. Tout près d'une limite, la nature dépend de la convention choisie pour le bord flou de l'ombre. Couleur de l'ombre stylisée |
+| Pleines lunes | Calculées : 0,8 minute et 8 km d'écart au plus avec la Swiss Ephemeris sur 3 105 pleines lunes. Super-lune selon la définition de Fred Espenak |
+| Signes du zodiaque | Calculés : 0,23° d'écart au plus pour les astres, 0,05° pour l'ascendant, cercles polaires compris, 0,01° pour le milieu du ciel. Maisons par signes entiers. Un astre tout près d'une limite est signalé |
 | Heure de naissance | Heure légale du lieu, avec les règles de la [base des fuseaux horaires](https://github.com/eggert/tz/blob/main/europe). De juin 1940 à mars 1942, la zone libre a souvent vécu une heure derrière Paris ([Yvonne Poulle, 1999](https://www.persee.fr/doc/bec_0373-6237_1999_num_157_2_450989), résumé lu) : le puits en tient compte, le dit, et laisse choisir dans les treize départements que la ligne de démarcation coupait. Avant l'heure nationale, le puits lit l'heure du Soleil de chaque ville, d'après sa longitude ; en France, c'est l'heure des cadrans solaires jusqu'en 1839, puis l'heure moyenne jusqu'à la loi du 14 mars 1891 ([Jacques Gapaillard, 2014](https://journals.openedition.org/sabix/1368)). Certaines villes avaient pris l'heure de Paris plus tôt : un bouton permet de le dire |
 | La Lune et nous | Études lues le 25 décembre 2026, en entier ou en résumé, citées dans la page. Des informations générales, pas un avis médical. L'état des marées suit l'angle entre la Lune et le Soleil, avec un jour et demi de retard : un principe, pas un horaire de marées |
 | Traits de caractère | Tradition astrologique. Aucun test solide ne les a confirmés |
@@ -63,10 +63,11 @@ La page suit la langue de ton navigateur ; deux boutons, en bas, passent du fran
 | Naissances par prénom | [Fichier des prénoms de l'Insee](https://www.insee.fr/fr/statistiques/8595130), de 1900 à 2025, effectifs arrondis par l'Insee |
 | Communes de France | Centre arrondi au dixième de degré, rangées par nombre de naissances sur dix ans ([Insee, état civil](https://www.insee.fr/fr/statistiques/1893255)) |
 | Prénoms en runes | Transcription à l'oreille vers les seize runes du futhark récent : une approximation, pas une graphie attestée |
-| Éclipses de Soleil | Calculées pour le lieu : 73 secondes d'écart au plus sur le maximum, 111 sur le début ou la fin, 0,7 point sur la part cachée, avec Astronomy Engine sur 353 éclipses vues de 6 lieux, de 1900 à 2050. Tout près du bord d'une bande de totalité, le puits peut se tromper de nature. Couronne et crépuscule stylisés |
+| Éclipses de Soleil | Calculées pour le lieu : 43 secondes d'écart au plus sur le maximum, 79 sur le début ou la fin, 0,7 point sur la part cachée, avec Astronomy Engine sur 345 éclipses vues de 6 lieux, de 1900 à 2050, la même rotation de la Terre étant prise des deux côtés ; 4 secondes au plus sur la durée au centre avec le catalogue de la NASA. Tout près du bord d'une bande de totalité, le puits peut se tromper de nature. Couronne et crépuscule stylisés |
 | Prénoms en 3D | Maillage fermé et orienté, vérifié sur 4 290 pièces, 480 pierres, 12 huit et la veilleuse en deux tailles ; une impression réelle n'a pas encore été faite |
 | Cadran solaire | Vérifié en faisant passer de vrais rayons de Soleil (Astronomy Engine) par l'aiguille du fichier : 3 691 heures lues sur l'ombre, de 77° sud à 89° nord, 0,06 minute d'écart au plus, une fois retirée l'équation du temps. La pose, l'épaisseur de l'ombre et l'imprimante ajoutent la leur ; aucun n'a encore été imprimé |
 | Deux ciels | Écart, Lune et étoiles calculés ; le reste est une tradition, et c'est écrit. Sans prénom, le ruban porte les seize runes dans l'ordre de la [pierre de Gørlev](https://journals.lub.lu.se/anf/sv/article/download/11745/10424/26920) (Danemark, IXe siècle) |
+| Ce que le calcul laisse de côté | La réfraction : près de l'horizon, l'air relève les astres d'environ un demi-degré, si bien que le Soleil et la Lune semblent se lever quelques minutes plus tôt que dans le puits. Le mouvement propre des étoiles : 0,13° en deux siècles pour Arcturus, 0,2° pour Alpha du Centaure, bien moins pour presque toutes les autres. La nutation et l'aberration des étoiles : moins de 0,01° chacune. Avant 1800 et après 2050, les éléments des planètes ne valent plus : le puits refuse ces dates |
 | Météo | Ignorée |
 | Années de départ de la lumière | Fiables à un an près environ jusqu'à 60 années-lumière, approximatives au-delà de 100 |
 | Voie lactée, étoiles filantes | Stylisées, sur le vrai plan galactique et depuis les vrais radiants |
@@ -112,7 +113,8 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `astres/` : les photos de la NASA montrées pendant la promenade
 - `polices/` : Metamorphous et Alegreya
 - `outils/generer-donnees.py` : régénère `ciel.json`
-- `outils/verifier-astro.py`, `outils/verifier-eclipses.cjs`, `outils/verifier-eclipses-soleil.cjs` : refont les comparaisons
+- `outils/verifier-astro.py`, `outils/verifier-eclipses.cjs`, `outils/verifier-eclipses-soleil.cjs` : refont les comparaisons ; chaque écart a sa limite, et un dépassement empêche la mise en ligne
+- `outils/verifier-calculs.cjs`, `outils/references/` : les mêmes mesures sans réseau, face à des valeurs gardées dans le dépôt : `outils/references/horizons.json` (JPL), `outils/references/eclipses-nasa.json` (NASA) et `outils/references/sphere.json` (Swiss Ephemeris et ERFA)
 - `outils/generer-zodiaque.py`, `outils/verifier-lunes-zodiaque.py` : la table des constellations, et la comparaison à la Swiss Ephemeris
 - `outils/verifier-sons.py` : joue l'ambiance hors ligne et mesure ses niveaux
 - `outils/verifier-prenoms.mjs` : relit le dictionnaire, les traductions et les données
@@ -130,7 +132,7 @@ Six petits robots, une tâche chacun. Ils tournent chez GitHub, jamais dans la p
 | Robot | Sa tâche | Quand |
 | --- | --- | --- |
 | [Gardien](https://github.com/Torvast/puits-de-mimir/actions/workflows/gardien.yml) | Vérifie que la page répond et que c'est bien la dernière version ; réveille ou relance les autres robots | Toutes les deux heures |
-| [Banc d'essai](https://github.com/Torvast/puits-de-mimir/actions/workflows/essais.yml) | Essaie la page dans les moteurs de Chrome, Firefox et Safari, puis la met en ligne si tout passe | À chaque modification, et le lundi |
+| [Banc d'essai](https://github.com/Torvast/puits-de-mimir/actions/workflows/essais.yml) | Mesure les calculs du ciel, essaie la page dans les moteurs de Chrome, Firefox et Safari, puis la met en ligne si tout passe | À chaque modification, et le lundi |
 | [README et crédits](https://github.com/Torvast/puits-de-mimir/actions/workflows/lisezmoi.yml) | Recompte les nombres annoncés, les fichiers et les crédits, dans les trois langues | À chaque modification, et le lundi |
 | [Des communes](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-communes.yml) | Relit les naissances de l'Insee et la liste des communes, propose un `communes.txt` à jour | Le dimanche |
 | [Des prénoms](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-prenoms.yml) | Met à jour les naissances par prénom, et liste les prénoms courants que le puits ne sait pas encore expliquer | Le dimanche |

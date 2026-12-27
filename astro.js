@@ -25,10 +25,11 @@ const Astro = (() => {
       s(om) * s(I) * x + c(om) * s(I) * y
     ];
   }
-  const EPS = 23.4365;
-  const equ = (lon, lat) => ({
-    ra: m(Math.atan2(s(lon) * c(EPS) - Math.tan(lat * D) * s(EPS), c(lon)) / D),
-    dec: Math.asin(s(lat) * c(EPS) + c(lat) * s(EPS) * s(lon)) / D
+  /* inclinaison de l'axe de la Terre à la date (Meeus, 22.2) : elle a perdu 0,03° de 1800 à 2050 */
+  const eps0 = T => 23.4392911 - 0.0130042 * T;
+  const equ = (lon, lat, e) => ({
+    ra: m(Math.atan2(s(lon) * c(e) - Math.tan(lat * D) * s(e), c(lon)) / D),
+    dec: Math.asin(s(lat) * c(e) + c(lat) * s(e) * s(lon)) / D
   });
   /* Lune, Meeus chap. 47 : [D, M, M', F, longitude, distance] puis [D, M, M', F, latitude], en millionièmes de degré et en mètres */
   const ML = [[0, 0, 1, 0, 6288774, -20905355], [2, 0, -1, 0, 1274027, -3699111], [2, 0, 0, 0, 658314, -2955968], [0, 0, 2, 0, 213618, -569925], [0, 1, 0, 0, -185116, 48888],
@@ -46,8 +47,8 @@ const Astro = (() => {
     [0, 1, -1, -1, -1870], [4, 0, -1, -1, 1828], [0, 1, 0, 1, -1794], [0, 0, 0, 3, -1749], [0, 1, -1, 1, -1565], [1, 0, 0, 1, -1491], [0, 1, 1, 1, -1475], [0, 1, 1, -1, -1410], [0, 1, 0, -1, -1344],
     [1, 0, 0, -1, -1335], [0, 0, 3, 1, 1107], [4, 0, 0, -1, 1021], [0, 0, 1, -3, 833], [4, 0, -2, 1, 777], [0, 0, 2, -3, 671], [2, 0, 0, -3, 607], [2, 0, 2, -1, 596], [2, -1, 1, -1, 491],
     [2, 0, -2, 1, -451], [0, 0, 3, -1, 439], [2, 0, 2, 1, 422], [2, 0, -3, -1, 421], [2, 1, -1, 1, -366], [2, 1, 0, 1, -351], [4, 0, 0, 1, 331], [2, -1, 1, 1, 315], [2, -2, 0, -1, 302]];
-  /* temps terrestre moins temps universel, en secondes, tous les dix ans depuis 1800 (mesuré, puis estimé après 2026) */
-  const DTS = [13.7, 12.5, 12, 7.5, 5.7, 7.1, 7.9, 1.6, -5.4, -5.9, -2.8, 10.4, 21.2, 24, 24.3, 29.1, 33.1, 40.2, 50.5, 56.9, 63.8, 66.1, 69.4, 69.8, 72, 75];
+  /* temps terrestre moins temps universel, en secondes, tous les dix ans depuis 1800 (Morrison et ses collègues, 2021, puis l'IERS ; une estimation après 2026) */
+  const DTS = [18.4, 15.7, 16.5, 10.8, 7.6, 9.3, 9, 2.4, -3.2, -3.9, -2, 11.1, 21.6, 24.4, 24.4, 28.9, 33.1, 39.9, 50.5, 56.9, 63.8, 66.1, 69.4, 69.1, 69.7, 71.4];
   const DT = T => { const x = Math.max(0, Math.min(24.999, T * 10 + 20)), i = Math.floor(x); return (DTS[i] + (DTS[i + 1] - DTS[i]) * (x - i)) / 86400 / 36525; };
   function moonEcl(T0) {
     const T = T0 + DT(T0), q = T * T, Lp = 218.3164477 + 481267.88123421 * T - 0.0015786 * q, d = 297.8501921 + 445267.1114034 * T - 0.0018819 * q, M = 357.5291092 + 35999.0502909 * T - 0.0001536 * q,
@@ -66,10 +67,11 @@ const Astro = (() => {
     return { lon: m(280.46646 + 36000.76983 * T + 0.0003032 * q + C + P - 0.00569), dist: 1.000001018 * (1 - e * e) / (1 + e * c(M + C)) };
   }
   const sunLon = T => sunEcl(T).lon;
-  /* ombre de la Terre à hauteur de la Lune : rayons en degrés, écart entre les centres, part du diamètre lunaire dans l'ombre */
+  /* ombre de la Terre à hauteur de la Lune : rayons en degrés, écart entre les centres, part du diamètre lunaire dans l'ombre.
+     L'air de la Terre grossit cette ombre : rayon de 6 459 km, comme Astronomy Engine (la NASA prend 1 % de plus que la Terre, l'Astronomical Almanac 2 % de l'ombre) */
   function shadow(date) {
-    const T = jde(date), M = moonEcl(T), lon = m(sunLon(T) + 180), par = Math.asin(6378.14 / M.dist) / D, size = Math.asin(1737.4 / M.dist) / D;
-    const sep = Math.acos(Math.min(1, c(M.lat) * c(M.lon - lon))) / D, umbra = 1.02 * (0.99834 * par + 0.00244 - 0.2666), penumbra = 1.02 * (0.99834 * par + 0.00244 + 0.2666);
+    const T = jde(date), M = moonEcl(T), S = sunEcl(T), lon = m(S.lon + 180), rs = 0.26656 / S.dist, ps = 0.00244 / S.dist, ombre = Math.asin(6459 / M.dist) / D, size = Math.asin(1737.4 / M.dist) / D;
+    const sep = Math.acos(Math.min(1, c(M.lat) * c(M.lon - lon))) / D, umbra = ombre + ps - rs, penumbra = ombre + ps + rs;
     return { lon, sep, size, umbra, penumbra, mag: (umbra + size - sep) / (2 * size) };
   }
   /* ---- pleines lunes ---- */
@@ -88,7 +90,7 @@ const Astro = (() => {
       const D0 = x => moonEcl(jde(new Date(+date + x * 36e5))).dist, dist = D0(0); let near = null, far = null;
       for (let x = 0; x < 400 && !(near && far); x += 6) for (const y of x ? [x, -x] : [0]) { const [a, b, z] = [D0(y - 6), D0(y), D0(y + 6)]; if (b <= a && b <= z) near ??= b; if (b >= a && b >= z) far ??= b; }
       let peak = +date, u = shadow(date);
-      if (u.sep < 2) { for (let w = 36e5; w > 2e4; w /= 2) { const [a, b, z] = [peak - w, peak, peak + w].map(x => shadow(new Date(x)).sep); if (a < b && a <= z) peak -= w; else if (z < b) peak += w; } u = shadow(new Date(peak)); }
+      if (u.sep < 2) { for (let w = 36e5; w > 1e3; w /= 2) { const [a, b, z] = [peak - w, peak, peak + w].map(x => shadow(new Date(x)).sep); if (a < b && a <= z) peak -= w; else if (z < b) peak += w; } u = shadow(new Date(peak)); }
       out.push({ date, dist, close: (far - dist) / (far - near), mag: u.mag, pen: (u.penumbra + u.size - u.sep) / (2 * u.size), peak: new Date(peak) });
     }
   }
@@ -114,11 +116,14 @@ const Astro = (() => {
   }
   /* l'ascendant, degré de l'écliptique qui se lève à l'est, et le milieu du ciel, celui qui passe au méridien */
   function angles(date, LAT, LON) {
-    const jd = date.getTime() / 864e5 + 2440587.5, l = m(280.46061837 + 360.98564736629 * (jd - 2451545) + LON);
-    return { asc: m(Math.atan2(c(l), -(s(l) * c(EPS) + Math.tan(LAT * D) * s(EPS))) / D), mc: m(Math.atan2(s(l), c(l) * c(EPS)) / D) };
+    const jd = date.getTime() / 864e5 + 2440587.5, l = m(280.46061837 + 360.98564736629 * (jd - 2451545) + LON), EPS = eps0(jde(date));
+    const asc = m(Math.atan2(c(l), -(s(l) * c(EPS) + Math.tan(LAT * D) * s(EPS))) / D);
+    /* au-delà des cercles polaires, la formule rend parfois le point qui se couche : on garde toujours celui de l'est */
+    return { asc: s(l - equ(asc, 0, EPS).ra) > 0 ? m(asc + 180) : asc, mc: m(Math.atan2(s(l), c(l) * c(EPS)) / D) };
   }
   /* longitude (de la date) et latitude écliptiques d'une étoile donnée en coordonnées J2000 */
-  const starLon = (ra, dec, date) => ({ lon: m(Math.atan2(s(ra) * c(EPS) + Math.tan(dec * D) * s(EPS), c(ra)) / D + J2000(date)), lat: Math.asin(s(dec) * c(EPS) - c(dec) * s(EPS) * s(ra)) / D });
+  const E0 = eps0(0);
+  const starLon = (ra, dec, date) => ({ lon: m(Math.atan2(s(ra) * c(E0) + Math.tan(dec * D) * s(E0), c(ra)) / D + J2000(date)), lat: Math.asin(s(dec) * c(E0) - c(dec) * s(E0) * s(ra)) / D });
   const J2000 = date => 1.39697 * jde(date); /* ce que la précession a ajouté aux longitudes depuis l'an 2000 */
 
   /* prochaine éclipse, partielle ou totale, dont la Lune est levée ici : l'instant où elle y est la plus profonde */
@@ -135,18 +140,19 @@ const Astro = (() => {
     return null;
   }
   /* équation du temps, en minutes : ce que le vrai Soleil a d'avance sur le Soleil moyen, celui des montres */
-  const equation = date => { const T = jde(date), S = equ(sunEcl(T).lon, 0).ra; return 4 * (m(280.46646 + 36000.76983 * (T + DT(T)) - S + 180) - 180); };
+  const equation = date => { const T = jde(date), S = equ(sunEcl(T).lon, 0, eps0(T)).ra; return 4 * (m(280.46646 + 36000.76983 * (T + DT(T)) - S + 180) - 180); };
 
   /* ---- éclipses de Soleil, vues d'un lieu : ici la parallaxe change tout ---- */
-  /* part du diamètre du Soleil mordue (mag), part de sa surface cachée (obsc), écart entre les centres et demi-diamètres en degrés */
+  /* part du diamètre du Soleil mordue (mag), part de sa surface cachée (obsc), écart entre les centres et demi-diamètres en degrés.
+     Totale ou annulaire : avec la petite Lune de la NASA (ru, 0,272281 rayon terrestre), car le Soleil passe encore par les vallées du bord */
   function solar(date, LAT, LON) {
     const T = jde(date), S = sunEcl(T), M = moonEcl(T), jd = date.getTime() / 864e5 + 2440587.5, l = m(280.46061837 + 360.98564736629 * (jd - 2451545) + LON);
-    const eps = 23.4392911 - 0.0130042 * T, ua = 149597870.7, f = 1 / 298.257, u = Math.atan((1 - f) * Math.tan(LAT * D)) / D;
+    const eps = eps0(T), ua = 149597870.7, f = 1 / 298.257, u = Math.atan((1 - f) * Math.tan(LAT * D)) / D;
     const vec = (lon, lat, d) => { const x = d * c(lat) * c(lon), y = d * c(lat) * s(lon), z = d * s(lat); return [x, y * c(eps) - z * s(eps), y * s(eps) + z * c(eps)]; };
     const moi = [6378.14 * c(u) * c(l), 6378.14 * c(u) * s(l), 6378.14 * (1 - f) * s(u)], ici = v => v.map((x, i) => x - moi[i]);
     const a = ici(vec(S.lon, 0, S.dist * ua)), b = ici(vec(M.lon, M.lat, M.dist)), A = Math.hypot(...a), B = Math.hypot(...b), dot = (p, q) => p.reduce((t, x, i) => t + x * q[i], 0);
     const cr = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], sep = Math.atan2(Math.hypot(...cr), dot(a, b)) / D;
-    const rs = Math.asin(695700 / A) / D, rm = Math.asin(1737.9 / B) / D, haut = [c(LAT) * c(l), c(LAT) * s(l), s(LAT)], est = [-s(l), c(l), 0], nord = [-s(LAT) * c(l), -s(LAT) * s(l), c(LAT)];
+    const rs = Math.asin(695700 / A) / D, rm = Math.asin(1737.9 / B) / D, ru = Math.asin(1736.65 / B) / D, haut = [c(LAT) * c(l), c(LAT) * s(l), s(LAT)], est = [-s(l), c(l), 0], nord = [-s(LAT) * c(l), -s(LAT) * s(l), c(LAT)];
     const place = (v, n) => ({ alt: Math.asin(dot(v, haut) / n) / D, az: m(Math.atan2(dot(v, est), dot(v, nord)) / D) });
     const mag = Math.max(0, (rs + rm - sep) / (2 * rs));
     let obsc = 0;
@@ -155,7 +161,7 @@ const Astro = (() => {
       const x = (sep * sep + rs * rs - rm * rm) / (2 * sep), y = sep - x, seg = (r, h) => r * r * Math.acos(Math.max(-1, Math.min(1, h / r))) - h * Math.sqrt(Math.max(0, r * r - h * h));
       obsc = (seg(rs, x) + seg(rm, y)) / (Math.PI * rs * rs);
     }
-    return { mag, obsc, sep, rs, rm, sun: place(a, A), moon: place(b, B), total: rm >= rs && sep <= rm - rs, ring: rm < rs && sep <= rs - rm };
+    return { mag, obsc, sep, rs, rm, sun: place(a, A), moon: place(b, B), total: ru >= rs && sep <= ru - rs, ring: ru < rs && sep <= rs - ru };
   }
   /* le déroulé local autour d'une nouvelle lune t (en ms), ou rien si le Soleil n'est pas touché d'ici */
   function solarHere(t, LAT, LON) {
@@ -181,28 +187,30 @@ const Astro = (() => {
   }
   function at(date, LAT, LON) {
     const jd = date.getTime() / 864e5 + 2440587.5, T = (jd - 2451545) / 36525;
-    const lst = m(280.46061837 + 360.98564736629 * (jd - 2451545) + LON), yr = T * 100, prec = 1.39697 * T;
+    const lst = m(280.46061837 + 360.98564736629 * (jd - 2451545) + LON), prec = 1.39697 * T;
     const horiz = ({ ra, dec }) => {
       const H = lst - ra, alt = Math.asin(s(LAT) * s(dec) + c(LAT) * c(dec) * c(H)) / D;
       return { alt, az: m(Math.atan2(-c(dec) * s(H), s(dec) * c(LAT) - c(dec) * c(H) * s(LAT)) / D) };
     };
-    /* étoiles : J2000 ramené à la date par une précession simple */
-    const altaz = (ra, dec) => horiz({ ra: ra + yr * (46.12 + 20.04 * s(ra) * Math.tan(Math.max(-88, Math.min(88, dec)) * D)) / 3600, dec: dec + yr * 20.04 * c(ra) / 3600 });
-    const E = helio(EL.Terre, T);
+    /* étoiles : J2000 ramené à la date par les trois rotations de la précession (Meeus, 21.2 à 21.4), justes aussi près des pôles */
+    const [ze, zz, th] = [[2306.2181, .30188, .017998], [2306.2181, 1.09468, .018203], [2004.3109, -.42665, -.041833]].map(([p, q, r]) => T * (p + T * (q + T * r)) / 3600), ct = c(th), st = s(th);
+    const altaz = (ra, dec) => { const cd = c(dec), sd = s(dec), a = cd * s(ra + ze), k = cd * c(ra + ze), b = ct * k - st * sd; return horiz({ ra: Math.atan2(a, b) / D + zz, dec: Math.atan2(st * k + ct * sd, Math.hypot(a, b)) / D }); };
+    /* les planètes et la Terre suivent le temps terrestre, comme la Lune et le Soleil */
+    const TT = T + DT(T), eps = eps0(T), E = helio(EL.Terre, TT);
     const geo = p => { const x = p.map((v, i) => v - E[i]), dau = Math.hypot(...x); return { lon: m(Math.atan2(x[1], x[0]) / D + prec), lat: Math.asin(x[2] / dau) / D, dau }; };
-    const S = sunEcl(T), sun = horiz(equ(S.lon, 0));
-    const planets = ['Mercure', 'Saturne', 'Mars', 'Vénus', 'Jupiter'].map(name => { const q = geo(helio(EL[name], T)); return { name, dau: q.dau, ...horiz(equ(q.lon, q.lat)) }; });
-    const M = moonEcl(T), moon = horiz(equ(M.lon, M.lat));
+    const S = sunEcl(T), sun = horiz(equ(S.lon, 0, eps));
+    const planets = ['Mercure', 'Saturne', 'Mars', 'Vénus', 'Jupiter'].map(name => { const q = geo(helio(EL[name], TT)); return { name, dau: q.dau, ...horiz(equ(q.lon, q.lat, eps)) }; });
+    const M = moonEcl(T), moon = horiz(equ(M.lon, M.lat, eps));
     moon.alt -= Math.asin(6378.14 / M.dist) / D * c(moon.alt); /* parallaxe */
     const el = Math.acos(c(M.lat) * c(M.lon - S.lon)) / D;
     moon.lit = (1 - c(el)) / 2; moon.waxing = m(M.lon - S.lon) < 180;
     const u = shadow(date);
-    if (u.sep < u.penumbra + u.size) { const h = horiz(equ(u.lon, 0)); h.alt -= Math.asin(6378.14 / M.dist) / D * c(h.alt); moon.shadow = { ...u, alt: h.alt, az: h.az }; }
+    if (u.sep < u.penumbra + u.size) { const h = horiz(equ(u.lon, 0, eps)); h.alt -= Math.asin(6378.14 / M.dist) / D * c(h.alt); moon.shadow = { ...u, alt: h.alt, az: h.az }; }
     moon.dist = M.dist;
     if (el < 2.6) { const e = solar(date, LAT, LON); if (e.mag > 0 && e.sun.alt > -1) sun.eclipse = e; }
-    const ecliptic = (lon, lat = 0) => horiz(equ(lon, lat));
+    const ecliptic = (lon, lat = 0) => horiz(equ(lon, lat, eps));
     return { sun, moon, planets, altaz, ecliptic };
   }
-  return { at, shadow, equation, solar, nextSolar, nextEclipse, phase, fullMoons, watch, zodiac, angles, starLon, J2000 };
+  return { at, shadow, equation, deltaT: date => DT(jde(date)) * 86400 * 36525, solar, nextSolar, nextEclipse, phase, fullMoons, watch, zodiac, angles, starLon, J2000 };
 })();
 if (typeof module !== 'undefined') module.exports = Astro;

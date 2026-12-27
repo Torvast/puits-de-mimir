@@ -1,4 +1,4 @@
-# À chaque modification de la page, et le lundi car les navigateurs changent aussi : on l'ouvre dans les moteurs de Chrome, Firefox et Safari, et on écoute le puits.
+# À chaque modification de la page, et le lundi car les navigateurs changent aussi : on l'ouvre dans les moteurs de Chrome, Firefox et Safari, et on écoute le puits. Les calculs du ciel sont mesurés à part, face à leurs références.
 name: Banc d'essai
 
 on:
@@ -25,6 +25,31 @@ jobs:
         run: node outils/verifier-prenoms.mjs
       - name: Vérifier les pièces à imprimer
         run: node outils/verifier-relief.mjs 40
+  # les calculs du ciel, sans navigateur : chaque écart a sa limite, un dépassement empêche la mise en ligne
+  calculs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Références gardées dans le dépôt (JPL, NASA, Swiss Ephemeris, ERFA)
+        run: node outils/verifier-calculs.cjs
+      - name: Installer les bibliothèques de comparaison
+        run: |
+          python3 -m venv /tmp/calculs
+          /tmp/calculs/bin/pip install --quiet ephem==4.2.1 pyswisseph==2.10.3.2
+          npm install --prefix /tmp/ae --silent --ignore-scripts astronomy-engine@2.1.19
+      - name: PyEphem
+        run: /tmp/calculs/bin/python outils/verifier-astro.py
+      - name: Swiss Ephemeris
+        run: /tmp/calculs/bin/python outils/verifier-lunes-zodiaque.py
+      - name: Astronomy Engine, éclipses de Lune
+        run: node outils/verifier-eclipses.cjs /tmp/ae/node_modules/astronomy-engine
+      - name: Astronomy Engine, éclipses de Soleil
+        run: node outils/verifier-eclipses-soleil.cjs /tmp/ae/node_modules/astronomy-engine
+      - name: Cadrans solaires
+        run: node outils/verifier-cadran.cjs /tmp/ae/node_modules/astronomy-engine
   navigateurs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -50,7 +75,7 @@ jobs:
 
   # un défaut : un ticket et un courriel ; au passage réussi suivant, le ticket se ferme seul
   prevenir:
-    needs: [gardien, navigateurs]
+    needs: [gardien, calculs, navigateurs]
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.repository == 'Torvast/puits-de-mimir' }}
     runs-on: ubuntu-latest
     timeout-minutes: 4
@@ -64,11 +89,11 @@ jobs:
       - run: python3 outils/robots/alerte.py essais.yml
         env:
           GH_TOKEN: ${{ github.token }}
-          RESULTAT: ${{ needs.gardien.result }} ${{ needs.navigateurs.result }}
+          RESULTAT: ${{ needs.gardien.result }} ${{ needs.calculs.result }} ${{ needs.navigateurs.result }}
 
   # Le site ne change que si tout ce qui précède a réussi. Une version qui échoue reste ici, l'ancienne reste en ligne.
   publier:
-    needs: [gardien, navigateurs]
+    needs: [gardien, calculs, navigateurs]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.repository == 'Torvast/puits-de-mimir'
     runs-on: ubuntu-latest
     timeout-minutes: 10

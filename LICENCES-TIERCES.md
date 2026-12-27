@@ -93,6 +93,14 @@ TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 ```
 
+## Valeurs de contrôle : `outils/references/`
+
+Elles servent à mesurer les calculs du puits ; la page ne les charge pas.
+
+- `horizons.json` : positions demandées à [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/)
+- `eclipses-nasa.json` : extraits des catalogues d'éclipses de [Lune](https://eclipse.gsfc.nasa.gov/LEcat5/LEcatalog.html) et de [Soleil](https://eclipse.gsfc.nasa.gov/SEcat5/SEcatalog.html), « Eclipse predictions courtesy of Fred Espenak, NASA/Goddard Space Flight Center, from eclipse.gsfc.nasa.gov »
+- `sphere.json` : résultats calculés avec la Swiss Ephemeris (Astrodienst) et [ERFA](https://github.com/liberfa/erfa), dont aucun code n'est repris
+
 ## Récits, surnoms des lunes et études : `recits.js`
 
 Les textes sont écrits pour le puits, dans ses trois langues, et partagés sous la licence du projet. Aucun passage n'est
