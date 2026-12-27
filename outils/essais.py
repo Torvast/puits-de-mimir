@@ -78,6 +78,12 @@ COUPES = """boite => [...document.querySelectorAll(boite + ' input[type=date],' 
   Object.assign(e.style, { width: 'max-content', minWidth: '0', justifySelf: 'start' }); const voulu = e.getBoundingClientRect().width; e.style.cssText = avant; return voulu > large + 1.5 ? `${e.id} ${large} < ${voulu}` : '' }).filter(Boolean)"""
 
 
+# l'image des deux ciels, relue point par point. Sous WebKit, la toute première lecture d'une image neuve rend parfois un carré vide
+# (16 fois sur 1 436 le 27/12/2026, puis jamais à la deuxième) : on la relit. Une image vraiment vide le reste, et l'essai échoue.
+RELUE = """let c, x; for (let n = 0; n < 4; n++) { const i = new Image(); i.src = document.querySelector('#tws').src; await i.decode(); c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight;
+  x = c.getContext('2d'); x.drawImage(i, 0, 0); if (x.getImageData(540, 345, 1, 1).data[3]) break; await new Promise(f => setTimeout(f, 100)) }"""
+
+
 def verifie(nom, vrai, detail=''):
     global bons
     if vrai:
@@ -720,14 +726,14 @@ with sync_playwright() as p:
     verifie('deux ciels, écart', '3 ans, 6 mois et 18 jours' in q.inner_text('#twl'), q.inner_text('#twl'))
     verifie('deux ciels, le puits ne bouge pas', q.is_disabled('#now') and q.inner_text('#when')[:-7] == avant[:-7] and '1988' not in q.url, avant + ' | ' + q.inner_text('#when'))
     # le huit de pierre : l'image est de nuit, le ruban passe au milieu, les deux margelles ne sont pas la même image, et la page garde sa lumière
-    huit = q.evaluate('''async () => { const i = document.querySelector('#tws'), c = document.createElement('canvas'); await i.decode(); c.width = i.naturalWidth; c.height = i.naturalHeight; const x = c.getContext('2d'); x.drawImage(i, 0, 0);
+    huit = q.evaluate('async () => { ' + RELUE + '''
       const F = { x: [270, 810], y: 345, R: 136 }, m = (a, b, r) => { const d = x.getImageData(a - r, b - r, 2 * r, 2 * r).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += (d[i] + d[i + 1] + d[i + 2]) / 3; return s / (d.length / 4) };
       const anneau = k => Array.from({ length: 48 }, (_, i) => m(F.x[k] + 1.19 * F.R * Math.cos(i * Math.PI / 24), F.y + 1.19 * F.R * Math.sin(i * Math.PI / 24), 3)), [a, b] = [anneau(0), anneau(1)];
       return { coin: m(20, 20, 8), noeud: m(540, F.y, 14), ecart: a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0) / 48 } }''')
     verifie('deux puits reliés, jamais la même pierre', huit['coin'] < 40 and huit['noeud'] > 70 and huit['ecart'] > 6, str(huit))
     # la couleur du halo : la boucle de gauche passe du jade au rose, celle de droite ne change pas
     # on relit l'adresse dans une image neuve : juste après un changement, Firefox peut encore dessiner l'ancienne
-    teinte = '''async () => { const i = new Image(), c = document.createElement('canvas'); i.src = document.querySelector('#tws').src; await i.decode(); c.width = 1080; c.height = i.naturalHeight; const x = c.getContext('2d'); x.drawImage(i, 0, 0); return [22, 1058].map(a => [...x.getImageData(a - 6, 339, 12, 12).data].reduce((s, v, k) => (s[k % 4] += v / 144, s), [0, 0, 0, 0]).slice(0, 3)) }'''
+    teinte = 'async () => { ' + RELUE + ''' return [22, 1058].map(a => [...x.getImageData(a - 6, 339, 12, 12).data].reduce((s, v, k) => (s[k % 4] += v / 144, s), [0, 0, 0, 0]).slice(0, 3)) }'''
     jade, or1 = q.evaluate(teinte)
     image = q.get_attribute('#tws', 'src')
     q.locator('#twh .halo').first.locator('button').nth(2).click()
