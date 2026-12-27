@@ -49,7 +49,7 @@ he|Louange|Praise|Alabanza|jude juda judas
 he|Attaché, uni|Joined, attached|Unido|levi levy
 he|Délices|Delight|Delicia|eden
 he|Yahvé est bon|Yahweh is good|Yahvé es bueno|tobias tobie toby
-he|Lys|Lily|Lirio|suzanne susanne susana susan suzie suzette suzy susie suzanna suzon
+he|Lys|Lily|Lirio|suzanne susanne susana susan suzie suzette suzy susie suzanna suzon susanna
 he|Palmier dattier|Date palm|Palmera datilera|tamara tamar
 he|Abeille|Bee|Abeja|deborah debora debbie
 he|Agréable, douce|Pleasant|Agradable|noemie naomi noemi noemy naomie naomy
@@ -90,7 +90,8 @@ gr|Invincible|Unconquerable|Invencible|anicet aniceto
 gr|Qui honore Dieu|Honouring God|Que honra a Dios|timothee timothy tim timothe timoteo timote timothey timoty
 gr|Honoré, estimé|Honoured|Honrado, estimado|timeo tymeo timmeo tymeho timotei thimeo thymeo timotheo timaeo
 ?gr|Éclat, torche ; ou peut-être la Lune|Brightness, torch; or perhaps the Moon|Brillo, antorcha; o quizá la Luna|helene helena elena ellen helen ilona elaine yelena eleni nelly nell elina helaine nelli eline elyne elyna heleen elene hellen leyna leena
-?gr|Pure, selon la tradition|Pure, according to tradition|Pura, según la tradición|catherine katherine kathleen karine karen caterina catalina katia cathy kate katarina ekaterina caitlin kathy katell katy carine katie katrin karin catarina kaitlyn katja katrina karina cathie
+?gr|Pure, selon la tradition|Pure, according to tradition|Pura, según la tradición|catherine katherine kathleen karen caterina catalina katia cathy kate katarina ekaterina caitlin kathy katell katy katie katrin karin catarina kaitlyn katja katrina cathie
+?la|Chère, aimée, ou forme de Catherine|Dear, beloved, or a form of Catherine|Querida, amada, o forma de Catalina|karine carine karina carina
 gr|Paix|Peace|Paz|irene irena irina irenee
 gr|Sagesse|Wisdom|Sabiduría|sophie sofia sophia sonia sofie sonja sonya
 gr|Vie|Life|Vida|zoe zoey
@@ -332,13 +333,13 @@ no|Sainte, bénie|Holy, blessed|Santa, bendita|olga helga oleg
 ?ce|Petit rocher, beau ou cerf ; ou le nom du peuple des Alains|Little rock, handsome or deer; or the name of the Alans, a people|Pequeña roca, hermoso o ciervo; o el nombre del pueblo de los alanos|alain alan allan alana allen alaine allain
 ?ce|Ours|Bear|Oso|arthur arturo artur
 ?ce|Tacheté, moucheté|Speckled|Moteado|brice bryce
-ce|Élevée, puissante|High, mighty|Elevada, poderosa|brigitte bridget brigida birgit britt brigit
+ce|Élevée, puissante|High, mighty|Elevada, poderosa|brigitte bridget brigida birgit britt brigit birgitta brigid brigitta
 ce|Prince|Prince|Príncipe|brendan mael maelle maelys maelie maelyne maely maeline maelya maelia maelan maelane maellie maella maelynn maelly maellys maelo maelyss maela maello maelis
 ?ce|Colline, ou noble|Hill, or noble|Colina, o noble|brian bryan briana brianna brayan
 ?ce|Petit roi|Little king|Pequeño rey|ryan
 ?ce|Saint breton ; sens discuté|Breton saint; meaning debated|Santo bretón; sentido discutido|corentin corentine
 ce|Blanche, bénie|White, blessed|Blanca, bendita|gwenael gwenaelle gwendoline gwendolyn gwen gwenola gwenn gwendal guenael guenaelle
-ce|Gaélique|Gael|Gaélico|gael gaelle
+ce|Gaélique|Gael|Gaélico|gael gaelle gaella
 ce|Naissance aimée, ou noble naissance|Beloved birth, or noble birth|Nacimiento amado, o noble nacimiento|kevin kevyn
 ?en|Sens inconnu : un nom de famille anglais, ou celui d'un saint irlandais, Ailbe|Unknown: an English surname, or the name of an Irish saint, Ailbe|Desconocido: un apellido inglés, o el nombre de un santo irlandés, Ailbe|elvis
 en|Fiston|Little son, lad|Hijito|sonny
