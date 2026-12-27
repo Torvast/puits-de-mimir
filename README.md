@@ -40,7 +40,7 @@ Dans les récits nordiques, Odin voulut boire à ce puits, et Mímir, qui le gar
 - **Découvrir la divinité nordique d'un mois de naissance** : Ullr, Freyr, Skaði… douze dieux et déesses, d'après la liste du savant islandais Finnur Magnússon (1821). Chacun a son emblème, dessiné pour le puits d'après les textes. Une rubrique repliée du zodiaque, sous l'histoire du prénom, sépare ce que disent les vieux textes, l'idée moderne du dieu du mois, et le nom ancien du jour, comme le jeudi de Thor. Rien ne montre que les Vikings y croyaient, et la page le dit
 - Troubler l'eau, plusieurs fois, vers le centre.
 - Réveiller les runes : gravées dans la margelle, éteintes le jour, elles respirent la nuit et s'embrasent quand une onde atteint la pierre. En toucher une dit le mot qu'elle écrit.
-- **Écouter le puits** : un bouton réveille des gouttes, du vent, des oiseaux à l'aube, des grillons les nuits chaudes, des cigales aux après-midi d'été méditerranéens, une chouette, sur une musique de fond qui se coupe à part. L'ambiance commence au premier geste sur la page. « Chant des runes », éteint au départ, ajoute la lyre et fait sonner les étoiles. « Voix du puits », éteint lui aussi, laisse passer de loin en loin un chuchotement en vieux norrois ou un chant très lointain.
+- **Écouter le puits** : un bouton réveille des gouttes, du vent, des oiseaux à l'aube, des grillons les nuits chaudes, des cigales aux après-midi d'été méditerranéens, une chouette, sur une musique de fond qui se coupe à part. L'ambiance commence au premier geste sur la page. « Chant des runes », éteint au départ, ajoute la lyre et fait sonner les étoiles. « Voix du puits », éteint lui aussi, s'écoute seul ou avec l'ambiance : des femmes chuchotent en vieux norrois, ou chantent, très loin.
 - Voir la page suivre le Soleil : claire le jour, chaude au crépuscule, sombre la nuit. En journée, un bouton mène à la nuit suivante.
 - Faire tourner la nuit, ou changer de date, de 1800 à 2050.
 - **Changer de lieu**, juste sous le titre : ta position, n'importe laquelle des 34 963 communes de France, ou 161 lieux d'ici et d'ailleurs, dont 66 en Espagne, de Tromsø à Ushuaïa.
@@ -75,8 +75,8 @@ La page suit la langue de ton navigateur ; deux boutons, en bas, passent du fran
 | Voie lactée, étoiles filantes | Stylisées, sur le vrai plan galactique et depuis les vrais radiants |
 | Ondes | Vraie équation d'onde, sur une grille de 192 × 192 |
 | Lumière sur la pierre | Vient de la vraie direction du Soleil ou de la Lune. Le puits lui-même est imaginaire |
-| Son | Entièrement calculé, comme le ciel : aucun enregistrement. Les bêtes sont imaginées à la manière des vraies |
-| Voix du puits | Vrais vers en vieux norrois, de la Völuspá et des Hávamál. La voix est calculée, l'air est inventé : ce n'est pas un chant viking reconstitué |
+| Son | Ambiance entièrement calculée, comme le ciel : aucun enregistrement. Les bêtes sont imaginées à la manière des vraies |
+| Voix du puits | Vrais vers en vieux norrois, de la Völuspá et des Hávamál. Deux voix de synthèse islandaises, retouchées ; l'air est inventé : ce n'est pas un chant viking reconstitué |
 | Musique | Originale. Huit runes différentes dans la margelle, huit notes : la mélodie joue *mimiR*, *uþin* et *auka*, avec des variations tirées au hasard. Ce n'est pas une musique viking reconstituée |
 | Mélodie d'un ciel | La position, l'éclat et la couleur des astres sont vrais ; la façon d'en faire des notes est un jeu inventé pour ce puits. Aucun hasard : le même ciel donne toujours la même mélodie |
 | Bande à perforer | Mesures de [music-box-paper](https://github.com/dse/music-box-paper) : 41 mm de large, quinze lignes tous les 2 mm, un temps tous les 8 mm. Des notes changent d'octave, aucune ne change de nom. Jamais essayée sur une vraie boîte |
@@ -127,10 +127,12 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `sw.js`, `manifest.webmanifest` : le hors-ligne et l'installation
 - `astres/` : les photos de la NASA montrées pendant la promenade
 - `polices/` : Metamorphous et Alegreya
+- `voix/` : les voix du puits, chuchotées et chantées, chargées à la demande
 - `outils/generer-donnees.py` : régénère `ciel.json`
 - `outils/verifier-astro.py`, `outils/verifier-eclipses.cjs`, `outils/verifier-eclipses-soleil.cjs` : refont les comparaisons ; chaque écart a sa limite, et un dépassement empêche la mise en ligne
 - `outils/verifier-calculs.cjs`, `outils/references/` : les mêmes mesures sans réseau, face à des valeurs gardées dans le dépôt : `outils/references/horizons.json` (JPL), `outils/references/eclipses-nasa.json` (NASA), `outils/references/sphere.json` (Swiss Ephemeris et ERFA) et `outils/references/lune-meeus.json` (les tables du livre de Meeus)
 - `outils/generer-zodiaque.py`, `outils/verifier-lunes-zodiaque.py` : la table des constellations, et la comparaison à la Swiss Ephemeris
+- `outils/fabriquer-voix.py` : fabrique ces voix
 - `outils/verifier-sons.py` : joue l'ambiance hors ligne et mesure ses niveaux
 - `outils/verifier-prenoms.mjs` : relit le dictionnaire, les histoires, les traductions et les données
 - `outils/verifier-relief.mjs` : vérifie que les prénoms et les cadrans en 3D donnent des pièces fermées

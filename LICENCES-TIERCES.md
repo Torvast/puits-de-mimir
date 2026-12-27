@@ -93,6 +93,15 @@ TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 ```
 
+## Voix du puits : `voix/`
+
+Les chuchotements et les chants viennent de deux voix de synthèse islandaises, Salka et Ugla :
+
+- [Piper TTS (VITS) models for Talrómur1](http://hdl.handle.net/20.500.12537/312), Þorsteinn Daði Gunnarsson, Reykjavík University, 2023, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Talrómur 1](http://hdl.handle.net/20.500.12537/104), les lectures dont elles sont tirées : Atli Þór Sigurgeirsson, Þorsteinn Daði Gunnarsson, Gunnar Thor Örnólfsson, Ragnheiður Þórhallsdóttir et Eydís Huld Magnúsdóttir, Reykjavík University, 2021, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Modifications : les vers ont été dits par ces voix, puis changés en chuchotements et en chants avec le vocodeur WORLD, par `outils/fabriquer-voix.py`. Ni leurs auteurs ni l'université de Reykjavík n'ont participé au puits.
+
 ## Valeurs de contrôle : `outils/references/`
 
 Elles servent à mesurer les calculs du puits ; la page ne les charge pas.

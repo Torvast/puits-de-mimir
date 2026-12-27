@@ -40,7 +40,7 @@ In the Norse stories, Odin wanted to drink from this well, and Mímir, who guard
 - **Discover the Norse deity of a birth month**: Ullr, Freyr, Skaði… twelve gods and goddesses, from the list of the Icelandic scholar Finnur Magnússon (1821). Each has an emblem, drawn for the well from the texts. A folded section of the zodiac, under the story of the name, separates what the old texts say, the modern idea of a god of the month, and the old name of the day, such as Thor's Thursday. Nothing shows that the Vikings believed in it, and the page says so
 - Disturb the water, several times, near the centre.
 - Wake the runes: carved into the rim, dark by day, they breathe at night and flare when a ripple reaches the stone. Touch one to learn the word it spells.
-- **Listen to the well**: a button wakes drops, wind, birds at dawn, crickets on warm nights, cicadas on Mediterranean summer afternoons, an owl, over background music that can be turned off separately. The ambience begins with your first touch on the page. “Rune song”, off at first, adds the lyre and makes the stars ring. “Voices of the well”, off as well, lets through now and then a whisper in Old Norse or a very distant song.
+- **Listen to the well**: a button wakes drops, wind, birds at dawn, crickets on warm nights, cicadas on Mediterranean summer afternoons, an owl, over background music that can be turned off separately. The ambience begins with your first touch on the page. “Rune song”, off at first, adds the lyre and makes the stars ring. “Voices of the well”, off as well, can be heard alone or with the ambience: women whisper in Old Norse, or sing, far away.
 - See the page follow the Sun: light by day, warm at dusk, dark at night. During the day, a button leads to the next night.
 - Turn the night, or change the date, from 1800 to 2050.
 - **Change place**, right under the title: your location, any of the 34,963 towns and villages of France, or 161 places near and far, 66 of them in Spain, from Tromsø to Ushuaia.
@@ -75,8 +75,8 @@ The page follows your browser's language; two buttons at the bottom switch betwe
 | Milky Way, shooting stars | Stylised, along the true galactic plane and from the true radiants |
 | Ripples | A real wave equation, on a 192 × 192 grid |
 | Light on the stone | Comes from the true direction of the Sun or Moon. The well itself is imaginary |
-| Sound | Entirely computed, like the sky: no recordings. The creatures are imagined, in the manner of real ones |
-| Voices of the well | Real verses in Old Norse, from the Völuspá and the Hávamál. The voice is computed and the tune is invented: this is not a reconstructed Viking song |
+| Sound | Ambience entirely computed, like the sky: no recordings. The creatures are imagined, in the manner of real ones |
+| Voices of the well | Real verses in Old Norse, from the Völuspá and the Hávamál. Two Icelandic synthetic voices, reworked; the tune is invented: this is not a reconstructed Viking song |
 | Music | Original. Eight different runes on the rim, eight notes: the melody plays *mimiR*, *uþin* and *auka*, with random variations. It is not a reconstruction of Viking music |
 | Melody of a sky | The position, brightness and colour of the lights are true; the way they become notes is a game invented for this well. Nothing is random: the same sky always gives the same melody |
 | Strip to punch | Measurements from [music-box-paper](https://github.com/dse/music-box-paper): 41 mm wide, fifteen lines 2 mm apart, one beat every 8 mm. Some notes change octave, none changes name. Never tried on a real box |
@@ -127,6 +127,7 @@ Without graphics acceleration, the page draws a simpler version of the well.
 - `sw.js`, `manifest.webmanifest`: offline use and installation
 - `astres/`: the NASA photos shown during the walk
 - `polices/`: Metamorphous and Alegreya
+- `voix/`: the voices of the well, whispered and sung, loaded on demand
 - `outils/`: scripts that regenerate `ciel.json`, redo the comparisons with a limit on each (`outils/verifier-calculs.cjs` does it offline, against the values kept in `outils/references/`), measure the sound and open the page in the Chrome, Firefox and Safari engines
 
 After changing the page or one of its files, run `node outils/versions.mjs --ecrire`. It recomputes the `?v=` numbers, the cache name and the security policy from the files themselves; nothing goes online if they are out of date.

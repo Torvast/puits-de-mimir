@@ -40,7 +40,7 @@ En los relatos nórdicos, Odín quiso beber de este pozo, y Mímir, que lo guard
 - **Descubrir la divinidad nórdica de un mes de nacimiento**: Ullr, Freyr, Skaði… doce dioses y diosas, según la lista del erudito islandés Finnur Magnússon (1821). Cada uno tiene su emblema, dibujado para el pozo según los textos. Un apartado plegado del zodiaco, bajo la historia del nombre, separa lo que dicen los viejos textos, la idea moderna del dios del mes, y el nombre antiguo del día, como el jueves de Thor. Nada demuestra que los vikingos creyeran en ello, y la página lo dice
 - Enturbiar el agua, varias veces, hacia el centro.
 - Despertar las runas: grabadas en el brocal, apagadas de día, respiran de noche y se encienden cuando una onda alcanza la piedra. Al tocar una, se lee la palabra que escribe.
-- **Escuchar el pozo**: un botón despierta gotas, viento, pájaros al alba, grillos en las noches cálidas, cigarras en las tardes del verano mediterráneo y un búho, sobre una música de fondo que se quita aparte. El ambiente empieza con el primer toque en la página. «Canto de las runas», apagado al principio, añade la lira y hace sonar las estrellas. «Voces del pozo», también apagado, deja pasar de vez en cuando un susurro en nórdico antiguo o un canto muy lejano.
+- **Escuchar el pozo**: un botón despierta gotas, viento, pájaros al alba, grillos en las noches cálidas, cigarras en las tardes del verano mediterráneo y un búho, sobre una música de fondo que se quita aparte. El ambiente empieza con el primer toque en la página. «Canto de las runas», apagado al principio, añade la lira y hace sonar las estrellas. «Voces del pozo», también apagado, se escucha solo o con el ambiente: unas mujeres susurran en nórdico antiguo, o cantan, muy lejos.
 - Ver cómo la página sigue al Sol: clara de día, cálida en el crepúsculo, oscura de noche. Durante el día, un botón lleva a la noche siguiente.
 - Hacer girar la noche, o cambiar de fecha, de 1800 a 2050.
 - **Cambiar de lugar**, justo debajo del título: tu ubicación, cualquiera de los 34 963 municipios de Francia, o 161 lugares de aquí y de allá, 66 de ellos en España, de Tromsø a Ushuaia.
@@ -75,8 +75,8 @@ La página sigue el idioma de tu navegador; dos botones, al final, permiten pasa
 | Vía Láctea, estrellas fugaces | Estilizadas, sobre el verdadero plano galáctico y desde los verdaderos radiantes |
 | Ondas | Una ecuación de onda real, en una cuadrícula de 192 × 192 |
 | Luz sobre la piedra | Viene de la dirección real del Sol o de la Luna. El pozo es imaginario |
-| Sonido | Calculado por completo, igual que el cielo: sin grabaciones. Los animales son imaginados, a la manera de los reales |
-| Voces del pozo | Versos auténticos en nórdico antiguo, de la Völuspá y los Hávamál. La voz está calculada y la melodía es inventada: no es un canto vikingo reconstruido |
+| Sonido | Ambiente calculado por completo, igual que el cielo: sin grabaciones. Los animales son imaginados, a la manera de los reales |
+| Voces del pozo | Versos auténticos en nórdico antiguo, de la Völuspá y los Hávamál. Dos voces sintéticas islandesas, retocadas; la melodía es inventada: no es un canto vikingo reconstruido |
 | Música | Original. Ocho runas distintas en el brocal, ocho notas: la melodía toca *mimiR*, *uþin* y *auka*, con variaciones al azar. No es una reconstrucción de música vikinga |
 | Melodía de un cielo | La posición, el brillo y el color de los astros son verdaderos; la manera de convertirlos en notas es un juego inventado para este pozo. Nada es azar: el mismo cielo da siempre la misma melodía |
 | Tira para perforar | Medidas de [music-box-paper](https://github.com/dse/music-box-paper): 41 mm de ancho, quince líneas cada 2 mm, un tiempo cada 8 mm. Algunas notas cambian de octava, ninguna cambia de nombre. Nunca probada en una caja de verdad |

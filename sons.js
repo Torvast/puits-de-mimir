@@ -1,4 +1,4 @@
-/* L'ambiance du puits, entièrement calculée (Web Audio) : aucun enregistrement, aucun échantillon, aucun fichier audio.
+/* L'ambiance du puits, entièrement calculée (Web Audio) : aucun enregistrement, aucun échantillon. Seules les voix, en option, viennent de deux fichiers.
    La mélodie, ce sont les runes de la margelle : huit runes différentes, huit notes. Les trois mots gravés se chantent donc.
    L'ambiance démarre au premier geste sur la page : les navigateurs refusent plus tôt. Le chant des runes et des étoiles attend qu'on le demande, les voix du puits aussi.
    Sons.possible, .allume(), .eteint(), .sonne, .musique(oui), .runes(oui), .voix(oui), .baisse(oui), .scene({…}), .goutte(x, k), .etoile(ci), .mot(n), .surChant(f), .surEtat(f)
@@ -64,8 +64,9 @@ function bande({ notes, debut, tour, fin }) {
 }
 
 /* ---------- les voix du puits ----------
-   Des vers en vieux norrois, tels que les donne l'édition de Guðni Jónsson : la voyante de la Völuspá, qui parle à Odin du puits de Mímir, et les runes des Hávamál.
-   Aucune mélodie viking ne nous est parvenue : l'air est inventé, sur les notes du puits. Une note par syllabe ; R, C, m… sont celles de VOIX. */
+   Les seuls enregistrements du puits, chargés quand on les demande : deux voix de synthèse islandaises, Salka et Ugla (université de Reykjavík, CC BY 4.0), retouchées par outils/fabriquer-voix.py.
+   Elles disent des vers en vieux norrois, tels que les donne l'édition de Guðni Jónsson : la voyante de la Völuspá, qui parle à Odin du puits de Mímir, et les runes des Hávamál.
+   Aucune mélodie viking ne nous est parvenue : l'air est inventé, sur les notes du puits. Une note par syllabe : C, R, e, u, g et m valent do, ré, mi, fa, sol et la. */
 const VERS = [
   ['Allt veit ek, Óðinn,', 'hvar þú auga falt,', 'í inum mæra', 'Mímisbrunni.'],
   ['Rúnar munt þú finna', 'ok ráðna stafi,', 'mjök stóra stafi,', 'mjök stinna stafi.'],
@@ -79,37 +80,11 @@ const CHANTS = [
   [['Hljóðs bið ek allar', 'R u g m g'], ['helgar kindir.', 'u g e R']],
   [[REFRAIN, 'm m g u g e R']],
 ];
-const VOIX = { C: 130.81, R: 146.83, e: 164.81, u: 174.61, g: 196, m: 220 };
-/* résonances des voyelles chuchotées par des hommes : i, æ, a et u viennent des mesures de W. F. Smith (1973), les autres sont placées entre elles */
-const BOUCHE = { i: [385, 2400, 2984], y: [390, 1850, 2500], e: [560, 2100, 2750], æ: [815, 1903, 2601], a: [802, 1150, 2500], ö: [600, 1500, 2400], o: [600, 960, 2420], u: [406, 1000, 2297] };
-/* consonnes : [durée, part de voyelle, souffle, hauteur du souffle, résonances] ; une occlusive ferme la bouche, puis éclate */
-const LEVRES = {
-  s: [.13, 0, 1.15, 5600], f: [.09, 0, .4, 3000], þ: [.1, 0, .42, 4300], ð: [.055, .3, .2, 3900], h: [.07, .5, .12, 1800], v: [.05, .3, .1, 1500, 'u'], x: [.09, .15, .45, 1500], j: [.05, .7, 0, 2500, 'i'],
-  l: [.065, .5, 0, 2500, [420, 1250, 2650]], r: [.085, .6, .05, 1700, [480, 1350, 1850]], m: [.075, .2, 0, 1000, [320, 1100, 2200]], n: [.07, .25, 0, 1000, [330, 1500, 2500]],
-  p: [.09, 0, .5, 900], b: [.075, 0, .3, 800], t: [.09, 0, .75, 4000], d: [.07, 0, .45, 3400], k: [.095, 0, .65, 1900], g: [.075, 0, .4, 1700],
-};
-/* du vers aux sons : l'accent aigu allonge, le premier son du mot porte l'accent, une consonne double dure */
-function dicte(vers) {
-  const sons = [], simple = { á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u', ý: 'y' };
-  for (const mot of vers.toLowerCase().match(/[a-záéíóúýæöøþð]+|[,.?]/g) || []) {
-    if (/[,.?]/.test(mot)) { sons.push({ pause: mot === ',' ? .22 : .4 }); continue }
-    let syllabe = 0;
-    for (let i = 0; i < mot.length; i++) {
-      const l = mot[i], avant = mot[i - 1], apres = mot[i + 1], v = simple[l] || l;
-      if (BOUCHE[v]) {
-        const glisse = avant && ((l === 'i' || l === 'y') && avant === 'e' || l === 'u' && avant === 'a'); // ei, ey, au : une seule syllabe
-        if (!glisse) syllabe++;
-        sons.push({ v, long: simple[l] || l === 'æ' ? 1.7 : 1, fort: syllabe === 1 ? 1 : .72, glisse });
-      } else if (l === apres && LEVRES[l]) { sons.push({ c: l, long: 1.6 }); i++ }
-      else if (l === 'h' && apres === 'v') { sons.push({ c: 'x', long: 1 }, { c: 'v', long: 1 }); i++ }
-      else if (l === 'f' && i && apres && !'ts'.includes(apres)) sons.push({ c: 'v', long: 1 });
-      else if (l === 'g' && i && avant !== 'n') sons.push({ c: 'x', long: .8 });
-      else if (LEVRES[l]) sons.push({ c: l, long: 1 });
-    }
-    sons.push({ mot: 1 });
-  }
-  return sons;
-}
+/* où trouver chaque prise, en secondes : [début, durée]. Souffles : tous les vers puis le refrain, par Salka, puis par Ugla. Table écrite par outils/fabriquer-voix.py */
+const PRISES = {souffles: [[0.5, 2.65], [3.65, 2.16], [6.31, 1.58], [8.39, 1.25], [10.14, 1.85], [12.49, 1.65], [14.64, 1.53], [16.67, 1.77], [18.95, 2.13], [21.58, 1.53], [23.61, 2.63], [26.74, 1.26], [28.51, 2.01], [31.02, 1.68], [33.19, 1.82], [35.51, 2.22], [38.24, 2.54], [41.27, 2.92], [44.7, 2.03], [47.22, 1.46], [49.18, 1.07], [50.75, 1.28], [52.53, 1.4], [54.43, 1.21], [56.14, 1.45], [58.09, 1.43], [60.02, 1.8], [62.32, 1.47], [64.3, 2.01], [66.81, 1.24], [68.55, 1.41], [70.46, 1.46], [72.42, 1.39], [74.3, 1.84], [76.64, 1.74], [78.88, 2.28]], chants: [[0.5, 15.47], [16.47, 14.93], [31.9, 10.32]]};
+let prises = null, enRoute = null;
+const chargeVoix = c => enRoute ||= Promise.all(window.Sons.fichiers.map(async f => { const r = await fetch(f); if (!r.ok) throw Error(f); const b = await r.arrayBuffer(); return new Promise((ok, non) => c.decodeAudioData(b, ok, non)?.catch?.(non)) }))
+  .then(([souffles, chants]) => { prises = { souffles, chants } }, () => { setTimeout(() => { enRoute = null }, 2e4) }); // sans réseau, le puits garde le silence et réessaiera
 
 /* Un instrument branché sur un contexte audio : en direct, ou hors ligne pour outils/verifier-sons.py */
 function instrument(c, chante = () => {}) {
@@ -122,8 +97,8 @@ function instrument(c, chante = () => {}) {
   const lire = (b, vers, t, vitesse = 1, boucle = false) => { const s = c.createBufferSource(); s.buffer = b; s.playbackRate.value = vitesse; s.loop = boucle; s.connect(vers); s.start(t); return s };
 
   /* sortie : un limiteur doux, puis le volume général */
-  const sortie = gain(c.destination, 0), limite = c.createDynamicsCompressor();
-  limite.threshold.value = -16; limite.knee.value = 12; limite.ratio.value = 5; limite.attack.value = .006; limite.release.value = .3; limite.connect(sortie);
+  const sortie = gain(c.destination, 0), ambiance = gain(sortie), limite = c.createDynamicsCompressor();
+  limite.threshold.value = -16; limite.knee.value = 12; limite.ratio.value = 5; limite.attack.value = .006; limite.release.value = .3; limite.connect(ambiance); // tout passe par là, sauf les voix du puits
   const nature = gain(limite, 1.6), chant = gain(limite, 1.15);
   /* l'écho du puits : quelques rebonds serrés sur la pierre, puis une queue sombre */
   const echo = c.createConvolver();
@@ -247,81 +222,35 @@ function instrument(c, chante = () => {}) {
     }
   };
 
-  /* ---- les voix du puits : créées seulement si on les demande, sur un chemin à part ; le reste de l'ambiance n'en sait rien ----
-     Chuchoter, c'est souffler à travers la bouche : du bruit, et les résonances de chaque voyelle. Chanter au loin : les mêmes résonances, sur quelques gorges mal accordées. */
+  /* ---- les voix du puits : branchées seulement si on les demande, sur un chemin à part ; le reste de l'ambiance n'en sait rien ---- */
   let esprits = false, chapitre = 0, monde = null, tait = 0;
   const caverne = () => monde || (monde = (() => { // un écho plus long et plus sombre que celui du puits, pour ce qui vient de loin
     const bus = gain(sortie, esprits ? 1 : 0), loin = c.createConvolver();
     loin.buffer = tampon(4.6, (x, n) => { let g = 0; for (let i = 0; i < n; i++) { const u = i / sr; g += (.5 * Math.exp(-u * .8) + .06) * (hasard(-1, 1) - g); x[i] = g * Math.exp(-u * 1.35) * borne((u - .02) / .06) * borne((4.6 - u) / .6) } }, 2);
     loin.connect(bus); return { bus, loin };
   })());
-  const vise = (p, v, t, d = .014) => p.setTargetAtTime(v, t, d);
-  const bouche = (vers, larges, forces) => larges.map((q, i) => { const f = filtre(gain(vers, forces[i]), 'bandpass', [600, 1400, 2500, 3700][i], q); return f });
-  const forme = (tubes, r, t, k, d) => r.forEach((f, i) => vise(tubes[i].frequency, f * k[i], t, d));
-  /* une voix chuchotée : quatre résonances pour les voyelles, une bande de souffle pour les consonnes. Rend sa durée */
-  const chuchote = (t, vers, { pan = 0, v = .5, debit = 1, taille = 1 } = {}) => {
-    const { bus, loin } = caverne(), voie = filtre(gain(bus, v * .42), 'lowpass', 6800, .4), place = cote(voie, pan), s = c.createBufferSource(), k = [taille, taille, taille];
-    voie.connect(gain(loin, v * .22));
-    const e = gain(place, 0), tubes = bouche(e, [4, 9, 11, 10], [.7, 1.4, 1.4, .6]), souffle = gain(place, 0), dents = filtre(souffle, 'bandpass', 4000, 1.1);
-    s.buffer = bruit(); s.loop = true; for (const n of [...tubes, dents]) s.connect(n);
-    let u = t; const liste = dicte(vers), elan = i => 1 - .35 * i / liste.length; // la fin du vers retombe
-    liste.forEach((x, i) => {
-      if (x.mot) { u += .03 * debit; return }
-      if (x.pause) { vise(e.gain, 0, u, .05); vise(souffle.gain, 0, u, .03); u += x.pause * debit; return }
-      if (x.v) { const d = (x.glisse ? .1 : .115) * x.long * debit * hasard(.9, 1.15); forme(tubes, BOUCHE[x.v], u, k, x.glisse ? .035 : .018); vise(e.gain, x.fort * elan(i), u, .022); vise(souffle.gain, .03, u); u += d; return }
-      const [d0, voyelle, air, haut, r] = LEVRES[x.c], d = d0 * x.long * debit;
-      if (r) forme(tubes, typeof r === 'string' ? BOUCHE[r] : r, u, k, .016); else { const suite = liste.slice(i + 1).find(y => y.v); if (suite) forme(tubes, BOUCHE[suite.v], u, k, .03) }
-      vise(dents.frequency, haut, u, .006);
-      if ('pbtdkg'.includes(x.c)) { vise(e.gain, 0, u, .008); vise(souffle.gain, 0, u, .006); vise(souffle.gain, air, u + d * .62, .003); vise(souffle.gain, .02, u + d * .62 + .02, .012) }
-      else if (x.c === 'r') { for (let j = 0; j < 2 * x.long; j++) { vise(e.gain, voyelle, u + j * d / 2 / x.long, .006); vise(e.gain, .12, u + (j + .55) * d / 2 / x.long, .006) } vise(souffle.gain, air, u) } // la langue bat
-      else { vise(e.gain, voyelle, u); vise(souffle.gain, air, u, .02) }
-      u += d;
-    });
-    vise(e.gain, 0, u, .05); vise(souffle.gain, 0, u, .05); s.start(t, hasard(0, 8)); s.stop(u + .5);
-    return u - t;
+  /* une prise, d'un bord du puits et à une distance : de près on entend la bouche, de loin surtout l'écho. Rend sa durée */
+  const prise = (t, bande, n, { pan = 0, v = 1, echo = .1, sourd = 7000, vitesse = 1 }) => {
+    const { bus, loin } = caverne(), [a, d] = PRISES[bande][n], voie = filtre(gain(bus, v), 'lowpass', sourd, .4), s = c.createBufferSource();
+    voie.connect(gain(loin, v * echo)); s.buffer = prises[bande]; s.playbackRate.value = vitesse; s.connect(cote(voie, pan)); s.start(t, a - .06, d + .16); return d / vitesse;
   };
-  /* un chœur lointain : quatre voix presque à l'unisson, une syllabe par note ; aigu, ce sont des femmes, comme autour de Þorbjörg la voyante. Rend sa durée */
-  const choeur = (t, lignes, { v = .5, aigu = false, pan = 0, pas = .95 } = {}) => {
-    const { bus, loin } = caverne(), voie = filtre(gain(bus, (v *= aigu ? .66 : 1) * .04), 'lowpass', aigu ? 2300 : 1500, .4), place = cote(voie, pan), k = aigu ? [.86, 1.03, 1.1, 1] : [.74, .9, .98, 1]; // une voix chantée résonne plus bas qu'un chuchotement
-    voie.connect(gain(loin, v * .28));
-    const e = gain(place, 0), tubes = bouche(e, [5, 9, 11, 12], [1, .55, .28, .1]), gorges = [], sol = aigu ? 2 : 1;
-    [[1, 0], [1, .03], [1, -.05], [aigu ? 1 : .5, .06]].forEach(([o, tard], i) => {
-      const s = c.createOscillator(), a = gain(tubes[0], i === 3 ? .6 : 1), l = c.createOscillator(); s.type = 'sawtooth'; s.detune.value = [-7, 6, 11, -3][i] + hasard(-3, 3);
-      for (const n of tubes.slice(1)) a.connect(n); l.frequency.value = hasard(4.3, 5.4); l.connect(gain(s.detune, hasard(9, 15))); s.connect(a); s.start(t); l.start(t); gorges.push([s, l, o * sol, Math.max(0, tard)]);
-    });
-    let u = t + .05, premier = true;
-    for (const [texte, air] of lignes) {
-      const notes = air.split(' '), sons = dicte(texte).filter(x => x.v || x.c), total = notes.length; let n = -1;
-      sons.forEach((x, i) => {
-        if (x.v && !x.glisse) {
-          n++; const f = VOIX[notes[Math.min(n, total - 1)]], fin = n === total - 1, suite = sons.slice(i + 1).findIndex(y => y.v && !y.glisse), reste = sons.slice(i + 1, suite < 0 ? undefined : i + 1 + suite);
-          for (const [s, , o, tard] of gorges) premier ? s.frequency.setValueAtTime(f * o, t) : vise(s.frequency, f * o, u + tard, .05); premier = false;
-          const d = pas * (fin ? 2.1 : x.long > 1 ? 1.25 : .9) * hasard(.95, 1.06), prises = reste.filter(y => y.c).reduce((a, y) => a + LEVRES[y.c][0], 0);
-          forme(tubes, BOUCHE[x.v], u, k, .05); vise(e.gain, (n ? .85 : 1) * (fin ? .8 : 1), u, .13);
-          const g = reste.find(y => y.glisse); if (g) forme(tubes, BOUCHE[g.v], u + d * .55, k, .12);
-          if (fin) vise(e.gain, .25, u + d * .5, .5);
-          u += Math.max(.25, d - prises);
-        } else if (x.c) { // les consonnes ne sont plus que des creux, tant le chant vient de loin
-          const [d, voyelle, , , r] = LEVRES[x.c]; if (r) forme(tubes, typeof r === 'string' ? BOUCHE[r] : r, u, k, .03);
-          vise(e.gain, premier ? 0 : r ? .3 + voyelle * .4 : .08, u, .03); u += premier ? 0 : d;
-        }
-      });
-      vise(e.gain, 0, u, .16); u += .75;
-    }
-    for (const [s, l] of gorges) { s.stop(u + 1.2); l.stop(u + 1.2) }
-    return u - t;
-  };
-  /* un moment de voix : deux souffles qui se suivent d'un bord à l'autre, ou un chant, très loin */
+  const LIGNES = VERS.flat().length + 1, rang = n => VERS.slice(0, n).flat().length;
+  /* un chuchotement : une femme dit les vers d'un bord à l'autre, une seconde les reprend tout bas, puis pose la question du refrain */
   const murmure = (t, n) => {
-    let u = t; const cote_ = choix([-1, 1]), vers = VERS[n];
-    vers.forEach((l, i) => { const p = cote_ * (i % 2 ? -.55 : .55), d = chuchote(u, l, { pan: p, v: .5, debit: 1.3 }); if (i % 2) chuchote(u + .34, l, { pan: -p * 1.5, v: .2, debit: 1.38, taille: 1.15 }); u += d + hasard(.35, .8) });
-    if (n !== 4 || Math.random() < .5) u += .5 + chuchote(u + .5, REFRAIN, { pan: 0, v: .42, debit: 1.45, taille: 1.08 });
-    return u - t;
+    const elle = n % 2 * LIGNES, autre = LIGNES - elle, bord = choix([-1, 1]); let u = t;
+    VERS[n].forEach((_, i) => {
+      const p = bord * (i % 2 ? -.5 : .5), d = prise(u, 'souffles', elle + rang(n) + i, { pan: p, v: .13 });
+      if (i % 2) prise(u + .4, 'souffles', autre + rang(n) + i, { pan: -p * 1.6, v: .045, echo: .4, vitesse: .97 });
+      u += d + hasard(.3, .7);
+    });
+    return u - t + .4 + prise(u + .4, 'souffles', autre + LIGNES - 1, { v: .11, echo: .16 });
   };
+  /* un chant de femmes, très loin, comme autour de Þorbjörg la voyante */
+  const choeur = (t, n, { pan = 0 } = {}) => prise(t, 'chants', n, { pan, v: .08, echo: 1.6, sourd: 2600 });
 
   /* ---- la partition : écrite au fur et à mesure, jamais deux fois la même. Chaque voix rend l'attente avant son prochain tour ---- */
   const depart = c.currentTime + .15, quand = { regle: 0, vent: 0, goutte: depart + 2, oiseau: depart + 1.5, chouette: depart + hasard(9, 20), mot: depart + 3, esprits: depart + 5 };
-  let suite = [];
+  let suite = [], ouvert = true;
   const voix = {
     regle: t => (regle(t), 1),
     vent: t => { const d = hasard(3, 7); souffle.gain.setTargetAtTime(hasard(.15, 1), t, d * .5); vent.frequency.setTargetAtTime(hasard(230, 520), t, d * .6); return d },
@@ -338,18 +267,22 @@ function instrument(c, chante = () => {}) {
       const pas = (scene.alt > -2 ? .54 : .66) * (1 + .35 * scene.eclipse) * hasard(.94, 1.08);
       return mot(t, suite.shift(), { pas, v: hasard(.2, .28), octave: Math.random() < .22 ? 2 : 1, reponse: Math.random() < .3 }) + (suite.length ? hasard(1.6, 3) : hasard(5.5, 11));
     },
-    esprits: t => { // un chuchotement, un chant, un ou deux chuchotements ; entre eux, le puits reprend toute la place
-      if (!esprits) return 1;
-      const n = chapitre++, d = n % 3 === 1 ? choeur(t, CHANTS[(n / 3 | 0) % CHANTS.length], { aigu: n % 6 === 4, pan: hasard(-.4, .4) }) : murmure(t, (n - ((n + 1) / 3 | 0)) % VERS.length);
+    esprits: t => { // un chuchotement, un chant, deux chuchotements, un chant ; entre eux, le puits reprend toute la place
+      if (!esprits) return 1; if (!prises) return chargeVoix(c), .5;
+      const n = chapitre++, d = n % 3 === 1 ? choeur(t, (n / 3 | 0) % CHANTS.length, { pan: hasard(-.4, .4) }) : murmure(t, (n - ((n + 1) / 3 | 0)) % VERS.length);
       tait = t + d; return d + hasard(14, 28);
     },
   };
   return {
     sortie, goutte, cloche, mot, corde, partitionne, murmure, choeur,
-    ecrire(jusque) { for (const k in voix) while (quand[k] < jusque) { const t = Math.max(quand[k], c.currentTime + .02); quand[k] = t + voix[k](t) } },
+    ecrire(jusque) { for (const k in voix) if (ouvert || k === 'esprits') while (quand[k] < jusque) { const t = Math.max(quand[k], c.currentTime + .02); quand[k] = t + voix[k](t) } },
     scene(s) { scene = s; quand.regle = 0 },
     musique(oui) { musique = oui; quand.regle = 0 },
     runes(oui) { runes = oui; suite = []; quand.mot = c.currentTime + .6 },
+    ambiance(oui) { // le puits se tait, et laisse les voix seules
+      if (oui === ouvert) return; ouvert = oui; const t = c.currentTime; ambiance.gain.cancelScheduledValues(t); ambiance.gain.setTargetAtTime(oui ? 1 : 0, t, .25);
+      if (oui) for (const k in quand) if (k !== 'esprits' && k !== 'regle') quand[k] = Math.max(quand[k], t + hasard(.5, 6));
+    },
     esprits(oui) { if (oui === esprits) return; esprits = oui; const t = c.currentTime; if (monde) { monde.bus.gain.cancelScheduledValues(t); monde.bus.gain.setTargetAtTime(oui ? 1 : 0, t, .25) } if (oui) quand.esprits = Math.max(t, tait) + .8 },
     repos(d) { quand.mot = Math.max(quand.mot, c.currentTime + d) },
   };
@@ -374,34 +307,36 @@ function wav(b) {
 const VOLUME = 1;
 let fond = 1;
 let c = null, jeu = null, voulu = false, avecMusique = true, avecRunes = false, avecVoix = false, derniere = null, horloge = 0, fin = 0, dernier = 0, surChant = () => {}, surEtat = () => {};
-const pret = () => voulu && jeu && c.state === 'running';
-const reprendre = () => { if (voulu && !document.hidden && c && c.state !== 'running') c.resume()?.catch?.(() => {}) };
+const eveille = () => (voulu || avecVoix) && jeu && c.state === 'running', pret = () => voulu && eveille(); // l'un ou l'autre ; l'ambiance
+const reprendre = () => { if ((voulu || avecVoix) && !document.hidden && c && c.state !== 'running') c.resume()?.catch?.(() => {}) };
 const monte = (v, d) => { const p = jeu.sortie.gain, t = c.currentTime; p.cancelScheduledValues(t); p.setTargetAtTime(v, t, d) };
-const ecrit = () => { if (pret()) jeu.ecrire(c.currentTime + 1.2) };
+const ecrit = () => { if (eveille()) jeu.ecrire(c.currentTime + 1.2) };
 function reveil() { clearTimeout(fin); clearInterval(horloge); reprendre(); monte(VOLUME * fond, .5); ecrit(); horloge = setInterval(ecrit, 300) }
 function sommeil(d) { monte(0, d); clearInterval(horloge); clearTimeout(fin); fin = setTimeout(() => c.suspend()?.catch?.(() => {}), d * 5000) }
 window.Sons = {
   possible: !!Contexte, instrument,
-  get sonne() { return !!pret() },
-  allume() { // sans geste, le contexte reste en attente et le premier geste le réveille
-    voulu = true;
+  get sonne() { return !!pret() }, get parle() { return !!(avecVoix && eveille()) },
+  allume() { voulu = true; this.demarre() },
+  demarre() { // sans geste, le contexte reste en attente et le premier geste le réveille
     if (!c) {
       try { if (navigator.audioSession) navigator.audioSession.type = 'ambient' } catch {} // iPhone et iPad : se mêle à la musique déjà en cours au lieu de la couper
       c = new Contexte();
       jeu = instrument(c, (n, temps) => surChant(n, temps.map(t => performance.now() + (t - c.currentTime) * 1000)));
       if (derniere) jeu.scene(derniere);
-      jeu.musique(avecMusique); jeu.runes(avecRunes); jeu.esprits(avecVoix); c.onstatechange = () => { ecrit(); surEtat() };
-      document.addEventListener('visibilitychange', () => { if (voulu) document.hidden ? sommeil(.12) : reveil() });
+      jeu.musique(avecMusique); jeu.runes(avecRunes); c.onstatechange = () => { ecrit(); surEtat() };
+      document.addEventListener('visibilitychange', () => { if (voulu || avecVoix) document.hidden ? sommeil(.12) : reveil() });
       /* premier geste, ou retour d'un appel ou d'une alarme ; les boutons du son décident pour eux-mêmes */
       for (const e of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, x => x.target.closest?.('#listen') || reprendre(), { passive: true, capture: true });
     }
-    reveil(); surEtat();
+    jeu.ambiance(voulu); jeu.esprits(avecVoix); reveil(); surEtat();
   },
-  eteint() { voulu = false; if (jeu) sommeil(.25); surEtat() },
+  eteint() { voulu = false; if (jeu) avecVoix ? jeu.ambiance(false) : sommeil(.25); surEtat() },
   musique(oui) { avecMusique = oui; jeu?.musique(oui) },
   runes(oui) { avecRunes = oui; jeu?.runes(oui) },
-  voix(oui) { avecVoix = oui; jeu?.esprits(oui) }, // chuchotements et chants lointains
-  partition, compose, wav, bande, dicte, VERS, CHANTS, REFRAIN,
+  /* chuchotements et chants lointains, avec l'ambiance ou tout seuls */
+  voix(oui) { avecVoix = oui; if (oui) this.demarre(); else if (jeu) { jeu.esprits(false); if (!voulu) sommeil(.25) } surEtat() },
+  fichiers: ['voix/souffles.mp3', 'voix/chants.mp3'], prepare: chargeVoix, VERS, CHANTS, REFRAIN, PRISES,
+  partition, compose, wav, bande,
   /* à appeler dans le geste, avant de composer : les navigateurs n'ouvrent le son que là */
   salle() { if (!salle) { try { if (navigator.audioSession) navigator.audioSession.type = 'ambient' } catch {} salle = new Contexte() } salle.resume()?.catch?.(() => {}) },
   joue(son, fini = () => {}) {
@@ -409,7 +344,7 @@ window.Sons = {
     s.onended = () => { if (tourne === s) { tourne = null; salle.suspend()?.catch?.(() => {}); fini() } };
     return { temps: () => salle.currentTime - t0 - (salle.outputLatency || salle.baseLatency || 0), arrete() { if (tourne === s) { tourne = null; s.onended = null; s.stop(); salle.suspend()?.catch?.(() => {}) } } };
   },
-  baisse(oui, k = .18) { fond = oui ? k : 1; if (pret()) monte(VOLUME * fond, .4) }, // l'ambiance s'efface derrière une voix
+  baisse(oui, k = .18) { fond = oui ? k : 1; if (eveille()) monte(VOLUME * fond, .4) }, // l'ambiance s'efface derrière une voix
   scene(s) { if (derniere && Object.keys(s).every(k => typeof s[k] === 'number' ? Math.abs(s[k] - derniere[k]) < .02 : s[k] === derniere[k])) return; derniere = s; jeu?.scene(s) },
   goutte(x, k) { if (!pret() || performance.now() - dernier < 80) return; dernier = performance.now(); jeu.goutte(c.currentTime + .01, x * 2 - 1, k) },
   etoile(ci) { if (pret() && avecRunes) jeu.cloche(c.currentTime + .03, CLOCHES[Math.round(borne((1.6 - ci) / 1.8) * (CLOCHES.length - 1))]) },

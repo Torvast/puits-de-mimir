@@ -19,7 +19,7 @@ SCENES = {
 }
 JOUER = """async ([scene, musique, duree]) => {
   const c = new OfflineAudioContext(2, 48000 * duree, 48000), j = Sons.instrument(c);
-  j.scene(scene); j.musique(musique); j.runes(musique); j.esprits(!!scene.voix); j.sortie.gain.value = 1; j.ecrire(duree);
+  j.scene(scene); j.musique(musique); j.runes(musique); if (scene.voix) await Sons.prepare(c); j.ambiance(!scene.seules); j.esprits(!!scene.voix); j.sortie.gain.value = 1; j.ecrire(duree);
   if (scene.touches) for (let i = 0; i < 24; i++) { j.goutte(3 + i * .1, 0, 1.5); j.cloche(3 + i * .1, 440 + i * 20); }
   const b = await c.startRendering(), x = new Float32Array(b.length * 2);
   for (let v = 0; v < 2; v++) { const y = b.getChannelData(v); for (let i = 0; i < y.length; i++) x[2 * i + v] = y[i] }
@@ -30,8 +30,9 @@ with sync_playwright() as p:
     n = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
     page = n.new_page(); page.on('pageerror', lambda e: print('ERREUR', e))
     page.set_content('<p>'); page.add_script_tag(path=str(ICI / 'sons.js'))
+    page.evaluate('f => { Sons.fichiers = f }', ['data:audio/mpeg;base64,' + base64.b64encode((ICI / 'voix' / f).read_bytes()).decode() for f in ('souffles.mp3', 'chants.mp3')])
     essais = [(f'{k}-{m}', s, m == 'musique') for k, s in SCENES.items() for m in ('nature', 'musique')]
-    essais += [(f'{k}-voix', {**SCENES[k], 'voix': True}, True) for k in ('nuit-hiver', 'midi-ete')]
+    essais += [(f'{k}-voix', {**SCENES[k], 'voix': True}, True) for k in ('nuit-hiver', 'midi-ete')] + [('voix-seules', {**SCENES['nuit-hiver'], 'voix': True, 'seules': True}, True)]
     essais.append(('mitraille', {**SCENES['midi-ete'], 'touches': True, 'voix': True}, True))
     for nom, scene, musique in essais:
         x = np.frombuffer(base64.b64decode(page.evaluate(JOUER, [scene, musique, 60])), 'f4').reshape(-1, 2)

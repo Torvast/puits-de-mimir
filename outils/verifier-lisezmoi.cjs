@@ -34,7 +34,7 @@ for (const [quoi, vrai, L] of NOMBRES) for (const l in L) {
 
 /* ---------- 2. les fichiers et les robots ---------- */
 const fichiers = require('child_process').execFileSync('git', ['-c', 'core.quotepath=off', 'ls-files', '-co', '--exclude-standard'], { cwd: D, encoding: 'utf8' }).trim().split('\n').filter(f => fs.existsSync(D + f) && !/__pycache__/.test(f));
-const evidents = /^(README|LICENSE|icone|astres\/|pierre\/|polices\/|outils\/robots\/|\.github\/ISSUE_TEMPLATE\/|\.git\w+$|\.nojekyll)/;
+const evidents = /^(README|LICENSE|icone|astres\/|pierre\/|polices\/|voix\/|outils\/robots\/|\.github\/ISSUE_TEMPLATE\/|\.git\w+$|\.nojekyll)/;
 for (const l in README) {
   if (l === 'fr') for (const f of fichiers) if (!evidents.test(f) && !README[l].includes(f.replace('.github/workflows/', 'actions/workflows/'))) P.push(`README ${l} : ${f} n'est présenté nulle part.`);
   for (const [, f] of [...README[l].matchAll(/`([\w./-]+\.(?:html|js|cjs|mjs|py|sh|yml|json|txt|webmanifest))`/g), ...README[l].matchAll(/`([\w-]+\/)`/g), ...README[l].matchAll(/\]\((?!http|#)([^)#\s]+)[^)]*\)/g)])
