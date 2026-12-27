@@ -340,6 +340,12 @@ with sync_playwright() as p:
         verifie('zodiaque en tête', q.evaluate("document.querySelector('.duo button').id") == 'zodiac' and q.evaluate("document.querySelector('#zodiac').getBoundingClientRect().top + scrollY") < 1000, l)
         # son halo : seule la transparence bouge, sans quoi il faudrait redessiner à chaque image
         verifie('halo du zodiaque', q.evaluate("document.getAnimations().filter(a => a.animationName === 'aurore').map(a => a.effect.getKeyframes().map(k => Object.keys(k).filter(n => !['offset', 'computedOffset', 'easing', 'composite'].includes(n)).join()).join()).join(' ')") == 'opacity,opacity opacity,opacity', l)
+        # le zodiaque de l'instant : toujours visible sur sa carte, le même que celui qui s'ouvre, sans déborder, et muet hors des années sûres
+        verifie("zodiaque de l'instant", q.evaluate('''() => { drawSky(); const z = document.querySelector('#zvif'), dit = [...z.querySelectorAll('strong')].map(e => e.textContent), r = reading();
+          const attendu = [...['Soleil', 'Lune'].map(n => r.list.find(o => o.name === n).lon), r.a.asc].map(v => TEXTES[document.documentElement.lang].signes[Math.floor(v / 30)] + ' ' + Math.floor(v % 30) + '°'), avant = z.textContent;
+          zodiaqueVif(new Date(+r.d + 864e5), false, '12:00'); const change = z.textContent !== avant && z.querySelectorAll('strong').length === 3;
+          zodiaqueVif(new Date(Date.UTC(1700, 5, 1)), false, '12:00'); const muet = !z.childNodes.length; drawSky();
+          return dit.length === 3 && dit.join() === attendu.join() && change && muet && z.textContent === avant && !/undefined|NaN/.test(avant) && z.scrollWidth <= z.clientWidth }'''), l)
         # zodiaque : 22 juillet 1984, le Soleil passe du Cancer au Lion dans la journée
         q.click('#zodiac')
         # le lieu de naissance est obligatoire : la liste s'ouvre vide, et rien ne se lit sans lui

@@ -144,7 +144,7 @@ const TEXTES = (() => {
           etoiles: ['Pourquoi « étoiles : Gémeaux » quand le signe est Cancer ?', "Les signes ont reçu leur nom des constellations il y a plus de deux mille ans. Depuis, l'axe de la Terre a tourné lentement, et les deux se sont décalés de presque un signe. Le puits donne les deux : le signe de la tradition, et les étoiles qui sont vraiment derrière."] },
         honnete: "Les positions sont calculées. Leur sens vient de la tradition, et aucun test solide ne l'a confirmé : à lire comme un conte, pas comme un verdict sur quelqu'un.", passer: "Passer à l'onglet Expert"
       },
-      zHors: 'Pour les signes, le puits remonte à 1800 et va jusqu\'en 2050.', zNe: 'Ciel de naissance : ', zMoment: '',
+      zHors: 'Pour les signes, le puits remonte à 1800 et va jusqu\'en 2050.', zNe: 'Ciel de naissance : ', zVif: [h => `En ce moment, à ${h}`, (j, h) => `Le ${j}, à ${h}`], zMoment: '',
       zTrio: (s, l, a) => [s && `Soleil en ${s}`, `Lune en ${l}`, a && `ascendant ${a}`].filter(Boolean).join(', '),
       zSigneDe: (s, m) => `Signe : ${s}, gouverné par ${m}`, maitres: ['Mars', 'Vénus', 'Mercure', 'la Lune', 'le Soleil', 'Mercure', 'Vénus', 'Mars', 'Jupiter', 'Saturne', 'Saturne', 'Jupiter'],
       angles: { asc: ['Ascendant', 'la première impression'], desc: ['Descendant', 'ce que tu cherches chez les autres'], mc: ['Milieu du ciel', 'la vocation'], fc: ['Fond du ciel', 'les racines'] }, anglesCourts: { asc: 'AC', desc: 'DC', mc: 'MC', fc: 'FC' },
@@ -413,7 +413,7 @@ const TEXTES = (() => {
           etoiles: ['Why “stars: Gemini” when the sign is Cancer?', 'The signs took their names from the constellations more than two thousand years ago. Since then the Earth\'s axis has slowly turned, and the two have drifted apart by almost a whole sign. The well gives both: the sign of tradition, and the stars that are really behind it.'] },
         honnete: 'The positions are computed. Their meaning comes from tradition, and no solid test has confirmed it: read it as a tale, not as a verdict on anyone.', passer: 'Go to the Expert tab'
       },
-      zHors: 'For the signs, the well covers the years 1800 to 2050.', zNe: 'Birth sky: ', zMoment: '',
+      zHors: 'For the signs, the well covers the years 1800 to 2050.', zNe: 'Birth sky: ', zVif: [h => `Right now, at ${h}`, (j, h) => `On ${j}, at ${h}`], zMoment: '',
       zTrio: (s, l, a) => [s && `Sun in ${s}`, `Moon in ${l}`, a && `ascendant ${a}`].filter(Boolean).join(', '),
       zSigneDe: (s, m) => `Sign: ${s}, ruled by ${m}`, maitres: ['Mars', 'Venus', 'Mercury', 'the Moon', 'the Sun', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Saturn', 'Jupiter'],
       angles: { asc: ['Ascendant', 'first impressions'], desc: ['Descendant', 'what you look for in others'], mc: ['Midheaven', 'vocation'], fc: ['Imum Coeli', 'roots'] }, anglesCourts: { asc: 'AC', desc: 'DC', mc: 'MC', fc: 'IC' },
@@ -682,7 +682,7 @@ const TEXTES = (() => {
           etoiles: ['¿Por qué «estrellas: Géminis» si el signo es Cáncer?', 'Los signos tomaron su nombre de las constelaciones hace más de dos mil años. Desde entonces, el eje de la Tierra ha girado despacio y ambos se han separado casi un signo entero. El pozo da los dos: el signo de la tradición y las estrellas que están realmente detrás.'] },
         honnete: 'Las posiciones están calculadas. Su sentido viene de la tradición, y ninguna prueba sólida lo ha confirmado: léelo como un cuento, no como un veredicto sobre nadie.', passer: 'Ir a la pestaña Experto'
       },
-      zHors: 'Para los signos, el pozo abarca de 1800 a 2050.', zNe: 'Cielo natal: ', zMoment: '',
+      zHors: 'Para los signos, el pozo abarca de 1800 a 2050.', zNe: 'Cielo natal: ', zVif: [h => `Ahora mismo, ${h}`, (j, h) => `El ${j}, ${h}`], zMoment: '',
       zTrio: (s, l, a) => [s && `Sol en ${s}`, `Luna en ${l}`, a && `ascendente ${a}`].filter(Boolean).join(', '),
       zSigneDe: (s, m) => `Signo: ${s}, regido por ${m}`, maitres: ['Marte', 'Venus', 'Mercurio', 'la Luna', 'el Sol', 'Mercurio', 'Venus', 'Marte', 'Júpiter', 'Saturno', 'Saturno', 'Júpiter'],
       angles: { asc: ['Ascendente', 'la primera impresión'], desc: ['Descendente', 'lo que buscas en los demás'], mc: ['Medio cielo', 'la vocación'], fc: ['Fondo del cielo', 'las raíces'] }, anglesCourts: { asc: 'AC', desc: 'DC', mc: 'MC', fc: 'FC' },
