@@ -104,14 +104,14 @@ Seis pequeños robots, una tarea cada uno. Funcionan en GitHub, nunca en la pág
 | [Banco de pruebas](https://github.com/Torvast/puits-de-mimir/actions/workflows/essais.yml) | Mide los cálculos del cielo, prueba la página en los motores de Chrome, Firefox y Safari, y la publica si todo pasa | Con cada cambio, y los lunes |
 | [README y créditos](https://github.com/Torvast/puits-de-mimir/actions/workflows/lisezmoi.yml) | Vuelve a contar los números anunciados, los archivos y los créditos, en los tres idiomas | Con cada cambio, y los lunes |
 | [Municipios](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-communes.yml) | Relee los nacimientos del Insee y la lista de municipios, propone un `communes.txt` al día | Los domingos |
-| [Nombres](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-prenoms.yml) | Actualiza los nacimientos por nombre, y enumera los nombres corrientes que el pozo aún no sabe explicar, y los que esperan su historia | Los domingos |
+| [Nombres](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-prenoms.yml) | Actualiza los nacimientos por nombre, enumera los que el pozo aún no sabe explicar, elige las diez historias que se escribirán en la semana y avisa de las fuentes desaparecidas | Los domingos |
 | [Bienvenida](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-accueil.yml) | Responde a una propuesta: si el nombre ya se conoce, cuántos nacimientos, qué línea añadir | Con cada propuesta |
 
 Si algo falla, se abre un aviso en GitHub; se cierra solo cuando todo vuelve a funcionar.
 
 Los textos se releen cada martes, en los tres idiomas, volviendo a abrir sus fuentes. `outils/relecture.json` apunta cuándo se comprobó cada uno: lo que acaba de cambiar o caduca vuelve cada dos semanas, lo demás cada seis semanas, luego dos veces al año tras tres confirmaciones repartidas en casi tres meses, y una vez al año tras cinco. Un texto corregido empieza de cero; un texto cuya fuente no se abre no cuenta.
 
-Ningún robot escribe el sentido ni la historia de un nombre: hacen falta fuentes, y alguien que las lea. Claude, una IA, escribe algunas historias más cada martes, después de la relectura.
+Ningún robot escribe el sentido ni la historia de un nombre: hacen falta fuentes, y alguien que las lea. Claude, una IA, escribe hasta diez por semana, cinco el martes después de la relectura y cinco el viernes: tres nombres corrientes, uno nórdico, uno raro o antiguo. Un nombre sin fuentes sólidas espera.
 
 ¿Falta un nombre? [Propónlo](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml). ¿Una ciudad fuera de Francia? [Propónla](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml). ¿Sin cuenta de GitHub? Se ha añadido una dirección de correo al final de la página («Proponer un nombre, un lugar, una idea»): el mensaje se abre ya preparado.
 

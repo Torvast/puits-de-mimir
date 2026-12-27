@@ -1,4 +1,5 @@
-# Robot des prénoms : relit l'INSEE chaque dimanche, propose les chiffres à jour et liste les prénoms à décrire.
+# Robot des prénoms : relit l'INSEE chaque dimanche, propose les chiffres à jour, choisit les histoires de la semaine et ouvre chaque source.
+# Le ticket « Prénoms à décrire » reçoit le tout ; les textes, eux, sont écrits à la main, sources ouvertes.
 name: Robot des prénoms
 
 on:
@@ -16,10 +17,11 @@ jobs:
   prenoms:
     if: github.repository == 'Torvast/puits-de-mimir'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: python3 outils/robots/prenoms.py > /tmp/rapport.md && cat /tmp/rapport.md && cp /tmp/rapport.md /tmp/liste.md
+      - run: python3 outils/robots/sources.py > /tmp/sources.md && cat /tmp/sources.md && cat /tmp/sources.md >> /tmp/liste.md
       - run: |
           outils/robots/proposer.sh robot/prenoms 'Robot des prénoms : des chiffres à relire' /tmp/rapport.md prenoms-france.txt
           outils/robots/proposer.sh - 'Prénoms à décrire' /tmp/liste.md

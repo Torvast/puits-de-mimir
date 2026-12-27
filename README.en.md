@@ -127,14 +127,14 @@ Six small robots, one task each. They run on GitHub, never in the page. **None o
 | [Test bench](https://github.com/Torvast/puits-de-mimir/actions/workflows/essais.yml) | Measures the astronomy, tries the page in the engines of Chrome, Firefox and Safari, then puts it online if everything passes | On each change, and on Mondays |
 | [README and credits](https://github.com/Torvast/puits-de-mimir/actions/workflows/lisezmoi.yml) | Recounts the announced numbers, the files and the credits, in all three languages | On each change, and on Mondays |
 | [Towns](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-communes.yml) | Reads INSEE's births and the list of towns again, suggests an updated `communes.txt` | On Sundays |
-| [Names](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-prenoms.yml) | Updates births per first name, and lists common names the well cannot explain yet, and those waiting for their story | On Sundays |
+| [Names](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-prenoms.yml) | Updates births per first name, lists those the well cannot explain yet, picks the ten stories to write during the week and reports sources that have vanished | On Sundays |
 | [Welcome](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-accueil.yml) | Answers a suggestion: is the name already known, how many births, which line to add | On each suggestion |
 
 When something breaks, a ticket opens; it closes by itself once all is well again.
 
 The texts are read again every Tuesday, in all three languages, with their sources reopened. `outils/relecture.json` records when each one was checked: whatever has just changed or goes stale comes back every two weeks, the rest every six weeks, then twice a year after three confirmations spread over nearly three months, and once a year after five. A corrected text starts from zero; a text whose source does not open is not counted.
 
-No robot writes the meaning or the story of a name: that takes sources, and someone to read them. Claude, an AI, writes a few more stories every Tuesday, after the proofreading.
+No robot writes the meaning or the story of a name: that takes sources, and someone to read them. Claude, an AI, writes up to ten a week, five on Tuesday after the proofreading and five on Friday: three common names, a Norse one, a rare or an old one. A name without solid sources waits.
 
 A name is missing? [Suggest it](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml). A city outside France? [Suggest it](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml). No GitHub account? An email address has been added at the bottom of the page (“Suggest a name, a place, an idea”): the message opens already prepared.
 

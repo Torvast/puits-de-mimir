@@ -3,6 +3,7 @@
    node outils/relecture.cjs lot [caractères]   -> les textes à relire maintenant, le plus pressé d'abord
    node outils/relecture.cjs texte clé…         -> ces textes, dans les trois langues, avec leurs sources
    node outils/relecture.cjs confirme clé…      -> sources ouvertes aujourd'hui, texte juste dans les trois langues
+   node outils/relecture.cjs adresses           -> l'adresse de chaque source, avec les textes qui la citent
    node outils/relecture.cjs verifie            -> le carnet est bien formé et ne cite que des textes qui existent
    Un texte changé n'a plus la même empreinte : ses confirmations tombent, il repasse en tête.
    Le carnet est outils/relecture.json : { clé : [empreinte, jours de vérification] }, rien d'autre.
@@ -56,7 +57,11 @@ if (ordre === 'lot') {
   const L = [...T.keys()].map(k => ({ k, ...etat(k), t: T.get(k).length })).filter(x => x.dans <= 0).sort((a, b) => ORDRE.indexOf(a.sorte) - ORDRE.indexOf(b.sorte) || a.dans - b.dans);
   for (const x of L) { if (c && c + x.t > max) continue; c += x.t; console.log([x.k, x.sorte, x.n + ' confirmation(s)', x.t].join('\t')) }
 } else if (ordre === 'texte') for (const k of reste) T.has(k) ? console.log(`=== ${k}\n${T.get(k)}`) : inconnu(k);
-else if (ordre === 'confirme') {
+else if (ordre === 'adresses') {
+  const A = new Map(); // dans un texte JSON, l'adresse est entre guillemets ; dans un README, entre parenthèses
+  for (const [k, t] of T) for (const [, a, b] of t.matchAll(/"(https?:\/\/[^\s"\\]+)"|\]\((https?:\/\/[^\s)]+)\)/g)) { const u = a || b; A.set(u, (A.get(u) || new Set()).add(k)) }
+  for (const [u, k] of [...A].sort()) console.log(u + '\t' + [...k].join(', '));
+} else if (ordre === 'confirme') {
   for (const k of reste) { if (!T.has(k)) { inconnu(k); continue } const e = empreinte(T.get(k)); if (!R[k] || R[k][0] !== e) R[k] = [e, []]; if (R[k][1].at(-1) !== AUJ) R[k][1] = [...R[k][1], AUJ].slice(-8) } ecrit();
 } else if (ordre === 'verifie') {
   const P = []; for (const [k, r] of Object.entries(R)) { if (!T.has(k)) P.push(`${k} : ce texte n'existe plus`); if (!/^[0-9a-f]{10}$/.test(r?.[0]) || !r[1]?.length || r[1].some((j, i, J) => !/^\d{4}-\d\d-\d\d$/.test(j) || j > AUJ || i && j <= J[i - 1])) P.push(`${k} : ligne mal formée`) }

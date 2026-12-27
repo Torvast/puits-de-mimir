@@ -1,20 +1,21 @@
 """Robot des prénoms : une seule tâche, comparer le dictionnaire du puits au fichier des prénoms de l'INSEE.
 Il met à jour prenoms-france.txt (combien de naissances, année de pointe) et dresse la liste des prénoms courants dont le
-puits ignore encore le sens. Il n'invente jamais un sens ni une histoire : c'est un travail de lecture, avec des sources.
+puits ignore encore le sens, puis choisit ceux dont l'histoire est à écrire dans la semaine. Il n'invente jamais un sens ni une histoire : c'est un travail de lecture, avec des sources.
 Usage : python3 outils/robots/prenoms.py    SPDX-License-Identifier: CC-BY-SA-4.0"""
-import collections, re
+import collections, datetime, hashlib, re
 from urllib.parse import quote
 from commun import RACINE, connu, dernier_millesime, dictionnaire, nombre, nu
 
 SEUIL = 100
 an, lignes = dernier_millesime('https://www.insee.fr/fr/statistiques/fichier/8595130/prenoms-{a}-nat_csv.zip')
 assert lignes[0].split(';')[:4] == ['sexe', 'prenom', 'periode', 'valeur'], lignes[0]
-annees, formes = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
+annees, formes, sexes = (collections.defaultdict(collections.Counter) for _ in range(3))
 for l in lignes[1:]:
-    _, nom, periode, valeur, *_ = l.split(';')
+    sexe, nom, periode, valeur, *_ = l.split(';')
     if nu(nom) and periode.isdigit():
         annees[nu(nom)][int(periode)] += int(valeur)
         formes[nu(nom)][nom] += int(valeur)
+        sexes[nu(nom)][sexe] += int(valeur)
 total = {k: sum(c.values()) for k, c in annees.items()}
 recents = {k: sum(v for a, v in c.items() if a > an - 10) for k, c in annees.items()}
 
@@ -38,7 +39,38 @@ recit = (RACINE / 'histoires.js').read_text('utf-8')
 racontes = set(re.findall(r'^    ([a-z]+): \[\[\[', recit, re.M))
 assert len(racontes) >= 11, 'histoires.js ne se lit plus'
 voisins = set(re.findall(r'([a-z]+): \'[a-z]+\'', recit.split('const autres = {')[1].split('};')[0]))
-attendent = [k for k in garde if k not in racontes | voisins and connu(beau[k], livre)]
+faits = racontes | voisins
+attendent = [k for k in garde if k not in faits and connu(beau[k], livre)]
+
+# Le programme de la semaine : deux séances de cinq, trois prénoms courants, un nordique, un rare ou un ancien.
+# Une famille, c'est une ligne de prenoms.js (Éric, Érik, Erika) : jamais deux fois la même dans la semaine.
+famille = lambda k: livre[k][4]
+membres = {f: [k for k in map(nu, f.split(' ')) if k in total] for f in {famille(k) for k in livre}}
+semaine = '-'.join(map(str, (datetime.date.today() + datetime.timedelta(1)).isocalendar()[:2]))  # le dimanche prépare déjà la semaine suivante
+hasard = lambda k: hashlib.sha256((semaine + k).encode()).hexdigest()  # change chaque semaine, le même toute la semaine
+neuves = [k for k in attendent if k in livre and not faits & set(map(nu, famille(k).split(' ')))]
+tete = [k for k in neuves if total[k] == max(total[m] for m in membres[famille(k)])]  # l'écriture la plus portée de sa famille
+nordiques = [k for k in tete if livre[k][0].strip('?') == 'no']
+autres = [k for k in tete if k not in nordiques]
+rares = sorted((k for k in autres if sum(total[m] for m in membres[famille(k)]) < 5000), key=hasard)
+anciens = sorted((k for k in autres if total[k] >= 500 and max(annees[k], key=annees[k].get) <= 1930 and sum(recents[m] for m in membres[famille(k)]) < 100), key=hasard)
+def courants(sexe, t):
+    return sorted((k for k in attendent if k in livre and k not in nordiques and sexes[k].most_common(1)[0][0] == sexe), key=lambda k: -t[k])
+rayons = {'fille, aujourd\'hui': courants('2', recents), 'garçon, depuis 1900': courants('1', total), 'garçon, aujourd\'hui': courants('1', recents),
+          'fille, depuis 1900': courants('2', total), 'nordique': nordiques, 'rare': rares, 'ancien': anciens}
+seances = {'Mardi': ['fille, aujourd\'hui', 'garçon, depuis 1900', 'fille, depuis 1900', 'nordique', 'rare'],
+           'Vendredi': ['garçon, aujourd\'hui', 'fille, depuis 1900', 'garçon, depuis 1900', 'nordique', 'ancien']}
+prises = set()
+def prends(rayon):
+    k = next((k for k in rayons[rayon] if famille(k) not in prises), None)
+    if k:
+        prises.add(famille(k))
+        return f'**{beau[k]}** ({rayon}, {nombre(total[k])} naissances)'
+def seance(jour):
+    return '\n'.join(f'- [ ] {p}' for p in map(prends, seances[jour]) if p)
+programme = '\n\n'.join(f'**{jour}**\n\n{seance(jour)}' for jour in seances)
+reserve = ', '.join(p for r in rayons for p in (prends(r), prends(r)) if p)
+assert len(prises) >= 10, 'le programme de la semaine est incomplet'
 # la page annonce ces parts, arrondies à l'unité en dessous : le robot dit quand elles ne sont plus à jour
 affiche = {k: int(v) for k, v in re.findall(r'(tous|recents|depuis): (\d+)', (RACINE / 'prenoms.js').read_text('utf-8').split('part: {')[1].split('}')[0])}
 vrai = {'tous': int(part(total)), 'recents': int(part(recents)), 'depuis': an - 9}
@@ -55,16 +87,12 @@ Le puits connaît le sens du prénom de **{str(round(part(total), 1)).replace('.
 
 {liste(total, 20)}
 
-### Les prochaines histoires
+### Les histoires de la semaine
 
-Le puits raconte l'histoire de {len(racontes)} prénoms. Ceux-ci, les plus portés, attendent la leur ; la relecture du mardi en écrit quelques-unes, chacune avec ses sources.
+Le puits raconte l'histoire de {len(racontes)} prénoms ; {nombre(len(attendent))} autres, déjà expliqués, attendent la leur. Voici les dix de la semaine, cinq par séance. Un prénom demandé par quelqu'un passe devant ; un prénom sans sources solides cède sa place à la réserve.
 
-Donnés entre {an - 9} et {an} :
+{programme}
 
-{liste(recents, 12, attendent)}
-
-Depuis 1900 :
-
-{liste(total, 12, attendent)}
+**En réserve** : {reserve}.
 
 Pour ajouter un sens : une ligne dans `prenoms.js`, et une source vérifiée. Si les spécialistes hésitent, un `?` devant l'origine. Si personne ne sait, le puits préfère se taire.''')
