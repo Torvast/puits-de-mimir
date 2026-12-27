@@ -21,7 +21,7 @@ he|Il rira|He will laugh|Él reirá|isaac isaak ishaq ishak
 he|Princesse|Princess|Princesa|sarah sara sarra sally
 ?he|Lier, attacher|To bind, to join|Unir, atar|rebecca rebekah rebeca becky
 he|Brebis|Ewe|Oveja|rachel raquel rachele rachelle
-?he|Lasse, ou génisse|Weary, or wild cow|Cansada, o novilla|lea leah leia leya laya liya lyah liyah
+?he|Lasse, ou vache, signe de fécondité en Mésopotamie|Weary, or cow, a sign of fertility in Mesopotamia|Cansada, o vaca, signo de fecundidad en Mesopotamia|lea leah leia leya laya liya lyah liyah
 ?he|Amie, compagne|Friend, companion|Amiga, compañera|ruth
 ?pe|Étoile|Star|Estrella|esther ester esthere
 ?he|Goutte de mer, rebelle ou aimée : les savants hésitent|Drop of the sea, rebel or beloved: scholars disagree|Gota de mar, rebelde o amada: los sabios dudan|marie maria mary myriam miriam mariam maryam meriem meryem mariette marion manon maryse marielle molly marisa marilou marise mia mya maryline marilyn mariama marilyne marylin marylise mariame mariem maryame marya malia mariya mariye mariyam myriame meriam
