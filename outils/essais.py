@@ -636,6 +636,7 @@ with sync_playwright() as p:
         q.click('#zodiac')
         q.fill('#zn', 'Aveline')
         q.click('#zod2 .go')
+        q.wait_for_selector('#who > .histoire summary') # le livre des histoires arrive un instant après
         verifie('la divinité sous l\'histoire du prénom', q.evaluate("(() => { const h = document.querySelector('#who > .histoire'), d = document.querySelector('#zdieu'); return h.nextElementSibling === d && d.getBoundingClientRect().top >= h.getBoundingClientRect().bottom && d.querySelector('details').open === false })()"), l)
         q.click('#who > .histoire summary')
         verifie('histoire d\'un prénom', q.locator('#who > .histoire strong').count() == 6 and 'Aveline' in q.inner_text('#who > .histoire summary') and all(x in q.inner_text('#who > .histoire') for x in ('1393', '29')) and 'undefined' not in q.inner_text('#who') and q.locator('#who > .histoire a').count() == 21 and q.evaluate('document.documentElement.scrollWidth<=innerWidth'), l)
