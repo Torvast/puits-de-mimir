@@ -77,7 +77,7 @@ vrai = {'tous': int(part(total)), 'recents': int(part(recents)), 'depuis': an - 
 retard = '' if affiche == vrai else f"\n\n**À corriger** : la page annonce encore {affiche}. Dans `prenoms.js`, écrire `part: {{ tous: {vrai['tous']}, recents: {vrai['recents']}, depuis: {vrai['depuis']} }}`, puis lancer `node outils/versions.mjs --ecrire`."
 print(f'''Le robot des prénoms a comparé le dictionnaire du puits au fichier de l'Insee, édition {an}.
 
-Le puits connaît le sens du prénom de **{str(round(part(total), 1)).replace('.', ',')} %** des enfants nés en France depuis 1900, et de **{str(round(part(recents), 1)).replace('.', ',')} %** de ceux nés depuis {an - 9}.{retard}
+Le puits connaît le sens du prénom de **{str(round(part(total), 1)).replace('.', ',')} %** des enfants comptés par l'Insee depuis 1900, et de **{str(round(part(recents), 1)).replace('.', ',')} %** depuis {an - 9}. L'Insee ne publie pas les prénoms donnés une ou deux fois dans l'année : ces enfants-là ne sont pas dans le calcul.{retard}
 
 ### Les prénoms d'aujourd'hui qui lui manquent le plus, naissances {an - 9}-{an}
 

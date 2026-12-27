@@ -3,10 +3,15 @@
    node outils/relecture.cjs lot [caractères]   -> les textes à relire maintenant, le plus pressé d'abord
    node outils/relecture.cjs texte clé…         -> ces textes, dans les trois langues, avec leurs sources
    node outils/relecture.cjs confirme clé…      -> sources ouvertes aujourd'hui, texte juste dans les trois langues
+   node outils/relecture.cjs confirme clé… --etat partielle --note "ce qui repose sur une seule source"
+   node outils/relecture.cjs etats              -> le verdict de chaque histoire de prénom
    node outils/relecture.cjs adresses           -> l'adresse de chaque source, avec les textes qui la citent
    node outils/relecture.cjs verifie            -> le carnet est bien formé et ne cite que des textes qui existent
    Un texte changé n'a plus la même empreinte : ses confirmations tombent, il repasse en tête.
-   Le carnet est outils/relecture.json : { clé : [empreinte, jours de vérification] }, rien d'autre.
+   Le carnet est outils/relecture.json : { clé : [empreinte, jours de vérification, verdict, note] }. Verdict et note sont facultatifs :
+   confirmée (les sources citées disent ce que dit le texte, doutes compris), partielle (un passage ne repose que sur une source
+   fragile), insuffisante (il manque de quoi conclure), erronée (une source dit le contraire). Une adresse qui s'ouvre ne prouve
+   rien : le verdict se donne après avoir lu. Tout verdict autre que « confirmée » demande une note.
    Le principe vient de Le ciel de Narbonne (© 2026 Torvast, licence MIT). SPDX-License-Identifier: CC-BY-SA-4.0 */
 const fs = require('fs'), vm = require('vm'), { createHash } = require('crypto');
 const D = __dirname + '/../', CARNET = __dirname + '/relecture.json', lit = f => fs.readFileSync(D + f, 'utf8');
@@ -44,6 +49,7 @@ for (const n in ETUDES) met('etude:' + n, { sources: ETUDES[n], ...trois(t => t.
 for (const f of ['README.md', 'README.en.md', 'README.es.md', 'LICENCES-TIERCES.md', 'CONTRIBUTING.md']) for (const s of lit(f).split(/^(?=## )/m)) met(`${f}:${(/^#+ (.*)/.exec(s) || [])[1] || 'début'}`, s);
 
 /* ---------- le carnet ---------- */
+const VERDICTS = ['confirmée', 'partielle', 'insuffisante', 'erronée'];
 const empreinte = t => createHash('sha256').update(t).digest('hex').slice(0, 10), R = fs.existsSync(CARNET) ? JSON.parse(fs.readFileSync(CARNET, 'utf8')) : {};
 function etat(cle) { // ce qu'on sait d'un texte ; dans : jours avant la prochaine relecture, négatif s'il est en retard
   const r = R[cle], J = r && r[0] === empreinte(T.get(cle)) ? r[1] : [], n = J.length; if (!n) return { n, dans: -9999, sorte: r ? 'modifié' : 'nouveau' };
@@ -63,9 +69,14 @@ else if (ordre === 'adresses') {
   for (const [k, t] of T) for (const [, a, b] of t.matchAll(/"(https?:\/\/[^\s"\\]+)"|\]\((https?:\/\/[^\s)]+)\)/g)) { const u = a || b; A.set(u, (A.get(u) || new Set()).add(k)) }
   for (const [u, k] of [...A].sort()) console.log(u + '\t' + [...k].join(', '));
 } else if (ordre === 'confirme') {
-  for (const k of reste) { if (!T.has(k)) { inconnu(k); continue } const e = empreinte(T.get(k)); if (!R[k] || R[k][0] !== e) R[k] = [e, []]; if (R[k][1].at(-1) !== AUJ) R[k][1] = [...R[k][1], AUJ].slice(-8) } ecrit();
+  const option = n => { const i = reste.indexOf('--' + n); return i < 0 ? undefined : reste.splice(i, 2)[1] }, v = option('etat'), note = option('note');
+  if (v !== undefined && !VERDICTS.includes(v)) { console.error('verdict inconnu, choisir entre : ' + VERDICTS.join(', ')); process.exit(1) }
+  if (v && v !== 'confirmée' && !note || note && !v) { console.error('un verdict autre que « confirmée » et une note vont ensemble'); process.exit(1) }
+  for (const k of reste) { if (!T.has(k)) { inconnu(k); continue } const e = empreinte(T.get(k)); if (!R[k] || R[k][0] !== e) R[k] = [e, []]; if (R[k][1].at(-1) !== AUJ) R[k][1] = [...R[k][1], AUJ].slice(-8); if (v) R[k] = [...R[k].slice(0, 2), v, ...(note ? [note] : [])] } ecrit();
+} else if (ordre === 'etats') {
+  for (const k of T.keys()) if (k.startsWith('histoire:')) { const { n } = etat(k), r = R[k]; console.log([k.slice(9), n && r[2] || 'à relire', n ? r[1].at(-1) : '', n && r[3] || ''].join('\t').trimEnd()) }
 } else if (ordre === 'verifie') {
-  const P = []; for (const [k, r] of Object.entries(R)) { if (!T.has(k)) P.push(`${k} : ce texte n'existe plus`); if (!/^[0-9a-f]{10}$/.test(r?.[0]) || !r[1]?.length || r[1].some((j, i, J) => !/^\d{4}-\d\d-\d\d$/.test(j) || j > AUJ || i && j <= J[i - 1])) P.push(`${k} : ligne mal formée`) }
+  const P = []; for (const [k, r] of Object.entries(R)) { if (!T.has(k)) P.push(`${k} : ce texte n'existe plus`); if (!/^[0-9a-f]{10}$/.test(r?.[0]) || !r[1]?.length || r[1].some((j, i, J) => !/^\d{4}-\d\d-\d\d$/.test(j) || j > AUJ || i && j <= J[i - 1])) P.push(`${k} : ligne mal formée`); if (r?.length > 2 && !(VERDICTS.includes(r[2]) && r.length < 5 && (r[2] === 'confirmée' ? r.length === 3 || !!r[3] : !!r[3]))) P.push(`${k} : verdict inconnu ou sans note`) }
   console.log(`${Object.keys(R).length} textes au carnet, ${P.length} défaut(s).`); P.forEach(p => console.log(' - ' + p)); process.exitCode = P.length ? 1 : 0;
 } else { const N = {}; let retard = 0, c = 0; for (const k of T.keys()) { const x = etat(k); N[x.sorte] = (N[x.sorte] || 0) + 1; c += T.get(k).length; if (x.dans <= 0) retard++ }
   console.log(`${T.size} textes, ${Math.round(c / 1000)} 000 caractères ; ${retard} à relire. ` + ORDRE.filter(s => N[s]).map(s => `${s} : ${N[s]}`).join(', ') + '.') }
