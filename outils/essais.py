@@ -566,6 +566,8 @@ with sync_playwright() as p:
     q.click('#zod2 .go')
     q.wait_for_selector('#who .histoire summary')
     verifie('écriture voisine', 'Constantin' in (q.text_content('#who .histoire') or '') and 'Cyrille' in q.inner_text('#who summary'))
+    titres = q.evaluate("['Yannick', 'Yves', 'Henri', 'Harry', 'Aveline', 'Pierre'].map(TEXTES.fr.prenomHistoire).join()")
+    verifie("« de Yannick », mais « d'Yves »", titres == "L'histoire de Yannick,L'histoire d'Yves,L'histoire d'Henri,L'histoire de Harry,L'histoire d'Aveline,L'histoire de Pierre", titres)
     faux = q.evaluate('''async () => { const faux = [], tour = () => new Promise(ok => setTimeout(ok)); for (const n in HISTOIRES.textes) { document.querySelector('#zn').value = n; document.querySelector('#zod2 .go').click(); await tour();
       const h = document.querySelector('#who .histoire'), [sources, texte] = HISTOIRES.textes[n]; if (h) h.open = true;
       if (!h || !h.textContent.includes(n) || h.querySelectorAll('strong').length !== texte.length || h.querySelectorAll('a').length !== sources.length || getComputedStyle(h.querySelector('a')).color === 'rgb(0, 0, 238)' || h.scrollWidth > h.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth) faux.push(n) } return faux }''')

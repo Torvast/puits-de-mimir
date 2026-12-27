@@ -205,7 +205,7 @@ const TEXTES = (() => {
         paris: (l, a) => `${l}, en ${a} : le puits lit l'heure de Paris. Certaines villes l'avaient prise avant la loi du 14 mars 1891, qui l'a étendue à tout le pays.`,
         boutonsParis: ["La ville suivait déjà l'heure de Paris", 'La ville suivait son Soleil'] },
       deuxNote: "L'écart, la Lune et les étoiles se calculent. Le reste est une tradition : aucun test solide n'a montré que les signes disent si deux personnes s'entendront. Sans heure, le ciel dessiné est celui de 22 h.",
-      prenomHistoire: n => `L'histoire ${/^[aeiouyàâéèêëîïôœh]/i.test(n) ? "d'" : 'de '}${n}`,
+      prenomHistoire: n => `L'histoire ${/^([aeiouàâéèêëîïôœ]|y(?![aeiouéèëïô])|h(?!arry))/i.test(n) ? "d'" : 'de '}${n}`,
       prenom: 'Prénom (facultatif)', prenomEnRunes: 'Le prénom en runes', prenomSens: (m, o, d) => `« ${m} » (${o}${d ? ', origine discutée' : ''})`,
       prenomInconnu: "Le puits ne connaît pas le sens de ce prénom, et préfère se taire plutôt qu'inventer.",
       prenomNote: "Écrit à l'oreille, comme le faisaient les graveurs : l'alphabet viking n'avait que seize runes, et d ou t, b ou p, g ou k s'y écrivent pareil. Le prénom n'est ni gardé, ni mis dans le lien.",
