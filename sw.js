@@ -1,6 +1,6 @@
 /* Hors-ligne : le réseau d'abord, pour avoir toujours la dernière version, et la copie gardée s'il manque ou traîne. */
-const CACHE = 'puits-47';
-const FICHIERS = ['./', 'astro.js?v=8', 'textes.js?v=40', 'recits.js?v=9', 'sons.js?v=5', 'zodiaque.js?v=2', 'prenoms.js?v=7', 'earcut.js?v=1', 'relief.js?v=6', 'ciel.json?v=6', 'manifest.webmanifest', 'icone.svg', 'icone-192.png', 'pierre/relief.webp?v=1', 'pierre/couleur.webp?v=1', ...['lune', 'venus', 'mercure', 'mars', 'jupiter', 'saturne'].map(n => `astres/${n}.webp?v=1`),
+const CACHE = 'puits-5f295e35';
+const FICHIERS = ['./', 'astro.js?v=f33dfd34', 'textes.js?v=569a24c7', 'recits.js?v=64f1aa28', 'sons.js?v=12cfae63', 'zodiaque.js?v=30cb5807', 'prenoms.js?v=d9cbb43a', 'earcut.js?v=7a10682e', 'relief.js?v=a93a80c2', 'ciel.json?v=4717491f', 'manifest.webmanifest', 'icone.svg', 'icone-192.png', 'pierre/relief.webp?v=7bf87968', 'pierre/couleur.webp?v=7bf87968', ...['lune', 'venus', 'mercure', 'mars', 'jupiter', 'saturne'].map(n => `astres/${n}.webp?v=be55c965`),
   ...['metamorphous-latin-400', 'alegreya-latin-400', 'alegreya-latin-600', 'alegreya-greek-400', 'alegreya-greek-600'].map(n => `polices/${n}-normal.woff2`)];
 
 self.addEventListener('install', e => e.waitUntil(

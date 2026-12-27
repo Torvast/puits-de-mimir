@@ -12,8 +12,18 @@ defauts, bons = [], 0
 class Muet(http.server.SimpleHTTPRequestHandler):
     # Playwright pose ses questions avec eval, que la page interdit : on l'autorise dans la copie servie aux essais, et le reste de la politique demeure.
     # Avec ?tel-quel, la page part comme en ligne.
+    coupe = False  # le réseau tombe
+
     def do_GET(self):
+        if Muet.coupe:
+            return self.connection.close()
+        self.path = self.path.replace('/puits-de-mimir/', '/', 1)
         chemin, _, suite = self.path.partition('?')
+        if chemin == '/ciel-de-narbonne/':
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.end_headers()
+            return self.wfile.write('<!DOCTYPE html><title>Le voisin</title>'.encode())
         if chemin != '/' or 'tel-quel' in suite:
             return super().do_GET()
         page = (ICI / 'index.html').read_text('utf-8').replace("script-src 'self'", "script-src 'self' 'unsafe-eval'", 1).encode()
@@ -968,20 +978,30 @@ with sync_playwright() as p:
     doubles = sorted({u for u in demandes if demandes.count(u) > 1})
     verifie('chaque fichier chargé une seule fois', len(demandes) > 10 and not doubles, doubles)
     c.close()
-    # hors ligne : une image ouverte dans un onglet ne prend pas la place de la page gardée
+    # hors ligne, à côté du voisin : les deux sites partagent la même origine, comme en ligne
     if MOTEUR == 'chromium':
         c = nav.new_context()
         q = c.new_page()
-        q.goto(ADRESSE.replace('127.0.0.1', 'localhost'))
+        base = ADRESSE.replace('127.0.0.1', 'localhost')
+        puits, voisin = base + 'puits-de-mimir/', base + 'ciel-de-narbonne/'
+        q.goto(voisin)
+        q.evaluate("Promise.all(['ciel-1', 'puits-ancien'].map(k => caches.open(k))).then(() => 0)")
+        q.goto(puits)
         q.evaluate('navigator.serviceWorker.ready.then(() => 0)')
         q.wait_for_function('navigator.serviceWorker.controller', timeout=30000)
-        gardee = "caches.keys().then(async ([k]) => (await (await caches.open(k)).match(new URL('./', location))).headers.get('content-type'))"
-        q.goto(ADRESSE.replace('127.0.0.1', 'localhost') + 'partage.jpg')
-        q.wait_for_timeout(500)
-        verifie('page gardée hors ligne', q.evaluate(gardee).startswith('text/html'), q.evaluate(gardee))
-        q.goto(ADRESSE.replace('127.0.0.1', 'localhost') + '?lang=en')
-        q.wait_for_timeout(500)
-        verifie('page servie par le gardien hors ligne', q.title() == "Mímir's well" and q.evaluate(gardee).startswith('text/html'), q.title())
+        q.wait_for_function("caches.keys().then(l => !l.includes('puits-ancien'))", timeout=10000)
+        noms = q.evaluate('caches.keys()')
+        verifie('anciennes copies jetées, celles du voisin gardées', 'ciel-1' in noms and sum(n.startswith('puits-') for n in noms) == 1, noms)
+        for u in (puits + 'partage.jpg', voisin, puits + '?lang=en'):
+            q.goto(u)
+            q.wait_for_timeout(500)
+        gardes = q.evaluate("caches.keys().then(async l => (await (await caches.open(l.find(k => k.startsWith('puits-')))).keys()).map(r => r.url))")
+        verifie('rien du voisin dans la copie du puits', len(gardes) > 20 and all(u.startswith(puits) for u in gardes), [u for u in gardes if not u.startswith(puits)])
+        Muet.coupe = True
+        q.goto(puits + '?lang=en#narbonne-2026-12-24-2300')
+        q.wait_for_function("document.querySelector('#near').children.length > 3", timeout=60000)
+        verifie('page et étoiles sans réseau', q.title() == "Mímir's well", q.title())
+        Muet.coupe = False
         c.close()
     nav.close()
 print(bons, 'vérifications réussies,', len(defauts), 'défaut(s)')

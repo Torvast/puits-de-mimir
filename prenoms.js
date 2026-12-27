@@ -942,5 +942,7 @@ window.Prenoms = {
   /* un prénom composé se lit morceau par morceau */
   cherche: nom => { const tout = LIVRE.get(nu(nom)); if (tout) return [{ mot: nom.trim(), ...tout }]; return nom.trim().split(/[-\s]+/).filter(Boolean).map(mot => ({ mot, ...LIVRE.get(nu(mot)) })) },
   combien: LIVRE.size,
+  /* part des enfants nés en France, en %, dont le puits explique le prénom : depuis 1900, et depuis l'année donnée. Le robot des prénoms refait le compte chaque dimanche */
+  part: { tous: 95, recents: 82, depuis: 2016 },
 };
 }

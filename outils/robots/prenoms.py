@@ -2,7 +2,7 @@
 Il met à jour prenoms-france.txt (combien de naissances, année de pointe) et dresse la liste des prénoms courants dont le
 puits ignore encore le sens. Il n'invente jamais un sens : c'est un travail humain, avec une source.
 Usage : python3 outils/robots/prenoms.py    SPDX-License-Identifier: CC-BY-SA-4.0"""
-import collections
+import collections, re
 from urllib.parse import quote
 from commun import RACINE, connu, dernier_millesime, dictionnaire, nombre, nu
 
@@ -33,9 +33,13 @@ part = lambda t: 100 * sum(v for k, v in t.items() if connu(formes[k].most_commo
 manque = [k for k in garde if not connu(beau[k], livre)]
 def liste(t, n):
     return '\n'.join(f'- [ ] **{beau[k]}** : {nombre(t[k])} naissances ([Wiktionnaire](https://fr.wiktionary.org/wiki/{quote(beau[k])}))' for k in sorted(manque, key=lambda k: -t[k])[:n])
+# la page annonce ces parts, arrondies à l'unité en dessous : le robot dit quand elles ne sont plus à jour
+affiche = {k: int(v) for k, v in re.findall(r'(tous|recents|depuis): (\d+)', (RACINE / 'prenoms.js').read_text('utf-8').split('part: {')[1].split('}')[0])}
+vrai = {'tous': int(part(total)), 'recents': int(part(recents)), 'depuis': an - 9}
+retard = '' if affiche == vrai else f"\n\n**À corriger** : la page annonce encore {affiche}. Dans `prenoms.js`, écrire `part: {{ tous: {vrai['tous']}, recents: {vrai['recents']}, depuis: {vrai['depuis']} }}`, puis lancer `node outils/versions.mjs --ecrire`."
 print(f'''Le robot des prénoms a comparé le dictionnaire du puits au fichier de l'Insee, édition {an}.
 
-Le puits connaît le sens du prénom de **{str(round(part(total), 1)).replace('.', ',')} %** des enfants nés en France depuis 1900, et de **{str(round(part(recents), 1)).replace('.', ',')} %** de ceux nés depuis {an - 9}.
+Le puits connaît le sens du prénom de **{str(round(part(total), 1)).replace('.', ',')} %** des enfants nés en France depuis 1900, et de **{str(round(part(recents), 1)).replace('.', ',')} %** de ceux nés depuis {an - 9}.{retard}
 
 ### Les prénoms d'aujourd'hui qui lui manquent le plus, naissances {an - 9}-{an}
 

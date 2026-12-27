@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-KSTXm14Plsw2zNVXJfabCn7fWoLNl6UV+rHfB7eXdRE=' 'sha256-/Z/hPIHguetlo/aNe5IGN8jbOWTHmIhYG73C4+59gbQ='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-fyEvBMpiIogfVFO6eMso28hV8zaed8YQgTpYH9Kood8=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-LF1CcpC/KTH80/bG8T+qRvZJ7YZRT08y3VV2r3qVP7I='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<link rel="preload" as="script" href="astro.js?v=8"><link rel="preload" as="script" href="textes.js?v=40"><link rel="preload" as="script" href="recits.js?v=9"><link rel="preload" as="script" href="sons.js?v=5"><link rel="preload" as="script" href="zodiaque.js?v=2"><link rel="preload" as="script" href="prenoms.js?v=7">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IV1S9a+YfRpaHJh6hnzAM2q/3UCsWFPpHZzumBP6UUg=' 'sha256-gxSP0C9ZvLgDWaqKj57OBl/5FpYd3AK56XI4M1ygCc4='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-fyEvBMpiIogfVFO6eMso28hV8zaed8YQgTpYH9Kood8=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-LF1CcpC/KTH80/bG8T+qRvZJ7YZRT08y3VV2r3qVP7I='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="preload" as="script" href="astro.js?v=f33dfd34"><link rel="preload" as="script" href="textes.js?v=569a24c7"><link rel="preload" as="script" href="recits.js?v=64f1aa28"><link rel="preload" as="script" href="sons.js?v=12cfae63"><link rel="preload" as="script" href="zodiaque.js?v=30cb5807"><link rel="preload" as="script" href="prenoms.js?v=d9cbb43a">
 <title>Le puits de Mímir</title>
 <meta name="description" content="Un puits de pierre dont l'eau reflète le vrai ciel, calculé en direct. Touche une étoile pour savoir en quelle année sa lumière est partie, ou donne une date au puits pour lire le ciel d'une naissance.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -42,8 +42,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>
-/* le catalogue des étoiles part tout de suite, avant les scripts ; changer v à chaque nouveau catalogue : les navigateurs gardent l'ancien */
-const CATALOGUE=fetch('ciel.json?v=6').then(r=>r.json());CATALOGUE.catch(()=>{});
+/* le catalogue des étoiles part tout de suite, avant les scripts */
+const CATALOGUE=fetch('ciel.json?v=4717491f').then(r=>r.json());CATALOGUE.catch(()=>{});
 {const h=new Date().getHours();if(h>8&&h<17&&!location.hash)document.documentElement.classList.add('jour')}</script>
 </head>
 <body>
@@ -326,6 +326,7 @@ details[open] summary::before{content:"\2212"}
       <button class="go" data-t="zLire">Lire ce ciel</button>
     </div>
     <p data-t="zPrive"></p>
+    <p id="zpart"></p>
   </form></details>
   <div id="sign"></div>
   <p id="zheure" class="care" hidden></p>
@@ -436,12 +437,12 @@ details[open] summary::before{content:"\2212"}
   <div class="acts end"><button class="go" id="stg" data-t="stlGo">Enregistrer le STL</button><button class="plain" data-close data-t="fermer">Fermer</button></div>
 </dialog>
 
-<script src="astro.js?v=8"></script>
-<script src="textes.js?v=40"></script>
-<script src="recits.js?v=9"></script>
-<script src="sons.js?v=5"></script>
-<script src="zodiaque.js?v=2"></script>
-<script src="prenoms.js?v=7"></script>
+<script src="astro.js?v=f33dfd34"></script>
+<script src="textes.js?v=569a24c7"></script>
+<script src="recits.js?v=64f1aa28"></script>
+<script src="sons.js?v=12cfae63"></script>
+<script src="zodiaque.js?v=30cb5807"></script>
+<script src="prenoms.js?v=d9cbb43a"></script>
 <script>
 {
 /* Les lieux : copie de lieux.js, dans « Le ciel de Narbonne » (MIT ; coordonnées en partie de GeoNames, CC BY 4.0).
@@ -1063,7 +1064,7 @@ function warmRunes(t){
   return dark;
 }
 let stoneReady=false;
-const pics=['relief','couleur'].map(n=>{const i=new Image();i.src=`pierre/${n}.webp?v=1`;return i});
+const pics=['relief','couleur'].map(n=>{const i=new Image();i.src=`pierre/${n}.webp?v=7bf87968`;return i});
 Promise.all(pics.map(i=>i.decode())).then(()=>{stoneReady=true;stones();dirty=true;calm=0}).catch(()=>{});
 function stones(){
   if(!gs){if(flatStone)plainStones();return}
@@ -1156,7 +1157,7 @@ let vol=null, oeil=PLAT, neuve=false, guet=0;
 /* ce que montre la oeil de près : [rayon du champ en degrés, taille de l'étoile dans ce champ, genre (1 : couple d'Albireo, 2 : compagne d'Algol)] */
 const PRES={Alnilam:[4,.15],Alcyone:[.85,.12],Mizar:[.8,.14],'Aldébaran':[6,.13],Pollux:[7,.15],Capella:[5.5,.15],Kochab:[5,.15],Albireo:[8,.2,1],Algol:[8,.2,2],Deneb:[8,.27],'Antarès':[7,.27]};
 const PHOTOS={Lune:['lune','PIA00405'],'Vénus':['venus','PIA23791'],Mercure:['mercure','PIA02418'],Mars:['mars','PIA00407'],Jupiter:['jupiter','PIA02873'],Saturne:['saturne','PIA11141']}, images={};
-function photo(n){return images[n]||=(()=>{const i=new Image();i.src=`astres/${PHOTOS[n][0]}.webp?v=1`;i.decode().then(()=>{if(vol?.o.name===n)peindre(vol)}).catch(()=>{});return i})()}
+function photo(n){return images[n]||=(()=>{const i=new Image();i.src=`astres/${PHOTOS[n][0]}.webp?v=be55c965`;i.decode().then(()=>{if(vol?.o.name===n)peindre(vol)}).catch(()=>{});return i})()}
 const braise=ci=>{const t=[[-.3,[142,178,255]],[0,[196,216,255]],[.4,[255,248,232]],[.8,[255,222,150]],[1.2,[255,178,98]],[1.6,[255,132,66]],[2,[255,104,52]]];let i=1;while(i<6&&ci>t[i][0])i++;const [a,c]=t[i-1],[b,d]=t[i];return mix(c,d,clamp((ci-a)/(b-a)))};
 function vise(o){
   const ph=PHOTOS[o.name], [deg,taille,genre=0]=PRES[o.name]||[8,.2], [x,y]=proj(o.alt,o.az), [x1,y1]=proj(o.alt-1,o.az);
@@ -2330,7 +2331,7 @@ function speak(){
   fillPlaces($('place'),here); soundLabels();
   for(const e of document.querySelectorAll('.cnil'))e.href=CNIL[lang];
   for(const e of document.querySelectorAll('.sug'))e.href=e.dataset.m?lettre(e.dataset.m):PROPOSE+e.dataset.g;
-  const m=$('ym').value;$('ym').replaceChildren(new Option('—',''),...Array.from({length:12},(_,i)=>new Option(new Date(Date.UTC(2000,i,9)).toLocaleDateString(X.locale,{month:'long',timeZone:'UTC'}),i+1)));$('ym').value=m;$('yhelp').textContent=typo(X.anneeAide);lieuNaissance();
+  const m=$('ym').value;$('ym').replaceChildren(new Option('—',''),...Array.from({length:12},(_,i)=>new Option(new Date(Date.UTC(2000,i,9)).toLocaleDateString(X.locale,{month:'long',timeZone:'UTC'}),i+1)));$('ym').value=m;$('yhelp').textContent=typo(X.anneeAide);$('zpart').textContent=typo(X.prenomsPart(Prenoms.part));lieuNaissance();
 }
 function choose(l){taire();lang=l;if(pair){pairWords();$('twr').hidden=true;pair=null}memory.set('langue',l);const b=balade;balade=null;speak();stones();moved();if(b){balade=b;b.rang<0?accueilBalade():b.rang<b.l.length?etape(b.rang,true):finChemin()}scrollTo({top:0,behavior:still?'auto':'smooth'})}
 
@@ -2401,7 +2402,7 @@ function drawCard(){
 /* ---------- un prénom en runes, à imprimer en 3D : le fichier se calcule ici, à la demande ---------- */
 let stlKind='cle', tools=null;
 const script=u=>new Promise((ok,no)=>document.head.append(tag('script',{src:u,onload:ok,onerror:no})));
-const loadRelief=()=>tools||=Promise.all([script('earcut.js?v=1'),script('relief.js?v=6')]).catch(e=>{tools=null;throw e});
+const loadRelief=()=>tools||=Promise.all([script('earcut.js?v=7a10682e'),script('relief.js?v=a93a80c2')]).catch(e=>{tools=null;throw e});
 /* les onglets, l'attente, l'aperçu et l'enregistrement servent aux deux objets : le prénom et le cadran */
 let stlTurn=0;
 async function openStl({titre,aide,formes,forme,choisir,fabrique,cotes,fichier,lieu,poses,pieces,non}){

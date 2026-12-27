@@ -36,7 +36,7 @@ L'anglais et l'espagnol ont été écrits puis relus par Claude, une IA, jamais 
 1. `python3 -m http.server 8000`, puis <http://localhost:8000>.
 2. Chaque texte existe en français, en anglais et en espagnol, dans `textes.js`.
 3. Rien ne se charge depuis un autre site, et rien de ce que le visiteur écrit ne quitte la page sans son geste.
-4. Augmente les numéros `?v=` dans `index.html` et `sw.js`, et le nom du cache.
+4. `node outils/versions.mjs --ecrire` met à jour les numéros `?v=`, le nom du cache et la politique de sécurité. Sans lui, la mise en ligne s'arrête.
 5. `python3 outils/essais.py` ouvre la page dans un vrai navigateur ; GitHub le refait dans trois moteurs à chaque demande.
 
 ## Licence

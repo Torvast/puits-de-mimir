@@ -53,7 +53,7 @@ La page suit la langue de ton navigateur ; deux boutons, en bas, passent du fran
 | --- | --- |
 | Position des étoiles, de la Lune et des planètes | Calculée, comparée de 1800 à 2050 à [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), à la Swiss Ephemeris et à [PyEphem](https://rhodesmill.org/pyephem/) : au plus 0,02° d'écart pour le Soleil et la Lune, 0,03° pour Mercure et Vénus, 0,07° pour Mars, 0,17° pour Jupiter, 0,23° pour Saturne. Les étoiles suivent la précession complète, étoile polaire comprise |
 | Phase de la Lune | Calculée |
-| Éclipses de Lune | Calculées : 1 minute d'écart au plus avec [Astronomy Engine](https://github.com/cosinekitty/astronomy) sur 343 éclipses, de 1900 à 2050, et 0,012 diamètre lunaire au plus avec le [catalogue de la NASA](https://eclipse.gsfc.nasa.gov/LEcat5/LEcatalog.html) sur la profondeur de 592 éclipses, de 1801 à 2050. Tout près d'une limite, la nature dépend de la convention choisie pour le bord flou de l'ombre. Couleur de l'ombre stylisée |
+| Éclipses de Lune | Calculées : 1 minute d'écart au plus avec [Astronomy Engine](https://github.com/cosinekitty/astronomy) sur 343 éclipses, de 1900 à 2050, et 0,008 diamètre lunaire au plus avec le [catalogue de la NASA](https://eclipse.gsfc.nasa.gov/LEcat5/LEcatalog.html) sur la profondeur de 592 éclipses, de 1801 à 2050. Tout près d'une limite, la nature dépend de la convention choisie pour le bord flou de l'ombre. Couleur de l'ombre stylisée |
 | Pleines lunes | Calculées : 0,8 minute et 8 km d'écart au plus avec la Swiss Ephemeris sur 3 105 pleines lunes. Super-lune selon la définition de Fred Espenak |
 | Signes du zodiaque | Calculés : 0,23° d'écart au plus pour les astres, 0,05° pour l'ascendant, cercles polaires compris, 0,01° pour le milieu du ciel. Maisons par signes entiers. Un astre tout près d'une limite est signalé |
 | Heure de naissance | Heure légale du lieu, avec les règles de la [base des fuseaux horaires](https://github.com/eggert/tz/blob/main/europe). De juin 1940 à mars 1942, la zone libre a souvent vécu une heure derrière Paris ([Yvonne Poulle, 1999](https://www.persee.fr/doc/bec_0373-6237_1999_num_157_2_450989), résumé lu) : le puits en tient compte, le dit, et laisse choisir dans les treize départements que la ligne de démarcation coupait. Avant l'heure nationale, le puits lit l'heure du Soleil de chaque ville, d'après sa longitude ; en France, c'est l'heure des cadrans solaires jusqu'en 1839, puis l'heure moyenne jusqu'à la loi du 14 mars 1891 ([Jacques Gapaillard, 2014](https://journals.openedition.org/sabix/1368)). Certaines villes avaient pris l'heure de Paris plus tôt : un bouton permet de le dire |
@@ -63,7 +63,7 @@ La page suit la langue de ton navigateur ; deux boutons, en bas, passent du fran
 | Naissances par prénom | [Fichier des prénoms de l'Insee](https://www.insee.fr/fr/statistiques/8595130), de 1900 à 2025, effectifs arrondis par l'Insee |
 | Communes de France | Centre arrondi au dixième de degré, rangées par nombre de naissances sur dix ans ([Insee, état civil](https://www.insee.fr/fr/statistiques/1893255)) |
 | Prénoms en runes | Transcription à l'oreille vers les seize runes du futhark récent : une approximation, pas une graphie attestée |
-| Éclipses de Soleil | Calculées pour le lieu : 43 secondes d'écart au plus sur le maximum, 79 sur le début ou la fin, 0,7 point sur la part cachée, avec Astronomy Engine sur 345 éclipses vues de 6 lieux, de 1900 à 2050, la même rotation de la Terre étant prise des deux côtés ; 4 secondes au plus sur la durée au centre avec le catalogue de la NASA. Tout près du bord d'une bande de totalité, le puits peut se tromper de nature. Couronne et crépuscule stylisés |
+| Éclipses de Soleil | Calculées pour le lieu : 44 secondes d'écart au plus sur le maximum, 54 sur le début ou la fin, 0,4 point sur la part cachée, avec Astronomy Engine sur 346 éclipses vues de 6 lieux, de 1900 à 2050, la même rotation de la Terre étant prise des deux côtés ; 4 secondes au plus sur la durée au centre avec le catalogue de la NASA. Tout près du bord d'une bande de totalité, le puits peut se tromper de nature. Couronne et crépuscule stylisés |
 | Prénoms en 3D | Maillage fermé et orienté, vérifié sur 4 290 pièces, 480 pierres, 12 huit et la veilleuse en deux tailles ; une impression réelle n'a pas encore été faite |
 | Cadran solaire | Vérifié en faisant passer de vrais rayons de Soleil (Astronomy Engine) par l'aiguille du fichier : 3 691 heures lues sur l'ombre, de 77° sud à 89° nord, 0,06 minute d'écart au plus, une fois retirée l'équation du temps. La pose, l'épaisseur de l'ombre et l'imprimante ajoutent la leur ; aucun n'a encore été imprimé |
 | Deux ciels | Écart, Lune et étoiles calculés ; le reste est une tradition, et c'est écrit. Sans prénom, le ruban porte les seize runes dans l'ordre de la [pierre de Gørlev](https://journals.lub.lu.se/anf/sv/article/download/11745/10424/26920) (Danemark, IXe siècle) |
@@ -119,7 +119,7 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `outils/verifier-sons.py` : joue l'ambiance hors ligne et mesure ses niveaux
 - `outils/verifier-prenoms.mjs` : relit le dictionnaire, les traductions et les données
 - `outils/verifier-relief.mjs` : vérifie que les prénoms et les cadrans en 3D donnent des pièces fermées
-- `outils/verifier-csp.mjs` : tient à jour la politique de sécurité de la page, qui n'autorise que ses propres scripts et styles, et la liste des fichiers chargés en avance
+- `outils/versions.mjs` : déduit du contenu des fichiers leurs numéros `?v=`, le nom du cache et la politique de sécurité de la page
 - `outils/verifier-cadran.cjs` : lit l'heure sur l'ombre des cadrans, au sol et au mur
 - `outils/essais.py` : ouvre la page dans les moteurs de Chrome, Firefox et Safari ; GitHub le relance à chaque modification
 - `outils/verifier-lisezmoi.cjs` : recompte ce que disent ces README et les crédits
@@ -147,7 +147,7 @@ Aucun robot n'écrit le sens d'un prénom : il faut une source et quelqu'un pour
 
 Pour aider, tout est dans [CONTRIBUTING.md](CONTRIBUTING.md). Il manque un prénom ? [Propose-le](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml). Une ville hors de France ? [Propose-la](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml). Pas de compte GitHub ? Une adresse mail a été ajoutée en bas de la page (« Proposer un prénom, un lieu, une idée ») : le message s'y ouvre déjà préparé.
 
-Après une modification de `astro.js`, `textes.js`, `recits.js`, `sons.js`, `zodiaque.js`, `prenoms.js`, `relief.js`, `ciel.json` ou `pierre/`, augmenter leur numéro `?v=` dans `index.html` et dans `sw.js`, ainsi que le nom du cache. Puis, comme après une modification d'un script ou d'un style écrit dans `index.html`, lancer `node outils/verifier-csp.mjs --ecrire` : sans cela, le navigateur refuserait la page.
+Après une modification de la page ou d'un de ses fichiers, lancer `node outils/versions.mjs --ecrire`. Il refait les numéros `?v=`, le nom du cache et la politique de sécurité : personne n'a plus à y penser, et la mise en ligne s'arrête s'ils sont en retard.
 
 ## Vie privée
 

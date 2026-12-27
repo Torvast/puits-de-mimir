@@ -32,6 +32,13 @@ for (const [nom, l] of Object.entries(H.astres)) {
 /* au-delà du présent, personne ne connaît la rotation de la Terre : Horizons garde sa dernière valeur, on ne compare que le passé */
 juge('Temps terrestre moins temps universel, 1800 à 2026', H.astres.Soleil.filter(l => l[0] < 2461402).map(l => [Math.abs(A.deltaT(jour(l[0])) - l[5]), iso(jour(l[0]))]), 1.6, 's');
 
+console.log('— Lune, le même calcul que dans le livre de Meeus');
+/* Astronomical Algorithms, exemple 47.a : le 12 avril 1992 à 0 h TD. Une seule faute de frappe dans les 120 termes se voit ici */
+{ const t = jour(2448724.5 - A.deltaT(jour(2448724.5)) / 86400), z = A.zodiac(t).find(x => x.name === 'Lune');
+  juge('Longitude et latitude de l\'exemple 47.a', [[tour(z.lon - 133.162655), 'longitude'], [Math.abs(z.lat + 3.229126), 'latitude']], .0001, '°');
+  juge('Distance de l\'exemple 47.a', [[Math.abs(A.at(t, 0, 0).moon.dist - 368409.7), 'distance']], .1, 'km'); }
+juge('Prochaines éclipses vues de Narbonne', [[Math.abs(A.nextSolar(new Date('2026-12-26'), 43.184, 3.005).max - Date.parse('2027-08-02T09:00Z')) / 6e4, 'Soleil, 2 août 2027'], [Math.abs(A.nextEclipse(new Date('2026-12-26'), 43.184, 3.005).peak - Date.parse('2028-01-12T04:13Z')) / 6e4, 'Lune, 12 janvier 2028']], 2, 'min');
+
 console.log('— Étoiles et angles du thème');
 juge('Précession, jusqu\'aux étoiles polaires', S.etoiles.map(([jd, nom, ra, dec, az, alt]) => { const h = A.at(jour(jd), 43.184, 3.004).altaz(ra, dec); return [angle([az, alt], [h.az, h.alt]), `${nom} ${iso(jour(jd))}`]; }), .001, '°');
 const ang = S.angles.map(([t, la, lo, asc, mc]) => ({ q: A.angles(new Date(t), la, lo), t, la, lo, asc, mc }));
@@ -45,8 +52,8 @@ console.log('— Éclipses de Lune, catalogue de la NASA');
 /* la NASA donne le temps terrestre : on retire notre propre ΔT, pour ne juger que la géométrie */
 const L = N.lune.map(([td, , nature, pen, mag]) => { const t = Date.parse(td) - A.deltaT(new Date(td)) * 1e3, f = A.fullMoons(new Date(t - 2 * 864e5), new Date(t + 2 * 864e5))[0]; return { td, nature, pen, mag, t, f }; });
 juge('Heure du maximum', L.map(x => [Math.abs(x.f.peak - x.t) / 1e3, x.td]), 55, 's');
-juge('Part du diamètre dans l\'ombre', L.map(x => [Math.abs(x.f.mag - x.mag), x.td]), .013, 'diamètre');
-juge('Part du diamètre dans la pénombre', L.map(x => [Math.abs(x.f.pen - x.pen), x.td]), .013, 'diamètre');
+juge('Part du diamètre dans l\'ombre', L.map(x => [Math.abs(x.f.mag - x.mag), x.td]), .009, 'diamètre');
+juge('Part du diamètre dans la pénombre', L.map(x => [Math.abs(x.f.pen - x.pen), x.td]), .01, 'diamètre');
 /* tout près d'une limite, la réponse dépend de la convention choisie pour le bord flou de l'ombre */
 const nat = L.filter(x => Math.min(Math.abs(x.mag), Math.abs(x.mag - 1)) > .007).map(x => [(x.f.mag >= 1 ? 'T' : x.f.mag > 0 ? 'P' : 'N') === x.nature ? 0 : 1, x.td]);
 juge(`Nature (${L.length - nat.length} cas à moins de 0,007 d'une limite mis à part)`, nat, 0, 'erreur');

@@ -23,8 +23,8 @@ jobs:
           persist-credentials: false
       - name: Relire le dictionnaire et les données
         run: node outils/verifier-prenoms.mjs
-      - name: Vérifier la politique de sécurité de la page
-        run: node outils/verifier-csp.mjs
+      - name: Vérifier les versions et la politique de sécurité de la page
+        run: node outils/versions.mjs
       - name: Vérifier les pièces à imprimer
         run: node outils/verifier-relief.mjs 40
   # les calculs du ciel, sans navigateur : chaque écart a sa limite, un dépassement empêche la mise en ligne

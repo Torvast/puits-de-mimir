@@ -25,6 +25,5 @@ console.log(`${n} éclipses locales sur ${Object.keys(LIEUX).length} lieux, ${na
 console.log(`écarts maximaux : ${dt.toFixed(0)} s sur le maximum, ${dBord.toFixed(0)} s sur le début ou la fin, ${(dObs * 100).toFixed(2)} points sur la part cachée`);
 console.log('absentes chez nous :', rates.length ? rates.map(x => x.join(', ')).join(' | ') : 'aucune');
 console.log('en trop chez nous :', trop.length ? trop.map(x => x.join(', ')).join(' | ') : 'aucune');
-/* deux natures peuvent différer : Tromsø en 1921 et Nairobi en 1948, au bord même de la bande */
-const bon = n >= 345 && nature >= n - 2 && dt <= 50 && dBord <= 90 && dObs <= .008 && !trop.length && !grave;
-if (!bon) console.log(`ÉCHEC : limites 50 s, 90 s, 0,8 point, deux natures au plus, rien en trop, aucune éclipse nette oubliée (${grave})`); process.exit(bon ? 0 : 1);
+const bon = n >= 346 && nature === n && dt <= 50 && dBord <= 60 && dObs <= .004 && !trop.length && !grave;
+if (!bon) console.log(`ÉCHEC : limites 50 s, 60 s, 0,4 point, toutes de même nature, rien en trop, aucune éclipse nette oubliée (${grave})`); process.exit(bon ? 0 : 1);

@@ -66,5 +66,10 @@ for f in lire("constellations.lines.json"):
         [[round(a, 2), round(b, 2)] for a, b in trace] for trace in f["geometry"]["coordinates"])
 
 sortie = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ciel.json")
-json.dump({"stars": stars, "near": near, "lines": lines, "con": con, "en": en, "es": ES}, open(sortie, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+# les licences voyagent avec le fichier : le texte de d3-celestial est repris de LICENCES-TIERCES.md
+credits = open(os.path.join(os.path.dirname(sortie), "LICENCES-TIERCES.md"), encoding="utf-8").read()
+bsd = credits.split("```text\nCopyright (c) 2015, Olaf Frohn")[1].split("\n```")[0]
+notice = ["stars, near: adapted from the HYG Database 4.1 by astronexus, https://codeberg.org/astronexus/hyg, CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. This file is shared under the same licence.",
+          "lines, con, en: from d3-celestial, https://github.com/ofrohn/d3-celestial, BSD 3-Clause:", "Copyright (c) 2015, Olaf Frohn" + bsd]
+json.dump({"licences": notice, "stars": stars, "near": near, "lines": lines, "con": con, "en": en, "es": ES}, open(sortie, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print(len(stars), "étoiles,", len(near), "étoiles proches")

@@ -12,5 +12,4 @@ while (e.peak.date < new Date('2050-01-01')) {
   e = A.NextLunarEclipse(e.peak);
 }
 console.log(`${n} éclipses, ${kinds} de même nature, écart maximal sur l'heure du maximum : ${dt.toFixed(1)} min`);
-/* une seule nature peut différer : le 29 septembre 2042, la Lune frôle l'ombre à 0,003 diamètre près */
-const bon = n === 343 && kinds >= 342 && dt <= 1; if (!bon) console.log('ÉCHEC : on attend 343 éclipses, 342 de même nature au moins et 1 minute au plus'); process.exit(bon ? 0 : 1);
+const bon = n === 343 && kinds === 343 && dt <= 1; if (!bon) console.log('ÉCHEC : on attend 343 éclipses, toutes de même nature, 1 minute d\'écart au plus'); process.exit(bon ? 0 : 1);
