@@ -1,7 +1,7 @@
 """Banc d'essai : ouvre le puits dans un vrai navigateur, le touche un peu partout et écoute ses sons.
 Usage : python3 outils/essais.py [chromium|firefox|webkit]   (pip install playwright, puis playwright install)
 Sort en erreur au premier défaut trouvé, après avoir tout essayé. SPDX-License-Identifier: CC-BY-SA-4.0"""
-import functools, http.server, json, math, os, pathlib, re, struct, sys, threading, time, urllib.parse
+import functools, http.server, json, math, os, pathlib, re, struct, sys, tempfile, threading, time, urllib.parse
 from playwright.sync_api import sync_playwright
 
 ICI = pathlib.Path(__file__).resolve().parent.parent
@@ -1026,8 +1026,10 @@ with sync_playwright() as p:
     doubles = sorted({u for u in demandes if demandes.count(u) > 1 and not u.endswith('/icone.svg')})
     verifie('chaque fichier chargé une seule fois', len(demandes) > 10 and not doubles, doubles)
     c.close()
-    # hors ligne, à côté du voisin : les deux sites partagent la même origine, comme en ligne
-    c = nav.new_context()
+    # hors ligne, à côté du voisin : les deux sites partagent la même origine, comme en ligne.
+    # Un profil sur le disque, comme chez un visiteur : en navigation éphémère, WebKit vide les copies dès qu'on change de page
+    profil = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+    c = getattr(p, MOTEUR).launch_persistent_context(profil.name, **options)
     q = c.new_page()
     base = ADRESSE.replace('127.0.0.1', 'localhost')
     puits, voisin = base + 'puits-de-mimir/', base + 'ciel-de-narbonne/'
