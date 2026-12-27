@@ -1,8 +1,8 @@
 /* Les calculs d'astro.js face à des références gardées ici, sans réseau ni bibliothèque : JPL Horizons, catalogues d'éclipses de la NASA,
-   Swiss Ephemeris et ERFA. Chaque mesure a sa limite ; un dépassement est nommé, et le programme rend un code d'erreur.
+   Swiss Ephemeris, ERFA et le livre de Meeus. Chaque mesure a sa limite ; un dépassement est nommé, et le programme rend un code d'erreur.
    Les limites sont posées juste au-dessus de l'écart mesuré le 27/12/2026 : ne pas les relever sans avoir compris pourquoi.
    Usage : node outils/verifier-calculs.cjs [un autre astro.js, pour comparer] */
-const path = require('path'), A = require(path.resolve(process.argv[2] || path.join(__dirname, '../astro.js')));
+const path = require('path'), FICHIER = path.resolve(process.argv[2] || path.join(__dirname, '../astro.js')), A = require(FICHIER);
 const [H, N, S] = ['horizons', 'eclipses-nasa', 'sphere'].map(f => require(`./references/${f}.json`));
 const R = Math.PI / 180, jour = jd => new Date(Math.round((jd - 2440587.5) * 864e5)), tour = x => Math.abs(((x + 540) % 360 + 360) % 360 - 180), iso = t => new Date(t).toISOString().slice(0, 16);
 const vec = (az, alt) => [Math.cos(alt * R) * Math.cos(az * R), Math.cos(alt * R) * Math.sin(az * R), Math.sin(alt * R)];
@@ -33,7 +33,13 @@ for (const [nom, l] of Object.entries(H.astres)) {
 juge('Temps terrestre moins temps universel, 1800 à 2026', H.astres.Soleil.filter(l => l[0] < 2461402).map(l => [Math.abs(A.deltaT(jour(l[0])) - l[5]), iso(jour(l[0]))]), 1.6, 's');
 
 console.log('— Lune, le même calcul que dans le livre de Meeus');
-/* Astronomical Algorithms, exemple 47.a : le 12 avril 1992 à 0 h TD. Une seule faute de frappe dans les 120 termes se voit ici */
+/* les 120 termes, un par un : l'exemple 47.a ne voit pas une faute sur le dernier chiffre, ni l'oubli de certaines lignes. L'ordre ne compte pas, un doublon si */
+{ const src = require('fs').readFileSync(FICHIER, 'utf8'), livre = require('./references/lune-meeus.json');
+  for (const [nom, titre, table] of [['ML', 'longitude et distance', livre.longitude_distance], ['MB', 'latitude', livre.latitude]]) {
+    const ici = JSON.parse(new RegExp(`const ${nom} = (\\[\\[[\\s\\S]*?\\]\\]);`).exec(src)[1]).map(String), la = table.map(String);
+    juge(`Table de la Lune, ${titre}, terme à terme`, [...la.map(t => [ici.filter(x => x === t).length === 1 ? 0 : 1, `terme du livre ${t}`]), ...ici.map(t => [la.includes(t) ? 0 : 1, `terme d'astro.js ${t}`])], 0, 'erreur');
+  } }
+/* Astronomical Algorithms, exemple 47.a : le 12 avril 1992 à 0 h TD */
 { const t = jour(2448724.5 - A.deltaT(jour(2448724.5)) / 86400), z = A.zodiac(t).find(x => x.name === 'Lune');
   juge('Longitude et latitude de l\'exemple 47.a', [[tour(z.lon - 133.162655), 'longitude'], [Math.abs(z.lat + 3.229126), 'latitude']], .0001, '°');
   juge('Distance de l\'exemple 47.a', [[Math.abs(A.at(t, 0, 0).moon.dist - 368409.7), 'distance']], .1, 'km'); }

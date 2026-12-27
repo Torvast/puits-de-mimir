@@ -13,8 +13,13 @@ class Muet(http.server.SimpleHTTPRequestHandler):
     # Playwright pose ses questions avec eval, que la page interdit : on l'autorise dans la copie servie aux essais, et le reste de la politique demeure.
     # Avec ?tel-quel, la page part comme en ligne.
     coupe = False  # le réseau tombe
+    reste = None  # ou il tombera après ce nombre de demandes
+    neuve = False  # une nouvelle version vient d'être mise en ligne : la page et prenoms.js ont changé
+    lent = 0  # secondes que la page met à venir
 
     def do_GET(self):
+        if Muet.reste is not None:
+            Muet.coupe, Muet.reste = Muet.reste <= 0, max(0, Muet.reste - 1)
         if Muet.coupe:
             return self.connection.close()
         self.path = self.path.replace('/puits-de-mimir/', '/', 1)
@@ -24,11 +29,18 @@ class Muet(http.server.SimpleHTTPRequestHandler):
             self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.end_headers()
             return self.wfile.write('<!DOCTYPE html><title>Le voisin</title>'.encode())
+        if Muet.neuve and chemin == '/prenoms.js':
+            return self.donne((ICI / 'prenoms.js').read_text('utf-8') + '\n/* version suivante */', 'text/javascript')
         if chemin != '/' or 'tel-quel' in suite:
             return super().do_GET()
-        page = (ICI / 'index.html').read_text('utf-8').replace("script-src 'self'", "script-src 'self' 'unsafe-eval'", 1).encode()
+        page = (ICI / 'index.html').read_text('utf-8').replace("script-src 'self'", "script-src 'self' 'unsafe-eval'", 1)
+        time.sleep(Muet.lent)
+        self.donne(re.sub(r'prenoms\.js\?v=\w+', 'prenoms.js?v=suivante', page) if Muet.neuve else page, 'text/html')
+
+    def donne(self, texte, sorte):
+        page = texte.encode()
         self.send_response(200)
-        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.send_header('Content-Type', sorte + '; charset=utf-8')
         self.send_header('Content-Length', str(len(page)))
         self.end_headers()
         self.wfile.write(page)
@@ -993,30 +1005,52 @@ with sync_playwright() as p:
     verifie('chaque fichier chargé une seule fois', len(demandes) > 10 and not doubles, doubles)
     c.close()
     # hors ligne, à côté du voisin : les deux sites partagent la même origine, comme en ligne
-    if MOTEUR == 'chromium':
-        c = nav.new_context()
-        q = c.new_page()
-        base = ADRESSE.replace('127.0.0.1', 'localhost')
-        puits, voisin = base + 'puits-de-mimir/', base + 'ciel-de-narbonne/'
-        q.goto(voisin)
-        q.evaluate("Promise.all(['ciel-1', 'puits-ancien'].map(k => caches.open(k))).then(() => 0)")
-        q.goto(puits)
-        q.evaluate('navigator.serviceWorker.ready.then(() => 0)')
-        q.wait_for_function('navigator.serviceWorker.controller', timeout=30000)
-        q.wait_for_function("caches.keys().then(l => !l.includes('puits-ancien'))", timeout=10000)
-        noms = q.evaluate('caches.keys()')
-        verifie('anciennes copies jetées, celles du voisin gardées', 'ciel-1' in noms and sum(n.startswith('puits-') for n in noms) == 1, noms)
-        for u in (puits + 'partage.jpg', voisin, puits + '?lang=en'):
-            q.goto(u)
-            q.wait_for_timeout(500)
-        gardes = q.evaluate("caches.keys().then(async l => (await (await caches.open(l.find(k => k.startsWith('puits-')))).keys()).map(r => r.url))")
-        verifie('rien du voisin dans la copie du puits', len(gardes) > 20 and all(u.startswith(puits) for u in gardes), [u for u in gardes if not u.startswith(puits)])
-        Muet.coupe = True
-        q.goto(puits + '?lang=en#narbonne-2026-12-24-2300')
-        q.wait_for_function("document.querySelector('#near').children.length > 3", timeout=60000)
-        verifie('page et étoiles sans réseau', q.title() == "Mímir's well", q.title())
-        Muet.coupe = False
-        c.close()
+    c = nav.new_context()
+    q = c.new_page()
+    base = ADRESSE.replace('127.0.0.1', 'localhost')
+    puits, voisin = base + 'puits-de-mimir/', base + 'ciel-de-narbonne/'
+    q.goto(voisin)
+    q.evaluate("Promise.all(['ciel-1', 'puits-ancien'].map(k => caches.open(k))).then(() => 0)")
+    q.goto(puits)
+    q.evaluate('navigator.serviceWorker.ready.then(() => 0)')
+    q.wait_for_function('navigator.serviceWorker.controller', timeout=30000)
+    q.wait_for_function("caches.keys().then(l => !l.includes('puits-ancien'))", timeout=10000)
+    noms = q.evaluate('caches.keys()')
+    verifie('anciennes copies jetées, celles du voisin gardées', 'ciel-1' in noms and sum(n.startswith('puits-') for n in noms) == 1, noms)
+    for u in (puits + 'partage.jpg', voisin, puits + '?lang=en'):
+        q.goto(u)
+        q.wait_for_timeout(500)
+    gardes = q.evaluate("caches.keys().then(async l => (await (await caches.open(l.find(k => k.startsWith('puits-')))).keys()).map(r => r.url))")
+    verifie('rien du voisin dans la copie du puits', len(gardes) > 20 and all(u.startswith(puits) for u in gardes), [u for u in gardes if not u.startswith(puits)])
+    Muet.coupe = True
+    q.goto(puits + '?lang=en#narbonne-2026-12-24-2300')
+    q.wait_for_function("document.querySelector('#near').children.length > 3", timeout=60000)
+    verifie('page et étoiles sans réseau', q.title() == "Mímir's well", q.title())
+    # la page traîne : l'ancienne s'affiche, et ses scripts ne sont pas ceux de la nouvelle
+    Muet.coupe, Muet.neuve, Muet.lent = False, True, 5
+    q.goto(puits + '?lang=en&essai=lent')
+    adresse = q.evaluate("[...document.scripts].find(s => s.src.includes('prenoms.js')).src")
+    texte = q.evaluate('u => fetch(u).then(r => r.text())', adresse)
+    verifie('réseau lent : jamais un script d’une autre version', ('suivante' in adresse) == ('version suivante' in texte), adresse)
+    Muet.lent = 0
+    # une nouvelle version, et le réseau tombe aussitôt, ou un peu plus tard : l'ancienne copie reste entière
+    pannes = []
+    q.on('pageerror', lambda e: pannes.append(str(e)[:120]))
+    for n in (1, 4, 20):
+        Muet.coupe, Muet.neuve, Muet.reste = False, True, n
+        q.goto(puits + f'?lang=fr&essai={n}', wait_until='commit')
+        q.wait_for_timeout(2500)
+        Muet.coupe, Muet.reste = True, None
+        pannes.clear()
+        q.goto(puits + f'?lang=en&essai={n}#narbonne-2026-12-24-2300')
+        try:
+            q.wait_for_function("document.querySelector('#near').children.length > 3 && !!window.Prenoms", timeout=15000)
+            vue = True
+        except Exception:
+            vue = False
+        verifie('mise à jour coupée en route : la page marche encore sans réseau', vue and not pannes, f'après {n} demande(s) {pannes}')
+    Muet.neuve = False
+    c.close()
     nav.close()
 print(bons, 'vérifications réussies,', len(defauts), 'défaut(s)')
 sys.exit(bool(defauts))

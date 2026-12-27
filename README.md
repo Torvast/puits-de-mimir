@@ -115,7 +115,7 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `polices/` : Metamorphous et Alegreya
 - `outils/generer-donnees.py` : régénère `ciel.json`
 - `outils/verifier-astro.py`, `outils/verifier-eclipses.cjs`, `outils/verifier-eclipses-soleil.cjs` : refont les comparaisons ; chaque écart a sa limite, et un dépassement empêche la mise en ligne
-- `outils/verifier-calculs.cjs`, `outils/references/` : les mêmes mesures sans réseau, face à des valeurs gardées dans le dépôt : `outils/references/horizons.json` (JPL), `outils/references/eclipses-nasa.json` (NASA) et `outils/references/sphere.json` (Swiss Ephemeris et ERFA)
+- `outils/verifier-calculs.cjs`, `outils/references/` : les mêmes mesures sans réseau, face à des valeurs gardées dans le dépôt : `outils/references/horizons.json` (JPL), `outils/references/eclipses-nasa.json` (NASA), `outils/references/sphere.json` (Swiss Ephemeris et ERFA) et `outils/references/lune-meeus.json` (les tables du livre de Meeus)
 - `outils/generer-zodiaque.py`, `outils/verifier-lunes-zodiaque.py` : la table des constellations, et la comparaison à la Swiss Ephemeris
 - `outils/verifier-sons.py` : joue l'ambiance hors ligne et mesure ses niveaux
 - `outils/verifier-prenoms.mjs` : relit le dictionnaire, les histoires, les traductions et les données

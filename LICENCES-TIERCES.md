@@ -100,6 +100,7 @@ Elles servent à mesurer les calculs du puits ; la page ne les charge pas.
 - `horizons.json` : positions demandées à [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/)
 - `eclipses-nasa.json` : extraits des catalogues d'éclipses de [Lune](https://eclipse.gsfc.nasa.gov/LEcat5/LEcatalog.html) et de [Soleil](https://eclipse.gsfc.nasa.gov/SEcat5/SEcatalog.html), « Eclipse predictions courtesy of Fred Espenak, NASA/Goddard Space Flight Center, from eclipse.gsfc.nasa.gov »
 - `sphere.json` : résultats calculés avec la Swiss Ephemeris (Astrodienst) et [ERFA](https://github.com/liberfa/erfa), dont aucun code n'est repris
+- `lune-meeus.json` : les 120 termes des tables 47.A et 47.B du livre de Jean Meeus, *Astronomical Algorithms*, relus dans [PyMeeus](https://github.com/architest/pymeeus), dont aucun code n'est repris
 
 ## Récits, surnoms des lunes et études : `recits.js`, `histoires.js`
 
