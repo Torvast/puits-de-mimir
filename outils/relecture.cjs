@@ -31,6 +31,7 @@ const trois = f => Object.fromEntries(LANGUES.map(l => [l, f(TEXTES[l])]));
 for (const [n, r] of Object.entries(RECITS.astres)) met('astre:' + n, r);
 met('lunes', RECITS.lunes);
 for (const n of ['essaims', 'vieux', 'tests']) RECITS[n].forEach((r, i) => met(`${n}:${i + 1}`, r));
+for (const [n, r] of Object.entries(RECITS.histoires)) if (n !== 'avelina') met('histoire:' + n, r);
 RECITS.jeu.forEach((r, i) => met('jeu:' + (i + 1), r));
 for (const c of RECITS.chemins) { const { etapes, ...tete } = c; met('chemin:' + c.id, tete); for (const e of etapes) met(`chemin:${c.id}:${e[0]}`, e) }
 for (const [n, r] of Object.entries(RECITS.tailles)) met('taille:' + n, r);

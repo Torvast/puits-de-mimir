@@ -125,7 +125,7 @@ main{max-width:620px;margin:0 auto;padding:0 18px 48px}
 .row.next b::after{content:attr(data-next);margin-inline-start:.5em;padding:1px 8px;border-radius:9px;background:var(--moss);color:var(--on);font-size:14px}
 #twc+.acts{margin-top:12px}#znee{border-block:1px solid var(--line);margin:10px 0 0}#znee summary{font:400 19px/1.25 Metamorphous,Georgia,serif}#zod2{padding-bottom:14px}#zod2>p:first-child{margin:0 0 10px}.manque{margin:0;color:var(--ink)}.manque:empty{display:none}.manque:not(:empty){margin-block:10px;padding:10px 12px;border:1px solid var(--line);border-inline-start:3px solid #c65a3a;border-radius:8px;background:var(--field);font-size:16px}
 #sign{display:grid;justify-items:center;text-align:center;margin:14px 0;gap:2px}#who{margin:0 0 14px;padding:14px 12px;border:1px solid var(--line);border-radius:14px;background:var(--field);text-align:center}
-#who b{display:block;font:400 24px/1.25 Metamorphous,Georgia,serif}#who svg{display:block;height:46px;max-width:100%;margin:8px auto;color:var(--moss)}#who span{display:block}#who .n{font-size:16px;color:var(--ink)}#who a{display:inline-flex;align-items:center}#who small{display:block;margin-top:6px;font-size:14px;color:var(--soft)}
+#who b{display:block;font:400 24px/1.25 Metamorphous,Georgia,serif}#who svg{display:block;height:46px;max-width:100%;margin:8px auto;color:var(--moss)}#who span{display:block}#who .histoire{margin:12px 0 0;border:0;text-align:left}#who .histoire summary{justify-content:center}#who .histoire strong{display:block;margin:14px 0 2px;font:400 18px/1.3 Metamorphous,Georgia,serif;color:var(--moss)}#who .histoire p{margin:0 0 8px}#who .histoire a{display:inline}#who .histoire svg{display:inline-block;height:20px;margin:0}#who .n{font-size:16px;color:var(--ink)}#who a{display:inline-flex;align-items:center}#who small{display:block;margin-top:6px;font-size:14px;color:var(--soft)}
 #wheel svg{display:block;width:100%;max-width:360px;margin:0 auto 10px}
 #sign svg{width:84px;height:84px;color:var(--moss)}#sign b{font:400 25px/1.25 Metamorphous,Georgia,serif}
 .sens{padding:5px 0;margin:-5px 0;border:0;background:none;text-align:start;text-decoration:underline dotted 1px;text-underline-offset:4px}.sens[aria-expanded=true]{color:var(--moss)}.row .def{margin:7px 0 3px;padding:8px 11px;border-inline-start:3px solid var(--moss);border-radius:6px;background:var(--field);color:var(--ink);font-size:16px;line-height:1.4}#ztabs{margin:6px 0 14px}#zlearn h3{font:400 20px/1.25 Metamorphous,Georgia,serif;margin:26px 0 6px}#zlearn p{margin:0 0 10px;font-size:17px;line-height:1.45;color:var(--ink)}#zlearn .note{color:var(--soft);font-size:16px}
@@ -432,11 +432,11 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=7"></script>
-<script src="textes.js?v=39"></script>
-<script src="recits.js?v=7"></script>
+<script src="textes.js?v=40"></script>
+<script src="recits.js?v=8"></script>
 <script src="sons.js?v=5"></script>
 <script src="zodiaque.js?v=2"></script>
-<script src="prenoms.js?v=6"></script>
+<script src="prenoms.js?v=7"></script>
 <script>
 {
 /* Les lieux : copie de lieux.js, dans « Le ciel de Narbonne » (MIT ; coordonnées en partie de GeoNames, CC BY 4.0).
@@ -2063,6 +2063,12 @@ function learn(){
     T('h3',E.h1),...mots,T('h3',E.h2),step,T('h3',E.h3),T('p',E.p3),chips,phrase,tag('h3',{className:'jeu',textContent:Q.titre}),T('p',Q.aide,{className:'jeu'}),essai,T('h3',E.h4),...Object.values(E.lexique).map(([m,t])=>tag('details',{},T('summary',m),T('p',t))),T('p',E.honnete,{className:'note'}),
     tag('button',{type:'button',className:'go',textContent:E.passer,onclick(){$('ztabs').lastChild.click();$('ztabs').scrollIntoView({block:'start'})}}));
 }
+/* l'histoire d'un prénom, repliée sous son sens, quand on a pu la suivre de près */
+function histoireNom(){
+  const cle=Object.keys(RECITS.histoires).find(k=>k===Prenoms.cle(who)); if(!cle)return '';
+  const [src,...langues]=RECITS.histoires[cle], morceaux=langues[LANGUES.indexOf(lang)].map(([t,p])=>[tag('strong',{textContent:typo(t)}),tag('p',{textContent:typo(p)})]).flat();
+  return tag('details',{className:'histoire'},tag('summary',{textContent:X.prenomHistoire(who)}),voix(X.ecoute.lire,()=>morceaux),...morceaux,sources(src));
+}
 function readZodiac(){
   const {d,p,exact,list,a}=reading(), suns=span(d,'Soleil',exact), asc0=a&&Zodiaque.signe(a.asc)[0], house=l=>{if(!a)return '';const n=(Zodiaque.signe(l)[0]-asc0+12)%12;return sens(X.zMaison(n),E.maisonDef(n+1,X.zMaison(n).split(', ')[1]))};
   const when=first(enClair(d,p,'Date',{day:'numeric',month:'long',year:'numeric'}))+(exact?', '+enClair(d,p,'Time',{hour:'2-digit',minute:'2-digit'}).replace(':',lang==='fr'?'\u00a0h\u00a0':':'):'');
@@ -2070,7 +2076,7 @@ function readZodiac(){
     ...(suns.length>1?[tag('span',{textContent:typo(X.zDeuxSignes)})]:[tag('span',{textContent:X.zSigne(X.elements[Zodiaque.element(suns[0])],X.traits[suns[0]])}),tag('span',{textContent:typo(X.zVrai(skyConst(list[0].lon,0,d)))})]));
   $('zns').textContent=typo(birth?X.zChanger:X.zNaissance);
   const heure=heureLue(birth);$('zheure').hidden=!heure;$('zheure').replaceChildren(...(heure?[typo(heure.t)+' ',lienHeure(heure),...(heure.b?[tag('button',{type:'button',className:'plain',textContent:heure.b,onclick:changerHeure})]:[])]:[]));
-  $('who').hidden=!who; if(who){const l=nameSense();$('who').replaceChildren(tag('b',{textContent:who}),nameRunes(46),...(l.length?l:[typo(X.prenomInconnu)]).map(t=>tag('span',{textContent:t})),l.length?'':tag('span',{textContent:typo(X.proposeSens)}),l.length?'':tag('a',{className:'plain',href:lettre('prenom'),textContent:X.ecrit.mail}),l.length?'':tag('a',{className:'plain',href:PROPOSE+'?template=prenom.yml',target:'_blank',rel:'noopener',textContent:X.ecrit.git}),Prenoms.runes(who).length?tag('button',{className:'plain',type:'button',textContent:X.stlOuvrir,onclick:openName}):'',Prenoms.runes(who).length?tag('button',{className:'plain',type:'button',textContent:X.graver.ouvrir,onclick:openPierre}):'',tag('small',{className:'n',textContent:nameCount()}),tag('small',{textContent:typo(X.prenomNote)}))}
+  $('who').hidden=!who; if(who){const l=nameSense();$('who').replaceChildren(tag('b',{textContent:who}),nameRunes(46),...(l.length?l:[typo(X.prenomInconnu)]).map(t=>tag('span',{textContent:t})),histoireNom(),l.length?'':tag('span',{textContent:typo(X.proposeSens)}),l.length?'':tag('a',{className:'plain',href:lettre('prenom'),textContent:X.ecrit.mail}),l.length?'':tag('a',{className:'plain',href:PROPOSE+'?template=prenom.yml',target:'_blank',rel:'noopener',textContent:X.ecrit.git}),Prenoms.runes(who).length?tag('button',{className:'plain',type:'button',textContent:X.stlOuvrir,onclick:openName}):'',Prenoms.runes(who).length?tag('button',{className:'plain',type:'button',textContent:X.graver.ouvrir,onclick:openPierre}):'',tag('small',{className:'n',textContent:nameCount()}),tag('small',{textContent:typo(X.prenomNote)}))}
   const dehors=birth&&cielJour?Astro.zodiac(new Date()):null; $('wheel').replaceChildren(wheel({list,a,dehors}));
   const colon=lang==='fr'?'\u00a0: ':': ', row=(pic,name,sign,...lines)=>tag('div',{className:'row'},pic,tag('b',{},name,colon,...sign),...lines.map(t=>tag('span',{},...[t].flat())));
   /* un mot souligné : on le touche, son sens s'ouvre sous la ligne ; on le touche encore, il se referme */

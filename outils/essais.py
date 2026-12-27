@@ -499,6 +499,22 @@ with sync_playwright() as p:
     verifie('totalité, il fait nuit', clair == 'light' and q.evaluate("getComputedStyle(document.documentElement).colorScheme") == 'dark')
     c.close()
 
+    # l'histoire d'un prénom : dépliée sous son sens, avec ses sources, dans les trois langues, et seulement quand elle existe
+    for l in ('fr', 'en', 'es'):
+        c, q = ouvre(f'?lang={l}#narbonne-2026-12-24-2300')
+        q.click('#zodiac')
+        q.fill('#zn', 'Aveline')
+        q.click('#zod2 .go')
+        q.click('#who .histoire summary')
+        verifie('histoire d\'un prénom', q.locator('#who .histoire strong').count() == 5 and 'Aveline' in q.inner_text('#who summary') and '1393' in q.inner_text('#who .histoire') and 'undefined' not in q.inner_text('#who') and q.locator('#who .histoire a').count() == 17 and q.evaluate('document.documentElement.scrollWidth<=innerWidth'), l)
+        c.close()
+    c, q = ouvre('?lang=fr#narbonne-2026-12-24-2300')
+    q.click('#zodiac')
+    q.fill('#zn', 'Paul')
+    q.click('#zod2 .go')
+    verifie('pas d\'histoire inventée', q.locator('#who b').count() == 1 and q.locator('#who .histoire').count() == 0)
+    c.close()
+
     # un prénom à imprimer : le fichier contient bien le nombre de triangles annoncé
     c, q = ouvre('?lang=fr#narbonne-2026-12-24-2300')
     q.click('#zodiac')
