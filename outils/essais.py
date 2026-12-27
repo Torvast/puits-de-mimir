@@ -10,6 +10,19 @@ defauts, bons = [], 0
 
 
 class Muet(http.server.SimpleHTTPRequestHandler):
+    # Playwright pose ses questions avec eval, que la page interdit : on l'autorise dans la copie servie aux essais, et le reste de la politique demeure.
+    # Avec ?tel-quel, la page part comme en ligne.
+    def do_GET(self):
+        chemin, _, suite = self.path.partition('?')
+        if chemin != '/' or 'tel-quel' in suite:
+            return super().do_GET()
+        page = (ICI / 'index.html').read_text('utf-8').replace("script-src 'self'", "script-src 'self' 'unsafe-eval'", 1).encode()
+        self.send_response(200)
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.send_header('Content-Length', str(len(page)))
+        self.end_headers()
+        self.wfile.write(page)
+
     def log_message(self, *a):
         pass
 
@@ -114,6 +127,7 @@ with sync_playwright() as p:
     def ouvre(suite='', largeur=360, hauteur=780, **k):
         c = nav.new_context(viewport={'width': largeur, 'height': hauteur}, service_workers='block', timezone_id='Europe/Paris', accept_downloads=True, **k)
         c.add_init_script(VOIX)
+        c.add_init_script("addEventListener('securitypolicyviolation', e => (window.__refus ||= []).push(e.violatedDirective + ' ' + (e.blockedURI || e.sourceFile)))")
         q = c.new_page()
         q.on('pageerror', lambda e: verifie('erreur de la page', False, f'{suite} {e} {(e.stack or "")[:300]}'))
         q.on('request', lambda r: verifie('adresse extérieure', False, r.url) if not r.url.startswith((ADRESSE, 'data:', 'blob:')) else None)
@@ -121,6 +135,13 @@ with sync_playwright() as p:
         q.goto(ADRESSE + suite)
         q.wait_for_function("document.querySelector('#near').children.length>3", timeout=60000)
         q.wait_for_timeout(800)
+        ferme = c.close
+
+        def fin():  # tout ce que la politique de sécurité a refusé pendant ces essais serait une fonction cassée en ligne
+            refus = [r for o in c.pages for r in o.evaluate('window.__refus || []') if 'pirate' not in suite]
+            verifie('rien de refusé par la politique de sécurité', not refus, f'{suite} {refus}')
+            ferme()
+        c.close = fin
         return c, q
 
     for l in ('fr', 'en', 'es'):
@@ -922,6 +943,39 @@ with sync_playwright() as p:
     c, q = ouvre('#sevilla-2027-07-20-2330', largeur=1280, hauteur=800, reduced_motion='reduce')
     verifie('ordinateur', q.is_visible('#snd'))
     c.close()
+    # la politique de sécurité : un script glissé dans la page ne s'exécute pas, et rien ne part ailleurs
+    c, q = ouvre('?lang=fr&pirate#narbonne-2026-12-24-2300')
+    q.evaluate('''() => { const s = document.createElement('script'); s.textContent = 'window.__pirate = 1'; document.body.append(s);
+        const d = document.createElement('div'); d.innerHTML = '<img src="data:," onerror="window.__pirate = 2">'; document.body.append(d) }''')
+    q.wait_for_timeout(500)
+    verifie('script étranger refusé', q.evaluate('window.__pirate === undefined && window.__refus.length > 1'), q.evaluate('window.__refus'))
+    verifie('envoi ailleurs refusé', q.evaluate("fetch('https://example.org/').then(() => 'parti', () => 'refusé')") == 'refusé' and any('connect-src' in r for r in q.evaluate('window.__refus || []')))
+    c.close()
+    # la page telle qu'elle est en ligne, sans la dérogation des essais
+    c = nav.new_context(service_workers='block')
+    q = c.new_page()
+    messages = []
+    q.on('console', lambda m: messages.append(m.text) if m.type == 'error' else None)
+    q.on('pageerror', lambda e: messages.append(str(e)))
+    q.goto(ADRESSE + '?tel-quel&lang=en#narbonne-2026-12-24-2300')
+    q.locator('#near > *').nth(4).wait_for(state='attached', timeout=60000)
+    verifie('page telle quelle', q.title() == "Mímir's well" and not messages, messages)
+    c.close()
+    # hors ligne : une image ouverte dans un onglet ne prend pas la place de la page gardée
+    if MOTEUR == 'chromium':
+        c = nav.new_context()
+        q = c.new_page()
+        q.goto(ADRESSE.replace('127.0.0.1', 'localhost'))
+        q.evaluate('navigator.serviceWorker.ready.then(() => 0)')
+        q.wait_for_function('navigator.serviceWorker.controller', timeout=30000)
+        gardee = "caches.keys().then(async ([k]) => (await (await caches.open(k)).match(new URL('./', location))).headers.get('content-type'))"
+        q.goto(ADRESSE.replace('127.0.0.1', 'localhost') + 'partage.jpg')
+        q.wait_for_timeout(500)
+        verifie('page gardée hors ligne', q.evaluate(gardee).startswith('text/html'), q.evaluate(gardee))
+        q.goto(ADRESSE.replace('127.0.0.1', 'localhost') + '?lang=en')
+        q.wait_for_timeout(500)
+        verifie('page servie par le gardien hors ligne', q.title() == "Mímir's well" and q.evaluate(gardee).startswith('text/html'), q.title())
+        c.close()
     nav.close()
 print(bons, 'vérifications réussies,', len(defauts), 'défaut(s)')
 sys.exit(bool(defauts))

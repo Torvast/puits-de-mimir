@@ -1,5 +1,5 @@
 /* Hors-ligne : le réseau d'abord, pour avoir toujours la dernière version, et la copie gardée s'il manque ou traîne. */
-const CACHE = 'puits-46';
+const CACHE = 'puits-47';
 const FICHIERS = ['./', 'astro.js?v=8', 'textes.js?v=40', 'recits.js?v=9', 'sons.js?v=5', 'zodiaque.js?v=2', 'prenoms.js?v=7', 'earcut.js?v=1', 'relief.js?v=6', 'ciel.json?v=6', 'manifest.webmanifest', 'icone.svg', 'icone-192.png', 'pierre/relief.webp?v=1', 'pierre/couleur.webp?v=1', ...['lune', 'venus', 'mercure', 'mars', 'jupiter', 'saturne'].map(n => `astres/${n}.webp?v=1`),
   ...['metamorphous-latin-400', 'alegreya-latin-400', 'alegreya-latin-600', 'alegreya-greek-400', 'alegreya-greek-600'].map(n => `polices/${n}-normal.woff2`)];
 
@@ -10,13 +10,19 @@ self.addEventListener('install', e => e.waitUntil(
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('puits-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 
+/* la page elle-même, avec ou sans ?lang= ; une image ou un texte du site ouvert dans un onglet n'est pas la page, et ne doit pas prendre sa place */
+const RACINE = new URL('./', location).pathname, PAGE = [RACINE, RACINE + 'index.html'];
+
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  const page = e.request.mode === 'navigate', cle = page ? './' : e.request;
+  const page = PAGE.includes(url.pathname);
+  if (e.request.mode === 'navigate' && !page) return;
+  const cle = page ? './' : e.request;
   e.respondWith((async () => {
     const cache = await caches.open(CACHE), garde = await cache.match(cle);
-    const reseau = fetch(e.request).then(r => { if (r.ok) cache.put(cle, r.clone()); return r; });
+    const reseau = fetch(e.request);
+    e.waitUntil(reseau.then(r => r.ok && cache.put(cle, r.clone())).catch(() => {})); /* la copie se termine même si la réponse gardée a été servie avant */
     if (!garde) return reseau;
     const lent = new Promise(ok => setTimeout(() => ok(garde), 2500));
     return Promise.race([reseau.then(r => r.ok ? r : garde), lent]).catch(() => garde);
