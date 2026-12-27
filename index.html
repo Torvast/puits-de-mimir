@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IV1S9a+YfRpaHJh6hnzAM2q/3UCsWFPpHZzumBP6UUg=' 'sha256-DcJZChPgX2NM7jUuan5Mbxx8rpfiq31KVtaoAc5mPP8='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-fyEvBMpiIogfVFO6eMso28hV8zaed8YQgTpYH9Kood8=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-cgVTDglAWUetdtKRRd2ogng8TXBcr2yxVGe0fKDpkBg='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<link rel="preload" as="script" href="astro.js?v=f33dfd34"><link rel="preload" as="script" href="textes.js?v=9a756e4c"><link rel="preload" as="script" href="recits.js?v=3b85bed2"><link rel="preload" as="script" href="sons.js?v=12cfae63"><link rel="preload" as="script" href="zodiaque.js?v=30cb5807"><link rel="preload" as="script" href="prenoms.js?v=b3cd0357">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IV1S9a+YfRpaHJh6hnzAM2q/3UCsWFPpHZzumBP6UUg=' 'sha256-+WOoWfO2+b5LzRIbetTcSjJbb5SZsV7ib5iP4P/7LUU='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-fyEvBMpiIogfVFO6eMso28hV8zaed8YQgTpYH9Kood8=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-cgVTDglAWUetdtKRRd2ogng8TXBcr2yxVGe0fKDpkBg='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="preload" as="script" href="astro.js?v=f33dfd34"><link rel="preload" as="script" href="textes.js?v=9a756e4c"><link rel="preload" as="script" href="recits.js?v=3b85bed2"><link rel="preload" as="script" href="sons.js?v=12cfae63"><link rel="preload" as="script" href="zodiaque.js?v=30cb5807"><link rel="preload" as="script" href="prenoms.js?v=ff0aabdf">
 <title>Le puits de Mímir</title>
 <meta name="description" content="Un puits de pierre dont l'eau reflète le vrai ciel, calculé en direct. Touche une étoile pour savoir en quelle année sa lumière est partie, ou donne une date au puits pour lire le ciel d'une naissance.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -442,7 +442,7 @@ details[open] summary::before{content:"\2212"}
 <script src="recits.js?v=3b85bed2"></script>
 <script src="sons.js?v=12cfae63"></script>
 <script src="zodiaque.js?v=30cb5807"></script>
-<script src="prenoms.js?v=b3cd0357"></script>
+<script src="prenoms.js?v=ff0aabdf"></script>
 <script>
 {
 /* Les lieux : copie de lieux.js, dans « Le ciel de Narbonne » (MIT ; coordonnées en partie de GeoNames, CC BY 4.0).
@@ -2073,7 +2073,7 @@ function learn(){
 }
 /* l'histoire d'un prénom, repliée sous son sens, quand on a pu la suivre de près. Le livre des histoires n'est demandé qu'ici : une place vide attend, et le reste si le prénom n'y est pas ou si le réseau manque */
 let livre=null;
-const loadHistoires=()=>livre||=script('histoires.js?v=a41d2901').catch(e=>{livre=null;throw e});
+const loadHistoires=()=>livre||=script('histoires.js?v=31cdbb93').catch(e=>{livre=null;throw e});
 function histoireNom(){
   const place=document.createComment(''), nom=who;
   loadHistoires().then(()=>{const h=HISTOIRES.de(Prenoms.cle(nom));if(h&&place.isConnected)place.replaceWith(raconteNom(nom,h))}).catch(()=>{});
