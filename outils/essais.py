@@ -338,6 +338,8 @@ with sync_playwright() as p:
         q.click('#aur [data-close]')
         # le zodiaque passe avant les autres boutons de l'accueil
         verifie('zodiaque en tête', q.evaluate("document.querySelector('.duo button').id") == 'zodiac' and q.evaluate("document.querySelector('#zodiac').getBoundingClientRect().top + scrollY") < 1000, l)
+        # son halo : seule la transparence bouge, sans quoi il faudrait redessiner à chaque image
+        verifie('halo du zodiaque', q.evaluate("document.getAnimations().filter(a => a.animationName === 'aurore').map(a => a.effect.getKeyframes().map(k => Object.keys(k).filter(n => !['offset', 'computedOffset', 'easing', 'composite'].includes(n)).join()).join()).join(' ')") == 'opacity,opacity opacity,opacity', l)
         # zodiaque : 22 juillet 1984, le Soleil passe du Cancer au Lion dans la journée
         q.click('#zodiac')
         # le lieu de naissance est obligatoire : la liste s'ouvre vide, et rien ne se lit sans lui
@@ -881,6 +883,7 @@ with sync_playwright() as p:
     c.close()
     # chaque photo de la Lune et des planètes se charge, et son nom de fichier est celui que garde l'appareil hors ligne
     c, q = ouvre('?lang=es#narbonne-2026-12-25-2230', reduced_motion='reduce')
+    verifie('halo immobile si moins d\'animations', q.evaluate("document.getAnimations().filter(a => a.animationName === 'aurore').length") == 0 and q.evaluate("+getComputedStyle(document.querySelector('.phare'), '::before').opacity") == .6)
     faux = q.evaluate("(async () => { const sw = await (await fetch('sw.js')).text(), l = []; for (const n of ['Lune', 'Vénus', 'Mercure', 'Mars', 'Jupiter', 'Saturne']) { const i = photo(n); try { await i.decode() } catch { l.push(n) } if (i.naturalWidth < 400 || !sw.includes(\"'\" + i.src.match(/astres.(\\w+)/)[1] + \"'\")) l.push(n) } return l })()")
     verifie('photos de la NASA', faux == [], str(faux))
     q.click('#baladeb')

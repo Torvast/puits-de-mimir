@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IV1S9a+YfRpaHJh6hnzAM2q/3UCsWFPpHZzumBP6UUg=' 'sha256-A0dwE8qs9n/06xDf6zsf/OVpNKKckMJNxDlpGKsBRIA='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-fyEvBMpiIogfVFO6eMso28hV8zaed8YQgTpYH9Kood8=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-4nx4oZVu/A2LQ5ZMkcrKoaS8FHCVtHkj4BYqFVfl92U='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IV1S9a+YfRpaHJh6hnzAM2q/3UCsWFPpHZzumBP6UUg=' 'sha256-6mOH/ApuKXQiTGWLV6vAnEOic/MGjTzdq5ZnbqQp1rk='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-NwKuNXpP9tqG8JWsIXSKpVkB8wyNn6ljN3LGZKYBycg=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-TubKklK4ubeXYQzFS+JQUifcJ7j05P9My6mMVi7Ik6M='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preload" as="script" href="astro.js?v=f33dfd34"><link rel="preload" as="script" href="textes.js?v=1eeaf7fc"><link rel="preload" as="script" href="recits.js?v=9d584050"><link rel="preload" as="script" href="sons.js?v=12cfae63"><link rel="preload" as="script" href="zodiaque.js?v=30cb5807"><link rel="preload" as="script" href="prenoms.js?v=401803c6">
 <title>Le puits de Mímir</title>
 <meta name="description" content="Un puits de pierre dont l'eau reflète le vrai ciel, calculé en direct. Touche une étoile pour savoir en quelle année sa lumière est partie, ou donne une date au puits pour lire le ciel d'une naissance.">
@@ -31,8 +31,8 @@
 </style>
 <style>
 /* La page suit le Soleil du puits : ces couleurs ne servent qu'au premier affichage, puis le script les calcule. */
-:root{color-scheme:dark;--bg:#121a17;--ink:#e6ebe3;--soft:#a9b6ab;--moss:#b7cb74;--line:#33423b;--field:#1a2521;--on:#16200f}
-:root.jour{color-scheme:light;--bg:#cdd5c0;--ink:#151c11;--soft:#434e39;--moss:#465713;--line:#a3ae94;--field:#dbe1d0;--on:#f7faf0}
+:root{color-scheme:dark;--bg:#121a17;--ink:#e6ebe3;--soft:#a9b6ab;--moss:#b7cb74;--line:#33423b;--field:#1a2521;--on:#16200f;--phare:#55c794;--lueur:rgba(46,204,134,.6);--lueur2:rgba(56,178,196,.42)}
+:root.jour{color-scheme:light;--bg:#cdd5c0;--ink:#151c11;--soft:#434e39;--moss:#465713;--line:#a3ae94;--field:#dbe1d0;--on:#f7faf0;--phare:#1f7a52;--lueur:rgba(16,140,88,.5);--lueur2:rgba(20,120,140,.3)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Alegreya,Georgia,serif;overflow-x:clip}
 h1{font:400 clamp(30px,7vw,46px)/1.08 Metamorphous,Georgia,serif;margin:0;text-wrap:balance}
@@ -102,7 +102,9 @@ main{max-width:620px;margin:0 auto;padding:0 18px 48px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:0 auto 22px}
 .duo button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--field);line-height:1.25;text-align:center}
 .duo svg{margin-bottom:4px;color:var(--moss)}.duo b{font:400 18px/1.25 Metamorphous,Georgia,serif}.duo span{font-size:15px;color:var(--soft)}
-.duo .large{grid-column:1/-1}.phare{margin-bottom:12px}.phare button{padding:16px 16px 15px;border-color:var(--moss)}.phare b{font-size:23px}.phare span{font-size:16px}
+.duo .large{grid-column:1/-1}.phare{position:relative;isolation:isolate;margin-bottom:20px}.phare button{padding:16px 16px 15px;border-color:var(--phare)}
+/* le halo du zodiaque : deux lueurs d'aurore, dessinées une fois ; seule leur transparence change, donc rien n'est recalculé ni redessiné. Fixe pour qui a demandé moins d'animations */
+.phare::before,.phare::after{content:'';position:absolute;inset:0;z-index:-1;border-radius:14px;pointer-events:none;box-shadow:0 0 20px 3px var(--lueur);opacity:.6;animation:aurore 7s ease-in-out infinite alternate}.phare::after{box-shadow:0 0 28px 5px var(--lueur2);animation-duration:11s;animation-delay:-6s}@keyframes aurore{from{opacity:.2}to{opacity:.95}}.phare b{font-size:23px}.phare span{font-size:16px}
 #balade{margin:0 0 16px;padding:12px 14px 14px;border:1px solid var(--line);border-radius:14px;background:var(--field)}#balade[hidden]{display:none}
 #balade>small{display:block;color:var(--soft);font-size:15px}#bcorps b{display:block;font:400 23px/1.25 Metamorphous,Alegreya,Georgia,serif;margin:2px 0 6px}#bcorps p{margin:0 0 10px}#balade .n{font-size:15px}#balade .lu{box-shadow:none}#bcorps{outline:0}
 #bacts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}#bacts .pas{min-width:44px}#bacts .voix,#bacts .pas{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:none;color:inherit;text-decoration:none}#bacts .voix{color:var(--moss);border-color:var(--moss)}
@@ -694,6 +696,7 @@ function palette(alt){
 function theme(alt){
   teinte=palette(alt);
   const root=document.documentElement; for(const k of ['bg','ink','soft','moss','line','field','on'])root.style.setProperty('--'+k,`rgb(${teinte[k]})`);
+  root.style.setProperty('--phare',`rgb(${legible([85,199,148],teinte.ink,teinte.bg,3)})`);for(const [n,nuit,jour,o] of [['lueur',[46,204,134],[10,140,86],.6],['lueur2',[56,178,196],[18,140,130],.42]])root.style.setProperty('--'+n,`rgba(${mix(nuit,jour,teinte.day)},${o})`);
   root.style.setProperty('--nuit',(1-teinte.day).toFixed(2)); if(steleVue)steleTard();
   root.style.colorScheme=teinte.bright?'light':'dark'; document.querySelector('meta[name=theme-color]').content=`rgb(${teinte.bg})`;
 }
