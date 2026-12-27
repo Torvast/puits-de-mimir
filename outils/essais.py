@@ -506,7 +506,7 @@ with sync_playwright() as p:
         q.fill('#zn', 'Aveline')
         q.click('#zod2 .go')
         q.click('#who .histoire summary')
-        verifie('histoire d\'un prénom', q.locator('#who .histoire strong').count() == 5 and 'Aveline' in q.inner_text('#who summary') and '1393' in q.inner_text('#who .histoire') and 'undefined' not in q.inner_text('#who') and q.locator('#who .histoire a').count() == 17 and q.evaluate('document.documentElement.scrollWidth<=innerWidth'), l)
+        verifie('histoire d\'un prénom', q.locator('#who .histoire strong').count() == 6 and 'Aveline' in q.inner_text('#who summary') and all(x in q.inner_text('#who .histoire') for x in ('1393', '29')) and 'undefined' not in q.inner_text('#who') and q.locator('#who .histoire a').count() == 21 and q.evaluate('document.documentElement.scrollWidth<=innerWidth'), l)
         c.close()
     c, q = ouvre('?lang=fr#narbonne-2026-12-24-2300')
     q.click('#zodiac')
