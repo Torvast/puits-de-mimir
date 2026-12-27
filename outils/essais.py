@@ -73,6 +73,11 @@ def rayon(mag, ci, al):
     return math.sqrt(lum) / (t / 5772) ** 2
 
 
+# les dates et les heures trop étroites pour ce qu'elles affichent : la date était coupée sur un téléphone de 360 pixels
+COUPES = """boite => [...document.querySelectorAll(boite + ' input[type=date],' + boite + ' input[type=time]')].map(e => { const large = e.getBoundingClientRect().width, avant = e.style.cssText;
+  Object.assign(e.style, { width: 'max-content', minWidth: '0', justifySelf: 'start' }); const voulu = e.getBoundingClientRect().width; e.style.cssText = avant; return voulu > large + 1.5 ? `${e.id} ${large} < ${voulu}` : '' }).filter(Boolean)"""
+
+
 def verifie(nom, vrai, detail=''):
     global bons
     if vrai:
@@ -691,6 +696,8 @@ with sync_playwright() as p:
     # deux ciels : une image, des faits, et le puits revient exactement où il était
     avant = q.inner_text('#when')  # au présent : « Maintenant » est éteint ; l'heure, elle, peut changer de minute pendant l'essai
     q.click('#twinb')
+    coupes = q.evaluate(COUPES, '#twin')
+    verifie('deux ciels, dates entières', not coupes, coupes)
     q.click('#twf .go')
     verifie('deux ciels, dates manquantes', 'date' in q.inner_text('#twe'))
     q.fill('#p1d', '1988-03-14')
@@ -941,6 +948,10 @@ with sync_playwright() as p:
         verifie('la pierre suit le jour et la nuit', (halo < .5) != (q.evaluate("+document.documentElement.style.getPropertyValue('--nuit')") < .5) and abs(q.evaluate(clair) - avant) > 5, f'{l} {avant} {q.evaluate(clair)}')
         # graver un prénom : quatre couleurs, une image à enregistrer, chaque rune expliquée, rien de gardé
         q.click('#gravb')
+        cache = q.evaluate("(() => { const g = document.querySelector('#gquand'), h = g.hidden; g.hidden = false; return h })()")
+        coupes = q.evaluate(COUPES, '#graver')
+        verifie('pierre, date entière', not coupes, f'{l} {coupes}')
+        q.evaluate("h => { document.querySelector('#gquand').hidden = h }", cache)
         verifie('pierre sans prénom', q.is_visible('#gdit') and not q.is_visible('#gimg') and q.is_disabled('#gsave') and not q.is_visible('#gsigne'), l)
         q.fill('#gnom', 'Michaël')
         q.wait_for_function("!document.querySelector('#gsave').disabled")
