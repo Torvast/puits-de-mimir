@@ -82,7 +82,8 @@ gr|Travailleur de la terre|Worker of the earth|Trabajador de la tierra|georges g
 gr|Celui qui porte le Christ|He who carries Christ|El que lleva a Cristo|christophe christopher cristobal chris kristof cristoforo
 gr|Disciple du Christ|Follower of Christ|Discípulo de Cristo|christian christiane christine christina cristina christelle cristian cristiano christel kristen kirsten christiana kristel krystel christele chrystelle chrystele chrystel christianne kristina christa cristelle
 gr|Consacré à Dionysos|Devoted to Dionysus|Consagrado a Dioniso|denis denise dennis dionisio denys
-gr|Couronne|Crown|Corona|etienne stephane stephanie stephen steven steve esteban estefania stefan stefano stefania steeve stephan stefanie fanny stevie etiennette stephania stevens estevan steeven stephany steffi fany
+gr|Couronne|Crown|Corona|etienne stephane stephanie stephen steven steve esteban estefania stefan stefano stefania steeve stephan stefanie stevie etiennette stephania stevens estevan steeven stephany steffi
+?ge|Femme libre, par Françoise, ou couronne, par Stéphanie|Free woman, through Frances, or crown, through Stephanie|Mujer libre, por Francisca, o corona, por Estefanía|fanny fany
 gr|Don de Dieu|Gift of God|Regalo de Dios|theodore theodora theo teo teodoro fedor dorothee dorothea dorothy theodor dora theodoros
 gr|De Dora, « don » ; un nom inventé pour le théâtre, au XVIe siècle|From Dora, “gift”; a name made up for the stage in the 16th century|De Dora, «don»; un nombre inventado para el teatro en el siglo XVI|dorinda
 gr|Invincible|Unconquerable|Invencible|anicet aniceto
