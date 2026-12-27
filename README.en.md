@@ -175,6 +175,6 @@ Dug by two, on the night of 23 to 24 December 2026:
 - **[Torvast](https://github.com/Torvast)**: the free hand, the direction and many of the ideas, among them the runes that wake at night, the stone well, day and night, the small shooting stars, the full moons, the zodiac, the meaning of names, sharing as an image, the robots, the care taken with children and the choice of places.
 - **Claude**, Anthropic's AI: the original idea, the design, the calculations, the music and the code.
 
-Thanks to **Tornado**, who suggested giving the well a sound.
+Thanks to **Tornado**, who suggested giving the well a sound, and to **Danielle**, who suggested the zodiac's beginner mode.
 
 Its twin: [The sky over Narbonne](https://github.com/Torvast/ciel-de-narbonne/blob/main/README.en.md), the same sky, seen looking up.

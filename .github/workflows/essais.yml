@@ -54,7 +54,7 @@ jobs:
         run: node outils/verifier-cadran.cjs /tmp/ae/node_modules/astronomy-engine
   navigateurs:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35 # l'installation d'un navigateur traîne parfois un quart d'heure chez GitHub
     strategy:
       fail-fast: false
       matrix:
