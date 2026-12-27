@@ -278,7 +278,7 @@ ge|Noble et prêt au combat|Noble and ready|Noble y preparado|alphonse alfonso a
 ge|Homme d'armes|Man of the army|Hombre de armas|armand armande armando armandine herman hermann
 no|Beauté divine|Divine beauty|Belleza divina|astrid astride
 no|Celui qui règne toujours|He who rules forever|El que reina siempre|eric erik erika erica erick
-ge|Celui qui règne en paix|Peaceful ruler|El que reina en paz|frederic frederique federico frederick friedrich fred freddy frederica fritz frida frederik fredy fredo
+ge|Celui qui règne en paix|Peaceful ruler|El que reina en paz|frederic frederi frederique federico frederick friedrich fred freddy frederica fritz frida frederik fredy fredo
 ?ge|Audacieux voyageur ; ou audacieux et pacifique|Bold traveller; or bold and peaceful|Viajero audaz; o audaz y pacífico|ferdinand fernand fernande fernando hernan
 ?ge|Paix de Dieu|Peace of God|Paz de Dios|geoffroy geoffrey jeffrey jeff godefroy geoffroi joffrey jeoffrey joffroy geoffray
 ge|Gage éclatant|Bright pledge|Prenda resplandeciente|gilbert gilberte gilberto

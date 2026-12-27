@@ -14,8 +14,10 @@ for (const l of lignes) {
   for (const n of c[4].split(' ')) { if (!nu(n)) faute('prénom vide : ' + l); if (vus.has(nu(n))) faute(`${n} en double : « ${vus.get(nu(n))} » et « ${c[1]} »`); vus.set(nu(n), c[1]); }
 }
 const livre = vm.runInNewContext(lis('histoires.js') + ';HISTOIRES'), histoires = Object.entries(livre.textes);
+/* un prénom composé, comme Jean-Louis, est connu si ses deux moitiés le sont */
+const connu = n => vus.has(n) || [...n].some((_, i) => i > 2 && vus.has(n.slice(0, i)) && vus.has(n.slice(i)));
 for (const [n, [sources, ...langues]] of histoires) {
-  if (n !== nu(n) || !vus.has(n)) faute(`histoire de ${n} : prénom absent du dictionnaire`);
+  if (n !== nu(n) || !connu(n)) faute(`histoire de ${n} : prénom absent du dictionnaire`);
   if (new Set(sources.map(s => s[1])).size !== sources.length || sources.length < 2 || sources.some(([t, u]) => !t || !/^https?:\/\/[^\s"<>]+$/.test(u))) faute(`histoire de ${n} : il faut au moins deux sources, avec leur adresse, sans doublon`);
   if (langues.length !== 3 || new Set(langues.map(l => l.length)).size !== 1 || langues[0].length < 2) faute(`histoire de ${n} : trois langues, avec les mêmes paragraphes`);
   for (const [t, p] of langues.flat()) if (!t?.trim() || !p?.trim() || t.length > 60 || p.length > 700 || /[<>`\\—]/.test(t + p)) faute(`histoire de ${n} : paragraphe vide, trop long ou suspect : ${t}`);
