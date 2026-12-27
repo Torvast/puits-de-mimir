@@ -377,7 +377,7 @@ with sync_playwright() as p:
         q.click('#shut')
         garde = q.evaluate('JSON.stringify(localStorage)')
         verifie('rien de la naissance n\'est gardé', '1984' not in garde and 'Micka' not in garde, garde)
-        verifie('prénom', q.locator('#who svg path').count() == 6 and 'Mickaël' in q.evaluate("document.querySelector('#who').textContent"), l)
+        verifie('prénom', q.locator('#who > svg path').count() == 6 and 'Mickaël' in q.evaluate("document.querySelector('#who').textContent"), l)
         # l'image reprend le prénom, son sens, les signes et l'étoile, même si le formulaire n'est pas validé ; chaque case retire le sien
         q.fill('#yn', 'Zoé')
         q.click('#share')
@@ -530,6 +530,19 @@ with sync_playwright() as p:
     verifie('totalité, il fait nuit', clair == 'light' and q.evaluate("getComputedStyle(document.documentElement).colorScheme") == 'dark')
     c.close()
 
+    # toutes les histoires s'ouvrent, avec leurs sources, sans déborder ; une écriture voisine raconte la même
+    c, q = ouvre('?lang=fr#narbonne-2026-12-24-2300')
+    q.click('#zodiac')
+    q.fill('#zn', 'Cyrille')
+    q.click('#zod2 .go')
+    q.wait_for_selector('#who .histoire summary')
+    verifie('écriture voisine', 'Constantin' in (q.text_content('#who .histoire') or '') and 'Cyrille' in q.inner_text('#who summary'))
+    faux = q.evaluate('''async () => { const faux = [], tour = () => new Promise(ok => setTimeout(ok)); for (const n in HISTOIRES.textes) { document.querySelector('#zn').value = n; document.querySelector('#zod2 .go').click(); await tour();
+      const h = document.querySelector('#who .histoire'), [sources, texte] = HISTOIRES.textes[n]; if (h) h.open = true;
+      if (!h || !h.textContent.includes(n) || h.querySelectorAll('strong').length !== texte.length || h.querySelectorAll('a').length !== sources.length || h.scrollWidth > h.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth) faux.push(n) } return faux }''')
+    verifie('toutes les histoires', faux == [], str(faux))
+    c.close()
+
     # l'histoire d'un prénom : dépliée sous son sens, avec ses sources, dans les trois langues, et seulement quand elle existe
     for l in ('fr', 'en', 'es'):
         c, q = ouvre(f'?lang={l}#narbonne-2026-12-24-2300')
@@ -543,6 +556,7 @@ with sync_playwright() as p:
     q.click('#zodiac')
     q.fill('#zn', 'Paul')
     q.click('#zod2 .go')
+    q.wait_for_function("typeof HISTOIRES !== 'undefined'")
     verifie('pas d\'histoire inventée', q.locator('#who b').count() == 1 and q.locator('#who .histoire').count() == 0)
     c.close()
 

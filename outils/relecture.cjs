@@ -20,7 +20,7 @@ const PERISSABLE = /^astre:(Jupiter|Saturne|Bételgeuse)$|^etude:sommeil$/; // n
 const tire = (f, nom, fin) => { // la valeur d'une constante, sans exécuter le reste du fichier
   const t = lit(f), i = t.indexOf(`const ${nom} = `), j = t.indexOf(fin, i); if (i < 0 || j < 0) throw Error(`${nom} est introuvable dans ${f} : adapter outils/relecture.cjs`);
   return vm.runInThisContext('(' + t.slice(i + nom.length + 9, j + fin.length - 1) + ')', { filename: f }) };
-const TEXTES = tire('textes.js', 'TEXTES', '\n})();'), RECITS = tire('recits.js', 'RECITS', '\n})();'), RACINES = tire('prenoms.js', 'RACINES', '`;');
+const TEXTES = tire('textes.js', 'TEXTES', '\n})();'), RECITS = tire('recits.js', 'RECITS', '\n})();'), { textes: HISTOIRES } = tire('histoires.js', 'HISTOIRES', '\n})();'), RACINES = tire('prenoms.js', 'RACINES', '`;');
 const page = lit('index.html'), etudes = /const DOI='([^']+)', ETUDES=(\{[\s\S]*?\]\]\});/.exec(page);
 if (!etudes) throw Error('ETUDES est introuvable dans index.html : la page a changé, adapter outils/relecture.cjs');
 const ETUDES = vm.runInThisContext(`(DOI=>(${etudes[2]}))('${etudes[1]}')`);
@@ -31,7 +31,7 @@ const trois = f => Object.fromEntries(LANGUES.map(l => [l, f(TEXTES[l])]));
 for (const [n, r] of Object.entries(RECITS.astres)) met('astre:' + n, r);
 met('lunes', RECITS.lunes);
 for (const n of ['essaims', 'vieux', 'tests']) RECITS[n].forEach((r, i) => met(`${n}:${i + 1}`, r));
-for (const [n, r] of Object.entries(RECITS.histoires)) if (n !== 'avelina') met('histoire:' + n, r);
+for (const [n, r] of Object.entries(HISTOIRES)) met('histoire:' + n, r);
 RECITS.jeu.forEach((r, i) => met('jeu:' + (i + 1), r));
 for (const c of RECITS.chemins) { const { etapes, ...tete } = c; met('chemin:' + c.id, tete); for (const e of etapes) met(`chemin:${c.id}:${e[0]}`, e) }
 for (const [n, r] of Object.entries(RECITS.tailles)) met('taille:' + n, r);

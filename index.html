@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IV1S9a+YfRpaHJh6hnzAM2q/3UCsWFPpHZzumBP6UUg=' 'sha256-gxSP0C9ZvLgDWaqKj57OBl/5FpYd3AK56XI4M1ygCc4='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-fyEvBMpiIogfVFO6eMso28hV8zaed8YQgTpYH9Kood8=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-LF1CcpC/KTH80/bG8T+qRvZJ7YZRT08y3VV2r3qVP7I='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<link rel="preload" as="script" href="astro.js?v=f33dfd34"><link rel="preload" as="script" href="textes.js?v=569a24c7"><link rel="preload" as="script" href="recits.js?v=64f1aa28"><link rel="preload" as="script" href="sons.js?v=12cfae63"><link rel="preload" as="script" href="zodiaque.js?v=30cb5807"><link rel="preload" as="script" href="prenoms.js?v=d9cbb43a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IV1S9a+YfRpaHJh6hnzAM2q/3UCsWFPpHZzumBP6UUg=' 'sha256-1vxOjQHbjO8usWso+m2pSO/Q+RbKzRjPLALk8eMiwOo='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-fyEvBMpiIogfVFO6eMso28hV8zaed8YQgTpYH9Kood8=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-LF1CcpC/KTH80/bG8T+qRvZJ7YZRT08y3VV2r3qVP7I='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="preload" as="script" href="astro.js?v=f33dfd34"><link rel="preload" as="script" href="textes.js?v=569a24c7"><link rel="preload" as="script" href="recits.js?v=3b85bed2"><link rel="preload" as="script" href="sons.js?v=12cfae63"><link rel="preload" as="script" href="zodiaque.js?v=30cb5807"><link rel="preload" as="script" href="prenoms.js?v=a629b4a5">
 <title>Le puits de Mímir</title>
 <meta name="description" content="Un puits de pierre dont l'eau reflète le vrai ciel, calculé en direct. Touche une étoile pour savoir en quelle année sa lumière est partie, ou donne une date au puits pour lire le ciel d'une naissance.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -439,10 +439,10 @@ details[open] summary::before{content:"\2212"}
 
 <script src="astro.js?v=f33dfd34"></script>
 <script src="textes.js?v=569a24c7"></script>
-<script src="recits.js?v=64f1aa28"></script>
+<script src="recits.js?v=3b85bed2"></script>
 <script src="sons.js?v=12cfae63"></script>
 <script src="zodiaque.js?v=30cb5807"></script>
-<script src="prenoms.js?v=d9cbb43a"></script>
+<script src="prenoms.js?v=a629b4a5"></script>
 <script>
 {
 /* Les lieux : copie de lieux.js, dans « Le ciel de Narbonne » (MIT ; coordonnées en partie de GeoNames, CC BY 4.0).
@@ -2069,11 +2069,17 @@ function learn(){
     T('h3',E.h1),...mots,T('h3',E.h2),step,T('h3',E.h3),T('p',E.p3),chips,phrase,tag('h3',{className:'jeu',textContent:Q.titre}),T('p',Q.aide,{className:'jeu'}),essai,T('h3',E.h4),...Object.values(E.lexique).map(([m,t])=>tag('details',{},T('summary',m),T('p',t))),T('p',E.honnete,{className:'note'}),
     tag('button',{type:'button',className:'go',textContent:E.passer,onclick(){$('ztabs').lastChild.click();$('ztabs').scrollIntoView({block:'start'})}}));
 }
-/* l'histoire d'un prénom, repliée sous son sens, quand on a pu la suivre de près */
+/* l'histoire d'un prénom, repliée sous son sens, quand on a pu la suivre de près. Le livre des histoires n'est demandé qu'ici : une place vide attend, et le reste si le prénom n'y est pas ou si le réseau manque */
+let livre=null;
+const loadHistoires=()=>livre||=script('histoires.js?v=c61882d1').catch(e=>{livre=null;throw e});
 function histoireNom(){
-  const cle=Object.keys(RECITS.histoires).find(k=>k===Prenoms.cle(who)); if(!cle)return '';
-  const [src,...langues]=RECITS.histoires[cle], morceaux=langues[LANGUES.indexOf(lang)].map(([t,p])=>[tag('strong',{textContent:typo(t)}),tag('p',{textContent:typo(p)})]).flat();
-  return tag('details',{className:'histoire'},tag('summary',{textContent:X.prenomHistoire(who)}),voix(X.ecoute.lire,()=>morceaux),...morceaux,sources(src));
+  const place=document.createComment(''), nom=who;
+  loadHistoires().then(()=>{const h=HISTOIRES.de(Prenoms.cle(nom));if(h&&place.isConnected)place.replaceWith(raconteNom(nom,h))}).catch(()=>{});
+  return place;
+}
+function raconteNom(nom,[src,...langues]){
+  const morceaux=langues[LANGUES.indexOf(lang)].map(([t,p])=>[tag('strong',{textContent:typo(t)}),tag('p',{textContent:typo(p)})]).flat();
+  return tag('details',{className:'histoire'},tag('summary',{textContent:X.prenomHistoire(nom)}),voix(X.ecoute.lire,()=>morceaux),...morceaux,sources(src));
 }
 function readZodiac(){
   const {d,p,exact,list,a}=reading(), suns=span(d,'Soleil',exact), asc0=a&&Zodiaque.signe(a.asc)[0], house=l=>{if(!a)return '';const n=(Zodiaque.signe(l)[0]-asc0+12)%12;return sens(X.zMaison(n),E.maisonDef(n+1,X.zMaison(n).split(', ')[1]))};

@@ -101,10 +101,10 @@ Elles servent à mesurer les calculs du puits ; la page ne les charge pas.
 - `eclipses-nasa.json` : extraits des catalogues d'éclipses de [Lune](https://eclipse.gsfc.nasa.gov/LEcat5/LEcatalog.html) et de [Soleil](https://eclipse.gsfc.nasa.gov/SEcat5/SEcatalog.html), « Eclipse predictions courtesy of Fred Espenak, NASA/Goddard Space Flight Center, from eclipse.gsfc.nasa.gov »
 - `sphere.json` : résultats calculés avec la Swiss Ephemeris (Astrodienst) et [ERFA](https://github.com/liberfa/erfa), dont aucun code n'est repris
 
-## Récits, surnoms des lunes et études : `recits.js`
+## Récits, surnoms des lunes et études : `recits.js`, `histoires.js`
 
 Les textes sont écrits pour le puits, dans ses trois langues, et partagés sous la licence du projet. Aucun passage n'est
-recopié : les pages citées sous chaque texte (Star Tales d'Ian Ridpath, NASA, l'Edda, musées, revues) ont servi à vérifier
+recopié : les pages citées sous chaque texte (Star Tales d'Ian Ridpath, NASA, l'Edda, dictionnaires de prénoms, musées, revues) ont servi à vérifier
 les faits, et gardent leurs propres droits.
 
 Les tailles des étoiles (« Face au Soleil ») sont des mesures publiées, lues dans les articles et les pages cités sous chaque étape ;

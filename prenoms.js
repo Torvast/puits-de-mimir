@@ -84,7 +84,7 @@ gr|Disciple du Christ|Follower of Christ|Discípulo de Cristo|christian christia
 gr|Consacré à Dionysos|Devoted to Dionysus|Consagrado a Dioniso|denis denise dennis dionisio denys
 gr|Couronne|Crown|Corona|etienne stephane stephanie stephen steven steve esteban estefania stefan stefano stefania steeve stephan stefanie fanny stevie etiennette stephania stevens estevan steeven stephany steffi fany
 gr|Don de Dieu|Gift of God|Regalo de Dios|theodore theodora theo teo teodoro fedor dorothee dorothea dorothy theodor dora theodoros
-gr|De Dora, « don » ; un nom inventé pour le théâtre, au XVIIe siècle|From Dora, “gift”; a name made up for the stage in the 17th century|De Dora, «don»; un nombre inventado para el teatro en el siglo XVII|dorinda
+gr|De Dora, « don » ; un nom inventé pour le théâtre, au XVIe siècle|From Dora, “gift”; a name made up for the stage in the 16th century|De Dora, «don»; un nombre inventado para el teatro en el siglo XVI|dorinda
 gr|Invincible|Unconquerable|Invencible|anicet aniceto
 gr|Qui honore Dieu|Honouring God|Que honra a Dios|timothee timothy tim timothe timoteo timote timothey timoty
 gr|Honoré, estimé|Honoured|Honrado, estimado|timeo tymeo timmeo tymeho timotei thimeo thymeo timotheo timaeo

@@ -25,7 +25,7 @@ In the Norse stories, Odin wanted to drink from this well, and Mímir, who guard
 - **Put two skies side by side**: two births, the facts they share, what tradition says of them, and an image to keep. A stone ribbon shaped like a sideways eight joins the two wells and carries both names in runes, with a glow whose colour each person chooses. This eight can also be printed in 3D, as a plaque with the stars of each birth or **as a night light**: a front whose runes and stars light up, a box for a 5 V LED strip, and a stand.
 - **Listen to the melody of a birth**: a hand sweeps around the horizon and each light sounds as it passes, then the name is sung, one note per rune. Two skies can also be played together, one on each side. The sound can be kept as a WAV file, computed by the page, or printed **on a strip to punch**, true to size, for a small hand-cranked music box with fifteen notes.
 - **Know which Viking month it is**: the name and number of the day in the old Icelandic calendar, on a wheel of twelve months to touch. With a birth, the well gives its month and how many winters have begun since. **A Viking calendar to hang up** can also be printed, as a PDF: the wheel of the year, then one page per month, with the Moon of each evening and the eclipses visible from the chosen place.
-- **Read a first name**: its meaning and origin, for 3,563 names (borne by 95% of the children born in France since 1900), its spelling in runes, and how many children received it in France. When a name has been followed closely, its story unfolds, with its sources: Aveline comes first. When scholars disagree, the well says so; when it does not know, it stays silent.
+- **Read a first name**: its meaning and origin, for 3,563 names (borne by 95% of the children born in France since 1900), its spelling in runes, and how many children received it in France. When a name has been followed closely, its story unfolds, with its sources: 11 stories so far, from Aveline to Véronique, and more arrive little by little. When scholars disagree, the well says so; when it does not know, it stays silent.
 - **Share as an image** the star, moon or sky on display, with the name, its meaning and the signs if you gave them to the well, each with its own checkbox: a story (1080 × 1920), a post (1080 × 1350) or a landscape (1600 × 900), for Instagram, Facebook or X.
 - **Find the full moons**, from 1800 to 2050: red moons, supermoons, blue moons, and a few memorable ones. One touch and the well goes there. Their nicknames are explained one by one.
 - **Read “The Moon and us”**: how the tides stand on the day shown, then what studies say about tides, sleep, the menstrual cycle, births, moods, accidents, the body, the garden and animals. Each subject carries its verdict (certain, debated, next to nothing, nothing found) and leads to the studies read.
@@ -103,6 +103,7 @@ Without graphics acceleration, the page draws a simpler version of the well.
 - `astro.js`: the astronomy, from Standish's elements (JPL) and Meeus's series
 - `textes.js`: every text, in French, English and Spanish
 - `recits.js`: the star tales, the Moon's nicknames, the old texts, the studies on the zodiac and the game, with their sources
+- `histoires.js`: the stories of first names, with their sources, fetched only when a name is written
 - `sons.js`: the ambience, the music and the melody of a sky, computed with Web Audio, and its strip to punch
 - `zodiaque.js`: the symbols of the signs and the real constellations along the Sun's path
 - `prenoms.js`: the dictionary of first names and their spelling in runes
@@ -126,14 +127,14 @@ Six small robots, one task each. They run on GitHub, never in the page. **None o
 | [Test bench](https://github.com/Torvast/puits-de-mimir/actions/workflows/essais.yml) | Measures the astronomy, tries the page in the engines of Chrome, Firefox and Safari, then puts it online if everything passes | On each change, and on Mondays |
 | [README and credits](https://github.com/Torvast/puits-de-mimir/actions/workflows/lisezmoi.yml) | Recounts the announced numbers, the files and the credits, in all three languages | On each change, and on Mondays |
 | [Towns](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-communes.yml) | Reads INSEE's births and the list of towns again, suggests an updated `communes.txt` | On Sundays |
-| [Names](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-prenoms.yml) | Updates births per first name, and lists common names the well cannot explain yet | On Sundays |
+| [Names](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-prenoms.yml) | Updates births per first name, and lists common names the well cannot explain yet, and those waiting for their story | On Sundays |
 | [Welcome](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-accueil.yml) | Answers a suggestion: is the name already known, how many births, which line to add | On each suggestion |
 
 When something breaks, a ticket opens; it closes by itself once all is well again.
 
 The texts are read again every Tuesday, in all three languages, with their sources reopened. `outils/relecture.json` records when each one was checked: whatever has just changed or goes stale comes back every two weeks, the rest every six weeks, then twice a year after three confirmations spread over nearly three months, and once a year after five. A corrected text starts from zero; a text whose source does not open is not counted.
 
-No robot writes the meaning of a name: that takes a source, and someone to read it.
+No robot writes the meaning or the story of a name: that takes sources, and someone to read them. Claude, an AI, writes a few more stories every Tuesday, after the proofreading.
 
 A name is missing? [Suggest it](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml). A city outside France? [Suggest it](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml). No GitHub account? An email address has been added at the bottom of the page (“Suggest a name, a place, an idea”): the message opens already prepared.
 

@@ -9,7 +9,7 @@ RACINE = pathlib.Path(__file__).resolve().parent.parent.parent
 SITE = 'https://torvast.github.io/puits-de-mimir/'
 PANNE = 'Le puits en ligne n\'est pas à jour'
 MUET = 'Un robot ne démarre plus seul'
-FICHIERS = ['index.html', 'sw.js', 'textes.js', 'recits.js', 'prenoms.js', 'astro.js', 'sons.js', 'zodiaque.js', 'relief.js', 'earcut.js', 'ciel.json', 'communes.txt', 'prenoms-france.txt', 'manifest.webmanifest']
+FICHIERS = ['index.html', 'sw.js', 'textes.js', 'recits.js', 'histoires.js', 'prenoms.js', 'astro.js', 'sons.js', 'zodiaque.js', 'relief.js', 'earcut.js', 'ciel.json', 'communes.txt', 'prenoms-france.txt', 'manifest.webmanifest']
 
 
 def en_ligne(f):

@@ -23,6 +23,16 @@ origine|français|anglais|espagnol|prénoms séparés par des espaces
 - si personne ne sait, on n'écrit rien : le puits préfère se taire ;
 - puis `node outils/verifier-prenoms.mjs`, qui signale les doublons et les oublis.
 
+## Raconter l'histoire d'un prénom
+
+Les histoires sont dans `histoires.js` : les sources, puis les mêmes paragraphes en français, en anglais et en espagnol.
+
+- trois ou quatre paragraphes courts, en mots simples : le sens, la trace la plus ancienne, une légende ou une personne d'autrefois, la fête ;
+- au moins deux sources sérieuses, vraiment lues, et chaque fait relié à l'une d'elles ;
+- une légende est dite légende, et un doute est dit ;
+- rien sur une personne privée ;
+- puis `node outils/verifier-prenoms.mjs` et `node outils/versions.mjs --ecrire`.
+
 ## Relire une traduction
 
 L'anglais et l'espagnol ont été écrits puis relus par Claude, une IA, jamais par quelqu'un dont c'est la langue. Une tournure sonne faux ? [Dis-le](https://github.com/Torvast/puits-de-mimir/issues/new), même en une ligne : la phrase de la page, et celle que tu dirais.

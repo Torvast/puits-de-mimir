@@ -1,6 +1,6 @@
 """Robot des prénoms : une seule tâche, comparer le dictionnaire du puits au fichier des prénoms de l'INSEE.
 Il met à jour prenoms-france.txt (combien de naissances, année de pointe) et dresse la liste des prénoms courants dont le
-puits ignore encore le sens. Il n'invente jamais un sens : c'est un travail humain, avec une source.
+puits ignore encore le sens. Il n'invente jamais un sens ni une histoire : c'est un travail de lecture, avec des sources.
 Usage : python3 outils/robots/prenoms.py    SPDX-License-Identifier: CC-BY-SA-4.0"""
 import collections, re
 from urllib.parse import quote
@@ -31,8 +31,14 @@ livre = dictionnaire()
 beau = {k: '-'.join(m.capitalize() for m in formes[k].most_common(1)[0][0].split('-')) for k in garde}
 part = lambda t: 100 * sum(v for k, v in t.items() if connu(formes[k].most_common(1)[0][0], livre)) / sum(t.values())
 manque = [k for k in garde if not connu(beau[k], livre)]
-def liste(t, n):
-    return '\n'.join(f'- [ ] **{beau[k]}** : {nombre(t[k])} naissances ([Wiktionnaire](https://fr.wiktionary.org/wiki/{quote(beau[k])}))' for k in sorted(manque, key=lambda k: -t[k])[:n])
+def liste(t, n, noms=manque):
+    return '\n'.join(f'- [ ] **{beau[k]}** : {nombre(t[k])} naissances ([Wiktionnaire](https://fr.wiktionary.org/wiki/{quote(beau[k])}))' for k in sorted(noms, key=lambda k: -t[k])[:n])
+# les histoires : celles que le livre raconte déjà, et les prénoms expliqués les plus portés qui attendent la leur
+recit = (RACINE / 'histoires.js').read_text('utf-8')
+racontes = set(re.findall(r'^    ([a-z]+): \[\[\[', recit, re.M))
+assert len(racontes) >= 11, 'histoires.js ne se lit plus'
+voisins = set(re.findall(r'([a-z]+): \'[a-z]+\'', recit.split('const autres = {')[1].split('};')[0]))
+attendent = [k for k in garde if k not in racontes | voisins and connu(beau[k], livre)]
 # la page annonce ces parts, arrondies à l'unité en dessous : le robot dit quand elles ne sont plus à jour
 affiche = {k: int(v) for k, v in re.findall(r'(tous|recents|depuis): (\d+)', (RACINE / 'prenoms.js').read_text('utf-8').split('part: {')[1].split('}')[0])}
 vrai = {'tous': int(part(total)), 'recents': int(part(recents)), 'depuis': an - 9}
@@ -49,4 +55,16 @@ Le puits connaît le sens du prénom de **{str(round(part(total), 1)).replace('.
 
 {liste(total, 20)}
 
-Pour en ajouter un : une ligne dans `prenoms.js`, et une source vérifiée. Si les spécialistes hésitent, un `?` devant l'origine. Si personne ne sait, le puits préfère se taire.''')
+### Les prochaines histoires
+
+Le puits raconte l'histoire de {len(racontes)} prénoms. Ceux-ci, les plus portés, attendent la leur ; la relecture du mardi en écrit quelques-unes, chacune avec ses sources.
+
+Donnés entre {an - 9} et {an} :
+
+{liste(recents, 12, attendent)}
+
+Depuis 1900 :
+
+{liste(total, 12, attendent)}
+
+Pour ajouter un sens : une ligne dans `prenoms.js`, et une source vérifiée. Si les spécialistes hésitent, un `?` devant l'origine. Si personne ne sait, le puits préfère se taire.''')

@@ -27,7 +27,7 @@ Dans les récits nordiques, Odin voulut boire à ce puits, et Mímir, qui le gar
 - **Mettre deux ciels côte à côte** : deux naissances, les faits qui les rapprochent, ce qu'en dit la tradition, et une image à garder. Un ruban de pierre en forme de huit couché relie les deux puits et porte les deux prénoms en runes, avec un halo dont chacun choisit la couleur. Ce huit s'imprime aussi en 3D, en plaque avec les étoiles de chaque naissance, ou **en veilleuse** : une façade dont les runes et les étoiles s'éclairent, une boîte pour un ruban de LED en 5 V, et un pied.
 - **Écouter la mélodie d'une naissance** : une aiguille fait le tour de l'horizon et chaque astre sonne quand elle passe sur lui, puis le prénom se chante, une note par rune. Deux ciels se jouent aussi ensemble, un de chaque côté. Le son se garde dans un fichier WAV, calculé par la page, ou s'imprime **sur une bande à perforer**, à l'échelle, pour une petite boîte à musique à manivelle de quinze notes.
 - **Savoir quel mois viking on est** : le nom et le rang du jour dans l'ancien calendrier islandais, sur une roue des douze mois à toucher. Avec une naissance, le puits dit son mois et combien d'hivers ont commencé depuis. **Un calendrier viking à accrocher** s'imprime aussi, en PDF : la roue de l'année, puis une page par mois, avec la Lune de chaque soir et les éclipses visibles du lieu choisi.
-- **Lire un prénom** : son sens et son origine, pour 3 563 prénoms (portés par 95 % des enfants nés en France depuis 1900), son écriture en runes, et combien d'enfants l'ont reçu en France. Quand un prénom a été suivi de près, son histoire se déplie, avec ses sources : Aveline ouvre la voie. Quand les spécialistes hésitent, le puits le dit ; quand il ne sait pas, il se tait.
+- **Lire un prénom** : son sens et son origine, pour 3 563 prénoms (portés par 95 % des enfants nés en France depuis 1900), son écriture en runes, et combien d'enfants l'ont reçu en France. Quand un prénom a été suivi de près, son histoire se déplie, avec ses sources : 11 histoires pour l'instant, d'Aveline à Véronique, et d'autres arrivent peu à peu. Quand les spécialistes hésitent, le puits le dit ; quand il ne sait pas, il se tait.
 - **Partager en image** l'étoile, la lune ou le ciel affichés, avec le prénom, son sens et les signes si tu les as donnés au puits, chacun avec sa case à décocher : une story (1080 × 1920), un post (1080 × 1350) ou un paysage (1600 × 900), pour Instagram, Facebook ou X.
 - **Retrouver les pleines lunes**, de 1800 à 2050 : lunes rouges, super-lunes, lunes bleues, lune rousse, et quelques-unes restées mémorables. Un appui, et le puits y va. Leurs surnoms y sont expliqués un par un.
 - **Lire « La Lune et nous »** : où en sont les marées au jour affiché, puis ce que les études disent des marées, du sommeil, du cycle menstruel, des naissances, de l'humeur, des accidents, du corps, du jardin et des animaux. Chaque sujet porte son avis (certain, discuté, presque rien, rien trouvé) et mène aux études lues.
@@ -103,6 +103,7 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `astro.js` : les calculs astronomiques, d'après les éléments de Standish (JPL) et les séries de Meeus
 - `textes.js` : tous les textes, en français, en anglais et en espagnol
 - `recits.js` : les récits des étoiles, les surnoms des lunes, les vieux textes, les études sur le zodiaque et le jeu, avec leurs sources
+- `histoires.js` : les histoires des prénoms, avec leurs sources, demandées seulement quand un prénom est écrit
 - `sons.js` : l'ambiance, la musique et la mélodie d'un ciel, calculées avec Web Audio, et sa bande à perforer
 - `zodiaque.js` : les symboles des signes et les vraies constellations le long du chemin du Soleil
 - `prenoms.js` : le dictionnaire des prénoms et leur transcription en runes
@@ -117,7 +118,7 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `outils/verifier-calculs.cjs`, `outils/references/` : les mêmes mesures sans réseau, face à des valeurs gardées dans le dépôt : `outils/references/horizons.json` (JPL), `outils/references/eclipses-nasa.json` (NASA) et `outils/references/sphere.json` (Swiss Ephemeris et ERFA)
 - `outils/generer-zodiaque.py`, `outils/verifier-lunes-zodiaque.py` : la table des constellations, et la comparaison à la Swiss Ephemeris
 - `outils/verifier-sons.py` : joue l'ambiance hors ligne et mesure ses niveaux
-- `outils/verifier-prenoms.mjs` : relit le dictionnaire, les traductions et les données
+- `outils/verifier-prenoms.mjs` : relit le dictionnaire, les histoires, les traductions et les données
 - `outils/verifier-relief.mjs` : vérifie que les prénoms et les cadrans en 3D donnent des pièces fermées
 - `outils/versions.mjs` : déduit du contenu des fichiers leurs numéros `?v=`, le nom du cache et la politique de sécurité de la page
 - `outils/verifier-cadran.cjs` : lit l'heure sur l'ombre des cadrans, au sol et au mur
@@ -136,14 +137,14 @@ Six petits robots, une tâche chacun. Ils tournent chez GitHub, jamais dans la p
 | [Banc d'essai](https://github.com/Torvast/puits-de-mimir/actions/workflows/essais.yml) | Mesure les calculs du ciel, essaie la page dans les moteurs de Chrome, Firefox et Safari, puis la met en ligne si tout passe | À chaque modification, et le lundi |
 | [README et crédits](https://github.com/Torvast/puits-de-mimir/actions/workflows/lisezmoi.yml) | Recompte les nombres annoncés, les fichiers et les crédits, dans les trois langues | À chaque modification, et le lundi |
 | [Des communes](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-communes.yml) | Relit les naissances de l'Insee et la liste des communes, propose un `communes.txt` à jour | Le dimanche |
-| [Des prénoms](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-prenoms.yml) | Met à jour les naissances par prénom, et liste les prénoms courants que le puits ne sait pas encore expliquer | Le dimanche |
+| [Des prénoms](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-prenoms.yml) | Met à jour les naissances par prénom, et liste les prénoms courants que le puits ne sait pas encore expliquer, et ceux qui attendent leur histoire | Le dimanche |
 | [D'accueil](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-accueil.yml) | Répond à une proposition : le prénom est-il déjà connu, combien de naissances, quelle ligne ajouter | À chaque proposition |
 
 En cas de panne, un ticket s'ouvre ; il se referme seul quand tout remarche.
 
 Les textes sont relus chaque mardi, dans les trois langues, en rouvrant leurs sources. `outils/relecture.json` dit quand chacun a été vérifié : ce qui vient de changer ou se périme revient toutes les deux semaines, le reste toutes les six semaines, puis deux fois par an après trois confirmations étalées sur près de trois mois, et une fois par an après cinq. Un texte corrigé repart de zéro ; un texte dont la source ne s'ouvre pas n'est pas compté.
 
-Aucun robot n'écrit le sens d'un prénom : il faut une source et quelqu'un pour la lire.
+Aucun robot n'écrit le sens ou l'histoire d'un prénom : il faut des sources et quelqu'un pour les lire. Claude, une IA, écrit quelques histoires de plus chaque mardi, après la relecture.
 
 Pour aider, tout est dans [CONTRIBUTING.md](CONTRIBUTING.md). Il manque un prénom ? [Propose-le](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml). Une ville hors de France ? [Propose-la](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml). Pas de compte GitHub ? Une adresse mail a été ajoutée en bas de la page (« Proposer un prénom, un lieu, une idée ») : le message s'y ouvre déjà préparé.
 
