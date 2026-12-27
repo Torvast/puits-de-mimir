@@ -84,6 +84,17 @@ La page suit la langue de ton navigateur ; deux boutons, en bas, passent du fran
 
 Le ciel y est inversé, est à droite quand le nord est en haut, comme dans tout reflet.
 
+## Sans réseau
+
+À la première visite, le navigateur garde une copie entière du puits, environ 2 Mo. Ensuite :
+
+- **Avec du réseau**, tu as toujours la dernière version. S'il traîne plus de deux secondes et demie, la copie gardée s'affiche.
+- **Sans réseau**, la copie prend le relais. Les listes de communes et de naissances n'y entrent qu'après avoir servi une fois.
+- **Une mise à jour est entière, ou elle n'est pas** : la nouvelle copie ne remplace l'ancienne qu'une fois tous ses fichiers arrivés et leurs empreintes vérifiées. Coupée en route, elle laisse l'ancienne intacte. Les gros fichiers inchangés ne sont pas retéléchargés.
+- **Si le téléphone n'a plus de place**, la page vient du réseau, sans copie.
+
+Sur iPhone et iPad, Safari efface la copie d'un site [après sept jours d'utilisation sans y revenir](https://webkit.org/tracking-prevention/). Un site ajouté à l'écran d'accueil échappe à cette règle.
+
 ## Le lancer chez soi
 
 Aucune compilation, il faut seulement un petit serveur local :

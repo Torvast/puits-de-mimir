@@ -16,6 +16,9 @@ class Muet(http.server.SimpleHTTPRequestHandler):
     reste = None  # ou il tombera après ce nombre de demandes
     neuve = False  # une nouvelle version vient d'être mise en ligne : la page et prenoms.js ont changé
     lent = 0  # secondes que la page met à venir
+    renomme = False  # sw.js annonce une nouvelle copie
+    vus = []  # les adresses demandées
+    plein = False  # au premier message reçu, le téléphone refuse d'ouvrir ses copies (mémoire pleine ou abîmée)
 
     def do_GET(self):
         if Muet.reste is not None:
@@ -24,11 +27,17 @@ class Muet(http.server.SimpleHTTPRequestHandler):
             return self.connection.close()
         self.path = self.path.replace('/puits-de-mimir/', '/', 1)
         chemin, _, suite = self.path.partition('?')
+        Muet.vus.append(self.path)
         if chemin == '/ciel-de-narbonne/':
             self.send_response(200)
             self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.end_headers()
             return self.wfile.write('<!DOCTYPE html><title>Le voisin</title>'.encode())
+        if Muet.plein and chemin == '/sw.js':
+            mur = "const ouvre = caches.open.bind(caches); let plein = false; caches.open = n => plein ? Promise.reject(new DOMException('plein', 'QuotaExceededError')) : ouvre(n); self.addEventListener('message', e => { plein = true; e.ports[0].postMessage(1) });\n"
+            return self.donne(mur + (ICI / 'sw.js').read_text('utf-8'), 'text/javascript')
+        if Muet.renomme and chemin == '/sw.js':
+            return self.donne(re.sub(r"'puits-\w+'", "'puits-suivante'", (ICI / 'sw.js').read_text('utf-8'), count=1), 'text/javascript')
         if Muet.neuve and chemin == '/prenoms.js':
             return self.donne((ICI / 'prenoms.js').read_text('utf-8') + '\n/* version suivante */', 'text/javascript')
         if chemin != '/' or 'tel-quel' in suite:
@@ -71,6 +80,14 @@ def verifie(nom, vrai, detail=''):
     else:
         defauts.append(nom)
         print('DÉFAUT', nom, detail, flush=True)
+
+
+# wait_for_function prend une promesse pour un oui : on repose la question jusqu'à une vraie réponse
+def attends(q, question, secondes=30):
+    fin = time.time() + secondes
+    while not (oui := q.evaluate(question)) and time.time() < fin:
+        q.wait_for_timeout(200)
+    return oui
 
 
 # les repères de la promenade guidée, refaits d'après ciel.json : une phrase qui dit « tout droit » doit l'être à quelques degrés près
@@ -1003,6 +1020,9 @@ with sync_playwright() as p:
     q.locator('#near > *').nth(4).wait_for(state='attached', timeout=60000)
     verifie('page telle quelle', q.title() == "Mímir's well" and not messages, messages)
     # l'icône de l'onglet à part : c'est le navigateur qui la demande, parfois deux fois, pas la page
+    # ce qu'entend un lecteur d'écran : les astres dans l'eau, et l'heure, pas un nombre de minutes, sur le curseur
+    lus = q.evaluate("[document.querySelector('#water').getAttribute('aria-label'), document.querySelector('#near').firstChild.textContent, document.querySelector('#t').getAttribute('aria-valuetext'), document.querySelector('#when').textContent]")
+    verifie("l'eau et le curseur se lisent à voix haute", lus[1] in lus[0] and lus[2] == lus[3], lus)
     doubles = sorted({u for u in demandes if demandes.count(u) > 1 and not u.endswith('/icone.svg')})
     verifie('chaque fichier chargé une seule fois', len(demandes) > 10 and not doubles, doubles)
     c.close()
@@ -1012,13 +1032,20 @@ with sync_playwright() as p:
     base = ADRESSE.replace('127.0.0.1', 'localhost')
     puits, voisin = base + 'puits-de-mimir/', base + 'ciel-de-narbonne/'
     q.goto(voisin)
-    q.evaluate("Promise.all(['ciel-1', 'puits-ancien'].map(k => caches.open(k))).then(() => 0)")
+    q.evaluate("Promise.all(['ciel-1', 'puits-ancien'].map(k => caches.open(k))).then(l => l[1].put('/puits-de-mimir/communes.txt', new Response('liste gardée')))")
     q.goto(puits)
     q.evaluate('navigator.serviceWorker.ready.then(() => 0)')
     q.wait_for_function('navigator.serviceWorker.controller', timeout=30000)
-    q.wait_for_function("caches.keys().then(l => !l.includes('puits-ancien'))", timeout=10000)
+    attends(q, "caches.keys().then(l => !l.includes('puits-ancien'))")
     noms = q.evaluate('caches.keys()')
     verifie('anciennes copies jetées, celles du voisin gardées', 'ciel-1' in noms and sum(n.startswith('puits-') for n in noms) == 1, noms)
+    sienne = "(await caches.open((await caches.keys()).find(k => k.startsWith('puits-'))))"
+    verifie('la liste des communes déjà chargée passe à la copie suivante', q.evaluate(f"(async () => (await {sienne}.match('communes.txt'))?.text())()") == 'liste gardée')
+    # pendant une mise en ligne, le serveur peut donner un fichier d'une autre version : on le sert, on ne le garde pas
+    tri = q.evaluate('''async () => { const c = %s, vrai = [...document.scripts].find(s => s.src.includes('astro.js')).src, faux = vrai.replace(/v=.*/, 'v=0badc0de'); await c.delete(vrai);
+      const servis = [(await fetch(vrai)).ok, (await fetch(faux)).ok]; for (let i = 0; i < 50 && !await c.match(vrai); i++) await new Promise(f => setTimeout(f, 100)); await new Promise(f => setTimeout(f, 500));
+      return [...servis, !!await c.match(vrai), !!await c.match(faux)] }''' % sienne)
+    verifie('un fichier d’une autre version est servi, jamais gardé', tri == [True, True, True, False], tri)
     for u in (puits + 'partage.jpg', voisin, puits + '?lang=en'):
         q.goto(u)
         q.wait_for_timeout(500)
@@ -1051,7 +1078,34 @@ with sync_playwright() as p:
         except Exception:
             vue = False
         verifie('mise à jour coupée en route : la page marche encore sans réseau', vue and not pannes, f'après {n} demande(s) {pannes}')
-    Muet.neuve = False
+    # une vraie mise à jour : seul ce qui a changé est demandé, et la nouvelle copie est entière
+    Muet.coupe, Muet.neuve, Muet.renomme = False, False, True
+    Muet.vus = []
+    q.goto(puits)
+    attends(q, "caches.keys().then(l => l.filter(k => k.startsWith('puits-')).join() === 'puits-suivante')")
+    noms, lus = q.evaluate('caches.keys()'), [u for u in Muet.vus if '?v=' in u]
+    verifie('mise à jour : les fichiers inchangés ne sont pas retéléchargés', 'puits-suivante' in noms and '/' in Muet.vus and not lus, [noms, Muet.vus])
+    Muet.coupe, Muet.renomme = True, False
+    q.goto(puits + '?lang=en#narbonne-2026-12-24-2300')
+    q.wait_for_function("document.querySelector('#near').children.length > 3", timeout=30000)
+    manque = q.evaluate("(async () => { const c = await caches.open('puits-suivante'); return [(await c.keys()).length, (await (await c.match('communes.txt'))?.text())?.length > 5] })()")
+    verifie('après la mise à jour, tout est encore là sans réseau', manque[0] >= 27 and manque[1], manque)
+    c.close()
+    # les copies ne s'ouvrent plus, le réseau marche : la page doit venir quand même
+    Muet.coupe, Muet.plein = False, True
+    c = nav.new_context()
+    q = c.new_page()
+    q.goto(puits)
+    q.wait_for_function('navigator.serviceWorker.controller', timeout=30000)
+    q.evaluate("new Promise(ok => { const t = new MessageChannel(); t.port1.onmessage = ok; navigator.serviceWorker.controller.postMessage(1, [t.port2]) }).then(() => 0)")
+    try:
+        q.goto(puits + '?lang=es#narbonne-2026-12-24-2300')
+        q.wait_for_function("document.querySelector('#near').children.length > 3", timeout=20000)
+        vue = q.title()
+    except Exception as e:
+        vue = str(e)[:150]
+    verifie('copies illisibles : la page vient du réseau', 'Mímir' in vue and 'rror' not in vue, vue)
+    Muet.plein = False
     c.close()
     nav.close()
 print(bons, 'vérifications réussies,', len(defauts), 'défaut(s)')

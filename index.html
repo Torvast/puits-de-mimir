@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IV1S9a+YfRpaHJh6hnzAM2q/3UCsWFPpHZzumBP6UUg=' 'sha256-j3ZvUERJw1tbuiA9T+R8QMv3OwLx94ONI29f3t6rBFA='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-fyEvBMpiIogfVFO6eMso28hV8zaed8YQgTpYH9Kood8=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-cgVTDglAWUetdtKRRd2ogng8TXBcr2yxVGe0fKDpkBg='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<link rel="preload" as="script" href="astro.js?v=f33dfd34"><link rel="preload" as="script" href="textes.js?v=569a24c7"><link rel="preload" as="script" href="recits.js?v=3b85bed2"><link rel="preload" as="script" href="sons.js?v=12cfae63"><link rel="preload" as="script" href="zodiaque.js?v=30cb5807"><link rel="preload" as="script" href="prenoms.js?v=b3cd0357">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IV1S9a+YfRpaHJh6hnzAM2q/3UCsWFPpHZzumBP6UUg=' 'sha256-DcJZChPgX2NM7jUuan5Mbxx8rpfiq31KVtaoAc5mPP8='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-fyEvBMpiIogfVFO6eMso28hV8zaed8YQgTpYH9Kood8=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-cgVTDglAWUetdtKRRd2ogng8TXBcr2yxVGe0fKDpkBg='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="preload" as="script" href="astro.js?v=f33dfd34"><link rel="preload" as="script" href="textes.js?v=d1e89e90"><link rel="preload" as="script" href="recits.js?v=3b85bed2"><link rel="preload" as="script" href="sons.js?v=12cfae63"><link rel="preload" as="script" href="zodiaque.js?v=30cb5807"><link rel="preload" as="script" href="prenoms.js?v=b3cd0357">
 <title>Le puits de Mímir</title>
 <meta name="description" content="Un puits de pierre dont l'eau reflète le vrai ciel, calculé en direct. Touche une étoile pour savoir en quelle année sa lumière est partie, ou donne une date au puits pour lire le ciel d'une naissance.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -438,7 +438,7 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=f33dfd34"></script>
-<script src="textes.js?v=569a24c7"></script>
+<script src="textes.js?v=d1e89e90"></script>
 <script src="recits.js?v=3b85bed2"></script>
 <script src="sons.js?v=12cfae63"></script>
 <script src="zodiaque.js?v=30cb5807"></script>
@@ -802,6 +802,7 @@ function drawSky(){
   $('when').textContent=today?(here.id==='ici'?X.cielIci:X.cielDe(here))+clock:`${here.id==='ici'?X.ici:here[lang]}, ${enClair(d,here,'Date',{weekday:sameYear?'long':undefined,day:'numeric',month:'long',year:sameYear?undefined:'numeric'}).replace(/^((?:[a-z]+ )?)1 (?=[a-zéû])/,lang==='fr'?'$1\u0031er ':'$&')}, ${clock}`;
   /* « Lever les yeux » : même nuit, même minute, dans l'autre projet, qui connaît les mêmes lieux et les mêmes communes. « Ma position » n'est jamais écrite : le lien part du lieu voisin */
   $('up').href='https://torvast.github.io/ciel-de-narbonne/'+(asked?'?lang='+lang:'')+'#'+(here.id==='ici'?nearestPlace():here).id+'-'+civil(new Date(d-432e5),{tz:here.tz})+'-'+wall(d,{tz:here.tz}).slice(11).replace(':','');
+  $('t').setAttribute('aria-valuetext',$('when').textContent);
   const v=moisNordique(civil(d));$('vikb').hidden=!v;if(v)$('vikb').textContent=X.vik.lien(X.vik.mois[v.i][0],v.jour);
   $('now').disabled=today; if(document.activeElement!==$('d'))$('d').value=civil(d);
   chips(); moonHint(); lieuAffiche(); dirty=true; ambiance(d);
@@ -869,6 +870,7 @@ function chips(){
   if(key===chipKey) return; chipKey=key;
   $('near').replaceChildren(...list.map(o=>{const b=document.createElement('button');b.textContent=label(o);b.setAttribute('aria-pressed',sel?.name===o.name);
     b.onclick=()=>{const c=[...bodies,...placed].find(p=>p.name===o.name)||o;pick(c,true);[...$('near').children].find(e=>e.textContent===label(o))?.focus({preventScroll:true})};return b}));
+  water.setAttribute('aria-label',X.eau+(list.length?' '+X.eauVoit(list.map(label).join(', ')):''));
 }
 function search(y){
   const now=left(0), here0=Astro.at(date(),LAT,LON);
@@ -2332,7 +2334,7 @@ function speak(){
   deplier();
   for(const e of document.querySelectorAll('[data-al]'))e.setAttribute('aria-label',e.dataset.al.split('.').reduce((o,k)=>o[k],X));
   for(const e of document.querySelectorAll('[data-ph]'))e.placeholder=X[e.dataset.ph];
-  water.setAttribute('aria-label',X.eau);$('langs').replaceChildren(...Object.keys(LANGS).filter(l=>l!==lang).map(l=>{const b=document.createElement('button');b.className='plain';b.lang=l;b.textContent=LANGS[l];b.onclick=()=>choose(l);return b}));
+  $('langs').replaceChildren(...Object.keys(LANGS).filter(l=>l!==lang).map(l=>{const b=document.createElement('button');b.className='plain';b.lang=l;b.textContent=LANGS[l];b.onclick=()=>choose(l);return b}));
   /* Narbonne en tête ; l'Espagne d'abord pour qui lit en espagnol */
   fillPlaces($('place'),here); soundLabels();
   for(const e of document.querySelectorAll('.cnil'))e.href=CNIL[lang];

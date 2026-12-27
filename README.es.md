@@ -84,6 +84,17 @@ La página sigue el idioma de tu navegador; dos botones, al final, permiten pasa
 
 El cielo está invertido, con el este a la derecha cuando el norte está arriba, como en todo reflejo.
 
+## Sin conexión
+
+En la primera visita, el navegador guarda una copia completa del pozo, unos 2 MB. Después:
+
+- **Con red**, siempre tienes la última versión. Si tarda más de dos segundos y medio, se muestra la copia guardada.
+- **Sin red**, la copia toma el relevo. Las listas de municipios franceses y de nacimientos solo se añaden después de haberse usado una vez.
+- **Una actualización es completa, o no se hace**: la nueva copia solo sustituye a la anterior cuando han llegado todos sus archivos y se han comprobado sus huellas. Si se corta, la anterior queda intacta. Los archivos grandes que no han cambiado no se vuelven a descargar.
+- **Si el teléfono no tiene espacio**, la página viene de la red, sin copia.
+
+En iPhone y iPad, Safari borra la copia de un sitio [tras siete días de uso sin volver a él](https://webkit.org/tracking-prevention/). Un sitio añadido a la pantalla de inicio se libra de esa regla.
+
 ## Abrirlo en casa
 
 No hay nada que compilar, solo hace falta un pequeño servidor local:

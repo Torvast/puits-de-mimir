@@ -84,6 +84,17 @@ The page follows your browser's language; two buttons at the bottom switch betwe
 
 The sky is reversed, with east on the right when north is up, as in any reflection.
 
+## Without a network
+
+On the first visit, the browser keeps a complete copy of the well, about 2 MB. After that:
+
+- **With a network**, you always get the latest version. If it drags for more than two and a half seconds, the saved copy is shown.
+- **Without a network**, the copy takes over. The lists of French communes and of births are only added once they have been used.
+- **An update is complete, or it does not happen**: the new copy replaces the old one only once all its files have arrived and their fingerprints have been checked. If it is cut off, the old copy stays intact. Large files that have not changed are not downloaded again.
+- **If the phone has no space left**, the page comes from the network, without a copy.
+
+On iPhone and iPad, Safari deletes a site's copy [after seven days of use without a visit](https://webkit.org/tracking-prevention/). A site added to the home screen is exempt.
+
 ## Running it at home
 
 No build step, just a small local server:
