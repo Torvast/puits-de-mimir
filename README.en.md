@@ -114,7 +114,7 @@ Without graphics acceleration, the page draws a simpler version of the well.
 - `polices/`: Metamorphous and Alegreya
 - `outils/`: scripts that regenerate `ciel.json`, redo the comparisons with a limit on each (`outils/verifier-calculs.cjs` does it offline, against the values kept in `outils/references/`), measure the sound and open the page in the Chrome, Firefox and Safari engines
 
-After changing `astro.js`, `textes.js`, `recits.js`, `sons.js`, `zodiaque.js`, `prenoms.js`, `relief.js`, `ciel.json` or `pierre/`, raise their `?v=` number in `index.html` and `sw.js`, along with the cache name. After changing a script or a style written in `index.html`, run `node outils/verifier-csp.mjs --ecrire`: otherwise the browser would refuse the page.
+After changing `astro.js`, `textes.js`, `recits.js`, `sons.js`, `zodiaque.js`, `prenoms.js`, `relief.js`, `ciel.json` or `pierre/`, raise their `?v=` number in `index.html` and `sw.js`, along with the cache name. Then, as after changing a script or a style written in `index.html`, run `node outils/verifier-csp.mjs --ecrire`: otherwise the browser would refuse the page.
 
 ## The robots
 

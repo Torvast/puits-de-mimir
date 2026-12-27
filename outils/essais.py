@@ -957,9 +957,13 @@ with sync_playwright() as p:
     messages = []
     q.on('console', lambda m: messages.append(m.text) if m.type == 'error' else None)
     q.on('pageerror', lambda e: messages.append(str(e)))
+    demandes = []
+    q.on('request', lambda r: demandes.append(r.url))
     q.goto(ADRESSE + '?tel-quel&lang=en#narbonne-2026-12-24-2300')
     q.locator('#near > *').nth(4).wait_for(state='attached', timeout=60000)
     verifie('page telle quelle', q.title() == "Mímir's well" and not messages, messages)
+    doubles = sorted({u for u in demandes if demandes.count(u) > 1})
+    verifie('chaque fichier chargé une seule fois', len(demandes) > 10 and not doubles, doubles)
     c.close()
     # hors ligne : une image ouverte dans un onglet ne prend pas la place de la page gardée
     if MOTEUR == 'chromium':
