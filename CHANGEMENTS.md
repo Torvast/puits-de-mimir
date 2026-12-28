@@ -6,9 +6,9 @@ Le dernier chiffre monte pour une correction ou un ajout de texte, celui du mili
 
 ## 0.9.6 · 2026-12-28
 
-- **Français** : « Comment marche le puits » dit pourquoi le bouton « Écouter » n'apparaît pas sur certains appareils. Les essais mesurent maintenant le son qui sort vraiment, bouton par bouton.
-- **English**: "How the well works" says why the "Listen" button is missing on some devices. The tests now measure the sound that really comes out, button by button.
-- **Español**: «Cómo funciona el pozo» explica por qué el botón «Escuchar» no aparece en algunos dispositivos. Las pruebas miden ahora el sonido que sale de verdad, botón por botón.
+- **Français** : « Comment marche le puits » dit pourquoi le bouton « Écouter » n'apparaît pas sur certains appareils. Deux sources qui ne s'ouvraient plus sont remplacées, dans les histoires de Valérie et d'Alexandre. Les essais mesurent maintenant le son qui sort vraiment, bouton par bouton.
+- **English**: "How the well works" says why the "Listen" button is missing on some devices. Two sources that no longer opened are replaced, in the stories of Valérie and Alexandre. The tests now measure the sound that really comes out, button by button.
+- **Español**: «Cómo funciona el pozo» explica por qué el botón «Escuchar» no aparece en algunos dispositivos. Se sustituyen dos fuentes que ya no se abrían, en las historias de Valérie y Alexandre. Las pruebas miden ahora el sonido que sale de verdad, botón por botón.
 
 ## 0.9.5 · 2026-12-28
 
