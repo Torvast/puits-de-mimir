@@ -380,6 +380,9 @@ with sync_playwright() as p:
         q.click('#aur [data-close]')
         # le zodiaque passe avant les autres boutons de l'accueil
         verifie('zodiaque en tête', q.evaluate("document.querySelector('.duo button').id") == 'zodiac' and q.evaluate("document.querySelector('#zodiac').getBoundingClientRect().top + scrollY") < 1000, l)
+        # l'accueil en deux familles, et le mode d'emploi en tête de « Comment marche le puits », avec le vrai nom du curseur et de la promenade
+        verifie('accueil rangé', q.evaluate('''() => { const t = TEXTES[document.documentElement.lang], g = document.querySelector('[data-t="gestes"]'), r = [...document.querySelectorAll('.duo:not(.phare) > *')].map(e => e.id || e.dataset.t).join();
+          return r === 'decouvrir,baladeb,eveb,moons,nousb,jeub,aurb,offrir,dialb,share,twinb' && g === g.parentNode.querySelector('p') && g.textContent.includes(t.nuit) && g.textContent.toLowerCase().includes(t.balade.titre.toLowerCase().split(' ').pop()) }'''), l)
         # son halo : une lueur et une vague ; seules la transparence et la rotation bougent, sans quoi il faudrait redessiner à chaque image
         verifie('halo du zodiaque', q.evaluate('''() => { const p = document.querySelector('.phare'), c = p.getBoundingClientRect(), v = p.querySelector('.houle').getBoundingClientRect();
           const bouge = n => document.getAnimations().filter(a => a.animationName === n).map(a => a.effect.getKeyframes().map(k => Object.keys(k).filter(n => !['offset', 'computedOffset', 'easing', 'composite'].includes(n)).join()).join()).join(' ');
