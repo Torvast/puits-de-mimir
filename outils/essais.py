@@ -16,6 +16,7 @@ class Muet(http.server.SimpleHTTPRequestHandler):
     reste = None  # ou il tombera après ce nombre de demandes
     neuve = False  # une nouvelle version vient d'être mise en ligne : la page et prenoms.js ont changé
     lent = 0  # secondes que la page met à venir
+    tardif = 0  # secondes que le service hors ligne met à venir
     renomme = False  # sw.js annonce une nouvelle copie
     vus = []  # les adresses demandées
     plein = False  # au premier message reçu, le téléphone refuse d'ouvrir ses copies (mémoire pleine ou abîmée)
@@ -33,6 +34,8 @@ class Muet(http.server.SimpleHTTPRequestHandler):
             self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.end_headers()
             return self.wfile.write('<!DOCTYPE html><title>Le voisin</title>'.encode())
+        if chemin == '/sw.js':
+            time.sleep(Muet.tardif)
         if Muet.plein and chemin == '/sw.js':
             mur = "const ouvre = caches.open.bind(caches); let plein = false; caches.open = n => plein ? Promise.reject(new DOMException('plein', 'QuotaExceededError')) : ouvre(n); self.addEventListener('message', e => { plein = true; e.ports[0].postMessage(1) });\n"
             return self.donne(mur + (ICI / 'sw.js').read_text('utf-8'), 'text/javascript')
@@ -1187,6 +1190,18 @@ with sync_playwright() as p:
     q.wait_for_function("document.querySelector('#near').children.length > 3", timeout=30000)
     manque = q.evaluate("(async () => { const c = await caches.open('puits-suivante'); return [(await c.keys()).length, (await (await c.match('communes.txt'))?.text())?.length > 5] })()")
     verifie('après la mise à jour, tout est encore là sans réseau', manque[0] >= 27 and manque[1], manque)
+    c.close()
+    # première visite : les voix et une liste arrivent avant le service hors ligne, qui ne les a pas vues passer ; elles sont gardées quand même
+    Muet.coupe, Muet.renomme, Muet.neuve, Muet.tardif = False, False, False, 4
+    profil = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+    c = getattr(p, MOTEUR).launch_persistent_context(profil.name, **options)
+    q = c.new_page()
+    q.goto(puits)
+    tot = q.evaluate("(async () => { const tot = !navigator.serviceWorker.controller; for (const f of [...Sons.fichiers, 'communes.txt']) await (await fetch(f)).arrayBuffer(); return tot && !navigator.serviceWorker.controller })()")
+    verifie('les voix sont arrivées avant le service hors ligne', tot)
+    gardees = attends(q, "(async () => { const k = (await caches.keys()).find(k => k.startsWith('puits-')); if (!k) return false; const c = await caches.open(k); return (await Promise.all([...Sons.fichiers, 'communes.txt'].map(f => c.match(f)))).every(Boolean) })()")
+    verifie('première visite : voix et liste gardées pour le hors-ligne', gardees)
+    Muet.tardif = 0
     c.close()
     # les copies ne s'ouvrent plus, le réseau marche : la page doit venir quand même
     Muet.coupe, Muet.plein = False, True

@@ -4,6 +4,12 @@ Le dernier chiffre monte pour une correction ou un ajout de texte, celui du mili
 
 *The last digit goes up for a fix or added text, the middle one for something new. Version 1.0 will come after successful tests on real phones and with a screen reader. / La última cifra sube con una corrección o un texto añadido, la del medio con una novedad. La versión 1.0 llegará tras pruebas logradas en teléfonos de verdad y con un lector de pantalla.*
 
+## 0.9.1 · 2026-12-28
+
+- **Français** : les voix écoutées dès la première visite, avant que la copie hors ligne soit prête, sont maintenant gardées elles aussi : le puits ne redevient plus muet sans réseau. Même chose pour les listes de communes et de naissances.
+- **English**: voices heard on the very first visit, before the offline copy is ready, are now kept too: the well no longer falls silent without a network. The same goes for the lists of French towns and births.
+- **Español**: las voces escuchadas en la primera visita, antes de que la copia sin conexión esté lista, ahora también se guardan: el pozo ya no enmudece sin red. Lo mismo ocurre con las listas de municipios franceses y de nacimientos.
+
 ## 0.9.0 · 2026-12-28
 
 - **Français** : premier numéro de version, affiché en bas de page. Les voix du puits jouent six petites scènes en vieux norrois, avec leur texte et leur traduction. Musique et voix s'éveillent ensemble ; chacune a son bouton.
