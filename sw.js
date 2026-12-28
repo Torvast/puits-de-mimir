@@ -1,6 +1,6 @@
 /* Hors-ligne : le réseau d'abord, pour avoir toujours la dernière version, et la copie gardée s'il manque ou traîne. */
-const CACHE = 'puits-4d41967a';
-const FICHIERS = ['./', 'astro.js?v=f33dfd34', 'textes.js?v=50e9ee10', 'recits.js?v=aece4022', 'sons.js?v=efbfd478', 'zodiaque.js?v=30cb5807', 'prenoms.js?v=1a1e7a3f', 'histoires.js?v=78a3213e', 'earcut.js?v=7a10682e', 'relief.js?v=a93a80c2', 'ciel.json?v=4717491f', 'manifest.webmanifest', 'icone.svg', 'icone-192.png', 'pierre/relief.webp?v=7bf87968', 'pierre/couleur.webp?v=7bf87968', ...['lune', 'venus', 'mercure', 'mars', 'jupiter', 'saturne'].map(n => `astres/${n}.webp?v=be55c965`),
+const CACHE = 'puits-b37607dc';
+const FICHIERS = ['./', 'astro.js?v=f33dfd34', 'textes.js?v=05f51cee', 'recits.js?v=aece4022', 'sons.js?v=b160e394', 'zodiaque.js?v=30cb5807', 'prenoms.js?v=1a1e7a3f', 'histoires.js?v=78a3213e', 'earcut.js?v=7a10682e', 'relief.js?v=a93a80c2', 'ciel.json?v=4717491f', 'manifest.webmanifest', 'icone.svg', 'icone-192.png', 'pierre/relief.webp?v=7bf87968', 'pierre/couleur.webp?v=7bf87968', ...['lune', 'venus', 'mercure', 'mars', 'jupiter', 'saturne'].map(n => `astres/${n}.webp?v=be55c965`),
   ...['metamorphous-latin-400', 'alegreya-latin-400', 'alegreya-latin-600', 'alegreya-greek-400', 'alegreya-greek-600'].map(n => `polices/${n}-normal.woff2`)];
 
 /* Tout ou rien. Pendant une mise en ligne, le serveur peut donner la nouvelle page et un ancien fichier : « ?v= » est l'empreinte du fichier, on la refait ici.
@@ -23,7 +23,7 @@ self.addEventListener('install', e => e.waitUntil((async () => {
 
 /* « Le ciel de Narbonne » partage la même origine : on ne touche qu'à nos propres caches.
    Les listes et les voix chargées à la demande passent dans la nouvelle copie : sinon chaque mise à jour les ferait perdre hors ligne */
-const LISTES = ['communes.txt', 'prenoms-france.txt', 'voix/souffles.mp3?v=412a3cbe', 'voix/chants.mp3?v=412a3cbe'];
+const LISTES = ['communes.txt', 'prenoms-france.txt', 'voix/souffles.mp3?v=3434fc2c', 'voix/chants.mp3?v=3434fc2c'];
 self.addEventListener('activate', e => e.waitUntil((async () => {
   const c = await caches.open(CACHE);
   for (const k of (await caches.keys()).filter(k => k.startsWith('puits-') && k !== CACHE)) {

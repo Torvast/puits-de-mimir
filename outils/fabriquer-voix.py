@@ -20,12 +20,17 @@ TAUX, PAS = 22050, 5.  # millisecondes par trame
 
 # les vers, tels qu'on les lit dans sons.js, et leurs sons ; ð et θ comme en islandais, u et y comme en vieux norrois
 SONS = {
+    'Ein sat hon úti,': 'ˈeɪːn sˈaːd hɔn ˈuːdɪ,', 'þá er inn aldni kom,': 'θˈaː ɛr ɪnn ˈaldnɪ kˈɔːm,', 'yggjungr ása,': 'ˈyɡɡjunɡr ˈaːsa,', 'ok í augu leit.': 'ɔɡ iː ˈaʊɣu lˈeɪːd.',
+    'Hvers fregnið mik?': 'hʋˈɛrs frˈɛɡnɪð mˈɪːɡ?', 'Hví freistið mín?': 'hʋˈiː frˈeɪsdɪð mˈiːn?',
     'Allt veit ek, Óðinn,': 'ˈalt ʋˈeɪːd ˈɛɡ, ˈɔːðɪn,', 'hvar þú auga falt,': 'hʋˈar θuː ˈaʊɣa fˈalt,', 'í inum mæra': 'iː ˈɪnum mˈɛːra', 'Mímisbrunni.': 'mˈiːmɪsbrˌunnɪ.',
     'Rúnar munt þú finna': 'rˈuːnar mˈunt θuː fˈɪnna', 'ok ráðna stafi,': 'ɔɡ rˈaːðna sdˈaʋɪ,', 'mjök stóra stafi,': 'mjˈœɡ sdˈɔːra sdˈaʋɪ,', 'mjök stinna stafi.': 'mjˈœɡ sdˈɪnna sdˈaʋɪ.',
-    'Ask veit ek standa,': 'ˈasɡ ʋˈeɪːd ɛɡ sdˈanda,', 'heitir Yggdrasill,': 'hˈeɪːdɪr ˈyɡdrasˌɪll,', 'stendr æ yfir grænn': 'sdˈɛndr ˈɛː ˈyʋɪr ɡrˈɛːnn', 'Urðarbrunni.': 'ˈurðarbrˌunnɪ.',
     'Drekkr mjöð Mímir': 'drˈɛhɡr mjˈœːð mˈiːmɪr', 'morgun hverjan': 'mˈɔrɡun hʋˈɛrjan', 'af veði Valföðrs.': 'aʋ ʋˈɛːðɪ ʋˈalʋœðrs.',
     'Veistu, hvé rísta skal?': 'ʋˈeɪsdu hʋˈɛː rˈiːsda sɡˈal?', 'Veistu, hvé ráða skal?': 'ʋˈeɪsdu hʋˈɛː rˈaːða sɡˈal?',
     'Vituð ér enn, eða hvat?': 'ʋˈɪːduð ˈɛːr ˈɛnn, ˈɛːða hʋˈaːd?',
+    'Þá mælti Mímis höfuð': 'θˈaː mˈɛːltɪ mˈiːmɪs hˈœːʋuð', 'fróðligt it fyrsta orð': 'frˈɔːðlɪɡt ɪt fˈyrsda ˈɔrð', 'ok sagði sanna stafi.': 'ɔɡ sˈaɣðɪ sˈanna sdˈaʋɪ.',
+    'Hátt blæss Heimdallr,': 'hˈaːtt blˈɛːss hˈeɪmdˌallr,', 'horn er á lofti,': 'hˈɔrn ɛr aː lˈɔftɪ,', 'mælir Óðinn': 'mˈɛːlɪr ˈɔːðɪnn', 'við Míms höfuð.': 'ʋɪð mˈiːms hˈœːʋuð.',
+    'Fjölð veit ek fræða,': 'fjˈœlð ʋˈeɪːd ɛɡ frˈɛːða,', 'fram sé ek lengra': 'frˈam sˈɛː ɛɡ lˈɛnɡra', 'um ragna rök': 'um rˈaɡna rˈœːɡ', 'römm sigtíva.': 'rˈœmm sˈɪɡtˌiːʋa.',
+    'er Óðinn ferr': 'ɛr ˈɔːðɪnn fˈɛrr', 'við ulf vega.': 'ʋɪð ˈulf ʋˈɛːɣa.',
     'Hljóðs bið ek allar': 'hljˈɔːðs bˈɪːð ɛɡ ˈallar', 'helgar kindir.': 'hˈɛlɡar kˈɪndɪr.',
 }
 VOYELLES = set('aɛɪiɔuœy')
@@ -132,8 +137,8 @@ if __name__ == '__main__':
     versets = [re.findall(r"'([^']+)'", l) for l in re.search(r'const VERS = \[\n(.*?)\n\];', code, re.S)[1].split('\n')]; refrain = re.search(r"const REFRAIN = '([^']+)'", code)[1]
     chants = [[(t if t else refrain, a.split()) for t, a in re.findall(r"\[(?:REFRAIN|'([^']+)'), '([^']+)'\]", l)] for l in re.search(r'const CHANTS = \[\n(.*?)\n\];', code, re.S)[1].split('\n')]
     voix = [Voix('salka'), Voix('ugla')]
-    lignes = [l for v in versets for l in v] + [refrain]; morceaux = []
-    for v in voix:
+    morceaux = []
+    for v, lignes in zip(voix, ([l for v in versets for l in v], [l for v in versets for l in v[1::2]] + [refrain])):  # la voyante, puis celle qui la reprend
         for l in lignes:
             morceaux.append(adoucit(coupe(souffle(v.dit(SONS[l], 1.45)[0])), .1))
     haut = max(np.abs(y).max() for y in morceaux); print('chuchotements : crête', haut.round(2)); S = range_([y * min(1, .95 / haut) for y in morceaux], 'souffles.mp3', '56k')

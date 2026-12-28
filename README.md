@@ -76,7 +76,7 @@ La page suit la langue de ton navigateur ; deux boutons, en bas, passent du fran
 | Ondes | Vraie équation d'onde, sur une grille de 192 × 192 |
 | Lumière sur la pierre | Vient de la vraie direction du Soleil ou de la Lune. Le puits lui-même est imaginaire |
 | Son | Ambiance entièrement calculée, comme le ciel : aucun enregistrement. Les bêtes sont imaginées à la manière des vraies |
-| Voix du puits | Vrais vers en vieux norrois, de la Völuspá et des Hávamál. Deux voix de synthèse islandaises, retouchées ; l'air est inventé : ce n'est pas un chant viking reconstitué |
+| Voix du puits | Vrais vers en vieux norrois, de la Völuspá, des Hávamál et des Sigrdrífumál, traduits en bas de page ; la mise en scène est d'aujourd'hui. Deux voix de synthèse islandaises, retouchées ; l'air est inventé : ce n'est pas un chant viking reconstitué |
 | Musique | Originale. Huit runes différentes dans la margelle, huit notes : la mélodie joue *mimiR*, *uþin* et *auka*, avec des variations tirées au hasard. Ce n'est pas une musique viking reconstituée |
 | Mélodie d'un ciel | La position, l'éclat et la couleur des astres sont vrais ; la façon d'en faire des notes est un jeu inventé pour ce puits. Aucun hasard : le même ciel donne toujours la même mélodie |
 | Bande à perforer | Mesures de [music-box-paper](https://github.com/dse/music-box-paper) : 41 mm de large, quinze lignes tous les 2 mm, un temps tous les 8 mm. Des notes changent d'octave, aucune ne change de nom. Jamais essayée sur une vraie boîte |

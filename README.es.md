@@ -76,7 +76,7 @@ La página sigue el idioma de tu navegador; dos botones, al final, permiten pasa
 | Ondas | Una ecuación de onda real, en una cuadrícula de 192 × 192 |
 | Luz sobre la piedra | Viene de la dirección real del Sol o de la Luna. El pozo es imaginario |
 | Sonido | Ambiente calculado por completo, igual que el cielo: sin grabaciones. Los animales son imaginados, a la manera de los reales |
-| Voces del pozo | Versos auténticos en nórdico antiguo, de la Völuspá y los Hávamál. Dos voces sintéticas islandesas, retocadas; la melodía es inventada: no es un canto vikingo reconstruido |
+| Voces del pozo | Versos auténticos en nórdico antiguo, de la Völuspá, los Hávamál y los Sigrdrífumál, traducidos al pie de la página; la puesta en escena es de hoy. Dos voces sintéticas islandesas, retocadas; la melodía es inventada: no es un canto vikingo reconstruido |
 | Música | Original. Ocho runas distintas en el brocal, ocho notas: la melodía toca *mimiR*, *uþin* y *auka*, con variaciones al azar. No es una reconstrucción de música vikinga |
 | Melodía de un cielo | La posición, el brillo y el color de los astros son verdaderos; la manera de convertirlos en notas es un juego inventado para este pozo. Nada es azar: el mismo cielo da siempre la misma melodía |
 | Tira para perforar | Medidas de [music-box-paper](https://github.com/dse/music-box-paper): 41 mm de ancho, quince líneas cada 2 mm, un tiempo cada 8 mm. Algunas notas cambian de octava, ninguna cambia de nombre. Nunca probada en una caja de verdad |

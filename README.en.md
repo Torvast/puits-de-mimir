@@ -76,7 +76,7 @@ The page follows your browser's language; two buttons at the bottom switch betwe
 | Ripples | A real wave equation, on a 192 × 192 grid |
 | Light on the stone | Comes from the true direction of the Sun or Moon. The well itself is imaginary |
 | Sound | Ambience entirely computed, like the sky: no recordings. The creatures are imagined, in the manner of real ones |
-| Voices of the well | Real verses in Old Norse, from the Völuspá and the Hávamál. Two Icelandic synthetic voices, reworked; the tune is invented: this is not a reconstructed Viking song |
+| Voices of the well | Real verses in Old Norse, from the Völuspá, the Hávamál and the Sigrdrífumál, translated at the foot of the page; the staging is of today. Two Icelandic synthetic voices, reworked; the tune is invented: this is not a reconstructed Viking song |
 | Music | Original. Eight different runes on the rim, eight notes: the melody plays *mimiR*, *uþin* and *auka*, with random variations. It is not a reconstruction of Viking music |
 | Melody of a sky | The position, brightness and colour of the lights are true; the way they become notes is a game invented for this well. Nothing is random: the same sky always gives the same melody |
 | Strip to punch | Measurements from [music-box-paper](https://github.com/dse/music-box-paper): 41 mm wide, fifteen lines 2 mm apart, one beat every 8 mm. Some notes change octave, none changes name. Never tried on a real box |

@@ -65,23 +65,27 @@ function bande({ notes, debut, tour, fin }) {
 
 /* ---------- les voix du puits ----------
    Les seuls enregistrements du puits, chargés quand on les demande : deux voix de synthèse islandaises, Salka et Ugla (université de Reykjavík, CC BY 4.0), retouchées par outils/fabriquer-voix.py.
-   Elles disent des vers en vieux norrois, tels que les donne l'édition de Guðni Jónsson : la voyante de la Völuspá, qui parle à Odin du puits de Mímir, et les runes des Hávamál.
+   Une petite scène d'aujourd'hui, avec de vrais vers en vieux norrois, tels que les donne l'édition de Guðni Jónsson : Odin vient consulter une voyante, elle lui parle du puits de Mímir et des runes, un chœur l'avertit.
    Aucune mélodie viking ne nous est parvenue : l'air est inventé, sur les notes du puits. Une note par syllabe : C, R, e, u, g et m valent do, ré, mi, fa, sol et la. */
 const VERS = [
+  ['Ein sat hon úti,', 'þá er inn aldni kom,', 'yggjungr ása,', 'ok í augu leit.', 'Hvers fregnið mik?', 'Hví freistið mín?'],
   ['Allt veit ek, Óðinn,', 'hvar þú auga falt,', 'í inum mæra', 'Mímisbrunni.'],
-  ['Rúnar munt þú finna', 'ok ráðna stafi,', 'mjök stóra stafi,', 'mjök stinna stafi.'],
-  ['Ask veit ek standa,', 'heitir Yggdrasill,', 'stendr æ yfir grænn', 'Urðarbrunni.'],
   ['Drekkr mjöð Mímir', 'morgun hverjan', 'af veði Valföðrs.'],
-  ['Veistu, hvé rísta skal?', 'Veistu, hvé ráða skal?'],
+  ['Rúnar munt þú finna', 'ok ráðna stafi,', 'mjök stóra stafi,', 'mjök stinna stafi.', 'Veistu, hvé rísta skal?', 'Veistu, hvé ráða skal?'],
+  ['Þá mælti Mímis höfuð', 'fróðligt it fyrsta orð', 'ok sagði sanna stafi.'],
+  ['Hátt blæss Heimdallr,', 'horn er á lofti,', 'mælir Óðinn', 'við Míms höfuð.'],
 ];
 const REFRAIN = 'Vituð ér enn, eða hvat?';
 const CHANTS = [
-  [['Ask veit ek standa,', 'R R m u m'], ['heitir Yggdrasill,', 'g g u e R']],
   [['Hljóðs bið ek allar', 'R u g m g'], ['helgar kindir.', 'u g e R']],
+  [['Fjölð veit ek fræða,', 'R R u g u'], ['fram sé ek lengra', 'g g m g u'], ['um ragna rök', 'e u e C'], ['römm sigtíva.', 'R u e R']],
   [[REFRAIN, 'm m g u g e R']],
+  [['er Óðinn ferr', 'm m g u'], ['við ulf vega.', 'g u e R']],
 ];
-/* où trouver chaque prise, en secondes : [début, durée]. Souffles : tous les vers puis le refrain, par Salka, puis par Ugla. Table écrite par outils/fabriquer-voix.py */
-const PRISES = {souffles: [[0.5, 2.65], [3.65, 2.16], [6.31, 1.58], [8.39, 1.25], [10.14, 1.85], [12.49, 1.65], [14.64, 1.53], [16.67, 1.77], [18.95, 2.13], [21.58, 1.53], [23.61, 2.63], [26.74, 1.26], [28.51, 2.01], [31.02, 1.68], [33.19, 1.82], [35.51, 2.22], [38.24, 2.54], [41.27, 2.92], [44.7, 2.03], [47.22, 1.46], [49.18, 1.07], [50.75, 1.28], [52.53, 1.4], [54.43, 1.21], [56.14, 1.45], [58.09, 1.43], [60.02, 1.8], [62.32, 1.47], [64.3, 2.01], [66.81, 1.24], [68.55, 1.41], [70.46, 1.46], [72.42, 1.39], [74.3, 1.84], [76.64, 1.74], [78.88, 2.28]], chants: [[0.5, 15.47], [16.47, 14.93], [31.9, 10.32]]};
+/* les scènes : les vers de la voyante, le chant du chœur, et s'il chante avant elle */
+const SCENES = [[0, 0, true], [1, 1], [2, 2], [3, 1], [4, 2], [5, 3]];
+/* où trouver chaque prise, en secondes : [début, durée]. Souffles : tous les vers par Salka, puis un vers sur deux et le refrain par Ugla. Table écrite par outils/fabriquer-voix.py */
+const PRISES = {souffles: [[0.5, 2.03], [3.03, 2.15], [5.68, 1.66], [7.84, 1.86], [10.2, 1.72], [12.42, 1.68], [14.6, 2.52], [17.63, 2.23], [20.35, 1.61], [22.47, 1.3], [24.27, 2.06], [26.83, 1.71], [29.04, 1.88], [31.42, 1.96], [33.88, 1.64], [36.02, 1.71], [38.23, 1.82], [40.55, 2.19], [43.24, 2.37], [46.11, 2.22], [48.83, 2.78], [52.1, 2.36], [54.97, 2.76], [58.23, 2.04], [60.77, 1.38], [62.65, 1.82], [64.97, 1.71], [67.18, 1.48], [69.17, 1.31], [70.98, 1.67], [73.15, 1.12], [74.77, 1.43], [76.7, 1.28], [78.48, 1.34], [80.32, 1.74], [82.56, 2.07], [85.12, 1.4], [87.02, 1.46], [88.98, 2.34]], chants: [[0.5, 15.07], [16.07, 28.1], [44.67, 10.37], [55.55, 12.52]]};
 let prises = null, enRoute = null;
 const chargeVoix = c => enRoute ||= Promise.all(window.Sons.fichiers.map(async f => { const r = await fetch(f); if (!r.ok) throw Error(f); const b = await r.arrayBuffer(); return new Promise((ok, non) => c.decodeAudioData(b, ok, non)?.catch?.(non)) }))
   .then(([souffles, chants]) => { prises = { souffles, chants } }, () => { setTimeout(() => { enRoute = null }, 2e4) }); // sans réseau, le puits garde le silence et réessaiera
@@ -234,19 +238,19 @@ function instrument(c, chante = () => {}) {
     const { bus, loin } = caverne(), [a, d] = PRISES[bande][n], voie = filtre(gain(bus, v), 'lowpass', sourd, .4), s = c.createBufferSource();
     voie.connect(gain(loin, v * echo)); s.buffer = prises[bande]; s.playbackRate.value = vitesse; s.connect(cote(voie, pan)); s.start(t, a - .06, d + .16); return d / vitesse;
   };
-  const LIGNES = VERS.flat().length + 1, rang = n => VERS.slice(0, n).flat().length;
-  /* un chuchotement : une femme dit les vers d'un bord à l'autre, une seconde les reprend tout bas, puis pose la question du refrain */
-  const murmure = (t, n) => {
-    const elle = n % 2 * LIGNES, autre = LIGNES - elle, bord = choix([-1, 1]); let u = t;
+  const LIGNES = VERS.flat().length, rang = n => VERS.slice(0, n).flat().length, REPRISES = VERS.map(l => l.length >> 1), reprise = n => LIGNES + REPRISES.slice(0, n).reduce((a, b) => a + b, 0);
+  /* la voyante chuchote ses vers d'un bord à l'autre, une seconde femme les reprend tout bas ; si le chœur chante autre chose, elle pose la question du refrain */
+  const murmure = (t, n, question = true) => {
+    const bord = choix([-1, 1]); let u = t;
     VERS[n].forEach((_, i) => {
-      const p = bord * (i % 2 ? -.5 : .5), d = prise(u, 'souffles', elle + rang(n) + i, { pan: p, v: .13 });
-      if (i % 2) prise(u + .4, 'souffles', autre + rang(n) + i, { pan: -p * 1.6, v: .045, echo: .4, vitesse: .97 });
+      const p = bord * (i % 2 ? -.5 : .5), d = prise(u, 'souffles', rang(n) + i, { pan: p, v: .13 });
+      if (i % 2) prise(u + .4, 'souffles', reprise(n) + (i >> 1), { pan: -p * 1.6, v: .045, echo: .4, vitesse: .97 });
       u += d + hasard(.3, .7);
     });
-    return u - t + .4 + prise(u + .4, 'souffles', autre + LIGNES - 1, { v: .11, echo: .16 });
+    return u - t + (question ? .4 + prise(u + .4, 'souffles', reprise(VERS.length), { v: .11, echo: .16 }) : 0);
   };
   /* un chant de femmes, très loin, comme autour de Þorbjörg la voyante */
-  const choeur = (t, n, { pan = 0 } = {}) => prise(t, 'chants', n, { pan, v: .08, echo: 1.6, sourd: 2600 });
+  const choeur = (t, n, { pan = 0 } = {}) => prise(t, 'chants', n, { pan, v: .074, echo: 1.6, sourd: 2600 });
 
   /* ---- la partition : écrite au fur et à mesure, jamais deux fois la même. Chaque voix rend l'attente avant son prochain tour ---- */
   const depart = c.currentTime + .15, quand = { regle: 0, vent: 0, goutte: depart + 2, oiseau: depart + 1.5, chouette: depart + hasard(9, 20), mot: depart + 3, esprits: depart + 5 };
@@ -267,10 +271,11 @@ function instrument(c, chante = () => {}) {
       const pas = (scene.alt > -2 ? .54 : .66) * (1 + .35 * scene.eclipse) * hasard(.94, 1.08);
       return mot(t, suite.shift(), { pas, v: hasard(.2, .28), octave: Math.random() < .22 ? 2 : 1, reponse: Math.random() < .3 }) + (suite.length ? hasard(1.6, 3) : hasard(5.5, 11));
     },
-    esprits: t => { // un chuchotement, un chant, deux chuchotements, un chant ; entre eux, le puits reprend toute la place
+    esprits: t => { // une scène, puis le puits reprend toute la place
       if (!esprits) return 1; if (!prises) return chargeVoix(c), .5;
-      const n = chapitre++, d = n % 3 === 1 ? choeur(t, (n / 3 | 0) % CHANTS.length, { pan: hasard(-.4, .4) }) : murmure(t, (n - ((n + 1) / 3 | 0)) % VERS.length);
-      tait = t + d; return d + hasard(14, 28);
+      const [vers, chant, avant] = SCENES[chapitre++ % SCENES.length], pan = hasard(-.4, .4), dit = u => murmure(u, vers, chant === 1 || chant === 3), chante = u => choeur(u, chant, { pan });
+      let d = (avant ? chante : dit)(t) + hasard(1.2, 2.2); d += (avant ? dit : chante)(t + d);
+      tait = t + d; return d + hasard(18, 34);
     },
   };
   return {
@@ -332,7 +337,7 @@ window.Sons = {
   runes(oui) { avecRunes = oui; jeu?.runes(oui) },
   nature(oui) { avecNature = oui; jeu?.nature(oui) }, // gouttes, vent et bêtes ; sans elle ni musique, il reste les voix seules
   voix(oui) { avecVoix = oui; jeu?.esprits(oui) }, // chuchotements et chants lointains
-  fichiers: ['voix/souffles.mp3', 'voix/chants.mp3'], prepare: chargeVoix, VERS, CHANTS, REFRAIN, PRISES,
+  fichiers: ['voix/souffles.mp3', 'voix/chants.mp3'], prepare: chargeVoix, VERS, CHANTS, REFRAIN, SCENES, PRISES,
   partition, compose, wav, bande,
   /* à appeler dans le geste, avant de composer : les navigateurs n'ouvrent le son que là */
   salle() { if (!salle) { try { if (navigator.audioSession) navigator.audioSession.type = 'ambient' } catch {} salle = new Contexte() } salle.resume()?.catch?.(() => {}) },

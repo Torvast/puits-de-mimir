@@ -164,13 +164,14 @@ CHUCHOTE = """async () => {
     const c = new O(2, 32000 * 24, 32000); await Sons.prepare(c); const j = Sons.instrument(c); j.sortie.gain.value = 1; j.esprits(oui); const d = f(j), x = (await c.startRendering()).getChannelData(0);
     let haut = 0, fin = 0, somme = 0; for (let i = 0; i < x.length; i++) { const v = Math.abs(x[i]); if (!(v <= haut)) haut = v; if (i < d * 32000) somme += v * v; if (i > (d + 5.5) * 32000 && v > fin) fin = v }
     return { d, haut, fin, db: 10 * Math.log10(somme / d / 32000 + 1e-12) } };
-  const seul = oui => j => { j.scene({ alt: -30, montant: false, ete: 0, cigales: false, eclipse: 0 }); j.musique(false); j.nature(false); j.esprits(oui); j.ecrire(24); return 18 }, bandes = Object.values(Sons.PRISES), lignes = Sons.VERS.flat().length + 1;
-  return { sons: [await joue(true, j => j.murmure(.2, 0)), await joue(true, j => j.murmure(.2, 1)), await joue(true, j => j.choeur(.2, 0))], muet: (await joue(false, j => j.choeur(.2, 0))).haut, seules: (await joue(true, seul(true))).haut, rien: (await joue(false, seul(false))).haut,
-    table: Sons.PRISES.souffles.length === 2 * lignes && Sons.PRISES.chants.length === Sons.CHANTS.length && bandes.every(l => l.every(([a, d], i) => d > .8 && (!i || a > l[i - 1][0] + l[i - 1][1] + .3))),
+  const seul = oui => j => { j.scene({ alt: -30, montant: false, ete: 0, cigales: false, eclipse: 0 }); j.musique(false); j.nature(false); j.esprits(oui); j.ecrire(24); return 18 }, bandes = Object.values(Sons.PRISES), lignes = Sons.VERS.reduce((a, l) => a + l.length + (l.length >> 1), 1);
+  return { sons: [await joue(true, j => j.murmure(.2, 0)), await joue(true, j => j.murmure(.2, 1)), await joue(true, j => j.choeur(.2, 3))], muet: (await joue(false, j => j.choeur(.2, 0))).haut, seules: (await joue(true, seul(true))).haut, rien: (await joue(false, seul(false))).haut,
+    table: Sons.PRISES.souffles.length === lignes && Sons.PRISES.chants.length === Sons.CHANTS.length && bandes.every(l => l.every(([a, d], i) => d > .8 && (!i || a > l[i - 1][0] + l[i - 1][1] + .3))),
     vers: [...Sons.VERS.flat(), Sons.REFRAIN, ...Sons.CHANTS.flat().map(l => l[0])] } }"""
-# les vers tels que les donne Guðni Jónsson (heimskringla.no, pages lues le 27 décembre 2026)
-NORROIS = """Allt veit ek, Óðinn, hvar þú auga falt, í inum mæra Mímisbrunni. Rúnar munt þú finna ok ráðna stafi, mjök stóra stafi, mjök stinna stafi, Ask veit ek standa, heitir Yggdrasill, stendr æ yfir grænn Urðarbrunni.
- Drekkr mjöð Mímir morgun hverjan af veði Valföðrs. Vituð ér enn - eða hvat? Veistu, hvé rísta skal? Veistu, hvé ráða skal? Hljóðs bið ek allar helgar kindir,"""
+# les vers tels que les donne Guðni Jónsson (heimskringla.no, pages lues le 28 décembre 2026) : Völuspá 1, 28, 44, 46, 53, Hávamál 142, 144, Sigrdrífumál 14
+NORROIS = """Hljóðs bið ek allar helgar kindir, | Ein sat hon úti, þá er inn aldni kom yggjungr ása ok í augu leit. Hvers fregnið mik? Hví freistið mín? Allt veit ek, Óðinn, hvar þú auga falt, í inum mæra Mímisbrunni.
+ Drekkr mjöð Mímir morgun hverjan af veði Valföðrs. Vituð ér enn - eða hvat? | fjölð veit ek fræða, fram sé ek lengra um ragna rök römm sigtíva. | hátt blæss Heimdallr, horn er á lofti, mælir Óðinn við Míms höfuð. | er Óðinn ferr við ulf vega,
+ | Rúnar munt þú finna ok ráðna stafi, mjök stóra stafi, mjök stinna stafi, | Veistu, hvé rísta skal? Veistu, hvé ráða skal? | þá mælti Mímis höfuð fróðligt it fyrsta orð ok sagði sanna stafi."""
 
 # une voix de l'appareil jouée à blanc : les navigateurs d'essai n'en ont pas toujours ; __enligne la fait passer pour une voix distante
 VOIX = """(() => { const dit = window.__dit = []; let attente = [];
@@ -253,6 +254,7 @@ with sync_playwright() as p:
         if q.is_visible('#mus'):
             q.click('#snd')
             verifie('son coupé', not any(q.is_visible(b) for b in ('#nat', '#mus', '#run', '#voi')) and q.evaluate("localStorage['puits-son']") == 'non', l)
+        verifie('paroles des voix', q.evaluate("(() => { const s = document.querySelector('#scenes'), t = s.textContent; return s.querySelectorAll('h3').length === 6 && s.querySelectorAll('p').length === 15 && !/undefined|null/.test(t) && [...Sons.VERS.flat(), Sons.REFRAIN].every(v => t.includes(v)) })()"), l)
         # pleines lunes : l'année, les rouges, les mémorables, et le saut vers l'une d'elles
         q.click('#moons')
         verifie('treize pleines lunes en 2026', q.locator('#mrows .row').count() == 13, l)
@@ -826,10 +828,10 @@ with sync_playwright() as p:
     c.close()
     c, q = ouvre('#narbonne-2026-12-24-2300')
     r = q.evaluate(CHUCHOTE); lettres = lambda t: re.sub(r'[^a-zà-öø-ÿ]+', ' ', t.lower()).strip()
-    verifie('voix du puits', all(.01 < x['haut'] < .4 and -56 < x['db'] < -30 and 5 < x['d'] < 19 and x['fin'] < .003 for x in r['sons']), r['sons'])
+    verifie('voix du puits', all(.01 < x['haut'] < .4 and -56 < x['db'] < -30 and 5 < x['d'] < 30 and x['fin'] < .003 for x in r['sons']), r['sons'])
     verifie('voix du puits éteintes', r['muet'] == 0 and r['rien'] < 1e-6, r)
     verifie('voix du puits seules', .01 < r['seules'] < .4, r['seules'])
-    verifie('vers en vieux norrois', r['table'] and len(r['vers']) == 23 and all(lettres(v) in lettres(NORROIS) for v in r['vers']), [v for v in r['vers'] if lettres(v) not in lettres(NORROIS)])
+    verifie('vers en vieux norrois', r['table'] and len(r['vers']) == 36 and all(lettres(v) in lettres(NORROIS) for v in r['vers']), [v for v in r['vers'] if lettres(v) not in lettres(NORROIS)])
     for nom, scene in {'nuit d\'hiver': [-40, 0, False, True], 'nuit d\'été': [-20, .67, False, True], 'aube': [4, .45, False, False], 'midi d\'été': [60, .67, True, True]}.items():
         r = q.evaluate(ECOUTE, scene)
         print(f"  {nom} : de {r['bas']:.0f} à {r['fort']:.0f} dB, crête {r['haut']:.2f}", flush=True)
@@ -984,7 +986,7 @@ with sync_playwright() as p:
         c, q = ouvre(f'?lang={l}#narbonne-2026-12-24-{theme}')
         q.locator('#stele').scroll_into_view_if_needed()
         verifie('la pierre et les noms', q.is_visible('#stele p') and 'Odin' in q.inner_text('#stele p').replace('í', 'i') and 'Torvast' in q.inner_text('.tale small') and 'Claude' in q.inner_text('.tale small') and q.locator('.tale small').count() == 1, l)
-        verifie('le reste replié', q.locator('.tale details').count() == 5 and q.locator('.tale details[open]').count() == 0 and not q.is_visible('[data-t=notes]'), l)
+        verifie('le reste replié', q.locator('.tale details').count() == 6 and q.locator('.tale details[open]').count() == 0 and not q.is_visible('[data-t=notes]'), l)
         q.wait_for_function("document.querySelector('#stele canvas').height !== 150")  # la pierre se dessine à son approche
         verifie('la pierre est gravée', q.evaluate("(() => { const c = document.querySelector('#stele canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let rouge = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 110 && d[i] - d[i + 1] > 60) rouge++; return rouge })()") > 800, l)
         clair = "(() => { const c = document.querySelector('#stele canvas'), d = c.getContext('2d').getImageData(c.width * .3 | 0, c.height * .6 | 0, c.width * .4 | 0, 20).data; let t = 0; for (let i = 0; i < d.length; i += 4) t += d[i]; return t / d.length * 4 })()"
@@ -1062,7 +1064,7 @@ with sync_playwright() as p:
         verifie('prénoms composés', q.evaluate("[motsDe('Jean-Baptiste').length, motsDe('  Anne  Marie ').length, motsDe(\"D'Artagnan\").length, motsDe('12 !').length].join()") == '2,2,1,0' and q.evaluate("['rouge', 'bleu', 'ocre', 'blanc'].every(k => imagePierre(['Anne-Marguerite Bartholoméa Zoé'], k, 3).width === 1080 && imagePierre(['Anne-Marguerite Bartholoméa Zoé', 'Jean-Christophe Maximilien'], k, null).width === 1080)"), l)
         verifie('prénom oublié', q.evaluate("!Object.values(localStorage).join().toLowerCase().includes('micha') && !location.href.toLowerCase().includes('micha')") and q.evaluate("document.querySelector('#graver').scrollWidth <= document.querySelector('#graver').clientWidth"), l)
         q.click('#graver [data-close]')
-        for i in range(5):
+        for i in range(6):
             q.locator('.tale summary').nth(i).click()
         verifie('replis lisibles', q.evaluate("[...document.querySelectorAll('.tale details')].every(d => d.innerText.length > 80 && !/undefined/.test(d.innerText)) && document.documentElement.scrollWidth <= innerWidth"), l)
         c.close()
