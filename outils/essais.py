@@ -200,6 +200,11 @@ OREILLE = """(() => { if (!window.AudioContext) return; const branche = AudioNod
     if (!L.has(this.context)) { const n = this.context.createAnalyser(); n.fftSize = 32768; L.set(this.context, n) } branche.call(this, L.get(this.context)) } return r };
   window.__niveau = () => { let e = 0; for (const [c, n] of L) if (c.state === 'running') { const x = new Float32Array(n.fftSize); n.getFloatTimeDomainData(x); e += x.reduce((s, v) => s + v * v, 0) / x.length } return 10 * Math.log10(e + 1e-20) } })()"""
 
+# un appareil lent : la page apprend d'un seul coup que l'eau est sortie de l'écran, puis revenue
+LENT = """{ const Vrai = IntersectionObserver;
+  window.IntersectionObserver = class extends Vrai { constructor(f, o) { super(f, o); this.suite = f }
+    observe(e) { super.observe(e); if (e.id === 'stage') window.__lent = () => this.suite([{ isIntersecting: false }, { isIntersecting: true }], this) } } }"""
+
 with sync_playwright() as p:
     options = {'args': ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=document-user-activation-required']} if MOTEUR == 'chromium' else {}
     if os.environ.get('CHROME'):
@@ -210,6 +215,7 @@ with sync_playwright() as p:
     def ouvre(suite='', largeur=360, hauteur=780, **k):
         c = nav.new_context(viewport={'width': largeur, 'height': hauteur}, service_workers='block', timezone_id='Europe/Paris', accept_downloads=True, **k)
         c.add_init_script(VOIX)
+        c.add_init_script(LENT)
         c.add_init_script("addEventListener('securitypolicyviolation', e => (window.__refus ||= []).push(e.violatedDirective + ' ' + (e.blockedURI || e.sourceFile)))")
         q = c.new_page()
         q.on('pageerror', lambda e: verifie('erreur de la page', False, f'{suite} {e} {(e.stack or "")[:300]}'))
@@ -948,7 +954,10 @@ with sync_playwright() as p:
     verifie("l'étoile seule", q.get_attribute('#soleilb', 'aria-pressed') == 'false' and q.evaluate(zoom) > 8)
     q.locator('#bacts .go').click()
     q.wait_for_function(f'{zoom} === 1', timeout=20000)
+    q.evaluate('__lent()')
     q.click('#loupeb')
+    q.wait_for_timeout(1000)
+    verifie("l'eau bouge encore après un retour à l'écran sur un appareil lent", q.evaluate(zoom) > 1, q.evaluate(zoom))
     q.wait_for_function(f'{zoom} > 8', timeout=20000)
     q.click('#water', position={'x': 180, 'y': 170})
     q.wait_for_function(f'{zoom} === 1', timeout=20000)
@@ -1230,7 +1239,7 @@ with sync_playwright() as p:
     Muet.coupe, Muet.neuve, Muet.renomme = False, False, True
     Muet.vus = []
     q.goto(puits)
-    # le navigateur vérifie sw.js quand il veut, parfois tard sous charge : on le lui demande
+    # le navigateur relit sw.js quand il veut, dans Chromium parfois bien plus tard : l'essai le lui demande. La page, elle, est toujours à jour
     attends(q, "navigator.serviceWorker.getRegistration().then(r => r.update()).catch(() => 0).then(() => caches.keys()).then(l => l.filter(k => k.startsWith('puits-')).join() === 'puits-suivante')")
     # les voix du puits ne font pas partie de l'installation : la page les demande quand le son s'éveille, parfois pour la première fois ici
     noms, lus = q.evaluate('caches.keys()'), [u for u in Muet.vus if '?v=' in u and not u.startswith('/voix/')]
