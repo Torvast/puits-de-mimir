@@ -4,6 +4,12 @@ Le dernier chiffre monte pour une correction ou un ajout de texte, celui du mili
 
 *The last digit goes up for a fix or added text, the middle one for something new. Version 1.0 will come after successful tests on real phones and with a screen reader. / La última cifra sube con una corrección o un texto añadido, la del medio con una novedad. La versión 1.0 llegará tras pruebas logradas en teléfonos de verdad y con un lector de pantalla.*
 
+## 0.9.8 · 2026-12-28
+
+- **Français** : pendant la promenade guidée, le puits s'adapte à l'écran ; sur un ordinateur ou un téléphone couché, il prend toute la hauteur et le texte se lit à côté. « Donne une date au puits » a rejoint le zodiaque : un seul formulaire pour l'étoile de l'année, les signes et le prénom, et la lecture du ciel nomme aussi l'étoile. « Partager en image » et « Deux ciels côte à côte » ont leur icône.
+- **English**: during the guided walk, the well adapts to the screen; on a computer or a phone held sideways, it fills the whole height and the text sits beside it. “Give the well a date” has joined the zodiac: a single form for the star of the year, the signs and the first name, and the reading of the sky also names the star. “Share as an image” and “Two skies side by side” have their icons.
+- **Español**: durante el paseo guiado, el pozo se adapta a la pantalla; en un ordenador o un teléfono en horizontal, ocupa toda la altura y el texto se lee al lado. «Dale una fecha al pozo» se ha unido al zodiaco: un solo formulario para la estrella del año, los signos y el nombre, y la lectura del cielo nombra también la estrella. «Compartir como imagen» y «Dos cielos, lado a lado» tienen su icono.
+
 ## 0.9.7 · 2026-12-28
 
 - **Français** : sur un appareil lent, l'eau ne reste plus figée après un retour à l'écran.
