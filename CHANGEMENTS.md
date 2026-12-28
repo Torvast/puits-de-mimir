@@ -4,6 +4,12 @@ Le dernier chiffre monte pour une correction ou un ajout de texte, celui du mili
 
 *The last digit goes up for a fix or added text, the middle one for something new. Version 1.0 will come after successful tests on real phones and with a screen reader. / La última cifra sube con una corrección o un texto añadido, la del medio con una novedad. La versión 1.0 llegará tras pruebas logradas en teléfonos de verdad y con un lector de pantalla.*
 
+## 0.9.5 · 2026-12-28
+
+- **Français** : l'accueil s'allège. « Vrai ou conte ? » se joue maintenant depuis « La Lune et nous », et « Donne une date au puits » se déplie quand on en a besoin. Rien n'a disparu.
+- **English**: a lighter home page. "Truth or tale?" is now played from "The Moon and us", and "Give the well a date" unfolds when you need it. Nothing is gone.
+- **Español**: una portada más ligera. «¿Verdad o cuento?» se juega ahora desde «La Luna y nosotros», y «Dale una fecha al pozo» se despliega cuando hace falta. No ha desaparecido nada.
+
 ## 0.9.4 · 2026-12-28
 
 - **Français** : l'accueil est rangé en deux familles, « À découvrir » et « À garder, à offrir ». « Comment marche le puits » commence enfin par les gestes à connaître, avant les explications d'astronomie. Rien n'a disparu.

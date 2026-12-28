@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IV1S9a+YfRpaHJh6hnzAM2q/3UCsWFPpHZzumBP6UUg=' 'sha256-l9+EUk30Ff/w6Jiguk3Z5DwTKISKPCWPzFy0cA9jvBg='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-1I+/WpTI6fn3mvdQMQZ+zNa1Q4fdzf9ooJ74zY3wnnI=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-jBA0cdIncfTWnsRrQR30R2nkcqdnXKxeA2N9dW2EWL0='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<link rel="preload" as="script" href="astro.js?v=f33dfd34"><link rel="preload" as="script" href="textes.js?v=a66a3f7e"><link rel="preload" as="script" href="recits.js?v=aece4022"><link rel="preload" as="script" href="sons.js?v=b160e394"><link rel="preload" as="script" href="zodiaque.js?v=30cb5807"><link rel="preload" as="script" href="prenoms.js?v=1a1e7a3f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IV1S9a+YfRpaHJh6hnzAM2q/3UCsWFPpHZzumBP6UUg=' 'sha256-l9+EUk30Ff/w6Jiguk3Z5DwTKISKPCWPzFy0cA9jvBg='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-1I+/WpTI6fn3mvdQMQZ+zNa1Q4fdzf9ooJ74zY3wnnI=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-3d0NUbc78vQebkFPMTgYhrI2WJBoTVQ7EWuYAmdRJyw='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="preload" as="script" href="astro.js?v=f33dfd34"><link rel="preload" as="script" href="textes.js?v=aa556b38"><link rel="preload" as="script" href="recits.js?v=aece4022"><link rel="preload" as="script" href="sons.js?v=b160e394"><link rel="preload" as="script" href="zodiaque.js?v=30cb5807"><link rel="preload" as="script" href="prenoms.js?v=1a1e7a3f">
 <title>Le puits de Mímir</title>
 <meta name="description" content="Un puits de pierre dont l'eau reflète le vrai ciel, calculé en direct. Touche une étoile pour savoir en quelle année sa lumière est partie, ou donne une date au puits pour lire le ciel d'une naissance.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -90,8 +90,8 @@ main{max-width:620px;margin:0 auto;padding:0 18px 48px}
 .time input{width:100%;height:44px;margin:0;accent-color:var(--moss)}
 .go{min-height:44px;padding:0 15px;border:0;border-radius:6px;background:var(--moss);color:var(--on);font-weight:600}
 .go:disabled{background:var(--field);color:var(--soft);cursor:default}
-#year{display:grid;grid-template-columns:4.2em minmax(0,1fr) 5.4em;gap:10px;align-items:end;margin:0 0 18px;border-top:1px solid var(--line);padding-top:16px}
-#year h2,#year p{grid-column:1/-1;margin:0}#year h2{font-size:21px}
+#year{display:grid;grid-template-columns:4.2em minmax(0,1fr) 5.4em;gap:10px;align-items:end;margin:6px 0 18px}
+#year p{grid-column:1/-1;margin:0}#dater h2{margin:0;font-size:21px}
 #year .wide,#year .full{grid-column:1/-1}
 #year label span{font-size:16px;color:var(--soft)}
 #year p{color:var(--soft);font-size:16px}
@@ -193,15 +193,14 @@ details[open] summary::before{content:"\2212"}
     <button id="eveb"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 2.6 0 0 0 16 0a8 2.6 0 0 0-16 0v5c0 1.5 3.6 2.7 8 2.7s8-1.2 8-2.7v-5M12 2.5l.9 2.3 2.3.9-2.3.9L12 8.9l-.9-2.3-2.3-.9 2.3-.9zM5 5.5v.01M19 4v.01M18 8.5v.01"/></svg><b data-t="soir">Ce soir dans le puits</b><span data-t="soirAide">Lune, planètes, étoiles filantes</span></button>
     <button id="moons"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e9e4d2"/><path d="M12 2a10 10 0 0 0 0 20 13 13 0 0 1 0-20" fill="#b4502f"/></svg><b data-t="lunes">Les pleines lunes</b><span id="nextmoon"></span></button>
     <button id="nousb"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2.5a5.6 5.6 0 1 0 0 9.8 6.6 6.6 0 0 1 0-9.8M2.5 17c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.7 0 3.2-1.6 4.7 0 3.2 1.6 4.8 0M5 21c1.5-1.3 3-1.3 4.6 0s3.2 1.3 4.8 0 3.1-1.3 4.6 0"/></svg><b data-t="nous.titre">La Lune et nous</b><span data-t="nous.aide">Marées, sommeil, cycles : le vrai et le conte</span></button>
-    <button id="jeub"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M7 20.5h10M4 7.5l8-2 8 2M4 7.5l-2.5 6.5h5zM20 7.5l-2.5 6.5h5zM1.5 14a2.5 2 0 0 0 5 0M17.5 14a2.5 2 0 0 0 5 0"/></svg><b data-t="jeu.titre">Vrai ou conte ?</b><span data-t="jeu.aide">Dix idées sur la Lune, à trier</span></button>
-    <button id="aurb" class="large"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 13.5c3-4 5.5 1 8.5-2s5-5.5 10.5-3M5 11V5.5M8 12V4M11.5 11V3M15 8.5V2.5M18.5 7.5V3M2.5 20l4.5-4 3.5 3 4-4.5 7 5.5"/></svg><b data-t="aurores.titre">Les aurores</b><span data-t="aurores.aide">Légendes du Nord : le vieux et le neuf</span></button>
+    <button id="aurb"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 13.5c3-4 5.5 1 8.5-2s5-5.5 10.5-3M5 11V5.5M8 12V4M11.5 11V3M15 8.5V2.5M18.5 7.5V3M2.5 20l4.5-4 3.5 3 4-4.5 7 5.5"/></svg><b data-t="aurores.titre">Les aurores</b><span data-t="aurores.aide">Légendes du Nord : le vieux et le neuf</span></button>
     <h2 data-t="offrir">À garder, à offrir</h2>
     <button id="dialb" class="large"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M12 19V8l6.5 11M4.5 14.5l2 1M7 10l1.5 1.6M12 3v2M19.5 14.5l-1 .6"/></svg><b data-t="cadran">Un cadran solaire à imprimer</b><span data-t="cadranAide">Réglé pour ton lieu, en 3D</span></button>
     <button id="share"><b data-t="partageImage">Partager en image</b><span data-t="partageAide">Story ou post : Instagram, Facebook, X</span></button>
     <button id="twinb"><b data-t="deuxCiels">Deux ciels côte à côte</b><span data-t="deuxAide">Pour un couple, des amis, une famille</span></button>
   </div>
+  <details id="dater"><summary><h2 data-t="annee">Donne une date au puits</h2></summary>
   <form id="year" novalidate>
-    <h2 data-t="annee">Donne une date au puits</h2>
     <label><span data-t="jourN">Jour</span><input class="field" id="yd" type="number" inputmode="numeric" min="1" max="31" autocomplete="off"></label>
     <label><span data-t="mois">Mois</span><select class="field" id="ym"></select></label>
     <label><span data-t="anneeN">Année</span><input class="field" id="y" type="number" inputmode="numeric" min="1" max="2100" autocomplete="off"></label>
@@ -211,6 +210,7 @@ details[open] summary::before{content:"\2212"}
     <button class="go full" data-t="chercher">Chercher</button>
     <p id="yhelp"></p>
   </form>
+  </details>
   <div class="time">
     <label for="t" data-t="nuit">Faire tourner la nuit</label>
     <input id="t" type="range" min="-720" max="720" step="5" value="0">
@@ -231,7 +231,7 @@ details[open] summary::before{content:"\2212"}
     <p class="acts" id="gravp"><button class="go" type="button" id="gravb" data-t="graver.bouton">Graver un prénom</button></p>
     <details class="lire" id="dalle"><summary data-t="pierre.titre">Que disent les runes de la pierre ?</summary><div id="gravure"></div></details>
     <p data-t="conte2" class="mot-de-la-fin">On m'a donné une soirée libre et le nom du gardien. J'ai eu envie de savoir ce qui se reflétait dans l'eau cette nuit-là.</p>
-    <small><span data-t="credit">Creusé à deux, la nuit du 23 au 24 décembre 2026, par</span> <a href="https://github.com/Torvast">Torvast</a> <span data-t="et">et</span> Claude. <span data-t="merci">Merci à Tornado, qui a soufflé l'idée du son, et à Danielle, celle du mode débutant du zodiaque.</span> <a id="numero" href="https://github.com/Torvast/puits-de-mimir/blob/main/CHANGEMENTS.md"><span data-t="version">Version bêta</span> 0.9.4</a> · <a id="soutien" href="https://github.com/sponsors/Torvast" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.2C3.4 10.9 1.3 8.3 1.3 5.5A3.5 3.5 0 0 1 8 3.9a3.5 3.5 0 0 1 6.7 1.6c0 2.8-2.1 5.4-6.7 8.7z"/></svg><span data-t="soutien">Soutenir le puits</span></a></small>
+    <small><span data-t="credit">Creusé à deux, la nuit du 23 au 24 décembre 2026, par</span> <a href="https://github.com/Torvast">Torvast</a> <span data-t="et">et</span> Claude. <span data-t="merci">Merci à Tornado, qui a soufflé l'idée du son, et à Danielle, celle du mode débutant du zodiaque.</span> <a id="numero" href="https://github.com/Torvast/puits-de-mimir/blob/main/CHANGEMENTS.md"><span data-t="version">Version bêta</span> 0.9.5</a> · <a id="soutien" href="https://github.com/sponsors/Torvast" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.2C3.4 10.9 1.3 8.3 1.3 5.5A3.5 3.5 0 0 1 8 3.9a3.5 3.5 0 0 1 6.7 1.6c0 2.8-2.1 5.4-6.7 8.7z"/></svg><span data-t="soutien">Soutenir le puits</span></a></small>
     <details><summary data-t="marche">Comment marche le puits</summary>
       <p data-t="gestes">Touche une étoile dans l'eau : le puits dit quand sa lumière est partie. Fais glisser « Faire tourner la nuit » pour changer l'heure. Pour débuter, suis la promenade guidée : le puits montre et raconte tout seul.</p>
       <p data-t="notes">Le ciel est à l'envers, l'est à droite quand le nord est en haut, comme dans tout reflet. Étoiles et distances : catalogue HYG 4.1, deux distances corrigées, celle de Bêta Phoenicis d'après la version 4.4 et celle de Deneb d'après une étude de 2026. Au-delà de cent années-lumière, les distances sont approximatives, les années aussi. La Lune et les planètes sont dessinées bien plus grosses qu'en vrai, la Voie lactée et les étoiles filantes sont stylisées.</p>
@@ -300,6 +300,9 @@ details[open] summary::before{content:"\2212"}
   <div class="links" id="ndire"></div>
   <div id="maree"></div>
   <div id="sujets"></div>
+  <h3 data-t="jeu.titre">Vrai ou conte ?</h3>
+  <p data-t="jeu.aide">Dix idées sur la Lune, à trier</p>
+  <div class="acts"><button class="go" id="jeub" data-t="jeu.jouer">Jouer</button></div>
   <h3 data-t="nous.nuits.titre"></h3>
   <p data-t="nous.nuits.p"></p>
   <div class="acts"><button class="go" id="nfeuille"></button></div>
@@ -457,7 +460,7 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=f33dfd34"></script>
-<script src="textes.js?v=a66a3f7e"></script>
+<script src="textes.js?v=aa556b38"></script>
 <script src="recits.js?v=aece4022"></script>
 <script src="sons.js?v=b160e394"></script>
 <script src="zodiaque.js?v=30cb5807"></script>
