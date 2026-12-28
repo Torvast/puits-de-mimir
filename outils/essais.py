@@ -986,6 +986,7 @@ with sync_playwright() as p:
         c, q = ouvre(f'?lang={l}#narbonne-2026-12-24-{theme}')
         q.locator('#stele').scroll_into_view_if_needed()
         verifie('la pierre et les noms', q.is_visible('#stele p') and 'Odin' in q.inner_text('#stele p').replace('í', 'i') and 'Torvast' in q.inner_text('.tale small') and 'Claude' in q.inner_text('.tale small') and q.locator('.tale small').count() == 1, l)
+        verifie('numéro de version', q.is_visible('#numero') and re.fullmatch({'fr': r'Version bêta', 'en': r'Beta version', 'es': r'Versión beta'}[l] + r' \d+\.\d+\.\d+', q.inner_text('#numero')) and q.evaluate("decodeURIComponent(lettre('idee')).includes(document.querySelector('#numero').textContent)"), l)
         verifie('le reste replié', q.locator('.tale details').count() == 6 and q.locator('.tale details[open]').count() == 0 and not q.is_visible('[data-t=notes]'), l)
         q.wait_for_function("document.querySelector('#stele canvas').height !== 150")  # la pierre se dessine à son approche
         verifie('la pierre est gravée', q.evaluate("(() => { const c = document.querySelector('#stele canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let rouge = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 110 && d[i] - d[i + 1] > 60) rouge++; return rouge })()") > 800, l)

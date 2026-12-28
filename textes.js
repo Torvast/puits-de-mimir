@@ -3,7 +3,7 @@ const TEXTES = (() => {
   const lunePhase = { fr: ['pleine ou presque', 'croissante', 'décroissante'], en: ['full or nearly', 'waxing', 'waning'], es: ['llena o casi', 'creciente', 'menguante'] };
   return {
     fr: {
-      titre: 'Le puits de Mímir', locale: 'fr-FR', credit: 'Creusé à deux, la nuit du 23 au 24 décembre 2026, par', et: 'et', merci: "Merci à Tornado, qui a soufflé l'idée du son, et à Danielle, celle du mode débutant du zodiaque.",
+      titre: 'Le puits de Mímir', locale: 'fr-FR', version: 'Version bêta', credit: 'Creusé à deux, la nuit du 23 au 24 décembre 2026, par', et: 'et', merci: "Merci à Tornado, qui a soufflé l'idée du son, et à Danielle, celle du mode débutant du zodiaque.",
       description: "Un puits de pierre dont l'eau reflète le vrai ciel, calculé en direct.",
       eau: "L'eau du puits, où se reflète le ciel. Touche-la pour faire des ondes et nommer une étoile.",
       eauVoit: l => `On y voit : ${l}.`,
@@ -282,7 +282,7 @@ const TEXTES = (() => {
       carteAnnee: (a, loin, ancien) => ancien ? 'Sa lumière est partie avant notre ère' : `Sa lumière est partie ${loin ? 'vers' : 'en'} ${a}`, carteArrive: "et n'arrive que maintenant.", carteDans: c => `Constellation : ${c}`
     },
     en: {
-      titre: "Mímir's well", locale: 'en-GB', credit: 'Dug together on the night of 23–24 December 2026 by', et: 'and', merci: "Thanks to Tornado, who suggested the sound, and to Danielle, who suggested the zodiac's beginner mode.",
+      titre: "Mímir's well", locale: 'en-GB', version: 'Beta version', credit: 'Dug together on the night of 23–24 December 2026 by', et: 'and', merci: "Thanks to Tornado, who suggested the sound, and to Danielle, who suggested the zodiac's beginner mode.",
       description: 'A stone well whose water reflects the real sky, computed live.',
       eau: 'The water of the well, reflecting the sky. Touch it to make ripples and name a star.',
       eauVoit: l => `In it you can see: ${l}.`,
@@ -561,7 +561,7 @@ const TEXTES = (() => {
       carteAnnee: (a, loin, ancien) => ancien ? 'Its light left before the Common Era' : `Its light left ${loin ? 'around' : 'in'} ${a}`, carteArrive: 'and is only arriving now.', carteDans: c => `Constellation: ${c}`
     },
     es: {
-      titre: 'El pozo de Mímir', locale: 'es-ES', credit: 'Excavado entre dos, la noche del 23 al 24 de diciembre de 2026, por', et: 'y', merci: 'Gracias a Tornado, que sugirió el sonido, y a Danielle, que sugirió el modo principiante del zodiaco.',
+      titre: 'El pozo de Mímir', locale: 'es-ES', version: 'Versión beta', credit: 'Excavado entre dos, la noche del 23 al 24 de diciembre de 2026, por', et: 'y', merci: 'Gracias a Tornado, que sugirió el sonido, y a Danielle, que sugirió el modo principiante del zodiaco.',
       description: 'Un pozo de piedra cuya agua refleja el cielo real, calculado en directo.',
       eau: 'El agua del pozo, donde se refleja el cielo. Tócala para hacer ondas y nombrar una estrella.',
       eauVoit: l => `En ella se ve: ${l}.`,

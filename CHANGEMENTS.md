@@ -1,0 +1,13 @@
+# Ce qui a changé · What changed · Qué ha cambiado
+
+Le dernier chiffre monte pour une correction ou un ajout de texte, celui du milieu pour une nouveauté. La version 1.0 viendra après des essais réussis sur de vrais téléphones et avec un lecteur d'écran.
+
+*The last digit goes up for a fix or added text, the middle one for something new. Version 1.0 will come after successful tests on real phones and with a screen reader. / La última cifra sube con una corrección o un texto añadido, la del medio con una novedad. La versión 1.0 llegará tras pruebas logradas en teléfonos de verdad y con un lector de pantalla.*
+
+## 0.9.0 · 2026-12-28
+
+- **Français** : premier numéro de version, affiché en bas de page. Les voix du puits jouent six petites scènes en vieux norrois, avec leur texte et leur traduction. Musique et voix s'éveillent ensemble ; chacune a son bouton.
+- **English**: first version number, shown at the foot of the page. The voices of the well play six short scenes in Old Norse, with their text and translation. Music and voices wake together; each has its own button.
+- **Español**: primer número de versión, visible al pie de la página. Las voces del pozo representan seis pequeñas escenas en nórdico antiguo, con su texto y su traducción. La música y las voces despiertan juntas; cada una tiene su botón.
+
+Du 24 au 28 décembre 2026, le puits a grandi sans numéro : une alpha, puis une bêta. Tout est dans l'[historique](https://github.com/Torvast/puits-de-mimir/commits/main).

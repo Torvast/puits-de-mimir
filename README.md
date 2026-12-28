@@ -136,6 +136,7 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `outils/verifier-sons.py` : joue l'ambiance hors ligne et mesure ses niveaux
 - `outils/verifier-prenoms.mjs` : relit le dictionnaire, les histoires, les traductions et les données
 - `outils/verifier-relief.mjs` : vérifie que les prénoms et les cadrans en 3D donnent des pièces fermées
+- `CHANGEMENTS.md` : ce que chaque version apporte ; le premier numéro est celui du bas de page
 - `outils/versions.mjs` : déduit du contenu des fichiers leurs numéros `?v=`, le nom du cache et la politique de sécurité de la page
 - `outils/verifier-cadran.cjs` : lit l'heure sur l'ombre des cadrans, au sol et au mur
 - `outils/essais.py` : ouvre la page dans les moteurs de Chrome, Firefox et Safari ; GitHub le relance à chaque modification
@@ -164,7 +165,7 @@ Aucun robot n'écrit le sens ou l'histoire d'un prénom : il faut des sources et
 
 Pour aider, tout est dans [CONTRIBUTING.md](CONTRIBUTING.md). Il manque un prénom ? [Propose-le](https://github.com/Torvast/puits-de-mimir/issues/new?template=prenom.yml). Une ville hors de France ? [Propose-la](https://github.com/Torvast/puits-de-mimir/issues/new?template=lieu.yml). Pas de compte GitHub ? Une adresse mail a été ajoutée en bas de la page (« Proposer un prénom, un lieu, une idée ») : le message s'y ouvre déjà préparé.
 
-Après une modification de la page ou d'un de ses fichiers, lancer `node outils/versions.mjs --ecrire`. Il refait les numéros `?v=`, le nom du cache et la politique de sécurité : personne n'a plus à y penser, et la mise en ligne s'arrête s'ils sont en retard.
+Après une modification de la page ou d'un de ses fichiers, lancer `node outils/versions.mjs --ecrire`. Si le puits change, ajouter d'abord une version en tête de [CHANGEMENTS.md](CHANGEMENTS.md). L'outil recopie son numéro en bas de page et refait les numéros `?v=`, le nom du cache et la politique de sécurité : personne n'a plus à y penser, et la mise en ligne s'arrête s'ils sont en retard.
 
 ## Vie privée
 
