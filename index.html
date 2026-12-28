@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IV1S9a+YfRpaHJh6hnzAM2q/3UCsWFPpHZzumBP6UUg=' 'sha256-ehtoCTKF9YWmM27+7aXxtWQR2imups+dtIVTriaCi70='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-1I+/WpTI6fn3mvdQMQZ+zNa1Q4fdzf9ooJ74zY3wnnI=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-3d0NUbc78vQebkFPMTgYhrI2WJBoTVQ7EWuYAmdRJyw='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IV1S9a+YfRpaHJh6hnzAM2q/3UCsWFPpHZzumBP6UUg=' 'sha256-FpKXUGZ5AlKvab1ssaolFHzNJqUl9TmfX40zlM5Mwcg='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-1I+/WpTI6fn3mvdQMQZ+zNa1Q4fdzf9ooJ74zY3wnnI=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-3d0NUbc78vQebkFPMTgYhrI2WJBoTVQ7EWuYAmdRJyw='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preload" as="script" href="astro.js?v=f33dfd34"><link rel="preload" as="script" href="textes.js?v=bb471a17"><link rel="preload" as="script" href="recits.js?v=aece4022"><link rel="preload" as="script" href="sons.js?v=b160e394"><link rel="preload" as="script" href="zodiaque.js?v=30cb5807"><link rel="preload" as="script" href="prenoms.js?v=1a1e7a3f">
 <title>Le puits de Mímir</title>
 <meta name="description" content="Un puits de pierre dont l'eau reflète le vrai ciel, calculé en direct. Touche une étoile pour savoir en quelle année sa lumière est partie, ou donne une date au puits pour lire le ciel d'une naissance.">
@@ -2813,7 +2813,7 @@ $('shut').addEventListener('click',()=>$('card').close());
 $('card').addEventListener('click',e=>{if(e.target===$('card'))$('card').close()});
 
 /* ---------- hors-ligne : seulement sur le site publié ou en local ---------- */
-if('serviceWorker' in navigator&&/(^localhost|\.github\.io)$/.test(location.hostname)){ const service=navigator.serviceWorker, repris=new Set; service.register('sw.js').then(r=>r.update()).catch(()=>{}); /* update : sans lui, le navigateur ne redemande pas toujours sw.js au retour d'un visiteur, et la copie hors ligne reste ancienne */
+if('serviceWorker' in navigator&&/(^localhost|\.github\.io)$/.test(location.hostname)){ const service=navigator.serviceWorker, repris=new Set; service.register('sw.js').catch(()=>{});
   /* à la première visite, les voix ou une liste arrivent parfois avant que le service hors ligne soit prêt : il ne les a pas vues passer, et ne les gardait pas.
      On les lui redemande une fois ; elles sortent de la mémoire du navigateur, sans repasser par le réseau */
   const reprend=()=>{if(service.controller)for(const e of performance.getEntriesByType('resource'))if(!e.workerStart&&!repris.has(e.name)&&/\/(voix\/[\w-]+\.mp3|communes\.txt|prenoms-france\.txt)(\?|$)/.test(e.name)){repris.add(e.name);fetch(e.name,{cache:'force-cache'}).catch(()=>{})}};
