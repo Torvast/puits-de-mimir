@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IV1S9a+YfRpaHJh6hnzAM2q/3UCsWFPpHZzumBP6UUg=' 'sha256-l9+EUk30Ff/w6Jiguk3Z5DwTKISKPCWPzFy0cA9jvBg='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-1I+/WpTI6fn3mvdQMQZ+zNa1Q4fdzf9ooJ74zY3wnnI=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-3d0NUbc78vQebkFPMTgYhrI2WJBoTVQ7EWuYAmdRJyw='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<link rel="preload" as="script" href="astro.js?v=f33dfd34"><link rel="preload" as="script" href="textes.js?v=aa556b38"><link rel="preload" as="script" href="recits.js?v=aece4022"><link rel="preload" as="script" href="sons.js?v=b160e394"><link rel="preload" as="script" href="zodiaque.js?v=30cb5807"><link rel="preload" as="script" href="prenoms.js?v=1a1e7a3f">
+<link rel="preload" as="script" href="astro.js?v=f33dfd34"><link rel="preload" as="script" href="textes.js?v=bb471a17"><link rel="preload" as="script" href="recits.js?v=aece4022"><link rel="preload" as="script" href="sons.js?v=b160e394"><link rel="preload" as="script" href="zodiaque.js?v=30cb5807"><link rel="preload" as="script" href="prenoms.js?v=1a1e7a3f">
 <title>Le puits de Mímir</title>
 <meta name="description" content="Un puits de pierre dont l'eau reflète le vrai ciel, calculé en direct. Touche une étoile pour savoir en quelle année sa lumière est partie, ou donne une date au puits pour lire le ciel d'une naissance.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -231,12 +231,13 @@ details[open] summary::before{content:"\2212"}
     <p class="acts" id="gravp"><button class="go" type="button" id="gravb" data-t="graver.bouton">Graver un prénom</button></p>
     <details class="lire" id="dalle"><summary data-t="pierre.titre">Que disent les runes de la pierre ?</summary><div id="gravure"></div></details>
     <p data-t="conte2" class="mot-de-la-fin">On m'a donné une soirée libre et le nom du gardien. J'ai eu envie de savoir ce qui se reflétait dans l'eau cette nuit-là.</p>
-    <small><span data-t="credit">Creusé à deux, la nuit du 23 au 24 décembre 2026, par</span> <a href="https://github.com/Torvast">Torvast</a> <span data-t="et">et</span> Claude. <span data-t="merci">Merci à Tornado, qui a soufflé l'idée du son, et à Danielle, celle du mode débutant du zodiaque.</span> <a id="numero" href="https://github.com/Torvast/puits-de-mimir/blob/main/CHANGEMENTS.md"><span data-t="version">Version bêta</span> 0.9.5</a> · <a id="soutien" href="https://github.com/sponsors/Torvast" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.2C3.4 10.9 1.3 8.3 1.3 5.5A3.5 3.5 0 0 1 8 3.9a3.5 3.5 0 0 1 6.7 1.6c0 2.8-2.1 5.4-6.7 8.7z"/></svg><span data-t="soutien">Soutenir le puits</span></a></small>
+    <small><span data-t="credit">Creusé à deux, la nuit du 23 au 24 décembre 2026, par</span> <a href="https://github.com/Torvast">Torvast</a> <span data-t="et">et</span> Claude. <span data-t="merci">Merci à Tornado, qui a soufflé l'idée du son, et à Danielle, celle du mode débutant du zodiaque.</span> <a id="numero" href="https://github.com/Torvast/puits-de-mimir/blob/main/CHANGEMENTS.md"><span data-t="version">Version bêta</span> 0.9.6</a> · <a id="soutien" href="https://github.com/sponsors/Torvast" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.2C3.4 10.9 1.3 8.3 1.3 5.5A3.5 3.5 0 0 1 8 3.9a3.5 3.5 0 0 1 6.7 1.6c0 2.8-2.1 5.4-6.7 8.7z"/></svg><span data-t="soutien">Soutenir le puits</span></a></small>
     <details><summary data-t="marche">Comment marche le puits</summary>
       <p data-t="gestes">Touche une étoile dans l'eau : le puits dit quand sa lumière est partie. Fais glisser « Faire tourner la nuit » pour changer l'heure. Pour débuter, suis la promenade guidée : le puits montre et raconte tout seul.</p>
       <p data-t="notes">Le ciel est à l'envers, l'est à droite quand le nord est en haut, comme dans tout reflet. Étoiles et distances : catalogue HYG 4.1, deux distances corrigées, celle de Bêta Phoenicis d'après la version 4.4 et celle de Deneb d'après une étude de 2026. Au-delà de cent années-lumière, les distances sont approximatives, les années aussi. La Lune et les planètes sont dessinées bien plus grosses qu'en vrai, la Voie lactée et les étoiles filantes sont stylisées.</p>
       <p data-t="notesPres">De près, pendant la promenade, la Lune et les planètes sont des photos de la NASA, inversées elles aussi ; seule la Lune montre sa phase du moment. Les étoiles, elles, sont dessinées d'après leur couleur. « Face au Soleil » met l'étoile et le Soleil à la même échelle ; pour les géantes lointaines, les mesures sont encore très incertaines.</p>
       <p data-t="notesSon">Le son est calculé par la page, comme le ciel : aucun enregistrement, sauf les voix. Il suit l'heure et la saison du puits. Huit runes différentes, huit notes : la mélodie joue les trois mots gravés. Les étoiles rouges sonnent grave, les bleues aigu. Sur un téléphone, le mode silencieux peut le couper.</p>
+      <p data-t="notesEcoute">« Écouter » fait lire les textes par une voix de ton appareil, sans rien envoyer ailleurs. Si aucune voix n'y est installée dans ta langue, ce bouton n'apparaît pas.</p>
       <p data-t="horsLigne">Une fois ouverte, la page fonctionne aussi sans réseau. Ajoute-la à ton écran d'accueil pour l'emporter là où le ciel est noir.</p>
     </details>
     <details id="ecrire"><summary data-t="manque">Proposer un prénom, un lieu, une idée</summary>
@@ -460,7 +461,7 @@ details[open] summary::before{content:"\2212"}
 </dialog>
 
 <script src="astro.js?v=f33dfd34"></script>
-<script src="textes.js?v=aa556b38"></script>
+<script src="textes.js?v=bb471a17"></script>
 <script src="recits.js?v=aece4022"></script>
 <script src="sons.js?v=b160e394"></script>
 <script src="zodiaque.js?v=30cb5807"></script>

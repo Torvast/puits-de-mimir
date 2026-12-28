@@ -194,8 +194,14 @@ QUESTIONS = """() => { const X = TEXTES[document.documentElement.lang], Q = X.ec
   }
   return faux }"""
 
+# une oreille au bout du son vivant : ce qui part vraiment vers la carte son, en décibels, et combien de moteurs jouent
+OREILLE = """(() => { if (!window.AudioContext) return; const branche = AudioNode.prototype.connect, L = new Map(); window.__moteurs = () => [...L.keys()].map(c => c.state);
+  AudioNode.prototype.connect = function (vers, ...a) { const r = branche.call(this, vers, ...a); if (vers instanceof AudioDestinationNode && !(this.context instanceof OfflineAudioContext)) {
+    if (!L.has(this.context)) { const n = this.context.createAnalyser(); n.fftSize = 32768; L.set(this.context, n) } branche.call(this, L.get(this.context)) } return r };
+  window.__niveau = () => { let e = 0; for (const [c, n] of L) if (c.state === 'running') { const x = new Float32Array(n.fftSize); n.getFloatTimeDomainData(x); e += x.reduce((s, v) => s + v * v, 0) / x.length } return 10 * Math.log10(e + 1e-20) } })()"""
+
 with sync_playwright() as p:
-    options = {'args': ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']} if MOTEUR == 'chromium' else {}
+    options = {'args': ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=document-user-activation-required']} if MOTEUR == 'chromium' else {}
     if os.environ.get('CHROME'):
         options['executable_path'] = os.environ['CHROME']
     nav = getattr(p, MOTEUR).launch(**options)
@@ -1129,6 +1135,42 @@ with sync_playwright() as p:
     verifie("l'eau et le curseur se lisent à voix haute", lus[1] in lus[0] and lus[2] == lus[3], lus)
     doubles = sorted({u for u in demandes if demandes.count(u) > 1 and not u.endswith('/icone.svg')})
     verifie('chaque fichier chargé une seule fois', len(demandes) > 10 and not doubles, doubles)
+    c.close()
+    # le son tel qu'il sort : rien avant un geste, puis chaque bouton coupe et rend vraiment sa piste
+    c = nav.new_context(viewport={'width': 360, 'height': 780}, service_workers='block')
+    c.add_init_script(OREILLE)
+    q, mp3 = c.new_page(), []
+    q.on('request', lambda r: mp3.append(r.url) if '.mp3' in r.url else None)
+    q.goto(ADRESSE + '?lang=fr')
+    q.wait_for_timeout(2500)
+    muet = q.evaluate("!__moteurs().includes('running')")
+    verifie('rien ne sonne avant un geste', muet or MOTEUR != 'chromium', q.evaluate('__moteurs()'))
+    verifie('avant le son, ni réglages ni voix téléchargées', not muet or not mp3 and not any(q.is_visible(b) for b in ('#nat', '#mus', '#run', '#voi')), mp3)
+    q.click('#water')
+
+    def entend(quoi, oui=True):
+        try:
+            q.wait_for_function('oui => oui ? __niveau() > -65 : __niveau() < -95', arg=oui, timeout=25000, polling=200)
+            verifie(quoi, True)
+        except Exception:
+            verifie(quoi, False, f"{q.evaluate('__niveau()'):.0f} dB, {q.evaluate('__moteurs()')}")
+    if q.evaluate("__moteurs().includes('running')") or os.environ.get('CI'):
+        entend('le premier geste réveille le puits')
+        for b in ('#mus', '#nat', '#voi'):
+            q.click(b)
+        entend('tout éteint : silence complet', False)
+        for b in ('#mus', '#run', '#nat', '#voi'):
+            q.click(b)
+            entend(f'{b} seul se fait entendre')
+            q.click(b)
+            entend(f'{b} coupé se tait', False)
+        for b in ('#mus', '#nat', '#voi') + ('#snd',) * 10:
+            q.click(b)
+        entend('après dix appuis, le puits joue encore')
+        verifie('un seul moteur de son', len(q.evaluate('__moteurs()')) == 1, q.evaluate('__moteurs()'))
+        verifie('chaque fichier de voix demandé une fois', len(mp3) == len(set(mp3)) == 2, mp3)
+        q.click('#snd')
+        verifie('« Couper le son » endort le moteur', attends(q, "__moteurs().join() === 'suspended'"), q.evaluate('__moteurs()'))
     c.close()
     # hors ligne, à côté du voisin : les deux sites partagent la même origine, comme en ligne.
     # Un profil sur le disque, comme chez un visiteur : en navigation éphémère, WebKit vide les copies dès qu'on change de page
