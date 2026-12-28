@@ -92,11 +92,19 @@ The sky is reversed, with east on the right when north is up, as in any reflecti
 On the first visit, the browser keeps a complete copy of the well, about 2 MB. After that:
 
 - **With a network**, you always get the latest version. If it drags for more than two and a half seconds, the saved copy is shown.
-- **Without a network**, the copy takes over. The lists of French communes and of births are only added once they have been used.
+- **Without a network**, the copy takes over. The lists of French communes and of births are only added once they have been used, and the voices (1.2 MB) once they have been woken with the sound.
 - **An update is complete, or it does not happen**: the new copy replaces the old one only once all its files have arrived and their fingerprints have been checked. If it is cut off, the old copy stays intact. Large files that have not changed are not downloaded again.
 - **If the phone has no space left**, the page comes from the network, without a copy.
 
 On iPhone and iPad, Safari deletes a site's copy [after seven days of use without a visit](https://webkit.org/tracking-prevention/). A site added to the home screen is exempt.
+
+## Trying it on a real phone
+
+The automatic tests open the page in the engines of Chrome, Firefox and Safari, but on a computer. Nobody has tried it yet on an iPhone, on a modest Android phone (3 or 4 GB of memory), or with VoiceOver or TalkBack: that is the most useful help today.
+
+1. Open the page, wait thirty seconds, reload it, then turn the network off and open it again.
+2. With a screen reader, go through the buttons one by one: each should say its name.
+3. [Tell us](https://github.com/Torvast/puits-de-mimir/issues/new): the phone model, its version, what you did, what you expected, what happened.
 
 ## Running it at home
 

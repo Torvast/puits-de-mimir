@@ -92,11 +92,19 @@ Le ciel y est inversé, est à droite quand le nord est en haut, comme dans tout
 À la première visite, le navigateur garde une copie entière du puits, environ 2 Mo. Ensuite :
 
 - **Avec du réseau**, tu as toujours la dernière version. S'il traîne plus de deux secondes et demie, la copie gardée s'affiche.
-- **Sans réseau**, la copie prend le relais. Les listes de communes et de naissances n'y entrent qu'après avoir servi une fois.
+- **Sans réseau**, la copie prend le relais. Les listes de communes et de naissances n'y entrent qu'après avoir servi une fois, et les voix (1,2 Mo) qu'après avoir été éveillées avec le son.
 - **Une mise à jour est entière, ou elle n'est pas** : la nouvelle copie ne remplace l'ancienne qu'une fois tous ses fichiers arrivés et leurs empreintes vérifiées. Coupée en route, elle laisse l'ancienne intacte. Les gros fichiers inchangés ne sont pas retéléchargés.
 - **Si le téléphone n'a plus de place**, la page vient du réseau, sans copie.
 
 Sur iPhone et iPad, Safari efface la copie d'un site [après sept jours d'utilisation sans y revenir](https://webkit.org/tracking-prevention/). Un site ajouté à l'écran d'accueil échappe à cette règle.
+
+## L'essayer sur un vrai téléphone
+
+Les essais automatiques ouvrent la page dans les moteurs de Chrome, Firefox et Safari, mais sur un ordinateur. Personne ne l'a encore essayée sur un iPhone, sur un téléphone Android modeste (3 ou 4 Go de mémoire), ni avec VoiceOver ou TalkBack : c'est l'aide la plus utile aujourd'hui.
+
+1. Ouvre la page, attends trente secondes, recharge-la, puis coupe le réseau et rouvre-la.
+2. Avec un lecteur d'écran, parcours les boutons un par un : chacun doit dire son nom.
+3. [Raconte](https://github.com/Torvast/puits-de-mimir/issues/new) : le modèle du téléphone, sa version, ce que tu as fait, ce que tu attendais, ce qui s'est passé.
 
 ## Le lancer chez soi
 

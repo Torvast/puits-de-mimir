@@ -92,11 +92,19 @@ El cielo está invertido, con el este a la derecha cuando el norte está arriba,
 En la primera visita, el navegador guarda una copia completa del pozo, unos 2 MB. Después:
 
 - **Con red**, siempre tienes la última versión. Si tarda más de dos segundos y medio, se muestra la copia guardada.
-- **Sin red**, la copia toma el relevo. Las listas de municipios franceses y de nacimientos solo se añaden después de haberse usado una vez.
+- **Sin red**, la copia toma el relevo. Las listas de municipios franceses y de nacimientos solo se añaden después de haberse usado una vez, y las voces (1,2 MB) después de despertarlas con el sonido.
 - **Una actualización es completa, o no se hace**: la nueva copia solo sustituye a la anterior cuando han llegado todos sus archivos y se han comprobado sus huellas. Si se corta, la anterior queda intacta. Los archivos grandes que no han cambiado no se vuelven a descargar.
 - **Si el teléfono no tiene espacio**, la página viene de la red, sin copia.
 
 En iPhone y iPad, Safari borra la copia de un sitio [tras siete días de uso sin volver a él](https://webkit.org/tracking-prevention/). Un sitio añadido a la pantalla de inicio se libra de esa regla.
+
+## Probarlo en un teléfono de verdad
+
+Las pruebas automáticas abren la página en los motores de Chrome, Firefox y Safari, pero en un ordenador. Nadie la ha probado todavía en un iPhone, en un Android modesto (3 o 4 GB de memoria), ni con VoiceOver o TalkBack: hoy es la ayuda más útil.
+
+1. Abre la página, espera treinta segundos, recárgala, luego corta la red y vuelve a abrirla.
+2. Con un lector de pantalla, recorre los botones uno por uno: cada uno debe decir su nombre.
+3. [Cuéntalo](https://github.com/Torvast/puits-de-mimir/issues/new): el modelo del teléfono, su versión, lo que hiciste, lo que esperabas y lo que pasó.
 
 ## Abrirlo en casa
 
