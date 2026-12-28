@@ -178,6 +178,12 @@ A first name, a birth date and a birthplace together say a lot about someone, an
 
 To learn more, see [the CNIL's advice](https://www.cnil.fr/en/sharing-photos-and-videos-your-child-social-networks-what-risks) on photos and videos of children. This is general information, not legal advice.
 
+## Support the well
+
+[![Support](https://img.shields.io/badge/Support-%E2%99%A5-a8325f?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Torvast)
+
+The well is free and carries no advertising. To help Torvast keep going, you can support the project on [GitHub Sponsors](https://github.com/sponsors/Torvast), once or every month. You need a GitHub account.
+
 ## Licence and credits
 
 © 2026 Torvast. The whole project, music and sounds included, is under the [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/) licence ([full text](LICENSE)): you may reuse and modify it, provided you credit the source and share your version under the same licence. The fonts keep their own licence, the Open Font License. Data and font sources are detailed in [LICENCES-TIERCES.md](LICENCES-TIERCES.md) (in French).

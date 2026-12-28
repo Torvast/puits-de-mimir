@@ -144,6 +144,7 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `outils/verifier-sons.py` : joue l'ambiance hors ligne et mesure ses niveaux
 - `outils/verifier-prenoms.mjs` : relit le dictionnaire, les histoires, les traductions et les données
 - `outils/verifier-relief.mjs` : vérifie que les prénoms et les cadrans en 3D donnent des pièces fermées
+- `.github/FUNDING.yml` : le bouton « Sponsor » du dépôt
 - `CHANGEMENTS.md` : ce que chaque version apporte ; le premier numéro est celui du bas de page
 - `outils/versions.mjs` : déduit du contenu des fichiers leurs numéros `?v=`, le nom du cache et la politique de sécurité de la page
 - `outils/verifier-cadran.cjs` : lit l'heure sur l'ombre des cadrans, au sol et au mur
@@ -191,6 +192,12 @@ Un prénom, une date et un lieu de naissance réunis en disent long sur quelqu'u
 - n'écris jamais la date de naissance d'un enfant dans une proposition sur GitHub, elle y serait publique.
 
 Pour aller plus loin, [les conseils de la CNIL](https://www.cnil.fr/fr/partage-de-photos-et-videos-de-votre-enfant-sur-les-reseaux-sociaux-quels-sont-les-risques) sur les photos et les vidéos d'enfants. Ce sont des informations générales, pas un avis juridique.
+
+## Soutenir le puits
+
+[![Soutenir](https://img.shields.io/badge/Soutenir-%E2%99%A5-a8325f?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Torvast)
+
+Le puits est gratuit et sans publicité. Pour aider Torvast à continuer, on peut le soutenir sur [GitHub Sponsors](https://github.com/sponsors/Torvast), une seule fois ou chaque mois. Il faut un compte GitHub.
 
 ## Licence et crédits
 
