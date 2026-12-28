@@ -4,6 +4,12 @@ Le dernier chiffre monte pour une correction ou un ajout de texte, celui du mili
 
 *The last digit goes up for a fix or added text, the middle one for something new. Version 1.0 will come after successful tests on real phones and with a screen reader. / La última cifra sube con una corrección o un texto añadido, la del medio con una novedad. La versión 1.0 llegará tras pruebas logradas en teléfonos de verdad y con un lector de pantalla.*
 
+## 0.9.4 · 2026-12-28
+
+- **Français** : l'accueil est rangé en deux familles, « À découvrir » et « À garder, à offrir ». « Comment marche le puits » commence enfin par les gestes à connaître, avant les explications d'astronomie. Rien n'a disparu.
+- **English**: the home page is sorted into two families, "To explore" and "To keep, to give". "How the well works" now starts with the gestures to know, before the astronomy notes. Nothing is gone.
+- **Español**: la portada está ordenada en dos familias, «Para descubrir» y «Para guardar, para regalar». «Cómo funciona el pozo» empieza por fin por los gestos que hay que conocer, antes de las explicaciones de astronomía. No ha desaparecido nada.
+
 ## 0.9.3 · 2026-12-28
 
 - **Français** : le lien de soutien s'ouvre dans un nouvel onglet : le puits reste ouvert derrière.
