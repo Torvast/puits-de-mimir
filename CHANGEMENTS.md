@@ -4,6 +4,12 @@ Le dernier chiffre monte pour une correction ou un ajout de texte, celui du mili
 
 *The last digit goes up for a fix or added text, the middle one for something new. Version 1.0 will come after successful tests on real phones and with a screen reader. / La última cifra sube con una corrección o un texto añadido, la del medio con una novedad. La versión 1.0 llegará tras pruebas logradas en teléfonos de verdad y con un lector de pantalla.*
 
+## 0.9.2 · 2026-12-28
+
+- **Français** : un petit cœur, à côté du numéro de version, mène à la page GitHub Sponsors de Torvast, pour qui veut soutenir le puits. C'est un simple lien : rien n'est chargé tant qu'on ne le touche pas.
+- **English**: a small heart, next to the version number, leads to Torvast's GitHub Sponsors page, for anyone who would like to support the well. It is a plain link: nothing loads until you tap it.
+- **Español**: un pequeño corazón, junto al número de versión, lleva a la página de GitHub Sponsors de Torvast, para quien quiera apoyar el pozo. Es un simple enlace: nada se carga hasta que lo tocas.
+
 ## 0.9.1 · 2026-12-28
 
 - **Français** : les voix écoutées dès la première visite, avant que la copie hors ligne soit prête, sont maintenant gardées elles aussi : le puits ne redevient plus muet sans réseau. Même chose pour les listes de communes et de naissances.

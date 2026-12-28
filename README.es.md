@@ -154,6 +154,12 @@ Un nombre, una fecha y un lugar de nacimiento juntos dicen mucho de alguien, y l
 
 Para saber más, [los consejos de la CNIL](https://www.cnil.fr/en/sharing-photos-and-videos-your-child-social-networks-what-risks) (en inglés) sobre fotos y vídeos de niños. Es información general, no asesoramiento jurídico.
 
+## Apoyar el pozo
+
+[![Apoyar](https://img.shields.io/badge/Apoyar-%E2%99%A5-a8325f?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Torvast)
+
+El pozo es gratuito y no lleva publicidad. Para ayudar a Torvast a seguir, puedes apoyar el proyecto en [GitHub Sponsors](https://github.com/sponsors/Torvast), una sola vez o cada mes. Hace falta una cuenta de GitHub.
+
 ## Licencia y créditos
 
 © 2026 Torvast. Todo el proyecto, música y sonidos incluidos, está bajo licencia [Creative Commons Atribución-CompartirIgual 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es) ([texto completo](LICENSE)): puedes reutilizarlo y modificarlo, siempre que cites la fuente y compartas tu versión bajo la misma licencia. Las tipografías conservan la suya, la Open Font License. Las fuentes de los datos y las tipografías se detallan en [LICENCES-TIERCES.md](LICENCES-TIERCES.md) (en francés).
