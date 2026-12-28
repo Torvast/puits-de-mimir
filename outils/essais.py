@@ -89,7 +89,7 @@ RELUE = """let c, x; for (let n = 0; n < 4; n++) { const i = new Image(); i.src 
 
 # la rubrique de la divinité : le nombre de divinités si tout concorde avec les signes affichés et le jour de la semaine, 0 sinon
 DIEUX = '''() => { const l = document.documentElement.lang, k = 1 + ['fr', 'en', 'es'].indexOf(l), D = document.querySelector('#zdieu'), t = D.textContent, u = x => x.replace(/\\u00a0/g, ' '), r = reading(), s = [...new Set((r.exact ? [0] : [-12, 12]).map(h => Zodiaque.signe(Astro.zodiac(new Date(+r.d + h * 36e5)).find(o => o.name === 'Soleil').lon)[0]))], L = s.map(i => RECITS.dieux.liste[i][k]);
-  const j = new Date(document.querySelector('#zd').value + 'T12:00Z').toLocaleDateString(l, { weekday: 'long', timeZone: 'UTC' }).toLowerCase(), h = u([...D.querySelectorAll('.tete strong')].at(-2).textContent).toLowerCase();
+  const j = new Date(Date.UTC(...['#y', '#ym', '#yd'].map((s, i) => document.querySelector(s).value - (i === 1)), 12)).toLocaleDateString(l, { weekday: 'long', timeZone: 'UTC' }).toLowerCase(), h = u([...D.querySelectorAll('.tete strong')].at(-2).textContent).toLowerCase();
   return h.includes(j) && L.every(x => u(D.querySelector('summary').textContent).includes(x[0]) && x.slice(1).every(y => u(t).includes(y))) && D.querySelectorAll('p:not(.n)').length === 2 * L.length + 4 && ['summary', '.embleme'].every(z => D.querySelectorAll(z + ' path').length === L.length) && s.every(i => D.querySelectorAll(`path[d="${RECITS.dieux.emblemes[RECITS.dieux.liste[i][0]]}"]`).length === 2) && !/undefined|null/.test(t) ? L.length : 0 }'''
 # les douze divinités de Finnur Magnússon (Den ældre Edda, 1821), une date au milieu de chaque période de son tableau
 LISTE_1821 = '''() => Object.entries({ '1990-12-07': 'ullr', '1991-01-06': 'freyr', '1991-02-05': 'vali', '1991-03-06': 'saga', '1991-04-05': 'odin', '1991-05-06': 'skadi', '1991-06-06': 'baldr', '1991-07-07': 'heimdallr', '1991-08-08': 'freyja', '1991-09-07': 'forseti', '1991-10-08': 'njordr', '1991-11-07': 'vidarr' })
@@ -238,7 +238,7 @@ with sync_playwright() as p:
         verifie('langue', q.evaluate('document.documentElement.lang') == l, l)
         verifie('largeur', q.evaluate('document.documentElement.scrollWidth<=innerWidth'), l)
         verifie('lieux', q.locator('#place option').count() == 162, l)
-        q.evaluate("document.querySelector('#y').value=1986;document.querySelector('#year button').click()")
+        q.evaluate("document.querySelector('#y').value=1986;document.querySelector('#zast').click()")
         q.wait_for_timeout(300)
         verifie('une année', '1986' in q.inner_text('#say'), q.inner_text('#say'))
         q.locator('#say .links button').first.click()
@@ -397,6 +397,7 @@ with sync_playwright() as p:
         # l'accueil en deux familles, et le mode d'emploi en tête de « Comment marche le puits », avec le vrai nom du curseur et de la promenade
         verifie('accueil rangé', q.evaluate('''() => { const t = TEXTES[document.documentElement.lang], g = document.querySelector('[data-t="gestes"]'), r = [...document.querySelectorAll('.duo:not(.phare) > *')].map(e => e.id || e.dataset.t).join();
           return r === 'decouvrir,baladeb,eveb,moons,nousb,aurb,offrir,dialb,share,twinb' && g === g.parentNode.querySelector('p') && g.textContent.includes(t.nuit) && g.textContent.toLowerCase().includes(t.balade.titre.toLowerCase().split(' ').pop()) }'''), l)
+        verifie('une icône par rubrique', q.evaluate("[...document.querySelectorAll('.duo button')].filter(b => !b.querySelector('svg')).map(b => b.id).join()") == '', l)
         # son halo : une lueur et une vague ; seules la transparence et la rotation bougent, sans quoi il faudrait redessiner à chaque image
         verifie('halo du zodiaque', q.evaluate('''() => { const p = document.querySelector('.phare'), c = p.getBoundingClientRect(), v = p.querySelector('.houle').getBoundingClientRect();
           const bouge = n => document.getAnimations().filter(a => a.animationName === n).map(a => a.effect.getKeyframes().map(k => Object.keys(k).filter(n => !['offset', 'computedOffset', 'easing', 'composite'].includes(n)).join()).join()).join(' ');
@@ -410,14 +411,18 @@ with sync_playwright() as p:
         # zodiaque : 22 juillet 1984, le Soleil passe du Cancer au Lion dans la journée
         q.click('#zodiac')
         # le lieu de naissance est obligatoire : la liste s'ouvre vide, et rien ne se lit sans lui
-        verifie('naissance en premier, lieu à choisir', q.is_visible('#zd') and q.input_value('#zp') == '' and q.evaluate("document.querySelector('#znee').compareDocumentPosition(document.querySelector('#sign')) & 4"), l)
-        q.fill('#zd', '1984-07-22')
+        verifie('naissance en premier, lieu à choisir', q.is_visible('#yd') and q.input_value('#zp') == '' and q.evaluate("document.querySelector('#znee').compareDocumentPosition(document.querySelector('#sign')) & 4"), l)
+        q.fill('#y', '1984')
+        q.click('#zod2 .go')
+        verifie("l'année seule ne lit pas un ciel, et la page dit quoi faire", q.is_visible('#zlist') and q.inner_text('#zmanque').replace('\u00a0', ' ') == q.evaluate('TEXTES[document.documentElement.lang].zManque.jour') and not q.is_visible('#zetoile'), l)
+        q.fill('#yd', '22')
+        q.select_option('#ym', '7')
         for bouton in ('#zod2 .go', '#zgo'):
             q.click(bouton)
             verifie('lieu de naissance manquant ' + bouton, q.is_visible('#zlist') and q.is_visible('#zmanque') and q.evaluate("document.activeElement.id") == 'zp' and '1984' not in q.inner_text('#sign'), l)
         q.select_option('#zp', 'sevilla')
         q.click('#zod2 .go')
-        verifie('le lieu de naissance se lit', q.evaluate("document.querySelector('#zp').selectedOptions[0].textContent") in q.inner_text('#sign') and not q.is_visible('#zd') and q.input_value('#place') != 'sevilla', q.inner_text('#sign'))
+        verifie('le lieu de naissance se lit', q.evaluate("document.querySelector('#zp').selectedOptions[0].textContent") in q.inner_text('#sign') and not q.is_visible('#yd') and q.input_value('#place') != 'sevilla', q.inner_text('#sign'))
         verifie('deux signes sans l\'heure', q.locator('#sign svg').count() == 2 and q.locator('#zrows .row').count() == 10, l)
         verifie('deux divinités sans l\'heure', q.evaluate(DIEUX) == 2, f"{l} {q.inner_text('#zdieu')}")
         faux = q.evaluate(QUESTIONS)
@@ -474,26 +479,36 @@ with sync_playwright() as p:
         q.click('#zgo')
         verifie('ciel de naissance', '1984' in q.inner_text('#when'), q.inner_text('#when'))
         # la date complète sous le puits, puis la carte et le lien de ce ciel
-        verifie('la date se déplie', not q.is_visible('#yd'), l)
-        q.click('#dater summary')
-        q.fill('#yd', '22')
-        q.select_option('#ym', '7')
-        q.fill('#y', '1984')
-        q.fill('#yh', '23:15')
-        q.fill('#yn', 'Mickaël')
-        q.click('#year .go')
+        q.click('#zodiac')
+        q.click('#zback')
+        verifie('le formulaire repart de zéro', q.is_visible('#yd') and q.input_value('#y') == '' and q.input_value('#zp') == '', l)
+
+        def donne(**champs):  # la date se donne dans le zodiaque ; le bouton de l'étoile n'exige que l'année
+            if not q.is_visible('#zlist'):
+                q.click('#zodiac')
+            if not q.is_visible('#yd'):
+                q.click('#zns')
+            for k, v in champs.items():
+                (q.select_option if k == 'ym' else q.fill)('#' + k, v)
+            q.click('#zast')
+        affiche = q.evaluate("document.querySelector('#place').value")
+        donne(yd='22', ym='7', y='1984', zh='23:15', zn='Mickaël')
+        verifie("l'étoile ramène le puits à aujourd'hui", not q.is_visible('#zlist') and '1984' not in q.inner_text('#when') and "1984" in q.inner_text('#say') and q.locator('#say .links button').count() >= 3, q.inner_text('#when'))
         verifie('étoile et ciel de naissance', q.locator('#say .zs').count() == 1 and '1984' in q.inner_text('#say'), q.inner_text('#say'))
         # le lieu de naissance de l'accueil : facultatif, une commune possible, et le lieu affiché ne bouge pas
-        affiche = q.evaluate("document.querySelector('#place').value")
-        verifie('lieu facultatif', q.input_value('#yp') == '' and q.evaluate('reading().p.id') == affiche, q.evaluate('reading().p.id'))
-        verifie('« autre commune » en tête des lieux', q.evaluate("[['#yp', 1], ['#place', 0]].every(([s, i]) => [...document.querySelectorAll(s + ' option')].map(o => o.value).filter(v => v !== 'ici')[i] === 'autre')"))
-        q.select_option('#yp', 'autre')
+        verifie('lieu facultatif', q.evaluate('reading().p.id') == affiche, q.evaluate('reading().p.id'))
+        verifie('« autre commune » en tête des lieux', q.evaluate("[['#zp', 1], ['#place', 0]].every(([s, i]) => [...document.querySelectorAll(s + ' option')].map(o => o.value).filter(v => v !== 'ici')[i] === 'autre')"))
+        etoile = q.inner_text('#say b')
+        q.click('#zodiac')
+        verifie("la lecture nomme l'étoile de l'année, la même que dans le puits", '1984' in q.inner_text('#zetoile') and etoile in q.inner_text('#zetoile'), etoile + q.inner_text('#zetoile'))
+        q.select_option('#zp', 'autre')
         q.fill('#cq', 'coursan')
         q.locator('#hits button').first.click(timeout=30000)
-        q.click('#year .go')
+        q.click('#zast')
         verifie('naissance dans une commune', q.evaluate('reading().p.id') == 'c11106' and 'Coursan' in q.inner_text('#say .zs') and q.evaluate("document.querySelector('#place').value") == affiche, q.inner_text('#say'))
-        q.select_option('#yp', '')
-        q.click('#year .go')
+        q.click('#zodiac')
+        q.click('#zback')
+        donne(yd='22', ym='7', y='1984', zh='23:15', zn='Mickaël')
         q.locator('#say .links button').last.click()
         verifie('la roue', q.locator('#wheel svg path').count() > 40, l)
         q.click('#zcard')
@@ -504,8 +519,8 @@ with sync_playwright() as p:
         garde = q.evaluate('JSON.stringify(localStorage)')
         verifie('rien de la naissance n\'est gardé', '1984' not in garde and 'Micka' not in garde, garde)
         verifie('prénom', q.locator('#who > svg path').count() == 6 and 'Mickaël' in q.evaluate("document.querySelector('#who').textContent"), l)
-        # l'image reprend le prénom, son sens, les signes et l'étoile, même si le formulaire n'est pas validé ; chaque case retire le sien
-        q.fill('#yn', 'Zoé')
+        # l'image reprend le prénom, son sens, les signes et l'étoile, sans lieu ni lecture du ciel ; chaque case retire le sien
+        donne(zn='Zoé')
         q.click('#share')
         attend = lambda t, oui=True: q.wait_for_function('([t, oui]) => { const a = document.querySelector("#shot").alt; return a !== "" && a.includes(t) === oui }', arg=[t, oui], timeout=30000)
         attend('Zoé')
@@ -513,16 +528,16 @@ with sync_playwright() as p:
         verifie('image complète', all(t in image for t in ('Zoé', '1984')) and q.locator('#opts label:visible').count() >= 4, image)
         verifie('le prénom ne part pas dans le lien', 'Zo' not in q.get_attribute('#tw', 'href'), l)
         verifie('adulte : la date est cochée, et un mot de prudence', q.is_checked('#showdate') and q.is_visible('#care') and q.locator('#care a').count() == 0, l)
-        for case in ('#oname', '#osense', '#showdate'):
+        for case in ('#oname', '#osense', '#ostar', '#showdate'):
             q.uncheck(case)
         attend('Zoé', False)
         attend('1984', False)
         verifie('image sans prénom ni date', len(q.get_attribute('#shot', 'alt')) > 20, l)
-        for case in ('#oname', '#osense', '#showdate'):
+        for case in ('#oname', '#osense', '#ostar', '#showdate'):
             q.check(case)
         q.click('#shut')
         # un enfant : la date et le lieu ne partent pas d'eux-mêmes, et la page dit pourquoi
-        q.fill('#y', str(time.localtime().tm_year - 6))
+        donne(y=str(time.localtime().tm_year - 6))
         q.click('#share')
         attend('Zoé')
         image = q.get_attribute('#shot', 'alt')
@@ -534,7 +549,7 @@ with sync_playwright() as p:
         attend('Zoé')
         verifie('le choix de la personne est respecté', q.is_checked('#showdate'), l)
         q.click('#shut')
-        q.fill('#y', '1984')
+        donne(y='1984')
         q.click('#share')
         attend('1984')
         q.click('#shut')
@@ -565,16 +580,21 @@ with sync_playwright() as p:
         verifie('proposer par courriel', len(mails) == 3 and all(re.match(r'mailto:[^@?\s]+@[^@?\s]+\.[a-z]+\?subject=', m) and '&body=' in m and '\r\n' in m and 'undefined' not in m and 'null' not in m for m in mails), str(mails))
         q.click('#zodiac')
         # une naissance donnée sur l'accueil : le lieu de l'accueil est proposé, et la page le dit
-        verifie('lieu repris de l\'accueil', q.is_visible('#zd') and q.input_value('#zp') == q.evaluate('reading().p.id') and q.evaluate("document.querySelector('#zp').selectedOptions[0].textContent") in q.inner_text('#zaide'), q.inner_text('#zaide'))
+        verifie('lieu repris de l\'accueil', q.is_visible('#yd') and q.input_value('#zp') == q.evaluate('reading().p.id') and q.evaluate("document.querySelector('#zp').selectedOptions[0].textContent") in q.inner_text('#zaide'), q.inner_text('#zaide'))
         q.fill('#zn', 'Kevin')
         q.click('#zod2 .go')
         q.wait_for_function("document.querySelector('#who > .n').textContent.includes('1991')", timeout=30000)
         q.click('#zlist [data-close]')
-        q.fill('#yn', '')
-        q.fill('#yd', '31')
-        q.select_option('#ym', '2')
-        q.click('#year .go')
-        verifie('31 février refusé', '1984' not in q.inner_text('#say'), q.inner_text('#say'))
+        donne(yd='31', ym='2')
+        verifie('31 février refusé', q.is_visible('#zlist') and q.evaluate("document.querySelector('#zmanque').textContent.startsWith(TEXTES[document.documentElement.lang].dateFausse[0])"), q.inner_text('#zmanque'))
+        q.click('#zlist [data-close]')
+        # un prénom seul se lit aussi, puis se retrouve sous le puits
+        q.click('#zodiac')
+        q.click('#zback')
+        q.fill('#zn', 'Freyja')
+        q.click('#zod2 .go')
+        q.click('#zgo')
+        verifie('un prénom sans date', q.inner_text('#say b') == 'Freyja' and q.locator('#say .links button').count() == 1, q.inner_text('#say'))
         c.close()
 
     # la France à deux heures : en zone libre, une heure de moins qu'à Paris jusqu'au 5 mai 1941, puis du 6 octobre 1941 au 9 mars 1942
@@ -941,6 +961,16 @@ with sync_playwright() as p:
     q.locator('#bautres .plain').first.click()
     verifie("l'entrée du ciel des Vikings", 'aucune carte du ciel' in q.inner_text('#bcorps') and q.locator('#bsources a').count() == 2, q.inner_text('#balade'))
     q.locator('#bacts .go').click()
+    # le puits s'adapte à l'écran : au-dessus du texte s'il est haut, à côté et sur toute la hauteur s'il est large ; jamais plus petit que sur l'accueil
+    taille = q.viewport_size
+    for w, h in ((1920, 950), (1366, 650), (852, 393), (820, 1180), (393, 852)):
+        q.set_viewport_size({'width': w, 'height': h})
+        q.evaluate("document.querySelector('#balade').scrollIntoView()")
+        q.wait_for_timeout(250)
+        s, b, e = q.evaluate("['#stage', '#balade'].map(i => { const r = document.querySelector(i).getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom] }).concat(document.documentElement.scrollWidth - innerWidth)")
+        cote, accueil = min(s[2] - s[0], s[3] - s[1]), min(w, .72 * h, 720)
+        verifie(f'le puits de la promenade sur un écran de {w} sur {h}', e <= 0 and abs(s[1]) < 12 and (s[2] <= b[0] and cote >= min(h, w * .56) - 1 and cote > accueil if w > h else s[3] <= b[1] and cote >= min(w, .46 * h) - 1), f'{s} {b} {e}')
+    q.set_viewport_size(taille)
     verifie("d'abord à sa place", q.is_visible('#loupeb') and q.evaluate(zoom) == 1 and "char de l'homme" in q.inner_text('#bou em') and 'Torekarl' in q.inner_text('#brecit'), q.inner_text('#bcorps'))
     q.wait_for_function(f'{zoom} > 8', timeout=20000)
     verifie("on s'approche tout seul", q.evaluate("document.querySelector('#loupeb').title === TEXTES.fr.balade.loin"))
