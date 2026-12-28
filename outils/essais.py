@@ -1230,8 +1230,8 @@ with sync_playwright() as p:
     Muet.coupe, Muet.neuve, Muet.renomme = False, False, True
     Muet.vus = []
     q.goto(puits)
-    # le navigateur vérifie sw.js quand il veut, parfois tard sous charge : on le lui demande
-    attends(q, "navigator.serviceWorker.getRegistration().then(r => r.update()).catch(() => 0).then(() => caches.keys()).then(l => l.filter(k => k.startsWith('puits-')).join() === 'puits-suivante')")
+    # le navigateur vérifie sw.js quand il veut, parfois jamais : c'est la page qui doit le lui demander, pas l'essai
+    attends(q, "caches.keys().then(l => l.filter(k => k.startsWith('puits-')).join() === 'puits-suivante')")
     # les voix du puits ne font pas partie de l'installation : la page les demande quand le son s'éveille, parfois pour la première fois ici
     noms, lus = q.evaluate('caches.keys()'), [u for u in Muet.vus if '?v=' in u and not u.startswith('/voix/')]
     verifie('mise à jour : les fichiers inchangés ne sont pas retéléchargés', 'puits-suivante' in noms and '/' in Muet.vus and not lus, [noms, Muet.vus])
