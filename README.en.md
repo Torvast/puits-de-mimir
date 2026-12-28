@@ -138,7 +138,7 @@ Without graphics acceleration, the page draws a simpler version of the well.
 - `voix/`: the voices of the well, whispered and sung, loaded on demand
 - `outils/`: scripts that regenerate `ciel.json`, redo the comparisons with a limit on each (`outils/verifier-calculs.cjs` does it offline, against the values kept in `outils/references/`), measure the sound and open the page in the Chrome, Firefox and Safari engines
 
-After changing the page or one of its files, run `node outils/versions.mjs --ecrire`. If the well changes, first add a version at the top of [CHANGEMENTS.md](CHANGEMENTS.md). The tool copies its number to the foot of the page and recomputes the `?v=` numbers, the cache name and the security policy from the files themselves; nothing goes online if they are out of date.
+After changing the page or one of its files, run `node outils/versions.mjs --ecrire`. If the well changes, first add a version at the top of [CHANGEMENTS.md](CHANGEMENTS.md). The tool copies its number to the foot of the page and recomputes the `?v=` numbers, the cache name and the security policy from the files themselves; nothing goes online if they are out of date. Before sending a change, `node outils/avant-envoi.mjs` runs the quick checks in two seconds, without a browser. `CLAUDE.md` and `.claude/skills/` hold the project's rules and publishing steps, for Claude.
 
 ## The robots
 

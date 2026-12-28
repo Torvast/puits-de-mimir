@@ -48,7 +48,8 @@ L'anglais et l'espagnol ont été écrits puis relus par Claude, une IA, jamais 
 3. Rien ne se charge depuis un autre site, et rien de ce que le visiteur écrit ne quitte la page sans son geste.
 4. Ajoute une version en tête de `CHANGEMENTS.md`, en français, en anglais et en espagnol : dernier chiffre pour une correction ou un texte, celui du milieu pour une nouveauté.
 5. `node outils/versions.mjs --ecrire` recopie ce numéro en bas de page et met à jour les numéros `?v=`, le nom du cache et la politique de sécurité. Sans lui, la mise en ligne s'arrête.
-6. `python3 outils/essais.py` ouvre la page dans un vrai navigateur ; GitHub le refait dans trois moteurs à chaque demande.
+6. `node outils/avant-envoi.mjs` fait les vérifications rapides, en deux secondes.
+7. `python3 outils/essais.py` ouvre la page dans un vrai navigateur ; GitHub le refait dans trois moteurs à chaque demande.
 
 ## Licence
 

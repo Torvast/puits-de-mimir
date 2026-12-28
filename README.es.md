@@ -114,7 +114,7 @@ No hay nada que compilar, solo hace falta un pequeño servidor local:
 python3 -m http.server 8000
 ```
 
-Después, abre <http://localhost:8000>. Los archivos y las herramientas se describen en la [presentación en francés](README.md#fichiers).
+Después, abre <http://localhost:8000>. Los archivos y las herramientas se describen en la [presentación en francés](README.md#fichiers). Antes de enviar un cambio, `node outils/avant-envoi.mjs` hace las comprobaciones rápidas en dos segundos, sin navegador. `CLAUDE.md` y `.claude/skills/` guardan las reglas del proyecto y los pasos para publicarlo, para Claude.
 
 ## Los robots
 
