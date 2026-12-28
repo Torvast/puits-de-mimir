@@ -6,9 +6,9 @@ Le dernier chiffre monte pour une correction ou un ajout de texte, celui du mili
 
 ## 0.9.7 · 2026-12-28
 
-- **Français** : au retour d'un visiteur, la copie hors ligne se met à jour tout de suite. Dans certains navigateurs, elle pouvait garder longtemps l'ancienne version.
-- **English**: when a visitor comes back, the offline copy is updated at once. In some browsers, it could keep the old version for a long time.
-- **Español**: cuando un visitante vuelve, la copia sin conexión se actualiza enseguida. En algunos navegadores, podía conservar mucho tiempo la versión antigua.
+- **Français** : au retour d'un visiteur, la copie hors ligne se met à jour tout de suite. Dans certains navigateurs, elle pouvait garder longtemps l'ancienne version. Sur un appareil lent, l'eau ne reste plus figée après un retour à l'écran.
+- **English**: when a visitor comes back, the offline copy is updated at once. In some browsers, it could keep the old version for a long time. On a slow device, the water no longer stays frozen when it comes back on screen.
+- **Español**: cuando un visitante vuelve, la copia sin conexión se actualiza enseguida. En algunos navegadores, podía conservar mucho tiempo la versión antigua. En un aparato lento, el agua ya no se queda inmóvil al volver a la pantalla.
 
 ## 0.9.6 · 2026-12-28
 

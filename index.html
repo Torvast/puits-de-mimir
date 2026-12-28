@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IV1S9a+YfRpaHJh6hnzAM2q/3UCsWFPpHZzumBP6UUg=' 'sha256-JOWeVhDtPeNZPo/CMuHl5O2uaDX7pgi0NLMdMotPpTc='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-1I+/WpTI6fn3mvdQMQZ+zNa1Q4fdzf9ooJ74zY3wnnI=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-3d0NUbc78vQebkFPMTgYhrI2WJBoTVQ7EWuYAmdRJyw='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IV1S9a+YfRpaHJh6hnzAM2q/3UCsWFPpHZzumBP6UUg=' 'sha256-ehtoCTKF9YWmM27+7aXxtWQR2imups+dtIVTriaCi70='; style-src 'sha256-zMCobloAtg/qZdTGz99WSJY4lcaiqKpbee/V86udOAs=' 'sha256-1I+/WpTI6fn3mvdQMQZ+zNa1Q4fdzf9ooJ74zY3wnnI=' 'sha256-T/iDhn30JAKfNcNN4FZ5ofiLivNH/dOEDCJM9W12+pM=' 'sha256-3d0NUbc78vQebkFPMTgYhrI2WJBoTVQ7EWuYAmdRJyw='; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preload" as="script" href="astro.js?v=f33dfd34"><link rel="preload" as="script" href="textes.js?v=bb471a17"><link rel="preload" as="script" href="recits.js?v=aece4022"><link rel="preload" as="script" href="sons.js?v=b160e394"><link rel="preload" as="script" href="zodiaque.js?v=30cb5807"><link rel="preload" as="script" href="prenoms.js?v=1a1e7a3f">
 <title>Le puits de Mímir</title>
 <meta name="description" content="Un puits de pierre dont l'eau reflète le vrai ciel, calculé en direct. Touche une étoile pour savoir en quelle année sa lumière est partie, ou donne une date au puits pour lire le ciel d'une naissance.">
@@ -1267,7 +1267,7 @@ $('soleilb').addEventListener('click',()=>compare(!vol?.cote));
 
 /* si l'appareil peine, l'eau perd en finesse plutôt qu'en fluidité ; hors de l'écran, elle ne calcule plus rien */
 let fine=1, slow=0, seen=true, nextDrip=performance.now()+1200, prev=0, acc=0, calm=0;
-const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)dirty=true}); io.observe(stage);
+const io=new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting; /* le dernier : un appareil lent reçoit « sorti » et « revenu » d'un coup, et l'eau resterait figée */ if(seen)dirty=true}); io.observe(stage);
 function frame(t){
   requestAnimationFrame(frame);
   const gap=t-prev; acc=Math.min(50,acc+gap); prev=t; if(acc<16||!seen||!W) return;

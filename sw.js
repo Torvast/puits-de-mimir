@@ -1,5 +1,5 @@
 /* Hors-ligne : le réseau d'abord, pour avoir toujours la dernière version, et la copie gardée s'il manque ou traîne. */
-const CACHE = 'puits-def1b2c8';
+const CACHE = 'puits-22977a71';
 const FICHIERS = ['./', 'astro.js?v=f33dfd34', 'textes.js?v=bb471a17', 'recits.js?v=aece4022', 'sons.js?v=b160e394', 'zodiaque.js?v=30cb5807', 'prenoms.js?v=1a1e7a3f', 'histoires.js?v=aa77ff6e', 'earcut.js?v=7a10682e', 'relief.js?v=a93a80c2', 'ciel.json?v=4717491f', 'manifest.webmanifest', 'icone.svg', 'icone-192.png', 'pierre/relief.webp?v=7bf87968', 'pierre/couleur.webp?v=7bf87968', ...['lune', 'venus', 'mercure', 'mars', 'jupiter', 'saturne'].map(n => `astres/${n}.webp?v=be55c965`),
   ...['metamorphous-latin-400', 'alegreya-latin-400', 'alegreya-latin-600', 'alegreya-greek-400', 'alegreya-greek-600'].map(n => `polices/${n}-normal.woff2`)];
 
