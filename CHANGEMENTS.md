@@ -4,6 +4,12 @@ Le dernier chiffre monte pour une correction ou un ajout de texte, celui du mili
 
 *The last digit goes up for a fix or added text, the middle one for something new. Version 1.0 will come after successful tests on real phones and with a screen reader. / La última cifra sube con una corrección o un texto añadido, la del medio con una novedad. La versión 1.0 llegará tras pruebas logradas en teléfonos de verdad y con un lector de pantalla.*
 
+## 0.9.6 · 2026-12-28
+
+- **Français** : « Comment marche le puits » dit pourquoi le bouton « Écouter » n'apparaît pas sur certains appareils. Les essais mesurent maintenant le son qui sort vraiment, bouton par bouton.
+- **English**: "How the well works" says why the "Listen" button is missing on some devices. The tests now measure the sound that really comes out, button by button.
+- **Español**: «Cómo funciona el pozo» explica por qué el botón «Escuchar» no aparece en algunos dispositivos. Las pruebas miden ahora el sonido que sale de verdad, botón por botón.
+
 ## 0.9.5 · 2026-12-28
 
 - **Français** : l'accueil s'allège. « Vrai ou conte ? » se joue maintenant depuis « La Lune et nous », et « Donne une date au puits » se déplie quand on en a besoin. Rien n'a disparu.
