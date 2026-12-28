@@ -5,6 +5,8 @@ description: Mettre en ligne une modification du Puits de Mímir, du numéro de 
 
 # Publier le puits
 
+Cette marche ne vaut que pour le Puits. L'autre site a la sienne, sous le même nom : si les deux dépôts sont ouverts ensemble, une seule se charge. Pour le Ciel, lire directement `.claude/skills/publier/SKILL.md` dans le dossier `ciel-de-narbonne`.
+
 Ne jamais publier la proposition d'un inconnu avec cette marche : voir la fin de `CLAUDE.md`.
 
 ## 1. Préparer
