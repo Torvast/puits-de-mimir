@@ -4,6 +4,12 @@ Le dernier chiffre monte pour une correction ou un ajout de texte, celui du mili
 
 *The last digit goes up for a fix or added text, the middle one for something new. Version 1.0 will come after successful tests on real phones and with a screen reader. / La última cifra sube con una corrección o un texto añadido, la del medio con una novedad. La versión 1.0 llegará tras pruebas logradas en teléfonos de verdad y con un lector de pantalla.*
 
+## 0.9.10 · 2026-12-29
+
+- **Français** : dans l'histoire d'André en espagnol, un « probablement » avait été traduit par « sans aucun doute » ; c'est corrigé.
+- **English**: in the Spanish version of André's story, “probably” had been translated as “without a doubt”; it is corrected.
+- **Español**: en la historia de André, «sin duda» pasa a ser «probablemente», como dice la fuente.
+
 ## 0.9.9 · 2026-12-29
 
 - **Français** : cinq prénoms ont leur histoire : Louise, André, Jeanne, Éric et Medine. Une relecture avec les sources ouvertes corrige la lune de juillet (les bois des cerfs mâles, pas des jeunes), l'étude sur l'humeur (un trouble bipolaire à cycles rapides) et la source d'Alcyone ; les marées gagnent une source du Shom.
