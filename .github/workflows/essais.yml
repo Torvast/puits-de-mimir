@@ -77,9 +77,9 @@ jobs:
       - name: Essayer la page
         run: /tmp/essais/bin/python outils/essais.py ${{ matrix.moteur }}
 
-  # un défaut : un second essai, puis un ticket et un courriel ; au passage réussi suivant, le ticket se ferme seul
+  # un défaut, ou une mise en ligne ratée : un second essai, puis un ticket et un courriel ; au passage réussi suivant, le ticket se ferme seul
   prevenir:
-    needs: [gardien, calculs, navigateurs]
+    needs: [gardien, calculs, navigateurs, publier]
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.repository == 'Torvast/puits-de-mimir' }}
     runs-on: ubuntu-latest
     timeout-minutes: 4
@@ -94,7 +94,7 @@ jobs:
       - run: python3 outils/robots/alerte.py essais.yml
         env:
           GH_TOKEN: ${{ github.token }}
-          RESULTAT: ${{ needs.gardien.result }} ${{ needs.calculs.result }} ${{ needs.navigateurs.result }}
+          RESULTAT: ${{ needs.gardien.result }} ${{ needs.calculs.result }} ${{ needs.navigateurs.result }} ${{ needs.publier.result == 'cancelled' && 'skipped' || needs.publier.result }} # une mise en ligne remplacée par une plus récente n'est pas une panne
 
   # Le site ne change que si tout ce qui précède a réussi. Une version qui échoue reste ici, l'ancienne reste en ligne.
   publier:
