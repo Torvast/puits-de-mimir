@@ -4,6 +4,12 @@ Le dernier chiffre monte pour une correction ou un ajout de texte, celui du mili
 
 *The last digit goes up for a fix or added text, the middle one for something new. Version 1.0 will come after successful tests on real phones and with a screen reader. / La última cifra sube con una corrección o un texto añadido, la del medio con una novedad. La versión 1.0 llegará tras pruebas logradas en teléfonos de verdad y con un lector de pantalla.*
 
+## 0.9.9 · 2026-12-29
+
+- **Français** : cinq prénoms ont leur histoire : Louise, André, Jeanne, Éric et Medine. Une relecture avec les sources ouvertes corrige la lune de juillet (les bois des cerfs mâles, pas des jeunes), l'étude sur l'humeur (un trouble bipolaire à cycles rapides) et la source d'Alcyone ; les marées gagnent une source du Shom.
+- **English**: five first names now have their story: Louise, André, Jeanne, Éric and Medine. A review with the sources open corrects the July moon (the antlers of male deer, not young ones), the study on mood (rapid-cycling bipolar disorder) and the source for Alcyone; the tides gain a source from Shom, the French hydrographic service.
+- **Español**: cinco nombres tienen ya su historia: Louise, André, Jeanne, Éric y Medine. Una revisión con las fuentes abiertas corrige la luna de julio (las astas de los ciervos machos, no de los jóvenes), el estudio sobre el ánimo (un trastorno bipolar de ciclos rápidos) y la fuente de Alcyone; las mareas ganan una fuente del Shom, el servicio hidrográfico francés.
+
 ## 0.9.8 · 2026-12-28
 
 - **Français** : pendant la promenade guidée, le puits s'adapte à l'écran ; sur un ordinateur ou un téléphone couché, il prend toute la hauteur et le texte se lit à côté. « Donne une date au puits » a rejoint le zodiaque : un seul formulaire pour l'étoile de l'année, les signes et le prénom, et la lecture du ciel nomme aussi l'étoile. « Partager en image » et « Deux ciels côte à côte » ont leur icône.
