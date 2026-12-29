@@ -288,7 +288,7 @@ with sync_playwright() as p:
         verifie('neuf sujets, chacun son avis', q.locator('#sujets details').count() == 9 and q.locator('#sujets .avis').count() == 9, l)
         for i in range(9):
             q.locator('#sujets summary').nth(i).click()
-        verifie('la Lune et nous, les textes', q.locator('#sujets a[href^="https://"][rel=noopener]').count() == 30 and 'undefined' not in q.inner_text('#nous') and q.evaluate("document.querySelector('#nous').scrollWidth <= document.querySelector('#nous').clientWidth"), l)
+        verifie('la Lune et nous, les textes', q.locator('#sujets a[href^="https://"][rel=noopener]').count() == 31 and 'undefined' not in q.inner_text('#nous') and q.evaluate("document.querySelector('#nous').scrollWidth <= document.querySelector('#nous').clientWidth"), l)
         # écouter : tout se dit dans la langue de la page, dans l'ordre, puis le bouton revient ; une voix en ligne ne sert jamais
         q.click('#ndire .voix')
         q.wait_for_function("!document.querySelector('.lu') && window.__dit.length > 60", timeout=60000)
