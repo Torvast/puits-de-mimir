@@ -129,7 +129,7 @@ Seis pequeños robots, una tarea cada uno. Funcionan en GitHub, nunca en la pág
 | [Nombres](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-prenoms.yml) | Actualiza los nacimientos por nombre, enumera los que el pozo aún no sabe explicar, elige las diez historias que se escribirán en la semana y avisa de las fuentes desaparecidas | Los domingos |
 | [Bienvenida](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-accueil.yml) | Responde a una propuesta: si el nombre ya se conoce, cuántos nacimientos, qué línea añadir | Con cada propuesta |
 
-Si algo falla, se abre un aviso en GitHub; se cierra solo cuando todo vuelve a funcionar.
+Si algo falla, el robot vuelve a arrancar solo una vez. Si falla de nuevo, se abre un aviso en GitHub; se cierra solo cuando todo vuelve a funcionar.
 
 Los textos se releen cada martes, en los tres idiomas, volviendo a abrir sus fuentes. `outils/relecture.json` apunta cuándo se comprobó cada uno: lo que acaba de cambiar o caduca vuelve cada dos semanas, lo demás cada seis semanas, luego dos veces al año tras tres confirmaciones repartidas en casi tres meses, y una vez al año tras cinco. Un texto corregido empieza de cero; un texto cuya fuente no se abre no cuenta. Las historias de nombres llevan además un veredicto: confirmada, parcial, insuficiente o errónea (`node outils/relecture.cjs etats`).
 

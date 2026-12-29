@@ -16,7 +16,7 @@ jobs:
   veiller:
     if: github.repository == 'Torvast/puits-de-mimir'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     permissions:
       contents: read
       actions: write # réveiller ou relancer un robot

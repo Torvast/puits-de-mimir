@@ -27,6 +27,8 @@ jobs:
         run: node outils/versions.mjs
       - name: Vérifier les pièces à imprimer
         run: node outils/verifier-relief.mjs 40
+      - name: Les robots n'ouvrent-ils un ticket qu'à la seconde panne ?
+        run: python3 outils/robots/essai-alerte.py
   # les calculs du ciel, sans navigateur : chaque écart a sa limite, un dépassement empêche la mise en ligne
   calculs:
     runs-on: ubuntu-latest
@@ -75,7 +77,7 @@ jobs:
       - name: Essayer la page
         run: /tmp/essais/bin/python outils/essais.py ${{ matrix.moteur }}
 
-  # un défaut : un ticket et un courriel ; au passage réussi suivant, le ticket se ferme seul
+  # un défaut : un second essai, puis un ticket et un courriel ; au passage réussi suivant, le ticket se ferme seul
   prevenir:
     needs: [gardien, calculs, navigateurs]
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.repository == 'Torvast/puits-de-mimir' }}
@@ -83,6 +85,7 @@ jobs:
     timeout-minutes: 4
     permissions:
       contents: read
+      actions: write # relancer une fois avant d'ouvrir un ticket
       issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
