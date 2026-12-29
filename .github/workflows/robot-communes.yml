@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # relancer une fois avant d'ouvrir un ticket
   issues: write
 
 concurrency: robot-communes

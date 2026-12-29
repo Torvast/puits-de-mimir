@@ -168,7 +168,7 @@ Six petits robots, une tâche chacun. Ils tournent chez GitHub, jamais dans la p
 | [Des prénoms](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-prenoms.yml) | Met à jour les naissances par prénom, liste ceux que le puits ne sait pas encore expliquer, choisit les dix histoires à écrire dans la semaine et signale les sources disparues | Le dimanche |
 | [D'accueil](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-accueil.yml) | Répond à une proposition : le prénom est-il déjà connu, combien de naissances, quelle ligne ajouter | À chaque proposition |
 
-En cas de panne, un ticket s'ouvre ; il se referme seul quand tout remarche.
+En cas de panne, le robot est relancé seul une fois. S'il échoue encore, un ticket s'ouvre ; il se referme seul quand tout remarche.
 
 Les textes sont relus chaque mardi, dans les trois langues, en rouvrant leurs sources. `outils/relecture.json` dit quand chacun a été vérifié : ce qui vient de changer ou se périme revient toutes les deux semaines, le reste toutes les six semaines, puis deux fois par an après trois confirmations étalées sur près de trois mois, et une fois par an après cinq. Un texte corrigé repart de zéro ; un texte dont la source ne s'ouvre pas n'est pas compté. Les histoires de prénoms y portent aussi un verdict : confirmée, partielle, insuffisante ou erronée (`node outils/relecture.cjs etats`).
 

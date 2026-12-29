@@ -153,7 +153,7 @@ Six small robots, one task each. They run on GitHub, never in the page. **None o
 | [Names](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-prenoms.yml) | Updates births per first name, lists those the well cannot explain yet, picks the ten stories to write during the week and reports sources that have vanished | On Sundays |
 | [Welcome](https://github.com/Torvast/puits-de-mimir/actions/workflows/robot-accueil.yml) | Answers a suggestion: is the name already known, how many births, which line to add | On each suggestion |
 
-When something breaks, a ticket opens; it closes by itself once all is well again.
+When something breaks, the robot is restarted once by itself. If it fails again, a ticket opens; it closes by itself once all is well again.
 
 The texts are read again every Tuesday, in all three languages, with their sources reopened. `outils/relecture.json` records when each one was checked: whatever has just changed or goes stale comes back every two weeks, the rest every six weeks, then twice a year after three confirmations spread over nearly three months, and once a year after five. A corrected text starts from zero; a text whose source does not open is not counted. The stories of first names also carry a verdict: confirmed, partial, insufficient or wrong (`node outils/relecture.cjs etats`).
 

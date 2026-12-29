@@ -1,7 +1,7 @@
 """Le gardien : la page répond-elle, est-ce bien la dernière version, et les autres robots démarrent-ils encore seuls ?
-Il réveille un robot endormi et relance la mise en ligne si elle a pris du retard. Un retard qui dure ouvre un ticket. Il n'écrit rien dans le projet.
+Il réveille un robot endormi et relance la mise en ligne si elle a pris du retard. Un ticket ne s'ouvre que si cette relance n'a pas suffi. Il n'écrit rien dans le projet.
 Usage : python3 outils/robots/gardien.py    SPDX-License-Identifier: CC-BY-SA-4.0"""
-import json, pathlib, sys, urllib.error, urllib.request
+import http.client, json, pathlib, sys, time, urllib.request
 
 from alerte import DEPOT, ROBOTS, fermer, gh, jours, note, ticket
 
@@ -15,16 +15,25 @@ FICHIERS = ['index.html', 'sw.js', 'textes.js', 'recits.js', 'histoires.js', 'pr
 def en_ligne(f):
     try:
         r = urllib.request.Request(f'{SITE}{f}?gardien={RACINE.joinpath(f).stat().st_size}', headers={'User-Agent': f'puits-de-mimir (+https://github.com/{DEPOT})', 'Cache-Control': 'no-cache'})
-        with urllib.request.urlopen(r, timeout=40) as x:
+        with urllib.request.urlopen(r, timeout=20) as x:
             return x.read()
-    except (urllib.error.URLError, TimeoutError) as e:
+    except (OSError, http.client.HTTPException) as e:
         return f'{e}'
 
 
 def site():
     """Compare le site au dépôt, octet par octet. Rend la liste des écarts."""
+    def different(f):
+        vu = en_ligne(f)
+        return isinstance(vu, str) or vu != RACINE.joinpath(f).read_bytes()
+
+    # GitHub répond parfois « 503 » pendant quelques secondes : on ne garde que ce qui va encore mal une minute plus tard
+    doutes = [f for f in FICHIERS if different(f)]
+    if doutes:
+        note('À revoir dans une minute : ' + ', '.join(doutes) + '.')
+        time.sleep(75)
     ecarts = []
-    for f in FICHIERS:
+    for f in doutes:
         vu = en_ligne(f)
         if isinstance(vu, str):
             ecarts.append(f'`{f}` ne répond pas ({vu[:80]})')
@@ -70,8 +79,11 @@ else:
         note(e)
     if dernier and dernier['status'] != 'completed' and age < .1 or age < .02:
         note('Une mise en ligne est en cours : le prochain passage dira si elle a suffi.')
+    elif dernier and dernier['event'] == 'workflow_dispatch' and age < .8:
+        # déjà relancé au passage précédent, et cela n'a pas suffi : là seulement, on dérange quelqu'un
+        ok = ticket(PANNE, 'le site ne montre pas la dernière version du projet :\n\n' + '\n'.join('- ' + e for e in ecarts) + '\n\nLe banc d\'essai a déjà été relancé, sans effet. Il le sera encore demain ; ce ticket se ferme seul dès que le site est à jour.')
     else:
-        ok = ticket(PANNE, 'le site ne montre pas la dernière version du projet :\n\n' + '\n'.join('- ' + e for e in ecarts) + '\n\nLe banc d\'essai a été relancé ; s\'il réussit, il remet le site à jour et ce ticket se ferme seul.')
+        note('Banc d\'essai relancé : s\'il réussit, il remet le site à jour.')
         gh(f'repos/{DEPOT}/actions/workflows/essais.yml/dispatches', '-f', 'ref=main', '--silent')
 muets = robots()
 if muets:

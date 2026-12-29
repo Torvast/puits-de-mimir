@@ -1,4 +1,4 @@
-"""Quand un robot tombe en panne, un ticket s'ouvre au nom de Torvast, donc un courriel de GitHub. Il se referme seul au passage suivant réussi.
+"""Quand un robot tombe en panne, il est relancé une fois. S'il échoue encore, un ticket s'ouvre au nom de Torvast, donc un courriel de GitHub. Il se referme seul au passage suivant réussi.
 Usage, à la fin d'un robot : RESULTAT="success failure" python3 outils/robots/alerte.py essais.yml
 Le principe vient de Le ciel de Narbonne (© 2026 Torvast, licence MIT). SPDX-License-Identifier: CC-BY-SA-4.0"""
 import datetime, json, os, subprocess, sys
@@ -65,11 +65,20 @@ def fermer(titre, texte='Tout remarche : ce ticket se ferme seul.'):
         note(f'Ticket {t["number"]} refermé.')
 
 
+def relance(fichier):
+    """Première panne : le robot repart une fois, sans déranger personne. False si le passage d'avant avait déjà échoué, ou si GitHub refuse."""
+    base = f'repos/{DEPOT}/actions/workflows/{fichier}'
+    avant = gh(f'{base}/runs?branch=main&status=completed&per_page=20', '--jq', '[.workflow_runs[]|select(.event!="pull_request" and .conclusion!="skipped" and .conclusion!="cancelled")][0].conclusion // "aucun"')
+    return avant == 'success' and gh(f'{base}/dispatches', '-f', 'ref=main', '--silent') is not None
+
+
 if __name__ == '__main__':
     nom, resultats = ROBOTS[sys.argv[1]][0], os.environ.get('RESULTAT', '').split()
     titre = f'Robot en panne : {nom}'
     if resultats and all(r in ('success', 'skipped') for r in resultats):
         note(f'{nom} : tout va bien.')
         fermer(titre)
-    elif not ticket(titre, f'« {nom} » a trouvé un défaut, ou n\'a pas pu finir. Le détail : https://github.com/{DEPOT}/actions/runs/{os.environ.get("GITHUB_RUN_ID", "")}\n\nLa page en ligne garde sa dernière bonne version. Ce ticket se fermera seul au prochain passage réussi.'):
+    elif relance(sys.argv[1]):
+        note(f'{nom} : premier échec, relancé. Un ticket ne s\'ouvrira que s\'il échoue encore.')
+    elif not ticket(titre, f'« {nom} » a trouvé un défaut, ou n\'a pas pu finir, deux fois de suite. Le détail : https://github.com/{DEPOT}/actions/runs/{os.environ.get("GITHUB_RUN_ID", "")}\n\nLa page en ligne garde sa dernière bonne version. Ce ticket se fermera seul au prochain passage réussi.'):
         sys.exit("L'alerte n'est pas partie : ce passage échoue exprès, pour que GitHub envoie son courriel d'échec.")
