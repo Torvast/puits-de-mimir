@@ -4,6 +4,12 @@ Le dernier chiffre monte pour une correction ou un ajout de texte, celui du mili
 
 *The last digit goes up for a fix or added text, the middle one for something new. Version 1.0 will come after successful tests on real phones and with a screen reader. / La última cifra sube con una corrección o un texto añadido, la del medio con una novedad. La versión 1.0 llegará tras pruebas logradas en teléfonos de verdad y con un lector de pantalla.*
 
+## 0.9.12 · 2026-12-31
+
+- **Français** : « Ce soir dans le puits » annonce les planètes à l'opposé du Soleil, visibles presque toute la nuit. Les prochaines : Jupiter vers le 11 février 2027, puis Mars vers le 19.
+- **English**: “Tonight in the well” announces planets opposite the Sun, visible almost all night. The next ones: Jupiter around 11 February 2027, then Mars around the 19th.
+- **Español**: «Esta noche en el pozo» anuncia los planetas opuestos al Sol, visibles casi toda la noche. Los próximos: Júpiter hacia el 11 de febrero de 2027 y luego Marte hacia el 19.
+
 ## 0.9.11 · 2026-12-31
 
 - **Français** : les histoires de prénoms sont rangées en deux livres, et le puits n'ouvre que celui qu'il lui faut. Dans l'histoire d'Aveline, la phrase de la fête dit mieux d'où vient la date.

@@ -772,6 +772,14 @@ with sync_playwright() as p:
     q.locator('#evr .row', has_text='Jupiter').click()
     q.wait_for_timeout(400)
     verifie('ce soir, aller voir', 'Jupiter' in q.inner_text('#say') and not q.is_visible('#eve'), q.inner_text('#say'))
+    # une planète à l'opposé du Soleil est annoncée à sa date, et seulement autour d'elle (dates : Astronomy Engine)
+    for nuit, attendu in (('2027-02-11', ['Jupiter 11 février']), ('2027-02-16', ['Jupiter 11 février', 'Mars 19 février']), ('2027-01-15', []), ('2028-10-30', ['Saturne 30 octobre'])):
+        q.evaluate("n=>{document.querySelector('#eve').close();location.hash='#narbonne-'+n+'-2100'}", nuit)
+        q.wait_for_timeout(500)
+        q.click('#eveb')
+        vu = sorted(e.split(' ')[0].split('\n')[0] + ' ' + m[1] for e in q.locator('#evr .row').all_inner_texts() if (m := re.search(r'Opposition vers le (.+?)\s:', e)))
+        verifie('ce soir, opposition ' + nuit, vu == attendu, str(vu))
+    q.evaluate("document.querySelector('#eve').close()")
     # une pleine lune à demi éclipsée ne répète pas son pourcentage
     q.evaluate("(()=>{const f=Astro.fullMoons(new Date('2026-08-20'),new Date('2026-09-05'))[0],{name,tags}=describe(f,[f]);showMoon(f,name,tags)})()")
     q.wait_for_timeout(300)
