@@ -25,7 +25,7 @@ origine|français|anglais|espagnol|prénoms séparés par des espaces
 
 ## Raconter l'histoire d'un prénom
 
-Les histoires sont dans `histoires.js` : les sources, puis les mêmes paragraphes en français, en anglais et en espagnol.
+Les histoires sont dans `histoires-1.js`, `histoires-2.js`… (les nouvelles dans le dernier, et leur prénom dans la liste `livres` de `histoires.js`) : les sources, puis les mêmes paragraphes en français, en anglais et en espagnol.
 
 - trois ou quatre paragraphes courts, en mots simples : le sens, la trace la plus ancienne, une légende ou une personne d'autrefois, la fête ;
 - au moins deux sources sérieuses, vraiment lues, et chaque fait relié à l'une d'elles ;

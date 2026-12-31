@@ -125,7 +125,7 @@ Sans accélération graphique, la page dessine une version plus simple du puits.
 - `astro.js` : les calculs astronomiques, d'après les éléments de Standish (JPL) et les séries de Meeus
 - `textes.js` : tous les textes, en français, en anglais et en espagnol
 - `recits.js` : les récits des étoiles, les surnoms des lunes, les vieux textes, les légendes des aurores, les divinités du mois, les études sur le zodiaque et le jeu, avec leurs sources
-- `histoires.js` : les histoires des prénoms, avec leurs sources, demandées seulement quand un prénom est écrit
+- `histoires-1.js`, `histoires-2.js` : les histoires des prénoms, avec leurs sources ; `histoires.js` dit dans lequel chercher. Rien n'est demandé avant qu'un prénom soit écrit
 - `sons.js` : l'ambiance, la musique et la mélodie d'un ciel, calculées avec Web Audio, et sa bande à perforer
 - `zodiaque.js` : les symboles des signes et les vraies constellations le long du chemin du Soleil
 - `prenoms.js` : le dictionnaire des prénoms et leur transcription en runes

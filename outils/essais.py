@@ -683,9 +683,11 @@ with sync_playwright() as p:
     q.click('#zod2 .go')
     q.wait_for_selector('#who > .histoire summary')
     verifie('écriture voisine', 'Constantin' in (q.text_content('#who > .histoire') or '') and 'Cyrille' in q.inner_text('#who > .histoire summary'))
+    demandes = q.evaluate("[...document.scripts].map(s => (s.src.match(/histoires[^?]*/) || [''])[0]).filter(Boolean).join()")
+    verifie('seul le livre du prénom est demandé', demandes == 'histoires.js,histoires-1.js', demandes)
     titres = q.evaluate("['Yannick', 'Yves', 'Henri', 'Harry', 'Aveline', 'Pierre'].map(TEXTES.fr.prenomHistoire).join()")
     verifie("« de Yannick », mais « d'Yves »", titres == "L'histoire de Yannick,L'histoire d'Yves,L'histoire d'Henri,L'histoire de Harry,L'histoire d'Aveline,L'histoire de Pierre", titres)
-    faux = q.evaluate('''async () => { const faux = [], tour = () => new Promise(ok => setTimeout(ok)); for (const n in HISTOIRES.textes) { document.querySelector('#zn').value = n; document.querySelector('#zod2 .go').click(); await tour();
+    faux = q.evaluate('''async () => { const faux = [], tour = () => new Promise(ok => setTimeout(ok)); for (const n of HISTOIRES.livres.join(' ').split(' ')) { await loadHistoire(n); document.querySelector('#zn').value = n; document.querySelector('#zod2 .go').click(); await tour();
       const h = document.querySelector('#who > .histoire'), [sources, texte] = HISTOIRES.textes[n]; if (h) h.open = true;
       if (!h || !h.textContent.includes(n) || h.querySelectorAll('strong').length !== texte.length || h.querySelectorAll('a').length !== sources.length || getComputedStyle(h.querySelector('a')).color === 'rgb(0, 0, 238)' || h.scrollWidth > h.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth) faux.push(n) } return faux }''')
     verifie('toutes les histoires', faux == [], str(faux))
@@ -1242,6 +1244,8 @@ with sync_playwright() as p:
     q.goto(puits + '?lang=en#narbonne-2026-12-24-2300')
     q.wait_for_function("document.querySelector('#near').children.length > 3", timeout=60000)
     verifie('page et étoiles sans réseau', q.title() == "Mímir's well", q.title())
+    muets = q.evaluate("(async () => { const muets = []; for (const l of (await loadHistoire('aveline'), HISTOIRES.livres)) if (!await loadHistoire(l.split(' ')[0]).catch(() => 0)) muets.push(l); return muets })()")
+    verifie('les livres d’histoires sans réseau', muets == [], muets)
     # la page traîne : l'ancienne s'affiche, et ses scripts ne sont pas ceux de la nouvelle
     Muet.coupe, Muet.neuve, Muet.lent = False, True, 5
     q.goto(puits + '?lang=en&essai=lent')

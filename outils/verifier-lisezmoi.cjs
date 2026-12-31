@@ -17,7 +17,7 @@ const lieux = vm.runInNewContext(/const PLACES=(\[[\s\S]*?\n\]\s*\])/.exec(page)
 const prenoms = new Set(racines.flatMap(l => l.split('|')[4].split(' ')).map(n => n.toLowerCase().normalize('NFD').replace(/[^a-z]/g, ''))).size;
 const NOMBRES = [
   ['prénoms expliqués', prenoms, { fr: `pour ${N} prénoms`, en: `for ${N} (?:first )?names`, es: `(?:para|de) ${N} nombres` }],
-  ['histoires de prénoms', Object.keys(valeur('histoires.js', 'HISTOIRES').textes).length, { fr: `${N} histoires pour l'instant`, en: `${N} stories so far`, es: `${N} historias por ahora` }],
+  ['histoires de prénoms', valeur('histoires.js', 'HISTOIRES').livres.join(' ').split(' ').length, { fr: `${N} histoires pour l'instant`, en: `${N} stories so far`, es: `${N} historias por ahora` }],
   ['communes', lit('communes.txt').trim().split('\n').length - 3, { fr: `des ${N} communes`, en: `of the ${N} towns`, es: `de los ${N} municipios` }],
   ['lieux', lieux.length, { fr: `ou ${N} lieux`, en: `or ${N} places`, es: `o ${N} lugares` }],
   ['étoiles visibles', ciel.stars.length, { fr: `${N} étoiles visibles`, en: `${N} naked-eye stars`,  }],

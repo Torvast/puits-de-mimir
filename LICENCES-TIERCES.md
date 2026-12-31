@@ -111,7 +111,7 @@ Elles servent à mesurer les calculs du puits ; la page ne les charge pas.
 - `sphere.json` : résultats calculés avec la Swiss Ephemeris (Astrodienst) et [ERFA](https://github.com/liberfa/erfa), dont aucun code n'est repris
 - `lune-meeus.json` : les 120 termes des tables 47.A et 47.B du livre de Jean Meeus, *Astronomical Algorithms*, relus dans [PyMeeus](https://github.com/architest/pymeeus), dont aucun code n'est repris
 
-## Récits, surnoms des lunes et études : `recits.js`, `histoires.js`
+## Récits, surnoms des lunes et études : `recits.js`, `histoires-1.js`, `histoires-2.js`
 
 Les textes sont écrits pour le puits, dans ses trois langues, et partagés sous la licence du projet. Aucun passage n'est
 recopié : les pages citées sous chaque texte (Star Tales d'Ian Ridpath, NASA, l'Edda, dictionnaires de prénoms, musées, revues) ont servi à vérifier

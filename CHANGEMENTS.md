@@ -4,6 +4,12 @@ Le dernier chiffre monte pour une correction ou un ajout de texte, celui du mili
 
 *The last digit goes up for a fix or added text, the middle one for something new. Version 1.0 will come after successful tests on real phones and with a screen reader. / La última cifra sube con una corrección o un texto añadido, la del medio con una novedad. La versión 1.0 llegará tras pruebas logradas en teléfonos de verdad y con un lector de pantalla.*
 
+## 0.9.11 · 2026-12-31
+
+- **Français** : les histoires de prénoms sont rangées en deux livres, et le puits n'ouvre que celui qu'il lui faut. Dans l'histoire d'Aveline, la phrase de la fête dit mieux d'où vient la date.
+- **English**: the stories of first names are kept in two books, and the well opens only the one it needs. In Aveline's story, the sentence about her feast says more clearly where the date comes from.
+- **Español**: las historias de nombres se guardan en dos libros, y el pozo solo abre el que necesita. En la historia de Aveline, la frase de su santo explica mejor de dónde viene la fecha.
+
 ## 0.9.10 · 2026-12-29
 
 - **Français** : dans l'histoire d'André en espagnol, un « probablement » avait été traduit par « sans aucun doute » ; c'est corrigé.

@@ -125,7 +125,7 @@ Without graphics acceleration, the page draws a simpler version of the well.
 - `astro.js`: the astronomy, from Standish's elements (JPL) and Meeus's series
 - `textes.js`: every text, in French, English and Spanish
 - `recits.js`: the star tales, the Moon's nicknames, the old texts, the legends of the northern lights, the deities of the month, the studies on the zodiac and the game, with their sources
-- `histoires.js`: the stories of first names, with their sources, fetched only when a name is written
+- `histoires-1.js`, `histoires-2.js`: the stories of first names, with their sources; `histoires.js` says which one to look in. Nothing is fetched until a name is written
 - `sons.js`: the ambience, the music and the melody of a sky, computed with Web Audio, and its strip to punch
 - `zodiaque.js`: the symbols of the signs and the real constellations along the Sun's path
 - `prenoms.js`: the dictionary of first names and their spelling in runes

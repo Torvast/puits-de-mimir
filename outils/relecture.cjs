@@ -26,7 +26,8 @@ const PERISSABLE = /^astre:(Jupiter|Saturne|Bételgeuse)$|^etude:sommeil$/; // n
 const tire = (f, nom, fin) => { // la valeur d'une constante, sans exécuter le reste du fichier
   const t = lit(f), i = t.indexOf(`const ${nom} = `), j = t.indexOf(fin, i); if (i < 0 || j < 0) throw Error(`${nom} est introuvable dans ${f} : adapter outils/relecture.cjs`);
   return vm.runInThisContext('(' + t.slice(i + nom.length + 9, j + fin.length - 1) + ')', { filename: f }) };
-const TEXTES = tire('textes.js', 'TEXTES', '\n})();'), RECITS = tire('recits.js', 'RECITS', '\n})();'), { textes: HISTOIRES } = tire('histoires.js', 'HISTOIRES', '\n})();'), RACINES = tire('prenoms.js', 'RACINES', '`;');
+const TEXTES = tire('textes.js', 'TEXTES', '\n})();'), RECITS = tire('recits.js', 'RECITS', '\n})();'), RACINES = tire('prenoms.js', 'RACINES', '`;');
+const { textes: HISTOIRES } = vm.runInNewContext(['histoires.js', ...fs.readdirSync(D).filter(f => /^histoires-\d+\.js$/.test(f))].map(lit).join('\n') + ';HISTOIRES');
 const page = lit('index.html'), etudes = /const DOI='([^']+)', ETUDES=(\{[\s\S]*?\]\]\});/.exec(page);
 if (!etudes) throw Error('ETUDES est introuvable dans index.html : la page a changé, adapter outils/relecture.cjs');
 const ETUDES = vm.runInThisContext(`(DOI=>(${etudes[2]}))('${etudes[1]}')`);

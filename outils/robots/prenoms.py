@@ -35,7 +35,7 @@ manque = [k for k in garde if not connu(beau[k], livre)]
 def liste(t, n, noms=manque):
     return '\n'.join(f'- [ ] **{beau[k]}** : {nombre(t[k])} naissances ([Wiktionnaire](https://fr.wiktionary.org/wiki/{quote(beau[k])}))' for k in sorted(noms, key=lambda k: -t[k])[:n])
 # les histoires : celles que le livre raconte déjà, et les prénoms expliqués les plus portés qui attendent la leur
-recit = (RACINE / 'histoires.js').read_text('utf-8')
+recit = '\n'.join(f.read_text('utf-8') for f in sorted(RACINE.glob('histoires*.js')))
 racontes = set(re.findall(r'^    ([a-z]+): \[\[\[', recit, re.M))
 assert len(racontes) >= 11, 'histoires.js ne se lit plus'
 voisins = set(re.findall(r'([a-z]+): \'[a-z]+\'', recit.split('const autres = {')[1].split('};')[0]))

@@ -13,7 +13,12 @@ for (const l of lignes) {
   if (c.slice(1, 4).some(x => x.length > 90 || /[<>`\\]/.test(x))) faute('sens trop long ou suspect : ' + l);
   for (const n of c[4].split(' ')) { if (!nu(n)) faute('prénom vide : ' + l); if (vus.has(nu(n))) faute(`${n} en double : « ${vus.get(nu(n))} » et « ${c[1]} »`); vus.set(nu(n), c[1]); }
 }
-const livre = vm.runInNewContext(lis('histoires.js') + ';HISTOIRES'), histoires = Object.entries(livre.textes);
+const tomes = fs.readdirSync(new URL('../', import.meta.url)).filter(f => /^histoires-\d+\.js$/.test(f)).sort((a, b) => a.match(/\d+/) - b.match(/\d+/));
+const livre = vm.runInNewContext(['histoires.js', ...tomes].map(lis).join('\n') + ';HISTOIRES'), histoires = Object.entries(livre.textes);
+/* chaque histoire est dans le livre annoncé, et la page comme la copie hors ligne connaissent tous les livres, dans l'ordre */
+if (tomes.length !== livre.livres.length) faute(`histoires : ${livre.livres.length} livres annoncés, ${tomes.length} fichiers`);
+tomes.forEach((f, i) => { const n = Object.keys(vm.runInNewContext(lis('histoires.js') + lis(f) + ';HISTOIRES').textes).join(' '); if (n !== livre.livres[i]) faute(`${f} : la liste « livres » de histoires.js ne dit pas les mêmes prénoms, ou pas dans le même ordre`); });
+for (const [f, r] of [['index.html', /const LIVRES=\[([^\]]*)\]/], ['sw.js', /const FICHIERS = ([\s\S]*?);\n/]]) if ((r.exec(lis(f))?.[1].match(/histoires-\d+\.js/g) || []).join() !== tomes.join()) faute(`${f} ne nomme pas tous les livres d'histoires, dans l'ordre`);
 /* un prénom composé, comme Jean-Louis, est connu si ses deux moitiés le sont */
 const connu = n => vus.has(n) || [...n].some((_, i) => i > 2 && vus.has(n.slice(0, i)) && vus.has(n.slice(i)));
 for (const [n, [sources, ...langues]] of histoires) {
